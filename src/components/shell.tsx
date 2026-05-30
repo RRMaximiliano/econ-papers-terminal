@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { sortedPapers } from "@/lib/catalog";
+import { CommandPalette } from "./command-palette";
 
 const nav = [
   { href: "/", label: "Feed", icon: Radio },
@@ -49,6 +50,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </span>
                 </span>
               </Link>
+            </div>
+
+            <div className="border-b border-[color:var(--border)] px-2 py-2">
+              <CommandPalette papers={papers} />
             </div>
 
             <nav className="space-y-0.5 px-2 py-2">

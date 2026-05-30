@@ -32,15 +32,30 @@ export function PapersBrowser({
   datasets,
   jelCodes,
   initialSavedOnly = false,
+  initialSource = "All",
+  initialField = "All",
+  initialMethod = "All",
+  initialDataset = "All",
+  initialJel = "All",
 }: {
   papers: Paper[];
   datasets: string[];
   jelCodes: string[];
   initialSavedOnly?: boolean;
+  initialSource?: PaperSource | "All";
+  initialField?: PaperField | "All";
+  initialMethod?: PaperMethod | "All";
+  initialDataset?: string;
+  initialJel?: string;
 }) {
   const savedIds = useSavedPapers();
   const [filters, setFilters] = useState<Filters>({
     ...initialFilters,
+    source: initialSource,
+    field: initialField,
+    method: initialMethod,
+    dataset: initialDataset,
+    jel: initialJel,
     savedOnly: initialSavedOnly,
   });
 
