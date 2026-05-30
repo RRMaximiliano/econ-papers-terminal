@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Econ Papers Terminal
 
-## Getting Started
+Prototype research terminal for academic economics papers, built for daily discovery by PhD researchers.
 
-First, run the development server:
+The app shows recent papers from NBER, World Bank Policy Research Working Papers, CEPR fixtures, and top-five economics journals. It stores source links and metadata only; it does not download or store PDFs.
+
+## Current Scope
+
+- Fields: labor, public finance, education
+- Sources: NBER, CEPR, WPS, AER, QJE, JPE, Econometrica, ReStud
+- Source chips and deterministic relevance tags, with no author prestige score
+- Browser-local saved papers
+- Canonical paper dossiers with multiple versions when DOI/title-author matches are detected
+- Source monitor at `/sources`
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Ingestion
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run ingest
+```
 
-## Learn More
+The ingestion script writes:
 
-To learn more about Next.js, take a look at the following resources:
+- `src/generated/catalog.json`
+- `public/generated/source-snapshot.json`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Useful knobs:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+NBER_PER_PAGE=40 WPS_ROWS=40 TOP_JOURNAL_ROWS=80 npm run ingest
+```
 
-## Deploy on Vercel
+CEPR direct scraping is currently blocked by Cloudflare in this prototype, so CEPR records are fixture-backed until a compliant ingestion path is chosen.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Validation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+```

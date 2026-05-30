@@ -1,0 +1,233 @@
+"use client";
+
+import { Filter, Search } from "lucide-react";
+import { useMemo, useState } from "react";
+import type { Paper, PaperField, PaperMethod, PaperSource } from "@/lib/catalog";
+import { fields, methods, sources } from "@/lib/catalog";
+import { PaperCard } from "./paper-card";
+import { useSavedPapers } from "./save-button";
+
+type Filters = {
+  query: string;
+  source: PaperSource | "All";
+  field: PaperField | "All";
+  method: PaperMethod | "All";
+  dataset: string;
+  jel: string;
+  savedOnly: boolean;
+};
+
+const initialFilters: Filters = {
+  query: "",
+  source: "All",
+  field: "All",
+  method: "All",
+  dataset: "All",
+  jel: "All",
+  savedOnly: false,
+};
+
+export function PapersBrowser({
+  papers,
+  datasets,
+  jelCodes,
+  initialSavedOnly = false,
+}: {
+  papers: Paper[];
+  datasets: string[];
+  jelCodes: string[];
+  initialSavedOnly?: boolean;
+}) {
+  const savedIds = useSavedPapers();
+  const [filters, setFilters] = useState<Filters>({
+    ...initialFilters,
+    savedOnly: initialSavedOnly,
+  });
+
+  const visiblePapers = useMemo(() => {
+    return papers.filter((paper) => {
+      if (filters.savedOnly && !savedIds.includes(paper.id)) {
+        return false;
+      }
+
+      if (
+        filters.source !== "All" &&
+        !paper.versions.some((version) => version.source === filters.source)
+      ) {
+        return false;
+      }
+
+      if (filters.field !== "All" && !paper.fields.includes(filters.field)) {
+        return false;
+      }
+
+      if (filters.method !== "All" && !paper.methods.includes(filters.method)) {
+        return false;
+      }
+
+      if (filters.dataset !== "All" && !paper.datasets.includes(filters.dataset)) {
+        return false;
+      }
+
+      if (filters.jel !== "All" && !paper.jelCodes.includes(filters.jel)) {
+        return false;
+      }
+
+      const query = filters.query.trim().toLowerCase();
+      if (!query) {
+        return true;
+      }
+
+      const haystack = [
+        paper.title,
+        paper.abstract,
+        paper.authors.join(" "),
+        paper.fields.join(" "),
+        paper.methods.join(" "),
+        paper.datasets.join(" "),
+        paper.jelCodes.join(" "),
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      return haystack.includes(query);
+    });
+  }, [filters, papers, savedIds]);
+
+  return (
+    <div>
+      <header className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <div className="text-[12px] font-medium text-[color:var(--fg-faint)]">
+              Catalog
+            </div>
+            <h1 className="mt-1.5 text-[24px] font-semibold tracking-tight sm:text-[28px]">
+              Papers
+            </h1>
+            <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-[color:var(--fg-muted)]">
+              Search and filter canonical papers by source, field, method, dataset, year, and
+              JEL-like tags. Saved papers are local to this browser.
+            </p>
+          </div>
+
+          <div className="font-mono text-[12px] text-[color:var(--fg-faint)]">
+            {visiblePapers.length} of {papers.length} visible
+          </div>
+        </div>
+
+        <div className="mt-5 grid gap-3">
+          <label className="flex h-9 items-center gap-2 rounded-md border border-[color:var(--border-strong)] bg-[color:var(--bg)] px-3 transition focus-within:border-[color:var(--focus-ring)] focus-within:shadow-[0_0_0_2px_#2383e22e]">
+            <Search className="h-4 w-4 text-[color:var(--fg-faint)]" />
+            <input
+              value={filters.query}
+              onChange={(event) => setFilters({ ...filters, query: event.target.value })}
+              placeholder="Search title, author, abstract, field, method, dataset, JEL..."
+              className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-[color:var(--fg-faint)]"
+            />
+          </label>
+
+          <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
+            <div className="mb-2 flex items-center gap-2 text-[11px] font-medium text-[color:var(--fg-faint)]">
+              <Filter className="h-3.5 w-3.5" />
+              Filters
+            </div>
+            <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-6">
+              <Select
+                label="Source"
+                value={filters.source}
+                onChange={(value) =>
+                  setFilters({ ...filters, source: value as PaperSource | "All" })
+                }
+                options={["All", ...sources]}
+              />
+              <Select
+                label="Field"
+                value={filters.field}
+                onChange={(value) =>
+                  setFilters({ ...filters, field: value as PaperField | "All" })
+                }
+                options={["All", ...fields]}
+              />
+              <Select
+                label="Method"
+                value={filters.method}
+                onChange={(value) =>
+                  setFilters({ ...filters, method: value as PaperMethod | "All" })
+                }
+                options={["All", ...methods]}
+              />
+              <Select
+                label="Dataset"
+                value={filters.dataset}
+                onChange={(value) => setFilters({ ...filters, dataset: value })}
+                options={["All", ...datasets]}
+              />
+              <Select
+                label="JEL"
+                value={filters.jel}
+                onChange={(value) => setFilters({ ...filters, jel: value })}
+                options={["All", ...jelCodes]}
+              />
+              <button
+                type="button"
+                onClick={() => setFilters({ ...filters, savedOnly: !filters.savedOnly })}
+                className={`rounded-md px-3 py-2 text-left text-[12px] transition ${
+                  filters.savedOnly
+                    ? "bg-[color:var(--chip-yellow-bg)] text-[color:var(--chip-yellow-fg)]"
+                    : "bg-[color:var(--chip-default-bg)] text-[color:var(--chip-default-fg)] hover:bg-[color:var(--bg-hover)]"
+                }`}
+              >
+                <span className="block text-[11px] text-[color:var(--fg-faint)]">
+                  Saved
+                </span>
+                {filters.savedOnly ? "Saved only" : "All papers"}
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section>
+        {visiblePapers.length > 0 ? (
+          visiblePapers.map((paper) => <PaperCard key={paper.id} paper={paper} />)
+        ) : (
+          <div className="px-6 py-16 text-center text-[13px] text-[color:var(--muted)]">
+            No papers match the current filters.
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function Select({
+  label,
+  value,
+  onChange,
+  options,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: string[];
+}) {
+  return (
+    <label className="block rounded-md bg-[color:var(--chip-default-bg)] px-2 py-1.5">
+      <span className="block text-[11px] text-[color:var(--fg-faint)]">
+        {label}
+      </span>
+      <select
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className="mt-0.5 w-full bg-transparent text-[12px] text-[color:var(--fg)] outline-none"
+      >
+        {options.map((option) => (
+          <option key={option} value={option}>
+            {option}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}

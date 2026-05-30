@@ -1,0 +1,1143 @@
+import { mkdir, writeFile } from "node:fs/promises";
+
+const NBER_PER_PAGE = Number(process.env.NBER_PER_PAGE ?? 20);
+const NBER_URL = `https://www.nber.org/api/v1/working_page_listing/contentType/working_paper/_/_/search?page=1&perPage=${NBER_PER_PAGE}&sortBy=public_date&sortOrder=desc`;
+const WPS_ROWS = Number(process.env.WPS_ROWS ?? 20);
+const WPS_URL = `https://search.worldbank.org/api/v3/wds?format=json&fl=*&rows=${WPS_ROWS}&os=0&sort=docdt%20desc&docty_exact=Policy%20Research%20Working%20Paper`;
+const TOP_JOURNAL_ROWS = Number(process.env.TOP_JOURNAL_ROWS ?? 40);
+const TOP_JOURNAL_FROM_DATE = process.env.TOP_JOURNAL_FROM_DATE ?? "2025-01-01";
+const TODAY = new Date().toISOString().slice(0, 10);
+const topJournalSources = [
+  {
+    source: "AER",
+    title: "American Economic Review",
+    issn: "0002-8282",
+  },
+  {
+    source: "QJE",
+    title: "The Quarterly Journal of Economics",
+    issn: "0033-5533",
+  },
+  {
+    source: "JPE",
+    title: "Journal of Political Economy",
+    issn: "0022-3808",
+  },
+  {
+    source: "Econometrica",
+    title: "Econometrica",
+    issn: "0012-9682",
+  },
+  {
+    source: "ReStud",
+    title: "The Review of Economic Studies",
+    issn: "0034-6527",
+  },
+];
+const CEPR_URL =
+  "https://cepr.org/publications/discussion-papers/search-discussion-papers?page=0";
+
+const ceprFixtures = [
+  {
+    id: "cepr-dp21541",
+    title:
+      "The Labor Market Effects of Regulating Platform Work: Evidence from Chile",
+    authors: ["Omar Bamieh", "Juan J. Dolado", "Alvaro Janez", "Felix Wellschmied"],
+    year: 2026,
+    date: "2026-05-25",
+    abstract:
+      "The paper studies labor-market effects of regulating platform work in Chile. The CEPR listing classifies it under Labour Economics with J21 and J60 codes.",
+    tldr:
+      "Studies how platform-work regulation changes labor market outcomes in Chile.",
+    fields: ["Labor"],
+    methods: ["DiD", "Event Study"],
+    datasets: ["Administrative data"],
+    outcomes: ["Employment", "Platform work", "Regulation"],
+    geography: ["Chile"],
+    jelCodes: ["J21", "J60"],
+    reasonChips: ["CEPR", "Labor", "Regulation", "Chile"],
+    versions: [
+      {
+        source: "CEPR",
+        label: "Discussion Paper DP21541",
+        date: "2026-05-25",
+        url: "https://cepr.org/publications/dp21541",
+        sourceId: "DP21541",
+      },
+    ],
+    sourceNote:
+      "CEPR direct fetch currently hits Cloudflare in the local scraper; this record is fixture-backed until we choose a compliant ingestion path.",
+  },
+  {
+    id: "cepr-dp21343",
+    title: "Why Do Americans No Longer Work So Much More Than Non-Americans?",
+    authors: ["Serdar Birinci", "Loukas Karabarbounis", "Kurt See"],
+    year: 2026,
+    date: "2026-03-30",
+    abstract:
+      "The paper studies cross-country changes in hours worked and labor supply. The CEPR listing classifies it under Labour Economics, Macroeconomics and Growth, and Public Economics.",
+    tldr:
+      "Investigates why the historical gap in working hours between Americans and non-Americans has narrowed.",
+    fields: ["Labor", "Public Finance"],
+    methods: ["Descriptive", "Structural"],
+    datasets: ["Survey"],
+    outcomes: ["Hours worked", "Labor supply", "Public spending"],
+    geography: ["United States", "Cross-country"],
+    jelCodes: ["E24", "E60", "H53", "J22"],
+    reasonChips: ["CEPR", "Labor", "Public economics", "Cross-country"],
+    versions: [
+      {
+        source: "CEPR",
+        label: "Discussion Paper DP21343",
+        date: "2026-03-30",
+        url: "https://cepr.org/publications/dp21343",
+        sourceId: "DP21343",
+      },
+    ],
+    sourceNote:
+      "CEPR direct fetch currently hits Cloudflare in the local scraper; this record is fixture-backed until we choose a compliant ingestion path.",
+  },
+  {
+    id: "cepr-dp21342",
+    title: "Low Fertility Around the World: The Role of Social Norms",
+    authors: ["Kanato Nakakuni", "Michèle Tertilt", "Minchul Yum"],
+    year: 2026,
+    date: "2026-03-30",
+    abstract:
+      "The paper studies fertility decline and the role of social norms. The CEPR listing classifies it under Development Economics, Labour Economics, Macroeconomics and Growth, and Public Economics.",
+    tldr:
+      "Links global fertility patterns to social norms and labor/public-economics mechanisms.",
+    fields: ["Labor", "Public Finance"],
+    methods: ["Structural", "Descriptive"],
+    datasets: ["Survey"],
+    outcomes: ["Fertility", "Social norms", "Labor supply"],
+    geography: ["Cross-country"],
+    jelCodes: ["D1", "D62", "I28", "J13", "N3"],
+    reasonChips: ["CEPR", "Labor", "Public economics", "Demography"],
+    versions: [
+      {
+        source: "CEPR",
+        label: "Discussion Paper DP21342",
+        date: "2026-03-30",
+        url: "https://cepr.org/publications/dp21342",
+        sourceId: "DP21342",
+      },
+    ],
+    sourceNote:
+      "CEPR direct fetch currently hits Cloudflare in the local scraper; this record is fixture-backed until we choose a compliant ingestion path.",
+  },
+  {
+    id: "cepr-dp21544",
+    title: "Goodbye, Montesquieu: Executive Spillovers in Judicial Elections",
+    authors: ["Nicola Fontana", "Tommaso Nannicini", "James Snyder"],
+    year: 2026,
+    date: "2026-05-26",
+    abstract:
+      "The paper studies executive spillovers in judicial elections. The CEPR listing classifies it under Political Economy with D72, D73, and K40 codes.",
+    tldr:
+      "Studies how executive politics spill into judicial elections and institutional accountability.",
+    fields: ["Public Finance"],
+    methods: ["DiD", "Event Study"],
+    datasets: ["Administrative data"],
+    outcomes: ["Elections", "Judicial behavior", "Accountability"],
+    geography: ["United States"],
+    jelCodes: ["D72", "D73", "K40"],
+    reasonChips: ["CEPR", "Political economy", "Institutions"],
+    versions: [
+      {
+        source: "CEPR",
+        label: "Discussion Paper DP21544",
+        date: "2026-05-26",
+        url: "https://cepr.org/publications/dp21544",
+        sourceId: "DP21544",
+      },
+    ],
+    sourceNote:
+      "CEPR direct fetch currently hits Cloudflare in the local scraper; this record is fixture-backed until we choose a compliant ingestion path.",
+  },
+];
+
+const rules = {
+  fields: [
+    {
+      tag: "Education",
+      pattern:
+        /\b(education|school|schools|student|students|teacher|teachers|college|university|tuition|degree|degrees|enrollment|classroom|test scores?)\b/i,
+    },
+    {
+      tag: "Labor",
+      pattern:
+        /\b(labo[u]?r|employment|employed|unemployment|wage|wages|earnings|income|worker|workers|work|hours|job|jobs|human capital|occupation|labor supply|youth employment)\b/i,
+    },
+    {
+      tag: "Public Finance",
+      pattern:
+        /\b(tax|taxes|taxation|government|public|fiscal|debt|municipal|policy|policies|spending|subsidy|subsidies|transfer|transfers|regulation|inflation|cpi|welfare|social security|medicare|medicaid)\b/i,
+    },
+  ],
+  methods: [
+    {
+      tag: "DiD",
+      pattern:
+        /\b(difference[- ]in[- ]differences|diff[- ]in[- ]diff|staggered|treated|treatment and control|policy rollout|rollout|expanded from|eligibility)\b/i,
+    },
+    {
+      tag: "IV",
+      pattern: /\b(instrumental variable|instrument|instruments|2sls|two-stage least squares)\b/i,
+    },
+    {
+      tag: "RD",
+      pattern: /\b(regression discontinuity|discontinuity|cutoff|threshold)\b/i,
+    },
+    {
+      tag: "RCT",
+      pattern:
+        /\b(randomized design|randomized|randomised|random assignment|randomly assigned|field experiment|experiment|trial)\b/i,
+    },
+    {
+      tag: "Event Study",
+      pattern: /\b(event study|dynamic treatment|pre[- ]trend|pretrend)\b/i,
+    },
+    {
+      tag: "Structural",
+      pattern:
+        /\b(structural|quantitative model|dynamic model|new keynesian|production function|estimate a model|calibrate|calibrated)\b/i,
+    },
+    {
+      tag: "Theory",
+      pattern: /\b(theory|theoretical|model predicts|mechanism|equilibrium|welfare theorem)\b/i,
+    },
+  ],
+  datasets: [
+    { tag: "CPS", pattern: /\b(current population survey|cps)\b/i },
+    { tag: "ACS", pattern: /\b(american community survey|acs)\b/i },
+    { tag: "IRS", pattern: /\b(irs|tax records?|tax return)\b/i },
+    { tag: "LEHD", pattern: /\b(lehd|longitudinal employer-household dynamics)\b/i },
+    { tag: "PSID", pattern: /\b(psid|panel study of income dynamics)\b/i },
+    { tag: "NLSY", pattern: /\b(nlsy|national longitudinal survey)\b/i },
+    { tag: "Survey", pattern: /\b(survey|surveys|questionnaire|respondents?)\b/i },
+    { tag: "Experiment", pattern: /\b(experiment|randomized|randomised|trial)\b/i },
+    { tag: "Administrative data", pattern: /\b(administrative|records?|registry|registries|panel of|holdings data)\b/i },
+  ],
+  outcomes: [
+    { tag: "Employment", pattern: /\b(employment|employed|unemployment|jobs?)\b/i },
+    { tag: "Wages", pattern: /\b(wage|wages|earnings|income|salary)\b/i },
+    { tag: "Hours worked", pattern: /\b(hours worked|work hours|labor supply)\b/i },
+    { tag: "College enrollment", pattern: /\b(college enrollment|enrollment)\b/i },
+    { tag: "Degrees", pattern: /\b(degree|degrees|attainment|completion)\b/i },
+    { tag: "Taxes", pattern: /\b(tax|taxes|taxation)\b/i },
+    { tag: "Government debt", pattern: /\b(debt|borrowing costs?|bond spreads?)\b/i },
+    { tag: "Inflation measurement", pattern: /\b(inflation|cpi|price index)\b/i },
+    { tag: "Regulation", pattern: /\b(regulation|regulating|regulated)\b/i },
+    { tag: "Fertility", pattern: /\b(fertility|births?)\b/i },
+  ],
+  geography: [
+    { tag: "United States", pattern: /\b(united states|u\.s\.|us |americans?|american)\b/i },
+    { tag: "Tennessee", pattern: /\btennessee\b/i },
+    { tag: "Chile", pattern: /\bchile\b/i },
+    { tag: "Tanzania", pattern: /\btanzania|tanzanian\b/i },
+    { tag: "Ukraine", pattern: /\bukraine|ukrainian\b/i },
+    { tag: "Brazil", pattern: /\bbrazil|brazilian\b/i },
+    { tag: "Africa", pattern: /\bafrica|african|sub-saharan africa\b/i },
+    { tag: "East Asia and Pacific", pattern: /\beast asia|pacific\b/i },
+    { tag: "South Asia", pattern: /\bsouth asia\b/i },
+    { tag: "Cross-country", pattern: /\b(cross-country|countries|around the world|global)\b/i },
+  ],
+};
+
+const jelRules = [
+  { code: "I21", pattern: /\b(school|schools|test scores?|students?)\b/i },
+  { code: "I22", pattern: /\b(college enrollment|enrollment|degree|degrees|attainment)\b/i },
+  { code: "I23", pattern: /\b(college|university|community college)\b/i },
+  { code: "I24", pattern: /\b(education inequality|school finance)\b/i },
+  { code: "J21", pattern: /\b(employment|labor market|workers?|jobs?)\b/i },
+  { code: "J22", pattern: /\b(hours|labor supply|work so much)\b/i },
+  { code: "J24", pattern: /\b(human capital|skills?|training|degrees?)\b/i },
+  { code: "J31", pattern: /\b(wage|wages|earnings|income)\b/i },
+  { code: "J64", pattern: /\b(unemployment|job search)\b/i },
+  { code: "J68", pattern: /\b(youth employment|training programme|training program|employment policy)\b/i },
+  { code: "H24", pattern: /\b(income tax|labor supply and tax|taxation|taxes)\b/i },
+  { code: "H52", pattern: /\b(government spending|public spending|education spending)\b/i },
+  { code: "H63", pattern: /\b(government debt|public debt|municipal bond|borrowing costs?)\b/i },
+  { code: "E31", pattern: /\b(inflation|cpi|price index)\b/i },
+  { code: "E62", pattern: /\b(fiscal policy|government debt)\b/i },
+  { code: "D72", pattern: /\b(election|elections|political economy)\b/i },
+  { code: "K40", pattern: /\b(judicial|law|regulation)\b/i },
+];
+
+function stripHtml(value = "") {
+  return decodeHtml(value.replace(/<[^>]+>/g, " "))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function decodeHtml(value = "") {
+  return value
+    .replaceAll("&amp;", "&")
+    .replaceAll("&quot;", "\"")
+    .replaceAll("&#039;", "'")
+    .replaceAll("&apos;", "'")
+    .replaceAll("&nbsp;", " ")
+    .replaceAll("&rsquo;", "'")
+    .replaceAll("&lsquo;", "'")
+    .replaceAll("&ldquo;", "\"")
+    .replaceAll("&rdquo;", "\"")
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)));
+}
+
+function cleanCrossrefAbstract(value = "") {
+  return stripHtml(value).replace(/^Abstract\s+/i, "");
+}
+
+async function fetchJson(url) {
+  const response = await fetch(url, {
+    headers: {
+      accept: "application/json,text/html;q=0.8,*/*;q=0.5",
+      "user-agent": "econ-papers-terminal/0.1 (+local prototype)",
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+
+  return response.json();
+}
+
+async function fetchText(url) {
+  const response = await fetch(url, {
+    headers: {
+      accept: "text/html,*/*;q=0.5",
+      "user-agent": "Mozilla/5.0 econ-papers-terminal/0.1 (+local prototype)",
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+
+  return response.text();
+}
+
+function allMatches(text, regex) {
+  return Array.from(text.matchAll(regex), (match) => decodeHtml(match[1]));
+}
+
+function firstMatch(text, regex) {
+  return decodeHtml(text.match(regex)?.[1] ?? "");
+}
+
+function extractMeta(html, name) {
+  return firstMatch(
+    html,
+    new RegExp(`<meta\\s+name=["']${name}["']\\s+content=["']([^"']*)["']\\s*/?>`, "i"),
+  );
+}
+
+function extractAllMeta(html, name) {
+  return allMatches(
+    html,
+    new RegExp(`<meta\\s+name=["']${name}["']\\s+content=["']([^"']*)["']\\s*/?>`, "gi"),
+  ).map(stripHtml);
+}
+
+function extractNberAbstract(html, fallback) {
+  const intro = firstMatch(
+    html,
+    /<div class="page-header__intro-inner">\s*<p>\s*([\s\S]*?)\s*<\/p>/i,
+  );
+  return stripHtml(intro || fallback);
+}
+
+function parseDate(publicationDate, displayDate) {
+  if (/^\d{4}\/\d{2}\/\d{2}$/.test(publicationDate)) {
+    return publicationDate.replaceAll("/", "-");
+  }
+
+  const parsed = Date.parse(`${displayDate} 1`);
+  if (!Number.isNaN(parsed)) {
+    const date = new Date(parsed);
+    return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}-01`;
+  }
+
+  return new Date().toISOString().slice(0, 10);
+}
+
+function parseCrossrefDate(item) {
+  const parts =
+    item.published?.["date-parts"]?.[0] ??
+    item["published-online"]?.["date-parts"]?.[0] ??
+    item["published-print"]?.["date-parts"]?.[0] ??
+    item.issued?.["date-parts"]?.[0] ??
+    [];
+  const [year, month = 1, day = 1] = parts;
+
+  if (!year) {
+    return TODAY;
+  }
+
+  return [
+    String(year).padStart(4, "0"),
+    String(month).padStart(2, "0"),
+    String(day).padStart(2, "0"),
+  ].join("-");
+}
+
+function tagWithRules(text, ruleSet) {
+  return ruleSet.filter((rule) => rule.pattern.test(text)).map((rule) => rule.tag);
+}
+
+function inferJelCodes(text) {
+  return jelRules.filter((rule) => rule.pattern.test(text)).map((rule) => rule.code);
+}
+
+function buildTldr(abstract) {
+  const firstSentence = abstract.match(/^(.+?[.!?])\s/)?.[1] ?? abstract;
+  const compact = firstSentence.length > 220 ? `${firstSentence.slice(0, 217).trim()}...` : firstSentence;
+  return compact;
+}
+
+function unique(values) {
+  return Array.from(new Set(values.filter(Boolean)));
+}
+
+function uniqueBy(values, keyFn) {
+  const seen = new Set();
+  return values.filter((value) => {
+    const key = keyFn(value);
+    if (seen.has(key)) {
+      return false;
+    }
+    seen.add(key);
+    return true;
+  });
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function buildReasonChips({ source, fields, methods, datasets, newThisWeek, hasPdf }) {
+  return unique([
+    source,
+    ...fields.slice(0, 2),
+    ...methods.filter((method) => method !== "Descriptive").slice(0, 2),
+    ...datasets.slice(0, 1),
+    newThisWeek ? "New" : "",
+    hasPdf ? "PDF link" : "",
+  ]);
+}
+
+function parseWorldBankAuthors(authors) {
+  if (!authors || typeof authors !== "object") {
+    return [];
+  }
+
+  return Object.values(authors)
+    .map((entry) => entry?.author)
+    .filter(Boolean)
+    .map(stripHtml);
+}
+
+function parseWorldBankAbstract(abstracts) {
+  if (!abstracts || typeof abstracts !== "object") {
+    return "";
+  }
+
+  return stripHtml(abstracts["cdata!"] ?? "");
+}
+
+function parseWorldBankDate(docdt) {
+  if (typeof docdt === "string" && /^\d{4}-\d{2}-\d{2}/.test(docdt)) {
+    return docdt.slice(0, 10);
+  }
+
+  return new Date().toISOString().slice(0, 10);
+}
+
+function crossrefAuthors(authors = []) {
+  return authors
+    .map((author) => [author.given, author.family].filter(Boolean).join(" "))
+    .map((name) =>
+      name.replace(
+        /([a-z])([ÁÉÍÓÚ])/g,
+        (_, prefix, character) => `${prefix}${character.toLowerCase()}`,
+      ),
+    )
+    .filter(Boolean);
+}
+
+function normalizeAscii(value = "") {
+  return value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function normalizeDoi(value = "") {
+  return String(value)
+    .replace(/^https?:\/\/(dx\.)?doi\.org\//i, "")
+    .trim()
+    .toLowerCase();
+}
+
+function titleKey(title = "") {
+  return normalizeAscii(title)
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\b(the|a|an|and|of|in|for|to|from|with|on|by|at)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function firstAuthorKey(authors = []) {
+  const rawFirstAuthor = normalizeAscii(authors[0] ?? "");
+  const [familyName] = rawFirstAuthor.split(",");
+  if (rawFirstAuthor.includes(",") && familyName) {
+    return familyName
+      .replace(/[^a-z0-9\s-]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  const firstAuthor = rawFirstAuthor
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const parts = firstAuthor.split(/\s+/).filter(Boolean);
+  return parts.at(-1) ?? "";
+}
+
+function slugify(value = "") {
+  return normalizeAscii(value)
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function crossrefLabel(item, journalTitle) {
+  const volume = item.volume ? ` ${item.volume}` : "";
+  const issue = item.issue ? `(${item.issue})` : "";
+  const pages = item.page ? `:${item.page}` : "";
+  return `${journalTitle}${volume}${issue}${pages}`;
+}
+
+function isResearchArticleCandidate(title) {
+  return !/\b(front matter|back matter|erratum|correction|annual reports?|report of the|volume contents|index|editorial board)\b/i.test(
+    title,
+  );
+}
+
+function identifiersForPaper(paper) {
+  const versionDoi = paper.versions.find((version) => version.sourceId?.includes("/"))?.sourceId;
+  const doi = normalizeDoi(paper.identifiers?.doi ?? versionDoi ?? "");
+
+  return {
+    doi: doi || undefined,
+    titleKey: paper.identifiers?.titleKey ?? titleKey(paper.title),
+    firstAuthorKey: paper.identifiers?.firstAuthorKey ?? firstAuthorKey(paper.authors),
+    sourceIds: unique([
+      ...(paper.identifiers?.sourceIds ?? []),
+      ...paper.versions.map((version) => version.sourceId),
+    ]),
+  };
+}
+
+function matchKeysForPaper(paper) {
+  const identifiers = identifiersForPaper(paper);
+  return unique([
+    identifiers.doi ? `doi:${identifiers.doi}` : "",
+    identifiers.titleKey && identifiers.firstAuthorKey
+      ? `title-author:${identifiers.titleKey}:${identifiers.firstAuthorKey}`
+      : "",
+  ]);
+}
+
+function choosePrimaryPaper(group) {
+  return [...group].sort((a, b) => {
+    const abstractDelta = b.abstract.length - a.abstract.length;
+    if (Math.abs(abstractDelta) > 120) {
+      return abstractDelta;
+    }
+
+    return b.date.localeCompare(a.date);
+  })[0];
+}
+
+function canonicalIdForGroup(group, primary, identifiers) {
+  if (group.length === 1) {
+    return primary.id;
+  }
+
+  if (identifiers.doi) {
+    return `paper-${slugify(identifiers.doi)}`;
+  }
+
+  return `paper-${slugify(`${primary.title}-${firstAuthorKey(primary.authors)}`)}`;
+}
+
+function mergePaperGroup(group) {
+  const primary = choosePrimaryPaper(group);
+  const identifiers = group.reduce(
+    (accumulator, paper) => {
+      const paperIdentifiers = identifiersForPaper(paper);
+      return {
+        doi: accumulator.doi ?? paperIdentifiers.doi,
+        titleKey: accumulator.titleKey ?? paperIdentifiers.titleKey,
+        firstAuthorKey: accumulator.firstAuthorKey ?? paperIdentifiers.firstAuthorKey,
+        sourceIds: unique([...accumulator.sourceIds, ...paperIdentifiers.sourceIds]),
+      };
+    },
+    { doi: undefined, titleKey: undefined, firstAuthorKey: undefined, sourceIds: [] },
+  );
+  const versions = uniqueBy(
+    group.flatMap((paper) => paper.versions),
+    (version) => `${version.source}:${version.sourceId ?? version.url}`,
+  ).sort((a, b) => b.date.localeCompare(a.date));
+  const sourceChips = unique(versions.map((version) => version.source));
+  const fields = unique(group.flatMap((paper) => paper.fields));
+  const methods = unique(group.flatMap((paper) => paper.methods));
+  const datasets = unique(group.flatMap((paper) => paper.datasets));
+  const outcomes = unique(group.flatMap((paper) => paper.outcomes));
+  const geography = unique(group.flatMap((paper) => paper.geography));
+  const jelCodes = unique(group.flatMap((paper) => paper.jelCodes));
+  const reasonChips = unique([
+    ...sourceChips,
+    ...fields.slice(0, 2),
+    ...methods.filter((method) => method !== "Descriptive").slice(0, 2),
+    ...datasets.slice(0, 1),
+    ...group
+      .flatMap((paper) => paper.reasonChips)
+      .filter((chip) => chip === "PDF link" || chip === "New"),
+  ]);
+
+  return {
+    ...primary,
+    id: canonicalIdForGroup(group, primary, identifiers),
+    date: versions[0]?.date ?? primary.date,
+    year: Number((versions[0]?.date ?? primary.date).slice(0, 4)),
+    fields,
+    methods,
+    datasets,
+    outcomes,
+    geography,
+    jelCodes,
+    reasonChips,
+    versions,
+    identifiers,
+    sourceNote:
+      group.length === 1
+        ? primary.sourceNote
+        : `Canonical paper dossier merged from ${sourceChips.join(", ")} records using DOI/title-author matching. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.`,
+  };
+}
+
+function canonicalizePapers(papers) {
+  const groups = [];
+  const keyToGroupIndex = new Map();
+
+  for (const paper of papers) {
+    const keys = matchKeysForPaper(paper);
+    const groupIndexes = unique(keys.map((key) => keyToGroupIndex.get(key)))
+      .filter((index) => index !== undefined)
+      .sort((a, b) => a - b);
+
+    if (groupIndexes.length === 0) {
+      const index = groups.length;
+      groups.push([paper]);
+      keys.forEach((key) => keyToGroupIndex.set(key, index));
+      continue;
+    }
+
+    const targetIndex = groupIndexes[0];
+    groups[targetIndex].push(paper);
+
+    for (const duplicateIndex of groupIndexes.slice(1).sort((a, b) => b - a)) {
+      groups[targetIndex].push(...groups[duplicateIndex]);
+      groups.splice(duplicateIndex, 1);
+      for (const [key, index] of keyToGroupIndex.entries()) {
+        if (index === duplicateIndex) {
+          keyToGroupIndex.set(key, targetIndex);
+        } else if (index > duplicateIndex) {
+          keyToGroupIndex.set(key, index - 1);
+        }
+      }
+    }
+
+    for (const key of keys) {
+      keyToGroupIndex.set(key, targetIndex);
+    }
+  }
+
+  const canonicalPapers = groups.map(mergePaperGroup).sort((a, b) => b.date.localeCompare(a.date));
+
+  return {
+    papers: canonicalPapers,
+    sourceRecords: papers.length,
+    canonicalRecords: canonicalPapers.length,
+    mergedRecords: papers.length - canonicalPapers.length,
+    mergedGroups: groups
+      .filter((group) => group.length > 1)
+      .map((group) => ({
+        title: choosePrimaryPaper(group).title,
+        sources: group.map((paper) => paper.versions[0]?.source).filter(Boolean),
+        ids: group.map((paper) => paper.id),
+      })),
+  };
+}
+
+async function ingestNber() {
+  const data = await fetchJson(NBER_URL);
+  const papers = [];
+  const rawRecords = [];
+
+  for (const item of data.results) {
+    const listingUrl = new URL(item.url, "https://www.nber.org").toString();
+    const sourceId = item.url.split("/").pop();
+    let detailHtml = "";
+    let detailError = null;
+
+    try {
+      detailHtml = await fetchText(listingUrl);
+    } catch (error) {
+      detailError = error.message;
+    }
+
+    const title = stripHtml(extractMeta(detailHtml, "citation_title") || item.title);
+    const authors = extractAllMeta(detailHtml, "citation_author");
+    const publicationDate = extractMeta(detailHtml, "citation_publication_date");
+    const doi = extractMeta(detailHtml, "citation_doi");
+    const pdfUrl = extractMeta(detailHtml, "citation_pdf_url");
+    const abstract = extractNberAbstract(detailHtml, item.abstract);
+    const date = parseDate(publicationDate, item.displaydate);
+    const text = `${title} ${abstract}`;
+    const fields = tagWithRules(text, rules.fields);
+    const methods = unique(tagWithRules(text, rules.methods));
+    const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
+    const datasets = unique(tagWithRules(text, rules.datasets));
+    const outcomes = unique(tagWithRules(text, rules.outcomes));
+    const geography = unique(tagWithRules(text, rules.geography));
+    const jelCodes = unique(inferJelCodes(text));
+
+    rawRecords.push({
+      source: "NBER",
+      title,
+      authors: authors.length > 0 ? authors : item.authors.map(stripHtml),
+      date,
+      displayDate: item.displaydate,
+      abstract,
+      url: listingUrl,
+      sourceId,
+      doi,
+      pdfUrl,
+      newThisWeek: Boolean(item.newthisweek),
+      detailStatus: detailError ? "error" : "ok",
+      detailError,
+    });
+
+    if (fields.length === 0) {
+      continue;
+    }
+
+    papers.push({
+      id: `nber-${sourceId}`,
+      title,
+      authors: authors.length > 0 ? authors : item.authors.map(stripHtml),
+      year: Number(date.slice(0, 4)),
+      date,
+      abstract,
+      tldr: buildTldr(abstract),
+      fields,
+      methods: finalMethods,
+      datasets,
+      outcomes,
+      geography,
+      jelCodes,
+      reasonChips: buildReasonChips({
+        source: "NBER",
+        fields,
+        methods: finalMethods,
+        datasets,
+        newThisWeek: Boolean(item.newthisweek),
+        hasPdf: Boolean(pdfUrl),
+      }),
+      identifiers: {
+        doi: normalizeDoi(doi) || undefined,
+        titleKey: titleKey(title),
+        firstAuthorKey: firstAuthorKey(authors.length > 0 ? authors : item.authors.map(stripHtml)),
+        sourceIds: [sourceId],
+      },
+      versions: [
+        {
+          source: "NBER",
+          label: `Working Paper ${sourceId}`,
+          date,
+          url: listingUrl,
+          pdfUrl: pdfUrl || undefined,
+          sourceId,
+        },
+      ],
+      sourceNote: `Generated from NBER listing and detail-page metadata. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
+    });
+  }
+
+  return { papers, rawRecords, totalResults: data.totalResults };
+}
+
+async function ingestWps() {
+  const data = await fetchJson(WPS_URL);
+  const documents = Object.values(data.documents ?? {}).filter((document) => document.id);
+  const papers = [];
+  const rawRecords = [];
+
+  for (const item of documents) {
+    const title = stripHtml(item.display_title ?? item.docna?.["0"]?.docna ?? "");
+    const authors = parseWorldBankAuthors(item.authors);
+    const abstract = parseWorldBankAbstract(item.abstracts);
+    const date = parseWorldBankDate(item.docdt);
+    const sourceId = item.repnb ?? `D${item.id}`;
+    const text = `${title} ${abstract} ${item.topicv3_name ?? ""} ${item.topic ?? ""}`;
+    const fields = tagWithRules(text, rules.fields);
+    const methods = unique(tagWithRules(text, rules.methods));
+    const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
+    const datasets = unique(tagWithRules(text, rules.datasets));
+    const outcomes = unique(tagWithRules(text, rules.outcomes));
+    const geography = unique([
+      ...tagWithRules(text, rules.geography),
+      ...(typeof item.count === "string" ? item.count.split(",").map(stripHtml) : []),
+      ...(typeof item.admreg === "string" ? item.admreg.split(";").map(stripHtml) : []),
+    ]).slice(0, 5);
+    const jelCodes = unique(inferJelCodes(text));
+
+    rawRecords.push({
+      source: "WPS",
+      title,
+      authors,
+      date,
+      abstract,
+      url: item.url,
+      pdfUrl: item.pdfurl,
+      sourceId,
+      doi: item.dois,
+      topics: item.topicv3_name,
+      documentType: item.docty,
+    });
+
+    if (fields.length === 0) {
+      continue;
+    }
+
+    papers.push({
+      id: `wps-${String(sourceId).toLowerCase()}`,
+      title,
+      authors,
+      year: Number(date.slice(0, 4)),
+      date,
+      abstract,
+      tldr: buildTldr(abstract),
+      fields,
+      methods: finalMethods,
+      datasets,
+      outcomes,
+      geography,
+      jelCodes,
+      reasonChips: buildReasonChips({
+        source: "WPS",
+        fields,
+        methods: finalMethods,
+        datasets,
+        newThisWeek: false,
+        hasPdf: Boolean(item.pdfurl),
+      }),
+      identifiers: {
+        doi: normalizeDoi(item.dois) || undefined,
+        titleKey: titleKey(title),
+        firstAuthorKey: firstAuthorKey(authors),
+        sourceIds: [sourceId],
+      },
+      versions: [
+        {
+          source: "WPS",
+          label: `Policy Research Working Paper ${sourceId}`,
+          date,
+          url: item.url,
+          pdfUrl: item.pdfurl || undefined,
+          sourceId,
+        },
+      ],
+      sourceNote: `Generated from the World Bank Documents & Reports API. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.${item.dois ? ` DOI: ${item.dois}.` : ""}`,
+    });
+  }
+
+  return { papers, rawRecords, totalResults: data.total };
+}
+
+async function ingestTopJournal({ source, title: journalTitle, issn }) {
+  const endpoint = `https://api.crossref.org/journals/${issn}/works?filter=type:journal-article,from-pub-date:${TOP_JOURNAL_FROM_DATE},until-pub-date:${TODAY}&sort=published&order=desc&rows=${TOP_JOURNAL_ROWS}`;
+  const data = await fetchJson(endpoint);
+  const papers = [];
+  const rawRecords = [];
+
+  for (const item of data.message.items ?? []) {
+    const title = stripHtml(item.title?.[0] ?? "");
+    const abstract = cleanCrossrefAbstract(item.abstract ?? "");
+    const date = parseCrossrefDate(item);
+    const authors = crossrefAuthors(item.author);
+    const doi = item.DOI;
+    const text = `${title} ${abstract} ${(item.subject ?? []).join(" ")}`;
+    const fields = tagWithRules(text, rules.fields);
+    const methods = unique(tagWithRules(text, rules.methods));
+    const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
+    const datasets = unique(tagWithRules(text, rules.datasets));
+    const outcomes = unique(tagWithRules(text, rules.outcomes));
+    const geography = unique(tagWithRules(text, rules.geography));
+    const jelCodes = unique(inferJelCodes(text));
+
+    rawRecords.push({
+      source,
+      title,
+      authors,
+      date,
+      abstract,
+      url: item.URL,
+      doi,
+      journalTitle,
+      volume: item.volume,
+      issue: item.issue,
+      page: item.page,
+      subjects: item.subject,
+    });
+
+    if (!title || fields.length === 0 || !isResearchArticleCandidate(title)) {
+      continue;
+    }
+
+    papers.push({
+      id: `${source.toLowerCase()}-${String(doi ?? title)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")}`,
+      title,
+      authors,
+      year: Number(date.slice(0, 4)),
+      date,
+      abstract: abstract || "Crossref metadata did not include an abstract for this record.",
+      tldr: buildTldr(abstract || title),
+      fields,
+      methods: finalMethods,
+      datasets,
+      outcomes,
+      geography,
+      jelCodes,
+      reasonChips: buildReasonChips({
+        source,
+        fields,
+        methods: finalMethods,
+        datasets,
+        newThisWeek: false,
+        hasPdf: false,
+      }),
+      identifiers: {
+        doi: normalizeDoi(doi) || undefined,
+        titleKey: titleKey(title),
+        firstAuthorKey: firstAuthorKey(authors),
+        sourceIds: [doi],
+      },
+      versions: [
+        {
+          source,
+          label: crossrefLabel(item, journalTitle),
+          date,
+          url: item.URL,
+          sourceId: doi,
+        },
+      ],
+      sourceNote: `Generated from Crossref metadata for ${journalTitle}. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
+    });
+  }
+
+  return {
+    papers,
+    rawRecords,
+    totalResults: data.message["total-results"],
+    endpoint,
+  };
+}
+
+async function ingestTopJournals() {
+  const papers = [];
+  const records = {};
+  const journals = {};
+
+  for (const journal of topJournalSources) {
+    try {
+      const result = await ingestTopJournal(journal);
+      papers.push(...result.papers);
+      records[journal.source] = result.rawRecords;
+      journals[journal.source] = {
+        endpoint: result.endpoint,
+        status: "ok",
+        totalResults: result.totalResults,
+        visibleRecords: result.papers.length,
+        error: null,
+      };
+    } catch (error) {
+      records[journal.source] = [];
+      journals[journal.source] = {
+        endpoint: `https://api.crossref.org/journals/${journal.issn}/works`,
+        status: "error",
+        totalResults: 0,
+        visibleRecords: 0,
+        error: error.message,
+      };
+    }
+
+    await sleep(750);
+  }
+
+  return { papers, records, journals };
+}
+
+async function ingestCeprStatus() {
+  let html;
+  try {
+    html = await fetchText(CEPR_URL);
+  } catch (error) {
+    return {
+      status: "blocked",
+      reason: `CEPR did not return crawlable HTML to direct ingestion (${error.message}). The prototype uses CEPR fixtures until we choose a compliant ingestion path.`,
+    };
+  }
+
+  if (/Just a moment|Cloudflare|Enable JavaScript and cookies/i.test(html)) {
+    return {
+      status: "blocked",
+      reason:
+        "CEPR served a Cloudflare challenge to direct ingestion. The prototype uses CEPR fixtures until we choose a compliant ingestion path.",
+    };
+  }
+
+  return {
+    status: "reachable",
+    reason:
+      "CEPR returned HTML. A production parser still needs to extract cards and detail links from the listing.",
+  };
+}
+
+const generatedAt = new Date().toISOString();
+const snapshot = {
+  generatedAt,
+  sources: {
+    nber: {
+      endpoint: NBER_URL,
+      status: "unknown",
+      totalResults: 0,
+      records: [],
+      error: null,
+    },
+    wps: {
+      endpoint: WPS_URL,
+      status: "unknown",
+      totalResults: 0,
+      records: [],
+      error: null,
+    },
+    topJournals: {
+      endpoint: "https://api.crossref.org/journals/{issn}/works",
+      status: "unknown",
+      fromDate: TOP_JOURNAL_FROM_DATE,
+      untilDate: TODAY,
+      journals: {},
+      records: {},
+      error: null,
+    },
+    cepr: {
+      endpoint: CEPR_URL,
+      status: "unknown",
+      reason: null,
+      fixtureRecords: ceprFixtures.length,
+      error: null,
+    },
+  },
+};
+
+let nberPapers = [];
+let wpsPapers = [];
+let topJournalPapers = [];
+
+try {
+  const nber = await ingestNber();
+  nberPapers = nber.papers;
+  snapshot.sources.nber.records = nber.rawRecords;
+  snapshot.sources.nber.totalResults = nber.totalResults;
+  snapshot.sources.nber.status = "ok";
+} catch (error) {
+  snapshot.sources.nber.status = "error";
+  snapshot.sources.nber.error = error.message;
+}
+
+try {
+  const wps = await ingestWps();
+  wpsPapers = wps.papers;
+  snapshot.sources.wps.records = wps.rawRecords;
+  snapshot.sources.wps.totalResults = wps.totalResults;
+  snapshot.sources.wps.status = "ok";
+} catch (error) {
+  snapshot.sources.wps.status = "error";
+  snapshot.sources.wps.error = error.message;
+}
+
+try {
+  const topJournals = await ingestTopJournals();
+  topJournalPapers = topJournals.papers;
+  snapshot.sources.topJournals.records = topJournals.records;
+  snapshot.sources.topJournals.journals = topJournals.journals;
+  snapshot.sources.topJournals.status = Object.values(topJournals.journals).some(
+    (journal) => journal.status === "ok",
+  )
+    ? "ok"
+    : "error";
+} catch (error) {
+  snapshot.sources.topJournals.status = "error";
+  snapshot.sources.topJournals.error = error.message;
+}
+
+try {
+  const cepr = await ingestCeprStatus();
+  snapshot.sources.cepr.status = cepr.status;
+  snapshot.sources.cepr.reason = cepr.reason;
+} catch (error) {
+  snapshot.sources.cepr.status = "error";
+  snapshot.sources.cepr.error = error.message;
+}
+
+const sourcePapers = [...nberPapers, ...wpsPapers, ...topJournalPapers, ...ceprFixtures];
+const canonicalization = canonicalizePapers(sourcePapers);
+
+const catalog = {
+  generatedAt,
+  papers: canonicalization.papers,
+  sourceStatus: snapshot.sources,
+  canonicalization: {
+    sourceRecords: canonicalization.sourceRecords,
+    canonicalRecords: canonicalization.canonicalRecords,
+    mergedRecords: canonicalization.mergedRecords,
+    mergedGroups: canonicalization.mergedGroups,
+  },
+};
+
+await mkdir(new URL("../src/generated", import.meta.url), { recursive: true });
+await mkdir(new URL("../public/generated", import.meta.url), { recursive: true });
+
+await writeFile(
+  new URL("../src/generated/catalog.json", import.meta.url),
+  `${JSON.stringify(catalog, null, 2)}\n`,
+);
+
+await writeFile(
+  new URL("../public/generated/source-snapshot.json", import.meta.url),
+  `${JSON.stringify(snapshot, null, 2)}\n`,
+);
+
+console.log(
+  `Wrote catalog: ${canonicalization.canonicalRecords} canonical papers from ${canonicalization.sourceRecords} source records (${canonicalization.mergedRecords} merged); CEPR ${snapshot.sources.cepr.status}`,
+);

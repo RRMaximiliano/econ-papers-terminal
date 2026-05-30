@@ -1,0 +1,243 @@
+"use client";
+
+import { Search, SlidersHorizontal } from "lucide-react";
+import { useMemo, useState } from "react";
+import type { Paper, PaperField, PaperMethod, PaperSource } from "@/lib/catalog";
+import { fields, methods, sources } from "@/lib/catalog";
+import { PaperCard } from "./paper-card";
+
+type FeedMode = "latest" | "for-you";
+
+export function FeedView({ papers }: { papers: Paper[] }) {
+  const [mode, setMode] = useState<FeedMode>("latest");
+  const [query, setQuery] = useState("");
+  const [watchedFields, setWatchedFields] = useState<PaperField[]>([]);
+  const [watchedMethods, setWatchedMethods] = useState<PaperMethod[]>([]);
+  const [watchedSources, setWatchedSources] = useState<PaperSource[]>([]);
+  const activeWatchlistCount =
+    watchedFields.length + watchedMethods.length + watchedSources.length;
+
+  const visiblePapers = useMemo(() => {
+    function relevanceScore(paper: Paper) {
+      const fieldHits = paper.fields.filter((field) => watchedFields.includes(field)).length;
+      const methodHits = paper.methods.filter((method) => watchedMethods.includes(method)).length;
+      const sourceHits = paper.versions.filter((version) =>
+        watchedSources.includes(version.source),
+      ).length;
+      const dateBoost = Number(paper.date.replaceAll("-", ""));
+      return fieldHits * 20 + methodHits * 12 + sourceHits * 10 + dateBoost / 100000000;
+    }
+
+    const normalizedQuery = query.trim().toLowerCase();
+    const filtered = papers.filter((paper) => {
+      if (activeWatchlistCount > 0) {
+        const sourceMatch = paper.versions.some((version) =>
+          watchedSources.includes(version.source),
+        );
+        const fieldMatch = paper.fields.some((field) => watchedFields.includes(field));
+        const methodMatch = paper.methods.some((method) => watchedMethods.includes(method));
+
+        if (!sourceMatch && !fieldMatch && !methodMatch) {
+          return false;
+        }
+      }
+
+      if (!normalizedQuery) {
+        return true;
+      }
+
+      const haystack = [
+        paper.title,
+        paper.abstract,
+        paper.authors.join(" "),
+        paper.fields.join(" "),
+        paper.methods.join(" "),
+        paper.outcomes.join(" "),
+        paper.datasets.join(" "),
+        paper.jelCodes.join(" "),
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      return haystack.includes(normalizedQuery);
+    });
+
+    if (mode === "latest") {
+      return filtered;
+    }
+
+    return [...filtered].sort((a, b) => relevanceScore(b) - relevanceScore(a));
+  }, [
+    activeWatchlistCount,
+    mode,
+    papers,
+    query,
+    watchedFields,
+    watchedMethods,
+    watchedSources,
+  ]);
+
+  function clearWatchlistFilters() {
+    setWatchedFields([]);
+    setWatchedMethods([]);
+    setWatchedSources([]);
+  }
+
+  return (
+    <div>
+      <header className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <div className="text-[12px] font-medium text-[color:var(--fg-faint)]">
+              Daily field radar
+            </div>
+            <h1 className="mt-1.5 text-[24px] font-semibold tracking-tight sm:text-[28px]">
+              New papers in labor, public finance, and education
+            </h1>
+            <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-[color:var(--fg-muted)]">
+              Source and relevance chips explain why each paper appears. No author prestige score,
+              no PDF storage, no hidden quality rank.
+            </p>
+          </div>
+
+          <div className="flex rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-1 shadow-[var(--shadow-sm)]">
+            <button
+              type="button"
+              onClick={() => setMode("latest")}
+              className={mode === "latest" ? "segmented-active" : "segmented"}
+            >
+              Latest
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("for-you")}
+              className={mode === "for-you" ? "segmented-active" : "segmented"}
+            >
+              For You
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-5 grid gap-3 lg:grid-cols-[minmax(240px,1fr)_minmax(280px,560px)]">
+          <label className="flex h-9 items-center gap-2 rounded-md border border-[color:var(--border-strong)] bg-[color:var(--bg)] px-3 transition focus-within:border-[color:var(--focus-ring)] focus-within:shadow-[0_0_0_2px_#2383e22e]">
+            <Search className="h-4 w-4 text-[color:var(--faint)]" />
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search title, abstract, JEL, method, dataset..."
+              className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-[color:var(--fg-faint)]"
+            />
+            <kbd className="hidden h-[18px] items-center rounded-[5px] border border-[color:var(--border)] px-1.5 font-mono text-[10.5px] text-[color:var(--fg-faint)] sm:inline-flex">
+              Cmd K
+            </kbd>
+          </label>
+
+          <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-2 shadow-[var(--shadow-sm)]">
+            <div className="flex items-center justify-between gap-2 px-1 pb-1 text-[11px] font-medium text-[color:var(--fg-faint)]">
+              <span className="inline-flex items-center gap-2">
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                Watchlist filters
+              </span>
+              <span className="font-mono text-[10.5px] tabular-nums">
+                {visiblePapers.length}/{papers.length}
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {fields.map((field) => (
+                <ToggleChip
+                  key={field}
+                  active={watchedFields.includes(field)}
+                  onClick={() => setWatchedFields(toggle(watchedFields, field))}
+                >
+                  {field}
+                </ToggleChip>
+              ))}
+              {methods.slice(0, 5).map((method) => (
+                <ToggleChip
+                  key={method}
+                  active={watchedMethods.includes(method)}
+                  onClick={() => setWatchedMethods(toggle(watchedMethods, method))}
+                >
+                  {method}
+                </ToggleChip>
+              ))}
+              {sources.map((source) => (
+                <ToggleChip
+                  key={source}
+                  active={watchedSources.includes(source)}
+                  onClick={() => setWatchedSources(toggle(watchedSources, source))}
+                >
+                  {source}
+                </ToggleChip>
+              ))}
+            </div>
+            <div className="mt-2 flex items-center justify-between gap-2 px-1">
+              <p className="text-[11.5px] text-[color:var(--fg-faint)]">
+                Select chips to narrow the feed; For You changes ordering.
+              </p>
+              {activeWatchlistCount > 0 && (
+                <button
+                  type="button"
+                  onClick={clearWatchlistFilters}
+                  className="shrink-0 rounded-md px-1.5 py-0.5 text-[11.5px] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section className="divide-y divide-[color:var(--divider)]">
+        {visiblePapers.length > 0 ? (
+          visiblePapers.map((paper) => <PaperCard key={paper.id} paper={paper} />)
+        ) : (
+          <div className="px-6 py-16 text-center">
+            <p className="text-[13px] text-[color:var(--fg-muted)]">
+              No papers match the current watchlist filters.
+            </p>
+            <button
+              type="button"
+              onClick={clearWatchlistFilters}
+              className="mt-3 rounded-md bg-[color:var(--fg)] px-3 py-1.5 text-[12px] font-medium text-[color:var(--fg-on-fill)]"
+            >
+              Clear filters
+            </button>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function toggle<T>(values: T[], value: T) {
+  return values.includes(value)
+    ? values.filter((candidate) => candidate !== value)
+    : [...values, value];
+}
+
+function ToggleChip({
+  active,
+  children,
+  onClick,
+}: {
+  active: boolean;
+  children: React.ReactNode;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`h-6 cursor-pointer rounded-md border px-2 text-[12px] font-medium transition ${
+        active
+          ? "border-[color:var(--chip-yellow-fg)] bg-[color:var(--chip-yellow-bg)] text-[color:var(--chip-yellow-fg)]"
+          : "border-transparent bg-[color:var(--chip-default-bg)] text-[color:var(--chip-default-fg)] hover:bg-[color:var(--bg-hover)]"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
