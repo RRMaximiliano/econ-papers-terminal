@@ -2,7 +2,7 @@
 
 Prototype research terminal for academic economics papers, built for daily discovery by PhD researchers.
 
-The app shows recent papers from NBER, World Bank Policy Research Working Papers, CEPR fixtures, and top-five economics journals. It stores source links and metadata only; it does not download or store PDFs.
+The app shows recent papers from NBER, World Bank Policy Research Working Papers, CEPR, and top-five economics journals. It stores source links and metadata only; it does not download or store PDFs.
 
 ## Current Scope
 
@@ -39,7 +39,8 @@ Useful knobs:
 NBER_PER_PAGE=40 WPS_ROWS=40 TOP_JOURNAL_ROWS=80 npm run ingest
 ```
 
-CEPR direct scraping is currently blocked by Cloudflare in this prototype, so CEPR records are fixture-backed until a compliant ingestion path is chosen.
+CEPR uses the official Discussion Papers RSS feed at `https://cepr.org/rss/discussion-paper`.
+The older local CEPR fixtures remain only as an error fallback if the RSS feed is unavailable during generation.
 
 ## Validation
 

@@ -1,11 +1,303 @@
 {
-  "generatedAt": "2026-05-30T19:44:18.971Z",
+  "generatedAt": "2026-06-01T02:50:20.620Z",
   "sources": {
     "nber": {
       "endpoint": "https://www.nber.org/api/v1/working_page_listing/contentType/working_paper/_/_/search?page=1&perPage=20&sortBy=public_date&sortOrder=desc",
       "status": "ok",
       "totalResults": 35732,
       "records": [
+        {
+          "source": "NBER",
+          "title": "How Should Central Banks Respond to Commodity Price Shocks? Optimal Monetary and Exchange Rate Frameworks for Commodity-Exposed Economies",
+          "authors": [
+            "Thomas Drechsel",
+            "Michael McLeay",
+            "Silvana Tenreyro",
+            "Enrico D. Turri"
+          ],
+          "date": "2026-05-25",
+          "displayDate": "May 2026",
+          "abstract": "We show that the optimal monetary policy and exchange rate framework depend critically on the economy’s commodity exposure. We develop a flexible but tractable model economy with commodity exports and imports, in which international financial conditions may vary with the commodity cycle, and we compute the welfare-optimal policy in the presence of price and wage rigidities. Stabilizing domestic prices is welfare-optimal for commodity exporters, in line with standard open-economy policy prescriptions. But for economies that use commodities as inputs in production, optimal policy largely ‘looks through’ the direct and indirect effects of commodity shocks on domestic prices; this contrasts with some earlier findings and policy practice (which only ‘looks through’ the direct effect). Exchange-rate pegs increase welfare for commodity importers because they stabilize wages and employment, though it is not a robustly optimal policy. In emerging and developing economies, where financial conditions are more tied to the commodity cycle, trade-offs are starker and implementing the optimal policy may be challenging, since it requires enough credibility to keep inflation expectations anchored amidst greater volatility in some nominal variables.",
+          "url": "https://www.nber.org/papers/w35164",
+          "sourceId": "w35164",
+          "doi": "10.3386/w35164",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35164/w35164.pdf",
+          "newThisWeek": true,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "State Dependence of Monetary Policy During Global Supply Chain Disruptions",
+          "authors": [
+            "Xiwen Bai",
+            "Jesús Fernández-Villaverde",
+            "Yiliang Li",
+            "Francesco Zanetti"
+          ],
+          "date": "2026-05-25",
+          "displayDate": "May 2026",
+          "abstract": "We study how global supply chain disruptions affect monetary policy transmission. Post-pandemic evidence indicates surging transportation costs, goods-market imbalances, and rising prices. We develop a model in which logistical bottlenecks (upstream slack coexisting with downstream shortages) steepen the aggregate supply curve. This convexity amplifies price responses to monetary policy while dampening output effects. Threshold VAR and Local Projection estimates are consistent with this mechanism: during disruptions, contractionary policy reduces prices more at smaller output cost, easing the stabilization trade-off.",
+          "url": "https://www.nber.org/papers/w35209",
+          "sourceId": "w35209",
+          "doi": "10.3386/w35209",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35209/w35209.pdf",
+          "newThisWeek": true,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "California Billionaires: Wealth, Taxes, and Wealth Tax Revenue Estimates",
+          "authors": [
+            "Jasper Boll",
+            "Emmanuel Saez",
+            "Gabriel Zucman"
+          ],
+          "date": "2026-05-25",
+          "displayDate": "May 2026",
+          "abstract": "This paper documents the wealth of California’s billionaires and the taxes they pay. California billionaires’ wealth exceeds $2 trillion today, the equivalent of 50% of California’s GDP. It has grown 144% from 2023 to 2025, fueled by the AI boom. Over the longer run, the real wealth of California’s billionaire class—the 0.0002% richest households—has been multiplied by 30 from 1982 to 2025, while average real family income in California has about doubled. California billionaires pay about 0.2% of their wealth in California income tax ($3.2 billion/year), representing 2.4% of total California income tax revenue on average over 2023-2025. Using Securities and Exchange Commission data from Alphabet, Meta, Oracle, and Nvidia since 2004, we estimate the trajectory of wealth, income, and taxes paid by the top 4 California billionaires—Page, Brin, Zuckerberg, Ellison (through 2020), and Huang (since 2021)—focusing on their business wealth. This group alone holds nearly $1 trillion in business wealth, almost half of total California billionaire wealth. For this group, wealth growth (+322% over 2023-2025) and low taxation (0.04% of wealth in annual California income tax) are more pronounced. The proposed one-off California billionaire tax of 5%, payable over 5 years, is both small relative to California billionaires’ wealth gains and large relative to the taxes they currently pay. We estimate that it could raise about $100 billion, with comparatively minor impacts on income tax revenue. Using empirical estimates of mobility responses to wealth taxation, we find that an annual wealth tax on California billionaires could raise substantial additional revenue even after accounting for income tax losses due to mobility.",
+          "url": "https://www.nber.org/papers/w35218",
+          "sourceId": "w35218",
+          "doi": "10.3386/w35218",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35218/w35218.pdf",
+          "newThisWeek": true,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "Has the United States Bent the Health Care Cost Curve?",
+          "authors": [
+            "David M. Cutler",
+            "Lev R. Klarnet"
+          ],
+          "date": "2026-05-25",
+          "displayDate": "May 2026",
+          "abstract": "In 2024, medical spending as a share of GDP was 15% below forecasts made in 2010 and only marginally higher than in 2010. Relative to expectations, the savings were nearly $1 trillion in 2024. In light of this prolonged period of slower growth, we ask the question: has the United States bent the health care cost curve? We start with a model of medical spending that incorporates both the development of new technologies and the equilibrium use of those technologies. Technology development and incentives around its use may add to or subtract from spending growth. We then examine the drivers of the spending slowdown empirically. We attribute slower medical spending growth to five factors: the development of technologies that simultaneously improve health and lower cost; long-run supply elasticities that exceed short-run elasticities; improvements in population health; reimbursement changes that reduce demand and make demand more price elastic; and reductions in the rate of price increases, likely driven by some of these same demand factors. Because these cost slowing mechanisms are expanding over time, we conclude that the United States has bent the health care cost curve, though not as much as it could be or will need to be bent.",
+          "url": "https://www.nber.org/papers/w35231",
+          "sourceId": "w35231",
+          "doi": "10.3386/w35231",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35231/w35231.pdf",
+          "newThisWeek": true,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "From People’s War to People’s Rule: Rebel Governance and the Foundations of Inclusive Democracy",
+          "authors": [
+            "Bhishma Bhusal",
+            "Michael Callen",
+            "Rohini Pande",
+            "Soledad A. Prillaman",
+            "Deepak Singhania",
+            "Apurva Subedi"
+          ],
+          "date": "2026-05-25",
+          "displayDate": "May 2026",
+          "abstract": "How does wartime rebel governance shape post-conflict institutions? We study this in Nepal, where the Maoist People's War (1996–2006) dismantled a 240-year caste-based monarchy and ended with Maoists entering democratic politics. During the conflict, Maoists established sub-national “People’s Governments” that administered justice, collected taxes, and delivered local services. Using a spatial regression-discontinuity design, we show that exposure to People's Governments increased political knowledge and participation especially among historically marginalized indigenous groups (Janajatis). Exposure also reshaped party institutions and inter-party competition: candidate-selection committees in more exposed areas have 26 percent more Janajati members who, drawing on novel implicit-attitude data, exhibit less pro-upper caste bias. Non-Maoist parties' Janajati nomination rates nearly double in fully exposed areas, consistent with competition for newly mobilized voters. Nearly two decades on, local governments in exposed areas score 0.2–0.3 standard deviations higher on state capacity indices and receive 13% more in conditional federal grants. These findings show that when rebel groups enter competitive democratic politics, wartime governance institutions can — through citizen mobilization, party gatekeeping, and cross-party competition — enable a more inclusive and capable post-war state.",
+          "url": "https://www.nber.org/papers/w35241",
+          "sourceId": "w35241",
+          "doi": "10.3386/w35241",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35241/w35241.pdf",
+          "newThisWeek": true,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "Comparative Advantage and Openness under Global Fragmentation: Lessons from the Past 65 Years",
+          "authors": [
+            "Joshua Aizenman",
+            "Hiro Ito",
+            "Jamel Saadaoui"
+          ],
+          "date": "2026-05-25",
+          "displayDate": "May 2026",
+          "abstract": "This paper asks why openness has been such a strong catalyst for catch-up growth in some regions or countries, while in others openness has been followed by stalled convergence, divergence, or stagnation. We conclude that “openness” in today’s geoeconomically fragmented world is much more than trade intensity or trade integration. Positioning in trade networks, trade fundamentals, human capital, institutional capacity and stability matters for the potential for trade-induced productivity gains. We explore the global heterogeneity across continents between 1960 and 2024, unbalanced panel of up to 145 economies per year and estimate a growth equation using a dynamic approach for countries and years. We build a baseline equation relating real GDP growth to lagged income and growth. We complement the traditional drivers of growth by contorting for positionings variables the world economy: a proxy for economic integration measuring the number of regional trade arrangements ratified by each economy, a commodity dependence indicator; metrics related to export networks geoeconomic vulnerability (GeoV). measure country’s export position with geopolitically distant partnerships; geoeconomic connectivity (GeoC) measuring the degree that trade relationships are across greater spectrum of geopolitics. The GeoC measures external “connectors” positioning that may counterbalance costs of geoeconomic fragmentation by securing access to greeter variety of markets and resources. Notably, the Geoeconomic linkages add an important element of “positioning,” indicating that the more “geopolitically” connected is a country, the greater are the investment-growth links. A greater diverse positioning of countries’ economies improves their capacity to transform investment into output in a more diversified setting. This also indicate a lesser dependent growth on “momentum” by countries’ economy, pointing to a greater shock-absorption capacity, confirming the benefits of diversified structure for growth from investments facing pressures from fragmentation.",
+          "url": "https://www.nber.org/papers/w35242",
+          "sourceId": "w35242",
+          "doi": "10.3386/w35242",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35242/w35242.pdf",
+          "newThisWeek": true,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "Management of Health Care Facilities and Patient Attendance during Major Disruptions: Evidence from Kenya",
+          "authors": [
+            "Kathryn Andrews",
+            "Fabiano Dal-Ri",
+            "Roberta Gatti",
+            "Renata Lemos",
+            "Mario Macis",
+            "Lydia Nakhone"
+          ],
+          "date": "2026-05-25",
+          "displayDate": "May 2026",
+          "abstract": "This paper measures and analyzes management practices in the Kenyan health care sector, drawing on a nationally representative survey and linked administrative data. The paper adapts the World Management Survey to measure management quality in primary health care facilities and hospitals, surveying 429 primary health care facilities and 73 hospitals. Primary health care facilities are the primary point of contact for most patients, providing treatment for common infectious diseases and chronic conditions, as well as services related to maternal and child health. Management quality is low on average, and the distribution is highly compressed. The analysis uses administrative data to test the association between the management quality and performance of primary health care facilities, measured by outpatient attendance, during a period of disruption that included the COVID-19 pandemic and a public health workers’ strike. Overall attendance fell during this period. Private facilities experienced a smaller decline than public facilities, consistent with substitution during the strike. Within the private sector, better-managed facilities showed greater resilience, driven primarily by operations management. These results underscore the role of management quality in strengthening facility-level resilience and the complementarity of public and private sectors in absorbing healthcare shocks.",
+          "url": "https://www.nber.org/papers/w35223",
+          "sourceId": "w35223",
+          "doi": "10.3386/w35223",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35223/w35223.pdf",
+          "newThisWeek": true,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "Credit Supply, Firms, and Earnings Inequality",
+          "authors": [
+            "Christian Moser",
+            "Farzad Saidi",
+            "Benjamin Wirth",
+            "Stefanie Wolter"
+          ],
+          "date": "2026-05-25",
+          "displayDate": "May 2026",
+          "abstract": "We study the distributional consequences of monetary policy-induced credit supply in the German labor market. Firms in relationships with banks that are more exposed to the introduction of negative interest rates in 2014 experience a relative contraction in credit supply, associated with lower average wages. Within firms, initially lower-paid workers are more likely to leave employment, while initially higher-paid workers see a relative decline in wages. Between firms, wages fall by more at initially higher-paying employers. Our results suggest that credit affects the distribution of wages and employment both within and between firms.",
+          "url": "https://www.nber.org/papers/w35224",
+          "sourceId": "w35224",
+          "doi": "10.3386/w35224",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35224/w35224.pdf",
+          "newThisWeek": true,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "A Tale of Two Market Returns: The Broad Market Factor and The Idiosyncratic Financial Factor",
+          "authors": [
+            "Sung Je Byun",
+            "Johnathan Loudis",
+            "Lawrence D.W. Schmidt"
+          ],
+          "date": "2026-05-25",
+          "displayDate": "May 2026",
+          "abstract": "We construct a Broad Market Factor (BMF), which is a proxy for the value-weighted equity return on all firms in the US economy (public and private). The BMF differs from the standard Value-weighted Market Factor (VMF), which reflects the value-weighted equity return on public firms. We define the difference between the VMF and the BMF to be the Idiosyncratic Financial Factor (IFF). The IFF carries no risk premium and is uncorrelated with all macroeconomic proxies for investor marginal utility we consider. CAPM betas and, consequently, discount rates are underestimated when measured with respect to the VMF compared to the BMF for most portfolios. Size factors become redundant and the size anomaly is resolved when the VMF is replaced by the BMF in standard factor models. The intertemporal risk-return relation is substantially stronger when one replaces the VMF with the BMF. The unifying explanation for these results is that the IFF adds unpriced risk to the VMF, distorting both cross-sectional and time-series estimates of exposure to priced market risk.",
+          "url": "https://www.nber.org/papers/w35243",
+          "sourceId": "w35243",
+          "doi": "10.3386/w35243",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35243/w35243.pdf",
+          "newThisWeek": true,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "Will The University Endowment Tax Slow Scientific Progress? Evidence from Elite Economics PhD Programs",
+          "authors": [
+            "Joshua Angrist",
+            "Marc Diederichs",
+            "Glenn Ellison"
+          ],
+          "date": "2026-05-25",
+          "displayDate": "May 2026",
+          "abstract": "The 2025 university endowment tax hike and other sources of financial pressure may lead the schools that train the most prolific economics researchers to reduce graduate enrollment. Will this affect long-run research output? We use a novel sample of MIT Economics PhD program applicants to estimate the research value-added of eight elite schools. Our estimates mitigate selection bias by controlling for MIT admissions committee rankings—a remarkably strong predictor of long-run research success—and for applicant aspirations as revealed by their application portfolios. While rank controls substantially reduce estimated gaps between elite and non-elite graduates, large differences in value-added remain. Graduates of high-tax and other top-eight schools produce 60-75% more impact-adjusted publications than do comparable graduates from non-top-eight US schools. The elite-school advantage is especially pronounced for top five journal publications. Differences in research success within the elite tier, however, are relatively modest. The out-performance of elite-school PhDs does not appear to be explained by editorial connections or peer effects in elite programs.",
+          "url": "https://www.nber.org/papers/w35244",
+          "sourceId": "w35244",
+          "doi": "10.3386/w35244",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35244/w35244.pdf",
+          "newThisWeek": true,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "How Much Has Shale Gas Saved U.S. Consumers?",
+          "authors": [
+            "Lucas W. Davis"
+          ],
+          "date": "2026-05-25",
+          "displayDate": "May 2026",
+          "abstract": "It may seem like a distant memory now, but as of the mid-2000s, U.S. natural gas production had been flat for a decade, and the U.S. was importing liquefied natural gas (LNG), with plans to import much more. Then shale gas happened. Advances in hydraulic fracturing and horizontal drilling caused U.S. natural gas production to increase significantly, and the U.S. went from being a net importer of natural gas to being the world's largest exporter. This paper calculates how much shale gas has saved U.S. natural gas consumers. Using price differences between the United States, Europe and Japan, we calculate that U.S. natural gas consumers have saved $3.1-$4.3 trillion between 2007 and 2025, equivalent to $164-$227 billion annually. Access to low-price U.S. natural gas has been particularly valuable during major supply shocks such as the war in Ukraine, and the benefits of shale gas have been experienced broadly across sectors and states.",
+          "url": "https://www.nber.org/papers/w35245",
+          "sourceId": "w35245",
+          "doi": "10.3386/w35245",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35245/w35245.pdf",
+          "newThisWeek": true,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "Complex Modern Portfolio Theory",
+          "authors": [
+            "Oliver Hellum",
+            "Theis I. Jensen",
+            "Bryan T. Kelly",
+            "Semyon Malamud"
+          ],
+          "date": "2026-05-25",
+          "displayDate": "May 2026",
+          "abstract": "The literature has long wrestled with the practical usefulness of Modern Portfolio Theory (MPT), and extensive evidence shows its performance decreases rapidly with the number of assets (N ). We present several new and counterintuitive facts about MPT. Most importantly, the performance of MPT in fact increases with N once the number of assets exceeds the number of training observations (T ). This finding holds in a variety of settings: in conjunction with popular portfolio regularization methods, in a variety of asset universes, and when T is large or small.",
+          "url": "https://www.nber.org/papers/w35246",
+          "sourceId": "w35246",
+          "doi": "10.3386/w35246",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35246/w35246.pdf",
+          "newThisWeek": true,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "Electoral Incentives and Government Transparency: Evidence from Freedom of Information Requests",
+          "authors": [
+            "Raymond Fisman",
+            "Aron Malatinszky",
+            "Eyub Yegen"
+          ],
+          "date": "2026-05-25",
+          "displayDate": "May 2026",
+          "abstract": "Transparency is a basic requirement of government accountability, allowing citizens to access the information necessary to monitor, reward, and punish politicians and bureaucrats. Yet transparency inevitably involves discretion by the same government that is being evaluated. In this paper, we show that reelection incentives affect transparency, by comparing the responsiveness of freedom-of-information requests made via the online platform MuckRock just before state and municipal elections to those filed elsewhere at the same time. Since identical requests are often made simultaneously to many agencies across the U.S., we may assess whether an agency rejects a request while holding constant the timing, submitter, and request content, varying only whether the request is filed shortly before an election. We first document that FOIA rejection rates are positively correlated with a standard measure of state-level corruption. Our main analyses then show that rejections and delays of FOIA requests in state and municipal agencies are higher ahead of (state and city) elections in high-corruption settings. Overall, our results suggest that discretion may be used to limit access to information relevant to political accountability.",
+          "url": "https://www.nber.org/papers/w35248",
+          "sourceId": "w35248",
+          "doi": "10.3386/w35248",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35248/w35248.pdf",
+          "newThisWeek": true,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "Scaling Point-in-Time Language Models",
+          "authors": [
+            "Bryan T. Kelly",
+            "Semyon Malamud",
+            "Johannes Schwab",
+            "Teng Andrea Xu"
+          ],
+          "date": "2026-05-25",
+          "displayDate": "May 2026",
+          "abstract": "Large language models trained on unrestricted internet corpora inevitably embed information from the future, introducing lookahead bias that compromises the validity of backtests and causal inference in finance and the social sciences. Point-in-time language models—trained exclusively on text available up to each calendar date—eliminate this leakage by construction, but existing efforts typically produce models that lag substantially behind their unconstrained counterparts. We show that this performance gap can be narrowed through scale. Training decoder-only transformers with up to 4 billion parameters on 1 trillion chronologically filtered tokens from FineWeb, we construct a sequence of monthly model checkpoints spanning 2013–2024. Across a range of common-sense reasoning and language understanding benchmarks, our models approach the performance of leading open-weight models of comparable size (such as Gemma-3-4B and LLaMA-7B) trained on temporally unrestricted data, although a performance gap remains on several tasks. Finally, in a strict out-of-sample economic evaluation task, portfolios built from point-in-time embeddings achieve robust positive Sharpe ratios and perform close to full-sample counterparts that violate temporal validity, indicating that chronologically consistent language models can extract economically meaningful signals without relying on look-ahead bias. We release the complete pipeline—including dataset construction, training infrastructure, and evaluation code—to enable reproducible point-in-time language modeling and to support research applications that require strict temporal validity.",
+          "url": "https://www.nber.org/papers/w35247",
+          "sourceId": "w35247",
+          "doi": "10.3386/w35247",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35247/w35247.pdf",
+          "newThisWeek": true,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "The Price of Protection: Tariff Incidence and Import Collapse under the Infamous Smoot-Hawley Tariff",
+          "authors": [
+            "Kris James Mitchener",
+            "Mathieu Pedemonte"
+          ],
+          "date": "2026-05-25",
+          "displayDate": "May 2026",
+          "abstract": "Using newly digitized monthly data on the quantities and prices of imports as well as product-level data on tariff rates, we estimate that in the first year after the passage of the Smoot-Hawley Tariff Act, imports facing rate increases fell swiftly and dramatically relative to imports not affected by tariffs: for a one-percentage-point increase in the tariff rate, they declined by an average of 4%. We also estimate that the incidence of Smoot-Hawley was almost entirely borne by U.S. importers. Using an open-economy model, we attribute our high measured short-run trade elasticity of greater than 4 to fixed exchange rates that the U.S. maintained with most trade partners in the first 15 months after enactment. Our model also suggests that Smoot-Hawley accounted for 27% of the decline in total US imports in the first year after enactment. Finally, we construct both partial equilibrium and general equilibrium welfare estimates of Smoot-Hawley. Both methods deliver welfare losses of about 0.2% of GDP, reflecting the high measured elasticity of substitution and low US import-GDP ratio.",
+          "url": "https://www.nber.org/papers/w35249",
+          "sourceId": "w35249",
+          "doi": "10.3386/w35249",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35249/w35249.pdf",
+          "newThisWeek": true,
+          "detailStatus": "ok",
+          "detailError": null
+        },
         {
           "source": "NBER",
           "title": "Nonresponse Imputations and Related Measurement Issues in the CPI for Shelter",
@@ -102,283 +394,6 @@
           "sourceId": "w35239",
           "doi": "10.3386/w35239",
           "pdfUrl": "https://www.nber.org/system/files/working_papers/w35239/w35239.pdf",
-          "newThisWeek": true,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "Preference for Explainable AI",
-          "authors": [
-            "Alex Chan"
-          ],
-          "date": "2026-05-25",
-          "displayDate": "May 2026",
-          "abstract": "Participants acted as loan officers deciding whether to approve real $10,000-loans issued by a private U.S. lender using an AI’s default-risk predictions. When explanations revealed that the AI penalized non-White or female borrowers, participants were more likely to override the AI’s profit-maximizing recommendation. When their bonuses depended on repayment, however, they sought predictions but avoided explanations, consistent with willful ignorance; this effect faded when explanations were framed as purely financial or demographics were hidden. A secondary experiment reveals a novel bias: participants failed to reason contingently and undervalued explanations even when these complemented private information and improved decision accuracy.",
-          "url": "https://www.nber.org/papers/w35240",
-          "sourceId": "w35240",
-          "doi": "10.3386/w35240",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35240/w35240.pdf",
-          "newThisWeek": true,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "The Optimal Use of AI in Financial Regulation",
-          "authors": [
-            "Christopher Clayton",
-            "Antonio Coppola"
-          ],
-          "date": "2026-05-25",
-          "displayDate": "May 2026",
-          "abstract": "We study whether AI methods applied to large-scale portfolio holdings data can improve macroprudential financial regulation. We build a graph-based deep learning model tailored to security-level data on the holdings of financial intermediaries. The architecture incorporates economic priors and learns latent representations of both assets and investors from the network structure of portfolio positions. Applied to the universe of non-bank financial intermediaries, covering nearly $40 trillion in wealth, the model substantially outperforms existing approaches in out-of-sample forecasts of intermediary trading behavior, including in crisis episodes. The model has more than ten times the explanatory power for the cross-sectional variation in asset returns during stress events compared to traditional approaches, and it outperforms existing systemic risk metrics at the institution level. Its learned representations show that the holdings network encodes rich, economically interpretable information about fire- sale vulnerability. The architecture is fully inductive, producing informative estimates even when entire asset classes or investors are withheld from training. We embed our empirical approach into a macroprudential optimal policy framework to formalize why these objects matter for policy and welfare. We show that even in an equilibrium environment subject to the Lucas critique, the predictive information from the model improves welfare by sharpening the cross-sectional targeting of policy interventions, and we demonstrate a complementarity between prediction and structural knowledge.",
-          "url": "https://www.nber.org/papers/w35227",
-          "sourceId": "w35227",
-          "doi": "10.3386/w35227",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35227/w35227.pdf",
-          "newThisWeek": true,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "Industrial Concentration, Property Values, and Municipal Bond Spreads",
-          "authors": [
-            "Kenneth R. Ahern"
-          ],
-          "date": "2026-05-25",
-          "displayDate": "May 2026",
-          "abstract": "This paper shows that the industrial composition of a city's local economy affects its municipal borrowing costs. In a panel of 1,177 U.S. cities from 2005 to 2022, greater sectoral concentration magnifies default risk and raises bond spreads, especially for cities dominated by industries associated with low property values. Instrumental variables exploiting national sector-employment trends and regional house-price variation support a causal interpretation. A calibrated model of city default suggests that the observed spread effect understates the gross risk created by concentration, because higher concentration can generate agglomeration benefits that reduce spreads, especially for high-property-value cities.",
-          "url": "https://www.nber.org/papers/w35228",
-          "sourceId": "w35228",
-          "doi": "10.3386/w35228",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35228/w35228.pdf",
-          "newThisWeek": true,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "The Limits of Targeted Hiring Subsidies: Evidence from the Work Opportunity Tax Credit",
-          "authors": [
-            "Manisha Jain",
-            "Corina Mommaerts",
-            "Jeffrey Weaver"
-          ],
-          "date": "2026-05-25",
-          "displayDate": "May 2026",
-          "abstract": "Employer-side wage subsidies are widely used to promote employment among disadvantaged workers. We study how such subsidies translate into firm hiring behavior using the federal Work Opportunity Tax Credit, which subsidizes up to 40% of first-year wages and covers over two million hires annually. Using linked administrative data from Wisconsin and multiple quasi-experimental designs, we find consistent and precise null effects on hiring, earnings, retention, and related outcomes across designs and firm types. Original data on firm hiring practices suggest two mechanisms that can limit employer-side subsidy efficacy: perceived legal risks discourage eligibility screening and organizational frictions attenuate decision-makers’ responsiveness.",
-          "url": "https://www.nber.org/papers/w35229",
-          "sourceId": "w35229",
-          "doi": "10.3386/w35229",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35229/w35229.pdf",
-          "newThisWeek": true,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "States as Financiers: International Lending in War and Peace",
-          "authors": [
-            "Sebastian Horn",
-            "Carmen M. Reinhart",
-            "Christoph Trebesch"
-          ],
-          "date": "2026-05-25",
-          "displayDate": "May 2026",
-          "abstract": "States are major international financiers, but their role is poorly understood. We study state-driven cross-border lending over two centuries using a new database covering 1.2 million official loans and grants by 134 governments and 70 multilateral institutions since 1790. We document a dual, state-contingent structure of international credit. In normal times, private creditors dominate cross-border lending. In adverse states of the world, such as wars and financial crises, official creditors step in, at times on a massive scale. These official flows are driven by great powers, are highly subsidized, and are largely absent from canonical models in international macroeconomics.",
-          "url": "https://www.nber.org/papers/w35225",
-          "sourceId": "w35225",
-          "doi": "10.3386/w35225",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35225/w35225.pdf",
-          "newThisWeek": true,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "The (Lack of) Efficacy of Social Belonging and Growth Mindset Interventions Among College Students",
-          "authors": [
-            "Abid N. Alam",
-            "Philip Oreopoulos",
-            "Uros Petronijevic"
-          ],
-          "date": "2026-05-25",
-          "displayDate": "May 2026",
-          "abstract": "Using four large-scale experiments across two major Canadian universities, we experimentally evaluate the effects of growth mindset and social belonging interventions on student outcomes. In a sample of nearly 12,000 students, we find no immediate or dynamic effects on student grades and no effect on persistence through university. We further combine survey and administrative data with machine learning methods to explore treatment effect heterogeneity, finding no evidence of meaningful variation in treatment effects across student subgroups. Despite the recent promise of these light-touch interventions, our findings indicate further research is required to identify the contexts in which their benefits generalize.",
-          "url": "https://www.nber.org/papers/w35230",
-          "sourceId": "w35230",
-          "doi": "10.3386/w35230",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35230/w35230.pdf",
-          "newThisWeek": true,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "Designing More Informative Tests: Separating Execution from Recognition",
-          "authors": [
-            "Andrew Caplin",
-            "Leo Zhu"
-          ],
-          "date": "2026-05-25",
-          "displayDate": "May 2026",
-          "abstract": "Tests are widely used to measure ability, yet performance on a test often reflects more than the ability to execute assigned tasks. It also reflects the ability to recognize which tasks are worth attempting, how they should be prioritized, and how effort should be allocated under uncertainty. This paper studies how tests can be designed to separate these capabilities. We model a test as a sequential decision problem. Tasks differ in difficulty, their ordering is uncertain, and examinees may acquire costly information about that ordering before choosing how to proceed. The testing environment is the informational structure surrounding the realized test: in particular, the examinee's beliefs about how task difficulty has been arranged. Performance is therefore generated by an optimal recognition–execution policy, not by execution skill alone. The analysis delivers two negative results. First, even in the simplest two-task environment, a single score exhibits dimensional collapse: distinct combinations of execution skill and recognition capability generate identical expected scores. Second, with three tasks, the relationship between capabilities and scores becomes environment-dependent: changing beliefs about task ordering can change which actions are considered and how capabilities translate into performance. These results imply that standard scores are not generally informative enough to separate the capabilities that generate performance. This matters because scores are used to summarize what individuals can do and to guide downstream decisions about placement, training, and instruction. If a test does not separately reveal execution and recognition, it provides limited guidance about which capability is strong, which is weak, and where improvement should be directed. We then show how more informative tests can be designed. Under a simple communicability constraint, two canonical environments—ordered and randomized tests—induce distinct relationships between capabilities and scores. In an ordered test, recognition is suppressed and performance isolates execution. In a randomized test, recognition is activated and performance reflects both execution and recognition. Observing performance across these environments separates capabilities that are confounded in any single score. The paper reframes testing as a problem of informational design: tests should be designed not only to record performance, but to reveal the distinct capabilities that generate it.",
-          "url": "https://www.nber.org/papers/w35232",
-          "sourceId": "w35232",
-          "doi": "10.3386/w35232",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35232/w35232.pdf",
-          "newThisWeek": true,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "The Educational Impacts of School Phone Bans: Evidence from Brazil",
-          "authors": [
-            "Guilherme Lichand",
-            "Luca Moreno-Louzada",
-            "Thiago da Costa",
-            "Matthew Gentzkow"
-          ],
-          "date": "2026-05-25",
-          "displayDate": "May 2026",
-          "abstract": "Concerns about negative impacts of student phone use have led to calls around the world for tighter restrictions on phones in schools. This paper evaluates the impact of a 2023 policy that banned non-pedagogical uses of phones within schools in Rio de Janeiro, Brazil. To isolate the causal effects of the policy, we contrast middle schools that already had strict rules on phone use prior to the policy (\"control schools'') to similar schools that did not have strict rules (\"treatment schools''), before and after the ban. While restrictions were imperfectly implemented both before and after the ban, we show that in-school phone use fell substantially in treatment schools relative to control. We then show that test scores, which were trending similarly in the two groups prior to the ban, improved by 0.06 s.d. in treatment schools relative to control.",
-          "url": "https://www.nber.org/papers/w35233",
-          "sourceId": "w35233",
-          "doi": "10.3386/w35233",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35233/w35233.pdf",
-          "newThisWeek": true,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "Attorney Value-Added and Racial Disparities in the Criminal Justice System",
-          "authors": [
-            "Maya Mikdash",
-            "Mark Hoekstra",
-            "Suhyeon Oh"
-          ],
-          "date": "2026-05-25",
-          "displayDate": "May 2026",
-          "abstract": "Racial disparities permeate the criminal justice system, yet indigent defense attorneys remain understudied despite representing 80% of defendants. Using quasi-randomly court-appointed attorneys in a large Texas county, we show that higher-quality attorneys are less experienced and attended lower-quality law schools. Low-quality representation disproportionately harms Black defendants: a one-standard-deviation increase in quality raises Black dismissal rates nearly twice that of Whites’ (7.1% versus 3.9%), and top-10% representation increases dismissals by 12–17% and reduces jail by 13-22% relative to Whites. Back-of-the-envelope calculations suggest if half of court-appointed attorneys were top-10% quality, the racial gap in jail sentencing would decline by 11%.",
-          "url": "https://www.nber.org/papers/w35234",
-          "sourceId": "w35234",
-          "doi": "10.3386/w35234",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35234/w35234.pdf",
-          "newThisWeek": true,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "Cheapflation Cycles",
-          "authors": [
-            "Kunal Sangani"
-          ],
-          "date": "2026-05-25",
-          "displayDate": "May 2026",
-          "abstract": "We document a new source of fluctuations in inflation inequality. When the cost of upstream inputs rises, varieties within a product category tend to have similar absolute price increases. However, the same absolute price increase constitutes a larger percentage change for low-price products, resulting in excess inflation at the low end (“cheapflation”). Since low-income households tend to buy lower-priced varieties, the inflation rates they face are disproportionately sensitive to upstream costs. Using data on food-at-home purchases, we show that this mechanism generates cycles in inflation inequality and excessive volatility in inflation for low-income households relative to high-income households. This channel parsimoniously accounts for observed fluctuations in inflation inequality over time, including surges in cheapflation and inflation inequality during both the Great Recession and the 2021–2023 post-pandemic inflation. Official statistics mask these within-category differences in inflation and thus understate the differences in inflation experienced by low- and high-income households by 70–90 percent. We provide evidence that this mechanism applies to a range of consumption categories beyond food at home. The same mechanism also leads to systematic differences in inflation across cities and import price inflation across countries in response to nationwide and global cost shocks.",
-          "url": "https://www.nber.org/papers/w35235",
-          "sourceId": "w35235",
-          "doi": "10.3386/w35235",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35235/w35235.pdf",
-          "newThisWeek": true,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "Firm-Worker Matches: Experience or Inspection Goods?",
-          "authors": [
-            "Victoria Gregory",
-            "Guido Menzio",
-            "Giovanni M. Topa"
-          ],
-          "date": "2026-05-25",
-          "displayDate": "May 2026",
-          "abstract": "We propose a novel empirical strategy to infer the extent to which firm-worker matches are inspection or experience goods. We argue that the informative content of the signals that firms and workers receive about the productivity of their match before entering an employment relationship can be inferred from the gaps between the separation rates of workers hired from unemployment, employment at low-tenure jobs, and employment at high-tenure jobs. We implement the strategy using German administrative data. We find that, before entering an employment relationship, a firm and a worker receive a signal that reduces the variance of their beliefs about the productivity of the match by 67%. The informative content of the signal varies according to the gender and the education of the worker, and it has increased over time. If matches were pure inspection goods, labor productivity would be 1.5% higher, and output 2% higher. If matches were pure experience goods, labor productivity would be 2% lower, and output 4% lower.",
-          "url": "https://www.nber.org/papers/w35236",
-          "sourceId": "w35236",
-          "doi": "10.3386/w35236",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35236/w35236.pdf",
-          "newThisWeek": true,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "Unlocking Mortgage Lock-In: Equilibrium Effects in a Spatial Housing Ladder Model",
-          "authors": [
-            "Julia Fonseca",
-            "Lu Liu",
-            "Pierre Mabille"
-          ],
-          "date": "2026-05-25",
-          "displayDate": "May 2026",
-          "abstract": "Mortgage borrowers are \"locked in\": forgoing moves to hold on to low rates. Lock-in reduces both housing supply, through households who do not sell, and demand, through households who do not buy elsewhere, evidenced by a 40% drop in U.S. existing home sales between 2022 and 2024. We show that mortgage lock-in raises net housing demand: missing downsizers stay in larger homes, particularly in expensive areas, demanding more housing and offsetting a third of the aggregate house price decline caused by higher rates. Using individual-level mortgage data, we provide causal evidence that lock-in disproportionately reduces moves down the housing ladder. We design a spatial housing ladder model with long-term mortgages, which generates a distribution of locked-in rates and a causal effect on mobility consistent with the data, and use it to study the equilibrium effects of lock-in. A temporary rate hike causes lock-in, increasing aggregate house prices by 4.4% and rents by 1.5% relative to a counterfactual without lock-in, while mortgage borrowers' mobility falls by 25%. A $10k tax credit to starter-home sellers modestly increases mobility but raises trade-up home prices. We estimate a cost of $650k per marginal move, indicating that demand-based housing policies are poorly targeted responses to lock-in in our model.",
-          "url": "https://www.nber.org/papers/w35237",
-          "sourceId": "w35237",
-          "doi": "10.3386/w35237",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35237/w35237.pdf",
-          "newThisWeek": true,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "The Word Is Not Enough: Testing the Effects of Information Treatments on Perceived Corruption in Ukraine",
-          "authors": [
-            "Yuriy Gorodnichenko",
-            "Ilona Sologoub",
-            "Yuriy Fedyk"
-          ],
-          "date": "2026-05-25",
-          "displayDate": "May 2026",
-          "abstract": "Using a representative sample of more than 7,000 Ukrainians, we study how information treatments affect corruption perceptions and prosocial behavior. We document a large gap between perceived and experienced corruption: while most respondents view corruption as widespread and a major national problem, far fewer report direct exposure. Through a randomized controlled trial, we find that informing citizens about successful prosecutions raises perceived government willingness to fight corruption but does not reduce overall corruption perceptions. Communicating the scale of corruption alone generates no significant effects. Information treatments have little effect on hypothetical or actual donations and volunteering, suggesting a limited pass-through from changed beliefs to prosocial action. Thus, while information interventions can strengthen institutional credibility, they alone are not enough to tangibly improve civic engagement or reduce perceptions of corruption.",
-          "url": "https://www.nber.org/papers/w35251",
-          "sourceId": "w35251",
-          "doi": "10.3386/w35251",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35251/w35251.pdf",
-          "newThisWeek": true,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "The Sisyphean Pursuit of Evidence for Poverty Traps",
-          "authors": [
-            "Dean Karlan",
-            "Amol Singh Raswan",
-            "Christopher R. Udry"
-          ],
-          "date": "2026-05-25",
-          "displayDate": "May 2026",
-          "abstract": "Much of development economics, both micro and macro, posits theories and explores the empirics of poverty traps. A common theory centers around asset-threshold poverty traps in which marginal returns to capital increase sharply over a certain threshold and financial markets are incomplete. This combination leads households above this threshold to prosper while those below continuously fall back, trapped in poverty. Yet in economics, as best as we can tell, far more papers assume such thresholds than empirically demonstrate them. In a key recent exception, Balboni et al. (2022) (hereinafter “BBBGH”) argues that data from Bangladesh identifies clear evidence of such a threshold at slightly above the cost of a cow for recent recipients of a big push transfer program. We apply this analysis to data from seven other similar programs in low-income countries and find no evidence of an asset-threshold poverty trap. We then return to BBBGH and argue that their data do not support the identification of a poverty trap, with the point of disagreement being a log-transformation challenge and a potential geographic confound. In long-term representative rural panel data from Bangladesh and Ghana we find no evidence of divergence away from any particular threshold. While the threshold theory is undoubtedly true for some households, we argue that the pursuit of clear evidence of an asset-threshold poverty trap for a broad population is likely an aspirational goal rendered unachievable by the intersection of a multitude of possible mechanisms as well as heterogeneous agents.",
-          "url": "https://www.nber.org/papers/w35253",
-          "sourceId": "w35253",
-          "doi": "10.3386/w35253",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35253/w35253.pdf",
-          "newThisWeek": true,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "Distribution Costs",
-          "authors": [
-            "Cian Ruane",
-            "Alessandra Peter"
-          ],
-          "date": "2026-05-25",
-          "displayDate": "May 2026",
-          "abstract": "We provide the first direct estimates of distribution expenses incurred by manufacturing plants and quantify their importance for aggregate consumption and measured misallocation. Using a novel measure from the Indian Annual Survey of Industries, we document three facts: distribution expenses amount to over half of labor costs, are over three times larger as a share of sales for plants in the largest decile relative to the smallest, and declined by one third from 2000 to 2010. We develop a model of heterogeneous manufacturing firms that rely on distribution services to sell across space. The improvements in distribution over that time period raised manufacturing consumption by 24.5%. The gains materialize quickly, but unevenly: large firms expand while many small local firms shrink or exit. Distribution costs also matter for measured misallocation: standard TFPR measures generate spurious dispersion and a positive relationship with size. In the ASI, accounting for distribution costs lowers measured TFPR dispersion by 5.1% and the elasticity of TFPR with respect to plant size by 7.0%.",
-          "url": "https://www.nber.org/papers/w35252",
-          "sourceId": "w35252",
-          "doi": "10.3386/w35252",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35252/w35252.pdf",
           "newThisWeek": true,
           "detailStatus": "ok",
           "detailError": null
@@ -763,38 +778,38 @@
       "endpoint": "https://api.crossref.org/journals/{issn}/works",
       "status": "ok",
       "fromDate": "2025-01-01",
-      "untilDate": "2026-05-30",
+      "untilDate": "2026-06-01",
       "journals": {
         "AER": {
-          "endpoint": "https://api.crossref.org/journals/0002-8282/works?filter=type:journal-article,from-pub-date:2025-01-01,until-pub-date:2026-05-30&sort=published&order=desc&rows=40",
+          "endpoint": "https://api.crossref.org/journals/0002-8282/works?filter=type:journal-article,from-pub-date:2025-01-01,until-pub-date:2026-06-01&sort=published&order=desc&rows=40",
           "status": "ok",
-          "totalResults": 188,
-          "visibleRecords": 26,
+          "totalResults": 198,
+          "visibleRecords": 25,
           "error": null
         },
         "QJE": {
-          "endpoint": "https://api.crossref.org/journals/0033-5533/works?filter=type:journal-article,from-pub-date:2025-01-01,until-pub-date:2026-05-30&sort=published&order=desc&rows=40",
+          "endpoint": "https://api.crossref.org/journals/0033-5533/works?filter=type:journal-article,from-pub-date:2025-01-01,until-pub-date:2026-06-01&sort=published&order=desc&rows=40",
           "status": "ok",
           "totalResults": 86,
           "visibleRecords": 33,
           "error": null
         },
         "JPE": {
-          "endpoint": "https://api.crossref.org/journals/0022-3808/works?filter=type:journal-article,from-pub-date:2025-01-01,until-pub-date:2026-05-30&sort=published&order=desc&rows=40",
+          "endpoint": "https://api.crossref.org/journals/0022-3808/works?filter=type:journal-article,from-pub-date:2025-01-01,until-pub-date:2026-06-01&sort=published&order=desc&rows=40",
           "status": "ok",
-          "totalResults": 195,
+          "totalResults": 204,
           "visibleRecords": 4,
           "error": null
         },
         "Econometrica": {
-          "endpoint": "https://api.crossref.org/journals/0012-9682/works?filter=type:journal-article,from-pub-date:2025-01-01,until-pub-date:2026-05-30&sort=published&order=desc&rows=40",
+          "endpoint": "https://api.crossref.org/journals/0012-9682/works?filter=type:journal-article,from-pub-date:2025-01-01,until-pub-date:2026-06-01&sort=published&order=desc&rows=40",
           "status": "ok",
           "totalResults": 124,
           "visibleRecords": 16,
           "error": null
         },
         "ReStud": {
-          "endpoint": "https://api.crossref.org/journals/0034-6527/works?filter=type:journal-article,from-pub-date:2025-01-01,until-pub-date:2026-05-30&sort=published&order=desc&rows=40",
+          "endpoint": "https://api.crossref.org/journals/0034-6527/works?filter=type:journal-article,from-pub-date:2025-01-01,until-pub-date:2026-06-01&sort=published&order=desc&rows=40",
           "status": "ok",
           "totalResults": 157,
           "visibleRecords": 30,
@@ -803,6 +818,174 @@
       },
       "records": {
         "AER": [
+          {
+            "source": "AER",
+            "title": "Quota versus Quality? Long-Term Gains from an Unusual Gender Quota",
+            "authors": [
+              "Ursina Schaede",
+              "Ville Mankki"
+            ],
+            "date": "2026-06-01",
+            "abstract": "We evaluate equity-efficiency trade-offs from admissions quotas by examining effects on output once beneficiaries start producing in the relevant industry. We estimate the impact of abolishing a 40 percent quota for male primary school teachers on their pupils’ long-run outcomes. We combine this reform with the timing of union-bargained teacher retirements to isolate quasi-random variation in male quota teachers. Pupils exposed to male quota teachers transition more smoothly to postcompulsory education and have higher educational attainment and labor force attachment at age 25. Evidence suggests the quota improved the allocation of talent by mending imperfections in the unconstrained selection process. (JEL I21, I23, I28, J16, J24, J45)",
+            "url": "https://doi.org/10.1257/aer.20230376",
+            "doi": "10.1257/aer.20230376",
+            "journalTitle": "American Economic Review",
+            "volume": "116",
+            "issue": "6",
+            "page": "1996-2037"
+          },
+          {
+            "source": "AER",
+            "title": "Front Matter",
+            "authors": [],
+            "date": "2026-06-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1257/aer.116.6.i",
+            "doi": "10.1257/aer.116.6.i",
+            "journalTitle": "American Economic Review",
+            "volume": "116",
+            "issue": "6",
+            "page": "i-vi"
+          },
+          {
+            "source": "AER",
+            "title": "Elite Universities and the Intergenerational Transmission of Human and Social Capital",
+            "authors": [
+              "Andrés Barrios-Fernández",
+              "Christopher Neilson",
+              "Seth Zimmerman"
+            ],
+            "date": "2026-06-01",
+            "abstract": "Do elite colleges help talented students join the social elite or help incumbent elites retain their positions? We combine intergenerationally linked data from Chile with a regression discontinuity design to show that, looking across generations, elite colleges do both. Lower-status individuals who gain admission to elite college programs transform their children’s social environment. Children become more likely to attend high-status private schools and colleges and to live near and befriend high-status peers. In contrast, academic achievement is unaffected. Simulations combining descriptive and quasi-experimental findings show that elite colleges tighten the link between social and human capital while decreasing intergenerational social mobility. (JEL I23, I26, J24, J62, O15, Z13)",
+            "url": "https://doi.org/10.1257/aer.20230802",
+            "doi": "10.1257/aer.20230802",
+            "journalTitle": "American Economic Review",
+            "volume": "116",
+            "issue": "6",
+            "page": "2120-2165"
+          },
+          {
+            "source": "AER",
+            "title": "Mergers, Foreign Competition, and Jobs: Evidence from the US Appliance Industry",
+            "authors": [
+              "Felix Montag"
+            ],
+            "date": "2026-06-01",
+            "abstract": "Policy choices often create trade-offs between workers and consumers. I examine how foreign competition alters the consumer welfare and domestic employment effects of mergers. I construct a model incorporating consumer demand, endogenous product portfolios, and employment decisions. Applying the model to Whirlpool’s acquisition of Maytag in the appliance industry, I compare the observed merger to a counterfactual acquisition by a foreign buyer. Although Whirlpool’s acquisition decreased consumer welfare by $271 million annually, it preserved 797 domestic jobs. These jobs must therefore be valued at more than $344, 000 per year for the domestic employment benefits to offset the consumer harm. (JEL E24, F23, G34, J30, L13, L68, R23)",
+            "url": "https://doi.org/10.1257/aer.20230017",
+            "doi": "10.1257/aer.20230017",
+            "journalTitle": "American Economic Review",
+            "volume": "116",
+            "issue": "6",
+            "page": "2085-2119"
+          },
+          {
+            "source": "AER",
+            "title": "The Private Provision of Public Services: Evidence from Random Assignment in Medicaid",
+            "authors": [
+              "Danil Agafiev Macambira",
+              "Michael Geruso",
+              "Anthony Lollo",
+              "Chima D. Ndumele",
+              "Jacob Wallace"
+            ],
+            "date": "2026-06-01",
+            "abstract": "This paper examines the effects of privatizing social health insurance. We exploit a natural experiment in Medicaid, wherein nearly 100,000 enrollees were randomly assigned between a publicly operated fee-for-service system and private managed care. Managed care reduced costs by 5.6 percent via cost-effective substitutions among prescription drugs and via lower prices for outpatient services. We present evidence that pharmacy utilization management was the key mechanism reducing overuse and encouraging substitution to lower-cost drugs without decreasing observed quality. In contrast, privatizing medical benefits led to only modest savings and was associated with decreased health care quality and consumer satisfaction. (JEL G22, H41, I13, I18, I38)",
+            "url": "https://doi.org/10.1257/aer.20230541",
+            "doi": "10.1257/aer.20230541",
+            "journalTitle": "American Economic Review",
+            "volume": "116",
+            "issue": "6",
+            "page": "2038-2084"
+          },
+          {
+            "source": "AER",
+            "title": "Friendship Networks and Political Opinions",
+            "authors": [
+              "Yann Algan",
+              "Nicolò Dalvit",
+              "Quoc-Anh Do",
+              "Alexis Le Chapelain",
+              "Yves Zenou"
+            ],
+            "date": "2026-06-01",
+            "abstract": "We examine how social interactions and friendships shape students’ political opinions in a natural experiment at Sciences Po, a leading French university specializing in social and political sciences. The quasi-random assignment of students into short-term integration groups before their academic curriculum reduces political opinion gaps and fosters friendship formation. Using same-group membership as an instrumental variable for friendship, we find that friendship reduces opinion differences by 44 percent of the mean opinion gap. Our evidence supports a homophily-enforced mechanism: Friendships form among initially politically similar students, leading them to join political associations together, reinforcing their similarity. (JEL C93, D72, Z13)",
+            "url": "https://doi.org/10.1257/aer.20231344",
+            "doi": "10.1257/aer.20231344",
+            "journalTitle": "American Economic Review",
+            "volume": "116",
+            "issue": "6",
+            "page": "2202-2241"
+          },
+          {
+            "source": "AER",
+            "title": "Quality Adjustment at Scale: Hedonic versus Exact Demand-Based Price Indices",
+            "authors": [
+              "Gabriel Ehrlich",
+              "John Haltiwanger",
+              "Ron Jarmin",
+              "David Johnson",
+              "Ed Olivares",
+              "Luke Pardue",
+              "Matthew D. Shapiro",
+              "Laura Yi Zhao"
+            ],
+            "date": "2026-06-01",
+            "abstract": "Item-level transactions data yield cost-of-living indices that can account for quality change and consumer substitution. Transactions data require confronting the rapid turnover of items because prices of new and existing products are interrelated in equilibrium. This paper evaluates multiple approaches to measuring quality change at scale. It shows that a hedonic superlative approach—using econometrics or machine learning for hedonic estimation combined with index formulas that require simultaneous observation of item-level price and expenditure—yields improved measures of the cost of living. Accounting for ubiquitous quality change and for consumer substitution yields lower measures of inflation than traditional, official methods. (JEL C43, C45, E31, L15, L81)",
+            "url": "https://doi.org/10.1257/aer.20230766",
+            "doi": "10.1257/aer.20230766",
+            "journalTitle": "American Economic Review",
+            "volume": "116",
+            "issue": "6",
+            "page": "1955-1995"
+          },
+          {
+            "source": "AER",
+            "title": "Spatial Spillovers of Conflict in Somalia",
+            "authors": [
+              "Marco Alfano",
+              "Thomas Cornelissen"
+            ],
+            "date": "2026-06-01",
+            "abstract": "Conflict along transportation routes during Somalia’s al-Shabaab insurgency significantly increases maize prices at distant locations, decreasing food security, health, and education. Estimated conflict risk has strong price effects independently of realized conflict, highlighting the importance of safety concerns. A model of least-cost route choice in the presence of conflict reveals that more and shorter alternative routes to circumvent conflict can lower prices but their effectiveness diminishes as violence becomes more correlated across routes. Alternatively, securing key transportation routes would alleviate price increases. A market access approach suggests spatial spillovers of conflict also matter for prices of more general baskets of food and nonfood items. (JEL D74, I15, I25, O15, O17, Q11, R41)",
+            "url": "https://doi.org/10.1257/aer.20231699",
+            "doi": "10.1257/aer.20231699",
+            "journalTitle": "American Economic Review",
+            "volume": "116",
+            "issue": "6",
+            "page": "2166-2201"
+          },
+          {
+            "source": "AER",
+            "title": "Identifying Preference for Early Resolution from Asset Prices",
+            "authors": [
+              "Hengjie Ai",
+              "Ravi Bansal",
+              "Hongye Guo",
+              "Amir Yaron"
+            ],
+            "date": "2026-06-01",
+            "abstract": "This paper develops an asset market-based test for preference for the timing of resolution of uncertainty. Our main theorem provides a characterization of preference for early resolution of uncertainty in terms of the risk premium realized during the period when the informativeness of macroeconomic announcements is resolved. Empirically, we find support for preference for early resolution of uncertainty based on evidence on the dynamics of the implied volatility of S&P 500 index options before Federal Open Market Committee announcements. (JEL D81, D83, G13, G14, G41)",
+            "url": "https://doi.org/10.1257/aer.20221351",
+            "doi": "10.1257/aer.20221351",
+            "journalTitle": "American Economic Review",
+            "volume": "116",
+            "issue": "6",
+            "page": "2242-2281"
+          },
+          {
+            "source": "AER",
+            "title": "Report of Independent Auditor",
+            "authors": [],
+            "date": "2026-06-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1257/aer.116.6.2282",
+            "doi": "10.1257/aer.116.6.2282",
+            "journalTitle": "American Economic Review",
+            "volume": "116",
+            "issue": "6",
+            "page": "2282-2297"
+          },
           {
             "source": "AER",
             "title": "Conservation Priorities and Environmental Offsets: Markets for Florida Wetlands",
@@ -1017,6 +1200,22 @@
           },
           {
             "source": "AER",
+            "title": "Spillovers in State Capacity Building: Evidence from the Digitization of Land Records in Pakistan",
+            "authors": [
+              "Shan Aman-Rana",
+              "Clement Minaudier"
+            ],
+            "date": "2026-04-01",
+            "abstract": "Digitization reforms have been hailed as an effective way of strengthening state capacity. However, digitization can also fundamentally reshape the organization of bureaucracies. Using a unique administrative dataset on agricultural taxation and surveys of local bureaucrats from Punjab, Pakistan, we show that digitization reforms can have unintended consequences for state capacity. We exploit the staggered rollout of the digitization of land records in Punjab to show that digitization had a negative effect on tax collection. The fall in taxes was not due to a decrease in the tax base. Instead, digitization affected the bureaucrats’ capacity to collect taxes. (JEL D73, H11, H71, O12, O17)",
+            "url": "https://doi.org/10.1257/aer.20240880",
+            "doi": "10.1257/aer.20240880",
+            "journalTitle": "American Economic Review",
+            "volume": "116",
+            "issue": "4",
+            "page": "1459-1498"
+          },
+          {
+            "source": "AER",
             "title": "Negative Control Falsification Tests for Instrumental Variable Designs",
             "authors": [
               "Oren Danieli",
@@ -1033,22 +1232,6 @@
             "volume": "116",
             "issue": "4",
             "page": "1380-1414"
-          },
-          {
-            "source": "AER",
-            "title": "Spillovers in State Capacity Building: Evidence from the Digitization of Land Records in Pakistan",
-            "authors": [
-              "Shan Aman-Rana",
-              "Clement Minaudier"
-            ],
-            "date": "2026-04-01",
-            "abstract": "Digitization reforms have been hailed as an effective way of strengthening state capacity. However, digitization can also fundamentally reshape the organization of bureaucracies. Using a unique administrative dataset on agricultural taxation and surveys of local bureaucrats from Punjab, Pakistan, we show that digitization reforms can have unintended consequences for state capacity. We exploit the staggered rollout of the digitization of land records in Punjab to show that digitization had a negative effect on tax collection. The fall in taxes was not due to a decrease in the tax base. Instead, digitization affected the bureaucrats’ capacity to collect taxes. (JEL D73, H11, H71, O12, O17)",
-            "url": "https://doi.org/10.1257/aer.20240880",
-            "doi": "10.1257/aer.20240880",
-            "journalTitle": "American Economic Review",
-            "volume": "116",
-            "issue": "4",
-            "page": "1459-1498"
           },
           {
             "source": "AER",
@@ -1294,181 +1477,6 @@
             "volume": "116",
             "issue": "3",
             "page": "1052-1096"
-          },
-          {
-            "source": "AER",
-            "title": "Dynamics of the Long-Term Housing Yield: Evidence from Natural Experiments",
-            "authors": [
-              "Verónica Bäcker-Peral",
-              "Jonathon Hazell",
-              "Atif Mian"
-            ],
-            "date": "2026-03-01",
-            "abstract": "Each month, a fraction of UK property leases are extended by 90 years or more. We construct a new dataset using thousands of these natural experiments since 2000 and estimate the expected long-term housing yield, y * . After remaining steady at around 5 percent, y * starts to decline when the Great Recession hits and reaches a low of 2.7 percent in 2024. The decline is steeper in inelastic markets, while y * remains higher in regions more exposed to long-run climate risk. Our estimate of y * is updated in real time using public data. (JEL E32, G12, Q54, R31, R38)",
-            "url": "https://doi.org/10.1257/aer.20240513",
-            "doi": "10.1257/aer.20240513",
-            "journalTitle": "American Economic Review",
-            "volume": "116",
-            "issue": "3",
-            "page": "1014-1051"
-          },
-          {
-            "source": "AER",
-            "title": "The Price of War",
-            "authors": [
-              "Jonathan Federle",
-              "André Meier",
-              "Gernot J. Müller",
-              "Willi Mutschler",
-              "Moritz Schularick"
-            ],
-            "date": "2026-03-01",
-            "abstract": "We assemble a new dataset spanning 150 years and 60 countries to study the economic toll of war. A war of average intensity is associated with an output drop of close to 10 percent in the war-site economy, while consumer prices rise by approximately 20 percent. The capital stock, total factor productivity, and equity returns all decline sharply. The economic ramifications of war are not confined to the war site. The evidence points to adverse economic outcomes in other belligerent and third-party countries if they are exposed to the war site through trade linkages or share a common border. (JEL D74, E23, E32, F43, F51, N40)",
-            "url": "https://doi.org/10.1257/aer.20241355",
-            "doi": "10.1257/aer.20241355",
-            "journalTitle": "American Economic Review",
-            "volume": "116",
-            "issue": "3",
-            "page": "791-827"
-          },
-          {
-            "source": "AER",
-            "title": "Why Is Workplace Sexual Harassment Underreported? The Value of Outside Options amid the Threat of Retaliation",
-            "authors": [
-              "Gordon B. Dahl",
-              "Matthew Knepper"
-            ],
-            "date": "2026-03-01",
-            "abstract": "Why is workplace sexual harassment chronically underreported? We hypothesize that employers coerce victims into silence through the threat of a retaliatory firing. To test this, we estimate how two external shocks that reduce workers’ outside options—unemployment rate increases and sharp cuts to unemployment insurance benefits—affect the selectivity of sexual harassment charges filed with the Equal Employment Opportunity Commission. We find that both shocks increase selectivity, which implies an increase in underreporting. Bolstering these findings, anonymous Google searches for “sexual harassment in the workplace” (total prevalence) spike relative to charges filed (reported prevalence) during the Great Recession. (JEL J71, J78)",
-            "url": "https://doi.org/10.1257/aer.20221703",
-            "doi": "10.1257/aer.20221703",
-            "journalTitle": "American Economic Review",
-            "volume": "116",
-            "issue": "3",
-            "page": "897-933"
-          },
-          {
-            "source": "AER",
-            "title": "Consumer Credit and the Incidence of Tariffs: Evidence from the Auto Industry",
-            "authors": [
-              "Kristine W. Hankins",
-              "Morteza Momeni",
-              "David Sovich"
-            ],
-            "date": "2026-02-01",
-            "abstract": "Captive finance subsidiaries create a channel for trade policy to affect consumer credit. Examining the impact of the Trump administration’s metal tariffs on captive automobile lenders, we find that consumers received higher interest rates from captive lenders after the tariffs relative to unaffected noncaptive lenders. Further, we document a disparate impact on low-income borrowers and in areas with less lending competition. Our results suggest that tariffs may impact not only the price of goods but also the financing terms of purchases. Thus, focusing solely on directly affected product prices may underestimate tariff pass-through significantly. (JEL F13, F14, G21, L22, L61, L62)",
-            "url": "https://doi.org/10.1257/aer.20230432",
-            "doi": "10.1257/aer.20230432",
-            "journalTitle": "American Economic Review",
-            "volume": "116",
-            "issue": "2",
-            "page": "627-673"
-          },
-          {
-            "source": "AER",
-            "title": "Evaluating the Impact of Urban Transit Infrastructure: Evidence from Bogotá’s TransMilenio",
-            "authors": [
-              "Nick Tsivanidis"
-            ],
-            "date": "2026-02-01",
-            "abstract": "This paper estimates the effects of improving public transit infrastructure on city structure and welfare. It develops a quantitative urban model with multiple worker groups and transit modes, and derives a special case yielding sufficient statistics for aggregate welfare in a broad class of models. The paper estimates reduced-form elasticities to implement the approach using data spanning construction of the world’s largest Bus Rapid Transit system in Bogotá, Colombia. This class of models explains observed adjustments in economic activity. Standard value-of-time calculations capture only 52 percent of welfare gains. Accounting for reallocation and general equilibrium effects, distributional impacts are modest. (JEL H76, L92, L98, O18, R42, R53)",
-            "url": "https://doi.org/10.1257/aer.20190874",
-            "doi": "10.1257/aer.20190874",
-            "journalTitle": "American Economic Review",
-            "volume": "116",
-            "issue": "2",
-            "page": "418-463"
-          },
-          {
-            "source": "AER",
-            "title": "Financial Frictions: Micro versus Macro Volatility",
-            "authors": [
-              "Renato Faccini",
-              "Seungcheol Lee",
-              "Ralph Luetticke",
-              "Morten O. Ravn",
-              "Tobias Renkin"
-            ],
-            "date": "2026-02-01",
-            "abstract": "We argue that consumer credit spreads matter for household choices and that time-varying spreads have important distributional consequences. Studying Danish household data, we show that consumer credit spreads have heterogeneous impact on asset dynamics and consumption choices across the wealth distribution and that time-varying spreads induce a countercyclical marginal propensity to consume. We study a HANK model where banks provide consumer credit and corporate loans. Through countercyclical credit spreads, frictional finance amplifies aggregate shocks and induces consumption inequality. Economies with less leveraged banks experience reduced aggregate volatility but may face higher volatility and lower welfare at the household level. (JEL D12, D31, E12, E21, E32, E52, G51)",
-            "url": "https://doi.org/10.1257/aer.20211219",
-            "doi": "10.1257/aer.20211219",
-            "journalTitle": "American Economic Review",
-            "volume": "116",
-            "issue": "2",
-            "page": "464-501"
-          },
-          {
-            "source": "AER",
-            "title": "Competition under Incomplete Contracts and the Design of Procurement Policies",
-            "authors": [
-              "Rodrigo Carril",
-              "Andres Gonzalez-Lira",
-              "Michael S. Walker"
-            ],
-            "date": "2026-02-01",
-            "abstract": "We study the effects of intensifying competition for contracts in the context of US Defense procurement. Leveraging a discontinuous regulation that mandates agencies to publicize certain contract opportunities, we document that expanding the set of bidders reduces award prices but deteriorates post-award performance in terms of cost overruns and delays. We develop and estimate an auction model with endogenous entry and stochastic execution performance, in which the buyer endogenously chooses the intensity of competition. Model estimates indicate substantial heterogeneity in performance across contractors and show that simple adjustments to the current regulation could provide significant savings in procurement spending. (JEL D22, D24, D44, D82, D86, H56, H57)",
-            "url": "https://doi.org/10.1257/aer.20221345",
-            "doi": "10.1257/aer.20221345",
-            "journalTitle": "American Economic Review",
-            "volume": "116",
-            "issue": "2",
-            "page": "535-581"
-          },
-          {
-            "source": "AER",
-            "title": "“Potential” and the Gender Promotion Gap",
-            "authors": [
-              "Alan Benson",
-              "Danielle Li",
-              "Kelly Shue"
-            ],
-            "date": "2026-02-01",
-            "abstract": "We show that subjective assessments of employee “potential” contribute to gender gaps in promotion and pay. Using data on 29,809 management-track employees from a large retail chain, we find that women receive substantially lower potential ratings despite receiving higher performance ratings. Differences in potential ratings account for approximately half of the gender promotion gap. Women’s lower potential ratings do not reflect accurate forecasts of future performance: Women subsequently outperform male colleagues, both on average and on the margin of promotion. We highlight two mechanisms driving the gender potential gap: strategic retention and stereotyping. (JEL J16, J31, J71, L81, M12, M51)",
-            "url": "https://doi.org/10.1257/aer.20220831",
-            "doi": "10.1257/aer.20220831",
-            "journalTitle": "American Economic Review",
-            "volume": "116",
-            "issue": "2",
-            "page": "375-417"
-          },
-          {
-            "source": "AER",
-            "title": "Work from Home and the Office Real Estate Apocalypse",
-            "authors": [
-              "Arpit Gupta",
-              "Vrinda Mittal",
-              "Stijn Van Nieuwerburgh"
-            ],
-            "date": "2026-02-01",
-            "abstract": "We show remote work led to large drops in lease revenues, occupancy, and market rents in the commercial office sector. We revalue New York City office buildings, taking into account both the cash flow and discount rate implications of these shocks, and find a 46 percent decline in long-run value. For all US office markets combined, we find a $556.8 billion value destruction. Higher-quality buildings were buffered against these trends due to a flight to quality, while lower-quality offices are at risk of becoming a stranded asset. These valuation changes have repercussions for financial stability and local public finances. (JEL E31, E32, G12, J22, M51, R33)",
-            "url": "https://doi.org/10.1257/aer.20231619",
-            "doi": "10.1257/aer.20231619",
-            "journalTitle": "American Economic Review",
-            "volume": "116",
-            "issue": "2",
-            "page": "674-709"
-          },
-          {
-            "source": "AER",
-            "title": "Gender Differences in Economics Seminars",
-            "authors": [
-              "Pascaline Dupas",
-              "Amy Handlan",
-              "Alicia Sasser Modestino",
-              "Muriel Niederle",
-              "Mateo Seré",
-              "Haoyu Sheng",
-              "Justin Wolfers"
-            ],
-            "date": "2026-02-01",
-            "abstract": "We assess whether men and women are treated differently when presenting their economics research. We collected data across thousands of seminars, job market talks, and conference presentations, leveraging human judgment and audio-processing algorithms to measure the number, tone, and type of interruptions. Within a seminar series, women are interrupted more than men. This holds when controlling for characteristics of the presenter, paper, and audience. Interruptions that are negative in tenor or tone or cut off the presenter mid-sentence increase for women presenters. We also find greater engagement of female audience members with female presenters, suggesting a potential role model effect. (JEL A11, C45, J16, J44)",
-            "url": "https://doi.org/10.1257/aer.20241718",
-            "doi": "10.1257/aer.20241718",
-            "journalTitle": "American Economic Review",
-            "volume": "116",
-            "issue": "2",
-            "page": "749-789"
           }
         ],
         "QJE": [
@@ -2112,6 +2120,150 @@
         "JPE": [
           {
             "source": "JPE",
+            "title": "Revolutionary Transition: Inheritance Change and Fertility Decline",
+            "authors": [
+              "Victor Gay",
+              "Paula E. Gobbi",
+              "Marc Goñi"
+            ],
+            "date": "2026-06-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1086/739821",
+            "doi": "10.1086/739821",
+            "journalTitle": "Journal of Political Economy",
+            "volume": "134",
+            "issue": "6",
+            "page": "1666-1713"
+          },
+          {
+            "source": "JPE",
+            "title": "Health Shocks, Health Insurance, Human Capital, and the Dynamics of Earnings and Health",
+            "authors": [
+              "Elena Capatina",
+              "Michael Keane"
+            ],
+            "date": "2026-06-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1086/739831",
+            "doi": "10.1086/739831",
+            "journalTitle": "Journal of Political Economy",
+            "volume": "134",
+            "issue": "6",
+            "page": "1714-1774"
+          },
+          {
+            "source": "JPE",
+            "title": "On the Nature of Entrepreneurship",
+            "authors": [
+              "Anmol Bhandari",
+              "Tobey Kass",
+              "Thomas J. May",
+              "Ellen R. McGrattan",
+              "Evan Schulz"
+            ],
+            "date": "2026-06-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1086/739823",
+            "doi": "10.1086/739823",
+            "journalTitle": "Journal of Political Economy",
+            "volume": "134",
+            "issue": "6",
+            "page": "1609-1665"
+          },
+          {
+            "source": "JPE",
+            "title": "JPE Turnaround Times",
+            "authors": [],
+            "date": "2026-06-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1086/742160",
+            "doi": "10.1086/742160",
+            "journalTitle": "Journal of Political Economy",
+            "volume": "134",
+            "issue": "6",
+            "page": "1931-1931"
+          },
+          {
+            "source": "JPE",
+            "title": "Recent Referees",
+            "authors": [],
+            "date": "2026-06-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1086/742400",
+            "doi": "10.1086/742400",
+            "journalTitle": "Journal of Political Economy",
+            "volume": "134",
+            "issue": "6"
+          },
+          {
+            "source": "JPE",
+            "title": "Front Matter",
+            "authors": [],
+            "date": "2026-06-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1086/742399",
+            "doi": "10.1086/742399",
+            "journalTitle": "Journal of Political Economy",
+            "volume": "134",
+            "issue": "6"
+          },
+          {
+            "source": "JPE",
+            "title": "Linking Social and Personal Preferences: Theory and Experiment",
+            "authors": [
+              "William R. Zame",
+              "Bertil Tungodden",
+              "Erik Ø. Sørensen",
+              "Shachar Kariv",
+              "Alexander W. Cappelen"
+            ],
+            "date": "2026-06-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1086/739832",
+            "doi": "10.1086/739832",
+            "journalTitle": "Journal of Political Economy",
+            "volume": "134",
+            "issue": "6",
+            "page": "1890-1930"
+          },
+          {
+            "source": "JPE",
+            "title": "Glass Walls: Experimental Evidence on Constraints Faced by Women in Accessing Valuable Skilling Opportunities",
+            "authors": [
+              "Ali Cheema",
+              "Asim I. Khwaja",
+              "M. Farooq Naseer",
+              "Jacob N. Shapiro"
+            ],
+            "date": "2026-06-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1086/739830",
+            "doi": "10.1086/739830",
+            "journalTitle": "Journal of Political Economy",
+            "volume": "134",
+            "issue": "6",
+            "page": "1775-1845"
+          },
+          {
+            "source": "JPE",
+            "title": "Ever since Allais",
+            "authors": [
+              "Aluma Dembo",
+              "Shachar Kariv",
+              "Matthew Polisson",
+              "John K.-H. Quah"
+            ],
+            "date": "2026-06-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1086/739829",
+            "doi": "10.1086/739829",
+            "journalTitle": "Journal of Political Economy",
+            "volume": "134",
+            "issue": "6",
+            "page": "1846-1889"
+          },
+          {
+            "source": "JPE",
             "title": "The Origin of the State: Land Productivity or Appropriability? Comment",
             "authors": [
               "Nikolai Cook",
@@ -2568,141 +2720,6 @@
             "volume": "134",
             "issue": "3",
             "page": "895-948"
-          },
-          {
-            "source": "JPE",
-            "title": "Making Information More Valuable",
-            "authors": [
-              "Mark Whitmeyer"
-            ],
-            "date": "2026-03-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1086/739326",
-            "doi": "10.1086/739326",
-            "journalTitle": "Journal of Political Economy",
-            "volume": "134",
-            "issue": "3",
-            "page": "978-1016"
-          },
-          {
-            "source": "JPE",
-            "title": "JPE Turnaround Times",
-            "authors": [],
-            "date": "2026-03-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1086/741087",
-            "doi": "10.1086/741087",
-            "journalTitle": "Journal of Political Economy",
-            "volume": "134",
-            "issue": "3",
-            "page": "1073-1073"
-          },
-          {
-            "source": "JPE",
-            "title": "Automation and Polarization",
-            "authors": [
-              "Daron Acemoglu",
-              "Jonas Loebbing"
-            ],
-            "date": "2026-03-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1086/739330",
-            "doi": "10.1086/739330",
-            "journalTitle": "Journal of Political Economy",
-            "volume": "134",
-            "issue": "3",
-            "page": "1017-1072"
-          },
-          {
-            "source": "JPE",
-            "title": "Gender, Confidence, and the Mismeasure of Intelligence, Competitiveness, and Literacy",
-            "authors": [
-              "Glenn W. Harrison",
-              "Don Ross",
-              "J. Todd Swarthout"
-            ],
-            "date": "2026-02-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1086/738345",
-            "doi": "10.1086/738345",
-            "journalTitle": "Journal of Political Economy",
-            "volume": "134",
-            "issue": "2",
-            "page": "665-730"
-          },
-          {
-            "source": "JPE",
-            "title": "When Is the Use of Gaussian-Inverse Wishart-Haar Priors Appropriate?",
-            "authors": [
-              "Atsushi Inoue",
-              "Lutz Kilian"
-            ],
-            "date": "2026-02-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1086/738339",
-            "doi": "10.1086/738339",
-            "journalTitle": "Journal of Political Economy",
-            "volume": "134",
-            "issue": "2",
-            "page": "773-794"
-          },
-          {
-            "source": "JPE",
-            "title": "Recent Referees",
-            "authors": [],
-            "date": "2026-02-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1086/741031",
-            "doi": "10.1086/741031",
-            "journalTitle": "Journal of Political Economy",
-            "volume": "134",
-            "issue": "2"
-          },
-          {
-            "source": "JPE",
-            "title": "Front Matter",
-            "authors": [],
-            "date": "2026-02-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1086/741030",
-            "doi": "10.1086/741030",
-            "journalTitle": "Journal of Political Economy",
-            "volume": "134",
-            "issue": "2"
-          },
-          {
-            "source": "JPE",
-            "title": "The Short-Run Policy Constraints of Long-Run Expectations",
-            "authors": [
-              "Stefano Eusepi",
-              "Marc Giannoni",
-              "Bruce Preston"
-            ],
-            "date": "2026-02-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1086/738335",
-            "doi": "10.1086/738335",
-            "journalTitle": "Journal of Political Economy",
-            "volume": "134",
-            "issue": "2",
-            "page": "525-569"
-          },
-          {
-            "source": "JPE",
-            "title": "Screening with Persuasion",
-            "authors": [
-              "Dirk Bergemann",
-              "Tibor Heumann",
-              "Stephen Morris"
-            ],
-            "date": "2026-02-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1086/738342",
-            "doi": "10.1086/738342",
-            "journalTitle": "Journal of Political Economy",
-            "volume": "134",
-            "issue": "2",
-            "page": "570-625"
           }
         ],
         "Econometrica": [
@@ -2899,19 +2916,18 @@
           },
           {
             "source": "Econometrica",
-            "title": "The Complexity of Multidimensional Learning in Agriculture",
+            "title": "Dynamic Incentives in Incompletely Specified Environments",
             "authors": [
-              "Rachid Laajaj",
-              "Karen Macours"
+              "Gabriel Carroll"
             ],
             "date": "2026-01-01",
-            "abstract": "Studies on agricultural technology adoption often focus on one input, practice, or package, which is analytically useful, but may overlook the complexities involved with multidimensional learning needed for a lot of agricultural decisions. In Kenya, we study farmers' dynamic learning (from oneself and others) and adoption decisions over six seasons after randomly inviting them to participate in agronomic research trials, comparing different combinations of inputs during three consecutive seasons. As a response to the trials, adoption increases steadily despite the absence of positive profits multiple seasons after exposure to the trials. Know‐how increases rapidly and faster for high skill farmers who experiment the most, at the cost of making new mistakes. The findings are consistent with a theoretical model with multidimensionality of input and practice decisions and differential learning from one's own experience by skills, where complementarities imply that adoption of an input requires finding how to re‐optimize other dimensions, which adds to the cost of adoption.",
-            "url": "https://doi.org/10.3982/ecta22974",
-            "doi": "10.3982/ecta22974",
+            "abstract": "Consider a repeated interaction where it is unknown which of various stage games will be played each period. This framework separates the basic logic of intertemporal incentives from the requirement that any given strategy profile yields a well‐defined payoff vector. A natural solution concept is ex post perfect equilibrium: strategies must form a subgame‐perfect equilibrium for any realization of the sequence of stage games. When there is one long‐run player and others are short‐run, and public randomization is available, we can adapt the standard recursive approach to determine the maximum feasible gap between reward and punishment for the long‐run player. This allows us to identify which actions can be played in equilibrium and, assuming perfect monitoring, to fully characterize what outcome paths can arise. With multiple long‐run players or no public randomization, the approach fails; a diagnostic of this failure is that optimal penal codes may no longer exist.",
+            "url": "https://doi.org/10.3982/ecta23373",
+            "doi": "10.3982/ecta23373",
             "journalTitle": "Econometrica",
             "volume": "94",
             "issue": "2",
-            "page": "465-503"
+            "page": "375-406"
           },
           {
             "source": "Econometrica",
@@ -2932,18 +2948,19 @@
           },
           {
             "source": "Econometrica",
-            "title": "Dynamic Incentives in Incompletely Specified Environments",
+            "title": "The Complexity of Multidimensional Learning in Agriculture",
             "authors": [
-              "Gabriel Carroll"
+              "Rachid Laajaj",
+              "Karen Macours"
             ],
             "date": "2026-01-01",
-            "abstract": "Consider a repeated interaction where it is unknown which of various stage games will be played each period. This framework separates the basic logic of intertemporal incentives from the requirement that any given strategy profile yields a well‐defined payoff vector. A natural solution concept is ex post perfect equilibrium: strategies must form a subgame‐perfect equilibrium for any realization of the sequence of stage games. When there is one long‐run player and others are short‐run, and public randomization is available, we can adapt the standard recursive approach to determine the maximum feasible gap between reward and punishment for the long‐run player. This allows us to identify which actions can be played in equilibrium and, assuming perfect monitoring, to fully characterize what outcome paths can arise. With multiple long‐run players or no public randomization, the approach fails; a diagnostic of this failure is that optimal penal codes may no longer exist.",
-            "url": "https://doi.org/10.3982/ecta23373",
-            "doi": "10.3982/ecta23373",
+            "abstract": "Studies on agricultural technology adoption often focus on one input, practice, or package, which is analytically useful, but may overlook the complexities involved with multidimensional learning needed for a lot of agricultural decisions. In Kenya, we study farmers' dynamic learning (from oneself and others) and adoption decisions over six seasons after randomly inviting them to participate in agronomic research trials, comparing different combinations of inputs during three consecutive seasons. As a response to the trials, adoption increases steadily despite the absence of positive profits multiple seasons after exposure to the trials. Know‐how increases rapidly and faster for high skill farmers who experiment the most, at the cost of making new mistakes. The findings are consistent with a theoretical model with multidimensionality of input and practice decisions and differential learning from one's own experience by skills, where complementarities imply that adoption of an input requires finding how to re‐optimize other dimensions, which adds to the cost of adoption.",
+            "url": "https://doi.org/10.3982/ecta22974",
+            "doi": "10.3982/ecta22974",
             "journalTitle": "Econometrica",
             "volume": "94",
             "issue": "2",
-            "page": "375-406"
+            "page": "465-503"
           },
           {
             "source": "Econometrica",
@@ -3492,20 +3509,6 @@
           },
           {
             "source": "ReStud",
-            "title": "A Model of Multiple Hypothesis Testing",
-            "authors": [
-              "Davide Viviano",
-              "Kaspar Wüthrich",
-              "Paul Niehaus"
-            ],
-            "date": "2026-05-14",
-            "abstract": "Multiple hypothesis testing (MHT) practices vary widely, without consensus on which are appropriate when. This article provides an economic foundation for these practices designed to capture leading examples, such as regulatory approval on the basis of clinical trials. MHT adjustments are appropriate in our framework to the extent that research costs are invariant to the number of hypotheses. Control of average size, as for example via a Bonferroni correction, emerges in the limit case where all costs are fixed; in the opposite limit, where costs vary in proportion to the hypothesis count, no correction is needed. We illustrate implications by calculating explicit critical values using data on actual costs in the drug approval process and in program evaluation research; these suggest that some MHT adjustment is warranted in these applications, but not as much as implied by standard practice.",
-            "url": "https://doi.org/10.1093/restud/rdag026",
-            "doi": "10.1093/restud/rdag026",
-            "journalTitle": "The Review of Economic Studies"
-          },
-          {
-            "source": "ReStud",
             "title": "Input Sourcing under Climate Risk: Evidence from U.S. Manufacturing Firms",
             "authors": [
               "Joaquin Blaum",
@@ -3516,6 +3519,20 @@
             "abstract": "We study the effect of risk on how firms organize their supply chains. We use transaction-level data on U.S. manufacturing imports to construct a novel measure of input sourcing risk based on the historical volatility of ocean shipping times. Our measure isolates the unexpected component of shipping times that is induced by weather conditions along more than 331,000 maritime routes. We first document that unexpected shipping delays significantly reduce importers’ sales, profits, and employment. We then show that firms actively diversify weather risk by using more routes and foreign suppliers, although their import values decline. To rationalize these findings, we introduce shipping time risk into a general equilibrium model of importing with firm heterogeneity. Our quantitative analysis predicts substantial costs for the U.S. economy associated with supply chain risk.",
             "url": "https://doi.org/10.1093/restud/rdag031",
             "doi": "10.1093/restud/rdag031",
+            "journalTitle": "The Review of Economic Studies"
+          },
+          {
+            "source": "ReStud",
+            "title": "A Model of Multiple Hypothesis Testing",
+            "authors": [
+              "Davide Viviano",
+              "Kaspar Wüthrich",
+              "Paul Niehaus"
+            ],
+            "date": "2026-05-14",
+            "abstract": "Multiple hypothesis testing (MHT) practices vary widely, without consensus on which are appropriate when. This article provides an economic foundation for these practices designed to capture leading examples, such as regulatory approval on the basis of clinical trials. MHT adjustments are appropriate in our framework to the extent that research costs are invariant to the number of hypotheses. Control of average size, as for example via a Bonferroni correction, emerges in the limit case where all costs are fixed; in the opposite limit, where costs vary in proportion to the hypothesis count, no correction is needed. We illustrate implications by calculating explicit critical values using data on actual costs in the drug approval process and in program evaluation research; these suggest that some MHT adjustment is warranted in these applications, but not as much as implied by standard practice.",
+            "url": "https://doi.org/10.1093/restud/rdag026",
+            "doi": "10.1093/restud/rdag026",
             "journalTitle": "The Review of Economic Studies"
           },
           {
@@ -3884,10 +3901,714 @@
       "error": null
     },
     "cepr": {
-      "endpoint": "https://cepr.org/publications/discussion-papers/search-discussion-papers?page=0",
-      "status": "blocked",
-      "reason": "CEPR did not return crawlable HTML to direct ingestion (403 Forbidden). The prototype uses CEPR fixtures until we choose a compliant ingestion path.",
-      "fixtureRecords": 4,
+      "endpoint": "https://cepr.org/rss/discussion-paper",
+      "listingEndpoint": "https://cepr.org/publications/discussion-papers/search-discussion-papers?page=0",
+      "status": "ok",
+      "totalResults": 50,
+      "records": [
+        {
+          "source": "CEPR",
+          "title": "Climate Change in the Classroom",
+          "authors": [
+            "Stefano Carattini",
+            "Pamela Giustinelli",
+            "Marcella Veronesi"
+          ],
+          "date": "2026-05-30",
+          "abstract": "Knowledge gaps and biased beliefs concerning both climate change and climate policy represent major obstacles to the decarbonization process. Climate education may offer a scalable solution to address such obstacles. In the context of a national reform of the school curriculum in Italy, we implemented a nationwide field experiment, training thousands of secondary school teachers across thousands of schools using a staggered design. Our intervention, a comprehensive course on climate change and climate policy, goes beyond the light-touch interventions typical in the literature. Using extensive survey data, we examine how training affects teachers’ knowledge, beliefs, attitudes, behaviors, and policy preferences and, in turn, those of students. Our study highlights important initial knowledge gaps and biased beliefs about climate change among teachers and students, and provides evidence that climate education can address them at scale. Following our intervention, teachers and students also reconsider their support for climate policies.",
+          "url": "https://cepr.org/publications/dp21567",
+          "sourceId": "DP21567",
+          "programmeAreas": "Political Economy, Climate Change and the Environment"
+        },
+        {
+          "source": "CEPR",
+          "title": "Learning From False Stories",
+          "authors": [
+            "Robin Musolff",
+            "Christopher Roth",
+            "Florian Zimmermann"
+          ],
+          "date": "2026-05-30",
+          "abstract": "False information often shapes beliefs even after retraction or correction. Using incentivized online experiments, we document a qualitative residue in learning from false information: False quantitative signals generate little to no belief updating, whereas false stories lead to substantial residual belief impact. This effect is robust across a range of design variants. Replacing evaluative stories with more neutral variants eliminates the residue, indicating that the valence of the qualitative information plays a central role. We provide direct evidence that false stories increase mental simulation, measured via self-reports and valence extracted from speech recordings. Respondents are also more confident in beliefs formed after false stories than after false quantitative information, despite being further from the rational benchmark. Additional experiments suggest that the effect also appears among respondents who report not being influenced by the story, consistent with stories partly shaping beliefs below conscious awareness.",
+          "url": "https://cepr.org/publications/dp21566",
+          "sourceId": "DP21566",
+          "programmeAreas": "Political Economy"
+        },
+        {
+          "source": "CEPR",
+          "title": "Do Female Leaders Reduce Corruption? New Evidence from Brazil",
+          "authors": [
+            "Julieta Peveri",
+            "Clemence Tricaud"
+          ],
+          "date": "2026-05-30",
+          "abstract": "Does female leadership reduce corruption? We study this question using close mixed-gender elections in Brazilian municipalities over two decades and multiple measures of corruption: budget-based predicted corruption scores, audit irregularities, and legal sanctions. We find no evidence that electing a woman mayor affects corruption. This null result holds across time periods, mayor characteristics, and the electoral cycle. We only detect a negative effect in the small subsample of municipalities randomly audited in early terms, which coincides with a sharp imbalance in incumbency. Because incumbency directly impacts corruption, these previously documented effects likely reflect the impact of incumbency rather than gender.",
+          "url": "https://cepr.org/publications/dp21568",
+          "sourceId": "DP21568",
+          "programmeAreas": "Political Economy"
+        },
+        {
+          "source": "CEPR",
+          "title": "Mapping Economic Opportunities in Global Clean Energy Supply Chains",
+          "authors": [
+            "Ricardo Hausmann",
+            "Muhammed A. Yıldırım"
+          ],
+          "date": "2026-05-29",
+          "abstract": "The energy transition offers countries that can manufacture clean energy technologies substantial opportunities for sustainable economic growth. This paper provides a framework for context-aware industrial policy by applying economic complexity theory to a newly constructed dataset of twelve key clean energy supply chains (CESCs). We find that CESCs are diverse but highly interdependent; they are also growing faster and are more concentrated than other industries. CESCs exhibit substantial entry, exit and competitive churn, and countries are more likely to enter CESC industries that are related to their existing productive capabilities. We also explore changing global competitiveness and country positioning in these industries, and draw out implications of these patterns for industrial policymakers.",
+          "url": "https://cepr.org/publications/dp21561",
+          "sourceId": "DP21561",
+          "programmeAreas": "International Trade and Regional Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Do Voters Punish Inflation or Pay Cuts? Inflation and Real Wages in U.S. Elections",
+          "authors": [
+            "Juan Felipe Riaño",
+            "Francesco Trebbi"
+          ],
+          "date": "2026-05-29",
+          "abstract": "Between 2021 and 2024, the United States experienced one of the most severe inflation episodes in decades, coinciding with renewed debate over the role of economic conditions for electoral outcomes. This paper studies the political economy of inflation and real wages using U.S. county-level data on family budget costs, nominal income, and electoral results for President and Congress during this period. Exploiting within-state, cross-county variation in changes in local prices over time, it examines how inflation, real wage growth, and purchasing power relate to changes in vote shares of incumbents, vote margins, and turnout. Real wage decline, rather than higher inflation, is predictive of Republican electoral gains, in line with an economic voting rationale. Inflation, however, retains an association with presidential vote shares beyond pure economic voting.",
+          "url": "https://cepr.org/publications/dp21563",
+          "sourceId": "DP21563",
+          "programmeAreas": "Macroeconomics and Growth, Political Economy"
+        },
+        {
+          "source": "CEPR",
+          "title": "Falling Dominoes? The Impact of the US Exit from Free Trade\\\\on the Sustainability of Trade Cooperation",
+          "authors": [
+            "Barthelemy Bonadio",
+            "Andrei Levchenko",
+            "Nitya Pandalai-Nayar"
+          ],
+          "date": "2026-05-29",
+          "abstract": "This paper quantitatively evaluates other countries' optimal tariffs and the prospects of sustaining international trade cooperation when a large player -- the United States -- exits the cooperative trade regime. To guide the analysis, we rely on an analytical characterization of the optimal tariff in a simplified multi-country trade model with endogenous labor supply. A country's optimal import tariffs are a function of its trade partners' expenditure shares on its goods, and the trade and labor supply elasticities. In both the simplified model and the full quantitative multi-country, multi-sector global network model, the impact of the US withdrawal from free trade on other countries' optimal tariffs and the sustainability of the cooperative trade regime is minimal. This is because quantitatively, the key determinants of these objects -- domestic and international trade shares of other countries -- change little from the US withdrawal. This main finding is not sensitive to the trade or labor supply elasticities. Thus, the fall of the US free trade domino is unlikely to cause further dominoes to fall.",
+          "url": "https://cepr.org/publications/dp21560",
+          "sourceId": "DP21560",
+          "programmeAreas": "International Trade and Regional Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "The Republic of Letters and the Rise of the West",
+          "authors": [
+            "Andrea Melillo",
+            "Luigi Pascali",
+            "Mounu Prem",
+            "Francesca Asja Trento"
+          ],
+          "date": "2026-05-29",
+          "abstract": "What role did the Republic of Letters play in Europe’s transition to sustained innova- tion? We combine a corpus of digitized correspondence within the Republic of Let- ters with European aristocratic genealogies, historical postal routes, and a database of notable individuals to trace the diffusion and consequences of Enlightenment corre- spondence between 1600 and 1850. We first show that the Republic spread, in part, through aristocratic kinship networks: aristocrats connected to already participating peers entered earlier, and their probability of entry declined sharply with network distance. To isolate a causal channel, we exploit changes in postal distances along pre-existing kinship paths to already-inoculated aristocrats, while controlling directly for local postal access. We then aggregate this variation to European grid cells and estimate the effect of exposure to the Republic on the rise of applied science, innova- tion, and economic activity. Cells instrumented into the Republic experienced a near- doubling in applied scientists and inventors roughly three decades after first contact, with no pre-trends and effects concentrated in scientific and technical correspondence rather than religion or philosophy.",
+          "url": "https://cepr.org/publications/dp21562",
+          "sourceId": "DP21562",
+          "programmeAreas": "Political Economy"
+        },
+        {
+          "source": "CEPR",
+          "title": "The Dark Side of Escaping the Middle-Income Trap: A SAGE Study of Asian High-Income Countries",
+          "authors": [
+            "Dennis Snower",
+            "Fernanda Ortega"
+          ],
+          "date": "2026-05-29",
+          "abstract": "The experience of rapid economic growth and transition to high-income status in Asian countries has brought about significant improvements in material well-being and aggregate economic prosperity. This article examines the degree to which economic prosperity is the “great enabler” of social and environmental prosperity. We provide conceptual reasons why this is not necessarily the case and empirical evidence that the escape from the middle-income trap in three Asian high-income countries – Japan, Singapore and South Korea – was a mixed blessing, linked to challenges regarding social solidarity, personal and collective agency and environmental stewardship. Under these circumstances, traditional prescriptions for escaping the middle-income trap are insufficient. Without success in the social and environmental spheres, social fragmentation and environmental disruption is likely to occur, possibly leading to political instabilities, economic fragmentation and social conflict. This paper investigates this problem for the three Asian high-income countries, based on empirical measures of solidarity (S), agency (A), material gain (G) and environmental stewardship (E) that are consistent through time and across countries. On this foundation, policy recommendations are considered that are meant to run alongside the standard prescriptions to make the resulting package socially and environmentally acceptable.",
+          "url": "https://cepr.org/publications/dp21565",
+          "sourceId": "DP21565",
+          "programmeAreas": "Development Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Coalition-Based Digital Governance in the Era of AI",
+          "authors": [
+            "Dennis Snower"
+          ],
+          "date": "2026-05-29",
+          "abstract": "This article argues that the governance of artificial intelligence (AI) requires a fundamental institutional redesign rather than incremental regulatory reform. Existing frameworks fail due to structural misalignment with AI’s autonomy, compositionality, and concentration dynamics. In a context where global coordination is infeasible and national regulation insufficient, the paper advances coalition-based digital governance as a second-best yet effective solution. It develops a comprehensive architecture grounded in Control–Accountability–Protection (CAP), operationalized through interoperable standards, data-control infrastructure, and coordinated enforcement. The article further proposes layered guardrails—including trade-based compliance, soft-power monitoring, and hard-power sanctions—to ensure enforceability and redress across jurisdictions.",
+          "url": "https://cepr.org/publications/dp21564",
+          "sourceId": "DP21564",
+          "programmeAreas": "Political Economy"
+        },
+        {
+          "source": "CEPR",
+          "title": "Intergenerational Transmission of Victimization",
+          "authors": [
+            "Sonia Bhalotra",
+            "Meltem Daysal",
+            "Mathias Fjællegaard Jensen",
+            "Thomas H. Jørgensen",
+            "Sébastien Montpetit"
+          ],
+          "date": "2026-05-28",
+          "abstract": "Using four decades of Danish administrative data, we estimate the intergenerational transmission of violent crime victimization. Sons are twice as likely, and daughters three times as likely, to be victimized if a parent was victimized, with stronger associations if the mother was the victim. Controlling for cohort, municipality, socioeconomic factors, parental cohabitation, and parental offending explains about 60% of this correlation. The link is weaker in higher‑income families; it persists for sons, but is driven to zero for daughters. Further, children of victimized parents experience lower absolute income mobility, comparable to the Black‑White difference for men in the United States.",
+          "url": "https://cepr.org/publications/dp21558",
+          "sourceId": "DP21558",
+          "programmeAreas": "Labour Economics, Public Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Macro Theory with Measured Expectations",
+          "authors": [
+            "Ralph Luetticke",
+            "Christopher Roth",
+            "Mirko Wiederholt",
+            "Johannes Wohlfart"
+          ],
+          "date": "2026-05-28",
+          "abstract": "The Lucas critique holds that policy evaluations based on historical correlations can fail because policy changes alter expectation formation. We develop a new approach to monetary policy evaluation that addresses this concern: we elicit expectations under alternative policy scenarios from household surveys and feed these measured expectations into a heterogeneous agent model. The surveys reveal that the response of income and inflation expectations to interest rate changes is state-dependent. Incorporating these expectation differences into the model yields estimates of the effects of policy on aggregate consumption that are statedependent, varying with economic conditions at the time of the policy change.",
+          "url": "https://cepr.org/publications/dp21554",
+          "sourceId": "DP21554",
+          "programmeAreas": "Monetary Economics and Fluctuations"
+        },
+        {
+          "source": "CEPR",
+          "title": "States as Financiers: International Lending in War and Peace",
+          "authors": [
+            "Sebastian Horn",
+            "Carmen Reinhart",
+            "Christoph Trebesch"
+          ],
+          "date": "2026-05-28",
+          "abstract": "States are major international financiers, but their role is poorly understood. We study state-driven cross-border lending over two centuries using a new database covering 1.2 million official loans and grants by 134 governments and 70 multilateral institutions since 1790. We document a dual, state-contingent structure of international credit. In normal times, private creditors dominate cross-border lending. In adverse states of the world, such as wars and financial crises, official creditors step in, at times on a massive scale. These official flows are driven by great powers, are highly subsidized, and are largely absent from canonical models in international macroeconomics.",
+          "url": "https://cepr.org/publications/dp21556",
+          "sourceId": "DP21556",
+          "programmeAreas": "Development Economics, Economic History, International Macroeconomics and Finance, International Trade and Regional Economics, Macroeconomics and Growth, Political Economy, Public Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Do markets deliver? Competition and Choice in European healthcare markets",
+          "authors": [
+            "Carol Propper"
+          ],
+          "date": "2026-05-28",
+          "abstract": "In the last two decades European policy makers have sought to increase the use of market mechanisms in the delivery of healthcare. These reforms introduce competition and choice into previously heavily constrained environments. This leads to a set of interesting economic issues that have been addressed in a range of papers, both theoretical and empirical. This paper examines whether this popular reform model has resulted in improvements in outcomes for patients and/or taxpayers. It synthesises the existing economic analyses, highlights what is known and what is not, and signals potential next steps for economic research.",
+          "url": "https://cepr.org/publications/dp21559",
+          "sourceId": "DP21559",
+          "programmeAreas": "Public Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Averting mortality, enabling mobility: Health and economic impacts of HIV treatment at scale",
+          "authors": [
+            "Victoria Baranov"
+          ],
+          "date": "2026-05-28",
+          "abstract": "Antiretroviral therapy (ART) for HIV/AIDS has expanded rapidly across low-income countries since 2000, generating large gains in life expectancy. Exploiting spatial and temporal variation in ART availability, this paper examines the health and economic consequences of ART introduction across a comprehensive set of outcomes in rural Malawi, a low-income setting with high HIV prevalence. We find that ART substantially reduces prime-age mortality. Although these health gains raise individual prime-age labor supply, total household labor supply and household earnings are unchanged. We show that this divergence reflects the outward migration of prime-age household members, particularly men. Consistent with this mechanism, households receive sizable increases in remittances. Our findings identify migration as an important, but previously overlooked channel through which health shapes household economic outcomes.",
+          "url": "https://cepr.org/publications/dp21553",
+          "sourceId": "DP21553",
+          "programmeAreas": "Development Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Speed, Accuracy, and Complexity",
+          "authors": [
+            "Duarte Gonçalves"
+          ],
+          "date": "2026-05-28",
+          "abstract": "This paper studies when response time is informative about problem complexity. It revisits a canonical sequential-sampling model in which a decision-maker chooses when to stop acquiring costly information. Problem complexity is measured by the noise-to-signal ratio of the evidence process. Under exogenous stopping rules --- as when the decision-maker does not optimally adjust to problem complexity --- response time increases with complexity. By contrast, this monotonicity breaks down when the decision-maker observes problem complexity ex ante and optimally adjusts to it. Expected stopping time is then inverse-U-shaped in complexity, so choices are fast in both very simple and very complex problems. Ability and response time are similarly ambiguously related: more able decision-makers are faster on simple problems but slower on complex ones. Finally, this paper shows that complexity and ability can be inferred from the sensitivity of choices to subsidies, which is greater in more complex problems and for less able decision-makers.",
+          "url": "https://cepr.org/publications/dp21552",
+          "sourceId": "DP21552",
+          "programmeAreas": "Industrial Organization, Organizational Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Intergenerational Mobility by Sexuality",
+          "authors": [
+            "Fane Groes",
+            "Mathias Fjællegaard Jensen",
+            "Morten Kjær Thomsen"
+          ],
+          "date": "2026-05-28",
+          "abstract": "Intergenerational mobility has been shown to vary across groups defined by family-level characteristics such as race, neighbourhood, and parental immigration status. We provide the first population-wide evidence that the relationship between parental background and adult children's earnings, health, fertility, and family formation is also stratified by sexuality – an individual-level characteristic that varies within families. To do so, we develop a new strategy to identify same-sex and different-sex couples in Danish administrative data using joint financial commitments. Our approach mitigates limitations associated with non-representative surveys and cross-sectional data on sexuality. Drawing on identity economics and minority stress theory, we propose a conceptual framework in which deviation from the social prescription of different-sex attraction generates identity costs that may decline with parental resources through reduced exposure to discrimination and enhanced coping capacity. Empirically, we find that disparities generally persist across the parental income distribution, though severe mental health conditions are particularly elevated among same-sex attracted individuals from low-income families. We explore parent-child relationships as potential mechanisms, finding that same-sex attracted individuals live farther from parents across the income distribution. Results are robust to controlling for unobserved parental heterogeneity through sibling fixed effects, though they vary across childhood regions and cohorts. Our findings suggest that intergenerational mobility varies not only with factors shared by siblings but also with individual-level characteristics, such as sexuality.",
+          "url": "https://cepr.org/publications/dp21557",
+          "sourceId": "DP21557",
+          "programmeAreas": "Labour Economics, Public Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Growth is Getting Harder to Find, Not Ideas",
+          "authors": [
+            "Teresa Fort",
+            "Nathan Goldschlag",
+            "Jack Liang",
+            "Peter Schott",
+            "Nikolas Zolas"
+          ],
+          "date": "2026-05-28",
+          "abstract": "Relatively flat US productivity growth versus rising R&D expenditures is often interpreted as evidence that ideas are getting harder to find. We build a new 45-year panel tracking the universe of US firms' patenting to investigate the micro underpinnings of this conclusion, separately examining the relationships between research inputs and ideas (patents) versus ideas and growth. We find that average patents per R&D input are increasing, the elasticity of patents to R\\&D inputs is flat or rising, and there is not systematic evidence of a secular decline in patenting after controlling for research inputs. We then document a positive, significant, and fairly steady relationship between firms' patent and labor productivity growth rates. Average firm growth after controlling for patent growth, however, declines. Together, these results suggest that firms' innovative efforts play a key role in sustaining growth that has not diminished over the last four decades.",
+          "url": "https://cepr.org/publications/dp21555",
+          "sourceId": "DP21555",
+          "programmeAreas": "Macroeconomics and Growth"
+        },
+        {
+          "source": "CEPR",
+          "title": "Explaining Divergence in Ocean Freight Rates and Passenger Fares, 1863-1913",
+          "authors": [
+            "Tim Hatton"
+          ],
+          "date": "2026-05-27",
+          "abstract": "Late nineteenth-century globalisation was fostered by falling transport costs in ocean shipping as average freight rates fell by about half. The literature has emphasised the importance of progress in steamship technology in explaining this trend. Passenger fares did not share this long run decline even though passenger ships incorporated the same technological advances as those carrying goods. For passenger shipping, increasing space per passenger and improving quality of service absorbed much of the gains from technological progress. From the late 1880s cartels set minimum fares and established market sharing pools, which encouraged the shipping lines to compete on quality.",
+          "url": "https://cepr.org/publications/dp21549",
+          "sourceId": "DP21549",
+          "programmeAreas": "Economic History"
+        },
+        {
+          "source": "CEPR",
+          "title": "THE RISE OF THE KNOWLEDGE ECONOMY",
+          "authors": [
+            "Matteo Cervellati",
+            "Sara Lazzaroni",
+            "Gianni Marciante",
+            "Paolo Masella"
+          ],
+          "date": "2026-05-27",
+          "abstract": "The roots of sustained growth in England are increasingly located in the period from the Scientific Revolution to the Age of the Enlightenment. Productivity increases have been suggestively linked to the development of communication infrastructures and the diffusion of useful knowledge. In this paper, we isolate the empirical impact of the evolution of the postal system in England and Wales over the period 1570-1769 on interpersonal communication exchanges in the context of the {\\it Republic of Letters}. We exploit a quasi-natural experiment due to a postal system reform leading to the opening of the pre-existing network to the public in 1635. We build a novel geo-referenced database involving about 56,000 letters by roughly 9,000 correspondents. Using difference-in-differences, we show that the reform led to a substantial increase in interpersonal communications. The main findings are confirmed by event-study analyses and an instrumental-variables strategy, bolstering confidence in a causal interpretation of our estimates. Looking at the patterns of interactions, we detect a sizable intensification of communications between scholars and professionals. We collect the content of around 30,000 letters, classify their topics exploiting unsupervised text analysis, and detect a sizable impact of the reform on the evolution of communications related to useful knowledge. Finally, drawing on biographical data, we document the effects on innovation activities. Taken together, the findings provide the first systematic evidence of the role of the postal system for the rise of the Knowledge Economy in England on its way to the Industrial Revolution in the early modern period.",
+          "url": "https://cepr.org/publications/dp21550",
+          "sourceId": "DP21550",
+          "programmeAreas": "Economic History"
+        },
+        {
+          "source": "CEPR",
+          "title": "You Only Weave Twice. Espionage And Industrialization in 18th Century France",
+          "authors": [
+            "Bruno Caprettini"
+          ],
+          "date": "2026-05-27",
+          "abstract": "Can state-sponsored industrial espionage promote innovation and lead to self-sustained growth? I study the effect of 18th-century French industrial espionage on French innovation and industrial activity in the 19th century. Between 1730 and 1800 the French Bureau of Commerce promoted an ambitious plan aimed at stealing from Britain the new technologies of the Industrial Revolution, bribing British entrepreneurs and inventors to leave England and bring their expertise to France. I assemble a novel database with a comprehensive list of French espionage and combine it with newly digitized 17th- and 18th-century industrial surveys, 1800s industrial censuses, and the full list of early French patents. I find large, positive, and persistent effects of industrial espionage on industrial activity and innovation.",
+          "url": "https://cepr.org/publications/dp21551",
+          "sourceId": "DP21551",
+          "programmeAreas": "Economic History, Macroeconomics and Growth"
+        },
+        {
+          "source": "CEPR",
+          "title": "Trading Places: How Trade Policy Is Reshaping Multinational Firms' Location",
+          "authors": [
+            "Alejandro Graziano",
+            "Monika Sztajerowska",
+            "Christian Volpe Martincus"
+          ],
+          "date": "2026-05-26",
+          "abstract": "This paper provides new evidence on tariff-induced reorganization of multinational production. Exploiting the 2018–2019 U.S. tariffs on Chinese goods, we show that Chinese MNEs expanded foreign affiliates disproportionately in third countries with high revealed production suitability for serving the U.S. market, especially in tariff-exposed sectors. Trade agreements with the U.S. amplified this reallocation. We also document that firms anticipated these trade policy changes as tariff increases began to be proposed in 2016-2017. Back-of-the-envelope calculations suggest tariff-induced Chinese FDI in third countries accounts for 43–52% of Chinese cross-border investment projects.",
+          "url": "https://cepr.org/publications/dp21547",
+          "sourceId": "DP21547",
+          "programmeAreas": "International Trade and Regional Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "The Fragility of the Global Trading System",
+          "authors": [
+            "Stephan Maurer",
+            "Luke Milsom",
+            "Ferdinand Rauch"
+          ],
+          "date": "2026-05-26",
+          "abstract": "We use a parsimonious gravity framework to simulate and compare five potential shocksto the global shipping system: closures of the Panama Canal, the Suez Canal, and the Straitof Malacca, and openings of the Northwest Passage and a hypothetical Kra Canal. Applyinga single, consistent methodology across all five scenarios allows relative comparisons. Usingcarefully measured seaborne distances between ports under each hypothetical geography,we find that a Panama closure would be the most consequential shock, reducing global tradeby nearly 3% compared to a default gravity prediction, followed by Suez (2.5%), Malacca,(1.7%), a Kra opening (+0.7%), and the Northwest Passage (+0.6%). Aggregate GDP and welfareeects are more muted, but show sizable heterogeneity across countries. For example,Panama loses over 9% of GDP from a Panama closure, Egypt and Sudan over 5% from Suez,and Malaysia over 4% from Malacca.",
+          "url": "https://cepr.org/publications/dp21546",
+          "sourceId": "DP21546",
+          "programmeAreas": "International Trade and Regional Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Fighting for Growth: Labor Scarcity and Technological Progress During the British Industrial Revolution",
+          "authors": [
+            "Hans-Joachim Voth",
+            "Bruno Caprettini",
+            "Alex Trew"
+          ],
+          "date": "2026-05-26",
+          "abstract": "New evidence demonstrates a link between labor scarcity and the adoption of labor-saving technology in industrializing England. During the Napoleonic Wars, more than 10% of the male population served in the armed forces. Where recruitment was heavy, more machines economizing on labor were adopted. Naval recruitment, instrumented by warships’ coastal access, provides exogenous variation in labor scarcity and suggests that the link between labor shortages and adoption is causal. Where mechanical skills were abundant, the impact of labor scarcity on adoption appears to be larger.",
+          "url": "https://cepr.org/publications/dp21548",
+          "sourceId": "DP21548",
+          "programmeAreas": "Economic History, Macroeconomics and Growth"
+        },
+        {
+          "source": "CEPR",
+          "title": "Determinants of Spreads on European Supranational Debt: Towards a Genuine European Safe Asset?",
+          "authors": [
+            "Kalin Anev Janse",
+            "Roel Beetsma",
+            "Andy Li"
+          ],
+          "date": "2026-05-25",
+          "abstract": "A genuine European safe asset would be an essential element of a well-functioning EU capital market needed to support EU growth. To shed light on a feasible path towards such an asset, this paper explores the determinants of yield spreads (relative to German bunds) on sovereign and supranational debt, the latter being the debt issued by the ESM, EIB and the EU itself. We deploy proprietary data from the European System of Central Banks (ESCB) on holdings of individual issuers for monetary policy purposes. We discipline the empirical analysis with a simple portfolio balance model, allowing for default and liquidity risk to affect the pay-off distribution. The empirical effects of outstanding debt (the supply-side), ESCB holdings (the demand-side), bond market and asset-specific volatility are quite well in line with the predictions derived from our portfolio balance model. Increases in ESCB holdings of supranational and high-rated sovereign debt push up their spreads, suggesting that the liquidity effect from a reduced free float dominates the reduced default risk. Further, the findings indicate that supranational debt competes with high-rated sovereign debt in investor portfolios, suggesting that the path towards a genuine European safe asset will at best be a slow one resulting from supranational debt gradually expanding its share in investor portfolios. The creation of a genuine European safe asset could be catalyzed through an increase in EU-level investments financed with an expansion of EU debt and backed by an enlarged EU budget with EU own resources.",
+          "url": "https://cepr.org/publications/dp21545",
+          "sourceId": "DP21545",
+          "programmeAreas": "International Macroeconomics and Finance"
+        },
+        {
+          "source": "CEPR",
+          "title": "Growing Together and Apart: Scale Economies and Labor Specialization in Global Value Chains",
+          "authors": [
+            "Björn Thor Arnarson",
+            "Magnus Tolum Buus",
+            "Andreas Moxnes",
+            "Jakob Roland Munch",
+            "Chong Xiang"
+          ],
+          "date": "2026-05-25",
+          "abstract": "We study how firm growth reorganizes the division of labor across firms in global value chains. Using a novel dataset linking cross-border firm-to-firm transactions to matched employer–employee data, we show that demand shocks increase trade between firms while reducing occupational similarity, implying greater specialization. We develop and estimate a model of task outsourcing in which firms expand by reallocating tasks to suppliers. The model matches the data and implies endogenous scale economies. Eliminating outsourcing reduces average labor productivity by 25 percent and increases input costs by 10 percent, highlighting the central role of specialization in shaping firm performance.",
+          "url": "https://cepr.org/publications/dp21543",
+          "sourceId": "DP21543",
+          "programmeAreas": "International Trade and Regional Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Goodbye, Montesquieu: Executive Spillovers in Judicial Elections",
+          "authors": [
+            "Nicola Fontana",
+            "Tommaso Nannicini",
+            "James Snyder"
+          ],
+          "date": "2026-05-25",
+          "abstract": "We study whether the partisan affiliation of U.S. state governors affects the outcome of partisan judicial elections. Exploiting close gubernatorial races from 1946 to 2023, we find that electing a Democratic (Republican) governor significantly increases the subsequent vote share of Democratic (Republican) judicial candidates. This executive spillover effect arises despite the formal institutional independence of the judiciary and holds in contexts with similar levels of polarization and partisanship. Our findings show that, under partisan judicial elections, even narrow shifts in executive power can erode the separation of powers, as some voters adjust their judicial choices in response to the partisan control of the executive. This effect is stronger when executive and legislative powers are unified and when the judicial election occurs soon after the governor's race.",
+          "url": "https://cepr.org/publications/dp21544",
+          "sourceId": "DP21544",
+          "programmeAreas": "Political Economy"
+        },
+        {
+          "source": "CEPR",
+          "title": "Endogenous Fiscal Dominance: Expectations, Political Shocks and Sovereign Risk",
+          "authors": [
+            "Paul De Grauwe",
+            "Pasquale Foresti"
+          ],
+          "date": "2026-05-25",
+          "abstract": "Public debt in advanced economies has reached historically high levels, raising concerns about fiscal sustainability and the fiscal–monetary nexus. Standard New Keynesian models have difficulty accounting for abrupt increases in sovereign spreads and episodes of self-fulfilling fiscal stress.We present a behavioural New Keynesian sovereign-debt model in which fiscal dominance emerges endogenously from shifts in agents’ beliefs. Agents switch between a Benign Debt Heuristic and a Fiscal Dominance Heuristic based on forecasting performance and political signals. This framework provides a tractable approach to understanding how expectations and fiscal conditions interact to shape sovereign risk in high-debt environments. Belief-driven shifts generate nonlinear and state-dependent sovereign risk premia, even when fundamentals remain broadly unchanged. We show that political disturbances can trigger fiscal dominance, that shock persistence governs its duration, and that higher public debt increases the macroeconomic impact of these episodes by shifting the economy into a more fragile fiscal-financial region. These dynamics translate into endogenous fluctuations in financial conditions and real activity, highlighting how political shocks can propagate to macroeconomic outcomes through sovereign risk channels.",
+          "url": "https://cepr.org/publications/dp21542",
+          "sourceId": "DP21542",
+          "programmeAreas": "Monetary Economics and Fluctuations"
+        },
+        {
+          "source": "CEPR",
+          "title": "The Labor Market Effects of Regulating Platform Work: Evidence from Chile",
+          "authors": [
+            "Omar Bamieh",
+            "Juan J Dolado",
+            "Alvaro Janez",
+            "Felix Wellschmied"
+          ],
+          "date": "2026-05-24",
+          "abstract": "Chile’s 2022 Platform Work Law mandates firms to monitor their subcontractors’ formality and establishes maximum working hours, minimum pay, and the right to collective bargaining among independent contractors. Chile further stands out worldwide for providing a comprehensive and nationally representative dataset for platform work that allows us to track workers’ labor market outcomes over 2020-2024. By means of DiD and event study regressions, we find that this reform induced an 8-percentage-point shift from the share of informal to formal subcontractors with no change in the share of employees. Moreover, there were no significant changes in collective bargaining, compliance with minimum pay and maximum hours, or wage differentials between employees and subcontractors. The changes in hiring practices and wages are consistent with a structural labor market model where firms hire employees and formal and informal subcontractors. The calibrated model also shows that the reform reduced platforms’ profits, while strictly enforcing hours regulations would lead to very small welfare losses.",
+          "url": "https://cepr.org/publications/dp21541",
+          "sourceId": "DP21541",
+          "programmeAreas": "Labour Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "The Anatomy of Emerging-Market Business Cycles: Global Financial Shocks and Supply-Like Transmission",
+          "authors": [
+            "Luca Gambetti",
+            "Ivan Petrella",
+            "Alessandro Pollastri",
+            "Emiliano Santoro"
+          ],
+          "date": "2026-05-24",
+          "abstract": "We investigate the business-cycle anatomy of emerging and developing economies (EMDEs) and find that their dominant cyclical shock is global in origin but supply-like in transmission. The shock is closely related to global risk conditions and movements in export and import prices. It generates broad expansions, raises total factor productivity, and does not increase inflation. Yet its footprint is concentrated at business-cycle rather than low frequencies, so the productivity-like behavior of EMDE cycles is not evidence that the dominant shock is a primitive technology or trend shock. We rationalize the evidence through a mechanism that links global financial easing to cross-firm reallocation: lower working-capital costs benefit more productive firms disproportionately, shift resources toward them, generate procyclical total factor productivity, and amplify aggregate activity. The results identify a supply-side channel of global-financial-cycle transmission in EMDEs.",
+          "url": "https://cepr.org/publications/dp21536",
+          "sourceId": "DP21536",
+          "programmeAreas": "International Macroeconomics and Finance, Monetary Economics and Fluctuations"
+        },
+        {
+          "source": "CEPR",
+          "title": "Mind the Stance Gap: State-Dependent Filtering in the Federal Reserve Communications",
+          "authors": [
+            "Alev Atak",
+            "Burçin Kısacıkoğlu"
+          ],
+          "date": "2026-05-24",
+          "abstract": "The Federal Reserve's public statements do not directly reflect the FOMC's internal deliberations. The committee filters the message before releasing it, and the filter behaves differently when the policy rate is constrained. We compare meeting-level monetary policy stance indices built from FOMC transcripts and post-meeting statements across 128 meetings between 2004 and 2019, and measure the gap between them. In unconstrained periods, the public message leans modestly more hawkish than the deliberation behind it, consistent with the Fed protecting its credibility while conventional policy still has room to operate. At the effective lower bound, the sign flips, and statements turn substantially more dovish than the internal discussion. The reversal is not an artifact of forward guidance or quantitative easing language, and communication takes on a more direct role when the rate instrument is constrained. Using staff economic projections as an intermediate benchmark, we show that the regime-dependent shift comes from deliberation, not from public communication. We also show that measured stance gap predicts later revisions in the Fed's statements, since the FOMC initially communicates with a bias but the statement gradually catches up to the internal view. Statement-based text measures are not transparent proxies for internal policy preferences, particularly across policy regimes.",
+          "url": "https://cepr.org/publications/dp21538",
+          "sourceId": "DP21538",
+          "programmeAreas": "Monetary Economics and Fluctuations"
+        },
+        {
+          "source": "CEPR",
+          "title": "Intermediate Input Substitutability",
+          "authors": [
+            "Alessandra Peter",
+            "Cian Ruane"
+          ],
+          "date": "2026-05-24",
+          "abstract": "We estimate long-run elasticities of substitution between intermediate inputs for Indian manufacturing plants. India's trade liberalization in the early 1990s provides an ideal natural policy experiment, with permanent and heterogeneous tariff reductions inducing changes in relative prices which we use for identification. We find a high degree of substitutability at the plant-level between 8 broad categories of material inputs, significantly above the Cobb-Douglas benchmark of 1. In contrast, when considering shorter time horizons or more transitory shocks to relative prices, we find evidence of much lower elasticities. Using our long-run elasticities in a quantitative model, we find that misallocation of intermediate inputs causes a reduction in aggregate output of 29% - 3.5 times larger relative to a standard calibration with complementary inputs.",
+          "url": "https://cepr.org/publications/dp21539",
+          "sourceId": "DP21539",
+          "programmeAreas": "Macroeconomics and Growth"
+        },
+        {
+          "source": "CEPR",
+          "title": "The Importance of Unlikely Events",
+          "authors": [
+            "Maya Eden",
+            "Larry Samuelson",
+            "Jakub Steiner"
+          ],
+          "date": "2026-05-24",
+          "abstract": "We study an expected-utility maximizer who chooses an action that shapes a stochastic growth process over a long horizon. Using large deviations theory, we show that optimal actions are generically driven by responses to arbitrarily unlikely contingencies. Unrealistic fears of ruin preclude extraordinary wealth, while unrealistic hopes for extraordinary wealth induce choices that almost surely disappoint. We show that a CRRA investor assigns zero value to perfect information at the exponential (growth- rate) scale: she will not sacrice even an arbitrarily small fraction of her returns to learn the composition of future economic shocks. This extends to broader utilities with hedging.",
+          "url": "https://cepr.org/publications/dp21540",
+          "sourceId": "DP21540",
+          "programmeAreas": "Macroeconomics and Growth"
+        },
+        {
+          "source": "CEPR",
+          "title": "Supply Chain Uncertainty, Energy Prices and Inflation",
+          "authors": [
+            "Alfonso Merendino",
+            "Tommaso Monacelli"
+          ],
+          "date": "2026-05-24",
+          "abstract": "Using U.S. and EA data, we document that (i) the pass-through of energy prices to inflation is state-dependent — stronger when supply chain uncertainty is elevated — and (ii) in such states, energy prices become more informative about broader supply chain conditions. We develop a theory in which firms use two inputs — energy and a specialized component — both shipped through a capacity-constrained network. Under congestion, energy can still be sourced in local liquid markets at a premium, while the specialized input faces stochastic transportation shocks. Because energy is a liquid, globally traded input whose price reflects congestion, firms treat it as a noisy signal of unobserved delays and update their beliefs via Bayesian learning. This belief channel raises perceived marginal costs and generates an uncertainty-driven component of marginal cost that amplifies and propagates energy shocks. Both the static and the dynamic pass-through from energy prices to output prices scale with supply chain uncertainty. Embedding this mechanism in a New Keynesian model, we show that higher supply chain uncertainty increases the sensitivity and persistence of inflation to transitory energy shocks, and relate these findings to the 2021–23 inflation episode. Our findings call for a reconsideration of the so-called \"look-through\" approach of monetary policy to supply shocks.",
+          "url": "https://cepr.org/publications/dp21537",
+          "sourceId": "DP21537",
+          "programmeAreas": "International Macroeconomics and Finance, Monetary Economics and Fluctuations"
+        },
+        {
+          "source": "CEPR",
+          "title": "Slice to Protect",
+          "authors": [
+            "Peter Eppinger",
+            "Bohdan Kukharskyy",
+            "Alireza Naghavi",
+            "Gianmarco Ottaviano"
+          ],
+          "date": "2026-05-23",
+          "abstract": "We examine how firms strategically slice up global production processes to protect proprietary knowhow.By sourcing fewer inputs from each supplier, firms avoid the concentration of information inthe hands of individual suppliers and thereby reduce the risk of imitation. Using rich micro data onfirm-to-firm trade in automotive components, we uncover a robust U-shaped relationship between thenumber of components sourced per supplier (concentration) and the strength of intellectual propertyrights (IPR) protection. This U-shape can be rationalized by a combination of a protective effect anda compositional effect of IPR institutions. In countries with weak IPR protection, firms source onlylow-tech components, for which imitation is irrelevant, so concentration is optimal. At intermediateIPR levels, they buy more high-tech, imitation-prone components and therefore ‘slice to protect’.Under strong IPR regimes, imitation risk is minimal and concentration is highest. Empirically, weakIPR institutions strongly predict slicing of high-tech components.",
+          "url": "https://cepr.org/publications/dp21535",
+          "sourceId": "DP21535",
+          "programmeAreas": "International Trade and Regional Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "From People’s War to People’s Rule: Rebel Governance and the Foundations of Inclusive Democracy",
+          "authors": [
+            "Bhishma Bhusal",
+            "Michael Callen",
+            "Rohini Pande",
+            "Soledad Prillaman",
+            "Deepak Singhania",
+            "Apurva Subedi"
+          ],
+          "date": "2026-05-23",
+          "abstract": "How does wartime rebel governance shape post-conflict institutions? We study this in Nepal, where the Maoist People's War (1996–2006) dismantled a 240-year caste-based monarchy and ended with Maoists entering democratic politics. During the conflict, Maoists established sub-national ``People’s Governments\" that administered justice, collected taxes, and delivered local services. Using a spatial regression-discontinuity design, we show that exposure to People's Governments increased political knowledge and participation especially among historically marginalized indigenous groups (Janajatis). Exposure also reshaped party institutions and inter-party competition: candidate-selection committees in more exposed areas have 26 percent more Janajati members who, drawing on novel implicit-attitude data, exhibit less pro-upper caste bias. Non-Maoist parties' Janajati nomination rates nearly double in fully exposed areas, consistent with competition for newly mobilized voters. Nearly two decades on, local governments in exposed areas score 0.2–0.3 standard deviations higher on state capacity indices and receive 13 percent more in conditional federal grants. These findings show that when rebel groups enter competitive democratic politics, wartime governance institutions can — through citizen mobilization, party gatekeeping, and cross-party competition — enable a more inclusive and capable post-war state.",
+          "url": "https://cepr.org/publications/dp21532",
+          "sourceId": "DP21532",
+          "programmeAreas": "Development Economics, Political Economy"
+        },
+        {
+          "source": "CEPR",
+          "title": "Is Cheaper Democracy Better? The Odd-Electorate Paradox",
+          "authors": [
+            "Hans Gersbach",
+            "Egor Kravchenko",
+            "Cesar Martinelli"
+          ],
+          "date": "2026-05-23",
+          "abstract": "We study how new information technologies affect democratic decision-making in a Condorcet model with costly information acquisition. Voters endogenously choose whether to become informed. Technological change alters both information costs and signal precision, with nontrivial effects on equilibrium participation and collective accuracy. Lower information costs can reduce information acquisition and collective accuracy only when the electorate is odd, a phenomenon we call the odd-electorate paradox. Under uniqueness of equilibrium, however, lower costs increase participation and improve collective accuracy when initial information acquisition is sufficiently low. Improvements in signal quality need not increase equilibrium information acquisition and may even reduce collective accuracy through equilibrium responses. In large electorates, the fraction of informed voters converges to zero, while the number of informed voters converges to a Poisson distribution. Democratic accuracy may therefore rest on sparse expertise and socially aggregated information.",
+          "url": "https://cepr.org/publications/dp21534",
+          "sourceId": "DP21534",
+          "programmeAreas": "Political Economy"
+        },
+        {
+          "source": "CEPR",
+          "title": "Incomplete Markets and International Risk-Sharing",
+          "authors": [
+            "Ester Faia",
+            "Ekaterina Shabalina"
+          ],
+          "date": "2026-05-23",
+          "abstract": "We study international risk sharing and international transmission in a model with within and between countries incomplete markets (uninsurable risk and borrowing constraints), with one or two assets. We show that incomplete markets induce a wedge in the aggregate risk-sharing condition. When income risk is countercyclical the wealth effects and the precautionary motives induce a time-varying disconnect that can reconcile statistics related to international risk-sharing: high consumption growth leads to expected appreciations, the correlation between the marginal utilities (or consumption) across countries and the real exchange rate is negative and in the same magnitude as in the data, cross-country consumption correlation is lower than that of output, the exchange rate is highly persistent.",
+          "url": "https://cepr.org/publications/dp21533",
+          "sourceId": "DP21533",
+          "programmeAreas": "International Macroeconomics and Finance, Asset Pricing"
+        },
+        {
+          "source": "CEPR",
+          "title": "Can Digital Aid Deliver During Humanitarian Crises?",
+          "authors": [
+            "Michael Callen",
+            "Miguel Fajardo-Steinhäuser",
+            "Michael Findley",
+            "Tarek Ghani"
+          ],
+          "date": "2026-05-22",
+          "abstract": "Can digital payments help reduce extreme hunger? Humanitarian needs are at their highest since 1945, aid budgets are falling behind, and hunger is concentrating in fragile states where repression and aid diversion present major obstacles. In such contexts, partnering directly with governments is often neither feasible nor desirable, making private digital payment platforms a potentially useful means of delivering assistance. We experimentally evaluated digital payments to extremely poor, female-headed households in Afghanistan, as part of a partnership between community, nonprofit, and private organizations. The payments led to substantial improvements in food security and mental well-being. Despite beneficiaries' limited tech literacy, 99.75\\% used the payments, and stringent checks revealed no evidence of diversion. Before seeing our results, policymakers and experts are uncertain and skeptical about digital aid, consistent with the lack of prior evidence on digital payments for humanitarian response. Delivery costs are under 7 cents per dollar, which is 10 cents per dollar less than the World Food Programme's global figure for cash-based transfers. These savings can help reduce hunger without additional resources, demonstrating how hybrid partnerships utilizing digital payment platforms can help address grand challenges in difficult contexts.",
+          "url": "https://cepr.org/publications/dp21531",
+          "sourceId": "DP21531",
+          "programmeAreas": "Development Economics, Political Economy"
+        },
+        {
+          "source": "CEPR",
+          "title": "Management of Health Care Facilities and Patient Attendance During Major Disruptions: Evidence from Kenya",
+          "authors": [
+            "Kathryn Andrews",
+            "Fabiano Dal-Ri",
+            "Roberta Gatti",
+            "Renata Lemos",
+            "Mario Macis",
+            "Lydia Nakhone"
+          ],
+          "date": "2026-05-21",
+          "abstract": "This paper measures and analyzes management practices in the Kenyan health care sector, drawingon a nationally representative survey and linked administrative data. The paper adapts the WorldManagement Survey to measure management quality in primary health care facilities and hospitals,surveying 429 primary health care facilities and 73 hospitals. Primary health care facilities are theprimary point of contact for most patients, providing treatment for common infectious diseases andchronic conditions, as well as services related to maternal and child health. Management quality islow on average, and the distribution is highly compressed. The analysis uses administrative data totest the association between the management quality and performance of primary health carefacilities, measured by outpatient attendance, during a period of disruption that included theCOVID-19 pandemic and a public health workers’ strike. Overall attendance fell during this period.Private facilities experienced a smaller decline than public facilities, consistent with substitutionduring the strike. Within the private sector, better-managed facilities showed greater resilience,driven primarily by operations management. These results underscore the role of managementquality in strengthening facility-level resilience and the complementarity of public and privatesectors in absorbing healthcare shocks.",
+          "url": "https://cepr.org/publications/dp21521",
+          "sourceId": "DP21521",
+          "programmeAreas": "Development Economics, Organizational Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Two-Sided Market Power in Firm-to-Firm Trade",
+          "authors": [
+            "Vanessa Alviarez",
+            "Michele Fioretti",
+            "Ken Kikkawa",
+            "Monica Morlacco"
+          ],
+          "date": "2026-05-21",
+          "abstract": "We develop and estimate a structural model of bargaining in firm-to-firm trade to study the determinants of tariff pass-through. The model features oligopoly and oligopsony power and yields analytical expressions for bilateral markups and pass-through based on two sufficient statistics: the supplier's share in the buyer's purchases and the buyer's share in the supplier's output. Using U.S. import data, we find substantial importer bargaining power and steep export supply curves. These primitives imply that cost changes, rather than markup adjustments, dominate pass-through, accounting for the bulk of incomplete pass-through of the 2018 U.S. tariffs and its heterogeneity across buyer-supplier links.",
+          "url": "https://cepr.org/publications/dp21530",
+          "sourceId": "DP21530",
+          "programmeAreas": "Industrial Organization, International Trade and Regional Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Industrial Clusters in the Long Run: Evidence from Million-Rouble Plants in China",
+          "authors": [
+            "Stephan Heblich",
+            "Marlon Seror",
+            "Hao Xu",
+            "Yanos Zylberberg"
+          ],
+          "date": "2026-05-21",
+          "abstract": "We study the impact of large, successful manufacturing plants on other local producers in China, focusing on “Million-Rouble Plants” built in the 1950s during a brief alliance with the U.S.S.R. The ephemeral geopolitical situation and the locations of allied and enemy airbases provide exogenous variation in plant siting. We find a boom-and-bust pattern: Counties hosting these plants were 80% more productive than control counties in 1982 but 20% less productive by 2010. This decline reflects the performance of local establishments, which exhibit low productivity, limited innovation, and high markup. Specialization hindered spillovers, preventing the emergence of new clusters and local entrepreneurship.",
+          "url": "https://cepr.org/publications/dp21527",
+          "sourceId": "DP21527",
+          "programmeAreas": "International Trade and Regional Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Patterns and Determinants of Global Cryptocurrency Flows",
+          "authors": [
+            "Christian Friedrich",
+            "Laura Zhao"
+          ],
+          "date": "2026-05-21",
+          "abstract": "In this paper, we examine the patterns and determinants of cross-border cryptocurrency flows. While our analysis focuses primarily on Bitcoin flows, the cryptocurrency with the largest market capitalization, we show that our key results also extend to four major stablecoins. After documenting global patterns of cross-border Bitcoin flows and contrasting them with those of traditional capital flows, we employ a cross-country panel approach to identify the key drivers of cross-border crypto flows for up to 162 countries. Our results provide evidence for the presence of multiple coexisting motives. The most significant motives comprise strategies to adjust to unfavorable macro and financial developments, as well as the need to conduct international payment and remittance transfers. Moreover, by conducting a case study of cross-border Bitcoin flows after the COVID-19 shock, we find that these motives were particularly relevant at a time when economic conditions were weak and the need for remittances appeared high. Gaining a better understanding of the motives behind cross-border cryptocurrency transactions is crucial for informing the public debate on cryptocurrencies and their potential use cases.",
+          "url": "https://cepr.org/publications/dp21528",
+          "sourceId": "DP21528",
+          "programmeAreas": "International Macroeconomics and Finance"
+        },
+        {
+          "source": "CEPR",
+          "title": "Who Trades Index Rebalancings? Evidence on Benchmarking and Inelastic Demand",
+          "authors": [
+            "Mariana Escobar",
+            "Lorenzo Pandolfi",
+            "Alvaro Pedraza",
+            "Tomas Williams"
+          ],
+          "date": "2026-05-21",
+          "abstract": "Benchmark index rebalancings are widely used to study non-fundamental demand shocks, but the underlying trading is rarely observed. Exploiting transaction-level data from the Colombian stock market and additions and deletions of stocks from MSCI international equity indexes, we trace who generates benchmark-driven demand, who absorbs it, and how it affects prices. Index demand extends beyond explicit index funds and ETFs: benchmarked but nominally active foreign institutions account for most rebalancing-driven trading. Domestic investors absorb most of the shock, while arbitrage capital plays only a limited role. We show that stock demand curves are steep, especially when retail participation is larger.",
+          "url": "https://cepr.org/publications/dp21526",
+          "sourceId": "DP21526",
+          "programmeAreas": "International Macroeconomics and Finance, Asset Pricing"
+        },
+        {
+          "source": "CEPR",
+          "title": "Tax News and Intertemporal Substitution",
+          "authors": [
+            "Martin Blomhoff Holm",
+            "Rustam Jamilov",
+            "Marek Jasinski",
+            "Plamen Nenov"
+          ],
+          "date": "2026-05-21",
+          "abstract": "This paper proposes a novel approach to estimate the elasticity of intertemporal substitution (EIS) of firm owners using a quasi-natural experiment and new theoretical insights on spending responses to anticipated dividend tax changes. We study Norway's dividend tax reform, announced in 2004 and implemented in 2006, which raised the dividend tax rate by 28 percentage points. Using administrative data and a dynamic difference-in-differences framework, we find that exposed households increased spending after the announcement and reduced it following implementation. This pattern is consistent only with an EIS above 1. Using a structural model, we estimate owners' EIS to be 1.5.",
+          "url": "https://cepr.org/publications/dp21523",
+          "sourceId": "DP21523",
+          "programmeAreas": "International Macroeconomics and Finance, Monetary Economics and Fluctuations"
+        },
+        {
+          "source": "CEPR",
+          "title": "The Missing Value of Data",
+          "authors": [
+            "Ankit Bhutani",
+            "Guillermo Ordoñez",
+            "Laura Veldkamp"
+          ],
+          "date": "2026-05-21",
+          "abstract": "Data assets are increasingly vital in modern economies, yet macroeconomic measurement is not well-adapted to capturing their value. Part of the problem is that data is an intangible asset: investments in data are missed in national accounts, and depreciation losses are missed in firms' balance sheets. Another part, unique to data, is that it serves as a means of payment in the modern economy: consumption bartered for data is also omitted from national accounts. We propose an output-based approach to measure the missing value of data. We treat data as an asset, measure its volume based on the quality of firms' revenue forecasts, and endogenously determine its depreciation. We then capitalize the data value and explore what the measured GDP would be if the data were treated and transacted similarly to a physical asset. Our findings suggest that the aggregate value of data is about 1.5% of GDP.",
+          "url": "https://cepr.org/publications/dp21525",
+          "sourceId": "DP21525",
+          "programmeAreas": "Monetary Economics and Fluctuations, Macroeconomics and Growth, Asset Pricing"
+        },
+        {
+          "source": "CEPR",
+          "title": "Mergers, Innovation Efficiencies, and the Investment Channel",
+          "authors": [
+            "Matias Pietola",
+            "Emanuele Tarantino",
+            "Hans Zenger"
+          ],
+          "date": "2026-05-21",
+          "abstract": "We study how mergers affect innovation and buyer surplus when suppliers invest before competing for a contract awarded to the best supplier. The merger’s effect on innovation decomposes into a Schumpeterian effect (larger profit base) and an Arrowian effect (lost rivalry). Without synergies, these cancel exactly: the merger is innovation neutral and harms the buyer by the merger premium. Private and social investment incentives are aligned, so merger specific synergies always increase total welfare. However, the buyer benefits only indirectly, through competitive pressure the stronger merged entity exerts on outsiders, and only if the innovation gain exceeds the merger premium. In the presence of external spillovers the merger can be more detrimental to welfare. A joint venture that coordinates investment while preserving competition avoids the premium and, in our numerical analysis, benefits the buyer more than the merger across all specifications.",
+          "url": "https://cepr.org/publications/dp21529",
+          "sourceId": "DP21529",
+          "programmeAreas": "Industrial Organization"
+        },
+        {
+          "source": "CEPR",
+          "title": "Trade Restrictions, Trade Policy Uncertainty and FDI Flows",
+          "authors": [
+            "Hites Ahir",
+            "Luca Bettarelli",
+            "Davide Furceri",
+            "Francesco Frangiamore",
+            "Jonathan D. Ostry",
+            "Francesco Scianna"
+          ],
+          "date": "2026-05-21",
+          "abstract": "Using bilateral foreign direct investment (FDI) flows data for a panel of 35 host and 243 source countries over 1985–2023 and dynamic gravity-based local projections, we show that trade restrictions and trade policy uncertainty in host countries generate economically significant and persistent declines in bilateral FDI inflows. These effects vary systematically across source- and host-country characteristics. FDI from low- and middle-income countries responds more strongly, consistent with tighter financial constraints. On the host side, adverse effects are mitigated under countercyclical fiscal policy and stable exchange rates but are amplified under greater capital account openness. Bilateral factors also shape transmission: stronger global value chain (GVC) integration amplifies the impact of trade restrictions and uncertainty shocks, while greater geopolitical distance strengthens the effects of trade restrictions but reduces the sensitivity of FDI to trade policy uncertainty, as baseline risk is already higher in more distant relationships. Finally, trade shocks not only reduce average FDI but also increase its uncertainty, raising downside risks. These results are robust across a range of specifications, including instrumental variable and difference-in-differences approaches.",
+          "url": "https://cepr.org/publications/dp21524",
+          "sourceId": "DP21524",
+          "programmeAreas": "Development Economics, International Macroeconomics and Finance, International Trade and Regional Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "The Price of Protection: Tariff Incidence and Import Collapse under the Infamous Smoot-Hawley Tariff",
+          "authors": [
+            "Kris Mitchener",
+            "Mathieu Pedemonte"
+          ],
+          "date": "2026-05-21",
+          "abstract": "Using newly digitized monthly data on the quantities and prices of imports as well as product-level data on tariff rates, we estimate that in the first year after the passage of the Smoot-Hawley Tariff Act, imports facing rate increases fell swiftly and dramatically relative to imports not affected by tariffs: for a one-percentage-point increase in the tariff rate, they declined by an average of 4%. We also estimate that the incidence of Smoot-Hawley was almost entirely borne by U.S. importers. Using an open-economy model, we attribute our high measured short-run trade elasticity of greater than 4 to fixed exchange rates that the U.S. maintained with most trade partners in the first 15 months after enactment. Our model also suggests that Smoot-Hawley accounted for 27% of the decline in total US imports in the first year after enactment. Finally, we construct both partial equilibrium and general equilibrium welfare estimates of Smoot-Hawley. Both methods deliver welfare losses of about 0.2% of GDP, reflecting the high measured elasticity of substitution and low US import-GDP ratio.",
+          "url": "https://cepr.org/publications/dp21522",
+          "sourceId": "DP21522",
+          "programmeAreas": "Economic History, International Trade and Regional Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Beyond the Core: Stock-Market Development and Performance in the Middle East, 1872–1914",
+          "authors": [
+            "Ali Coskun Tuncer"
+          ],
+          "date": "2026-05-20",
+          "abstract": "Using a monthly security-level dataset, this paper reconstructs market size, composition, and equity returns for Alexandria, Cairo, and Istanbul. By 1913, equity capitalization reached 40% of GDP in Egypt but 14% in Ottoman Turkey. Growth came through new issuance rather than price appreciation, while risk-adjusted returns were low. Istanbul returns co-moved more strongly with London, reflecting foreign-incorporated mining and banking firms linked to international capital markets, while Egypt’s larger market was concentrated in land and mortgage finance tied to its cotton economy. The findings show that legal regimes governing foreign capital shaped how peripheral exchanges interacted with global financial markets.",
+          "url": "https://cepr.org/publications/dp21520",
+          "sourceId": "DP21520",
+          "programmeAreas": "Economic History"
+        },
+        {
+          "source": "CEPR",
+          "title": "Digital Ownership: The Tokenization of Real-World Assets",
+          "authors": [
+            "Gilles Chemla",
+            "Katrin Tinn"
+          ],
+          "date": "2026-05-19",
+          "abstract": "We study conditions under which tokenization creates value for indivisible real-world assets (RWAs). We show that tokenization does not create value merely by making an asset transferable, fractional, or digitally scarce. Value arises only when digital ownership records change the economics of ownership by leveraging on asset characteristics and past ownership records on the blockchain. This may generate retained value for past owners, create provenance value for later buyers, separate usage and financial rights, support membership benefits through fractional ownership, or strengthen post-sale incentives through royalties. These forces determine whether tokenized markets are inactive, thin but informative, lemons-like, or liquid but uninformative. We discuss implications for art and luxury tokens, private-equity and venture-capital tokens, real-estate tokens, tokenized claims on a social enterprise, and sustainable-firm tokens.",
+          "url": "https://cepr.org/publications/dp21512",
+          "sourceId": "DP21512",
+          "programmeAreas": "Banking and Corporate Finance"
+        }
+      ],
+      "reason": "Using CEPR's official Discussion Papers RSS feed instead of direct HTML scraping.",
+      "fixtureRecords": 0,
       "error": null
     }
   }

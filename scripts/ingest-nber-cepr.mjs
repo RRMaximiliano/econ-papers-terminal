@@ -34,7 +34,8 @@ const topJournalSources = [
     issn: "0034-6527",
   },
 ];
-const CEPR_URL =
+const CEPR_RSS_URL = "https://cepr.org/rss/discussion-paper";
+const CEPR_SEARCH_URL =
   "https://cepr.org/publications/discussion-papers/search-discussion-papers?page=0";
 
 const ceprFixtures = [
@@ -328,6 +329,16 @@ function firstMatch(text, regex) {
   return decodeHtml(text.match(regex)?.[1] ?? "");
 }
 
+function extractXml(node, tagName) {
+  return stripHtml(
+    firstMatch(node, new RegExp(`<${tagName}[^>]*>([\\s\\S]*?)<\\/${tagName}>`, "i")),
+  );
+}
+
+function extractRssItems(xml) {
+  return Array.from(xml.matchAll(/<item>([\s\S]*?)<\/item>/gi), (match) => match[1]);
+}
+
 function extractMeta(html, name) {
   return firstMatch(
     html,
@@ -454,6 +465,26 @@ function parseWorldBankDate(docdt) {
   }
 
   return new Date().toISOString().slice(0, 10);
+}
+
+function parseRssDate(pubDate) {
+  const parsed = Date.parse(pubDate);
+  if (Number.isNaN(parsed)) {
+    return TODAY;
+  }
+
+  return new Date(parsed).toISOString().slice(0, 10);
+}
+
+function parseCeprAuthors(value) {
+  return value
+    .split(/\s*,\s*/)
+    .map(stripHtml)
+    .filter(Boolean);
+}
+
+function parseCeprTitle(value, sourceId) {
+  return stripHtml(value).replace(new RegExp(`^${sourceId}\\s+`, "i"), "");
 }
 
 function crossrefAuthors(authors = []) {
@@ -871,6 +902,87 @@ async function ingestWps() {
   return { papers, rawRecords, totalResults: data.total };
 }
 
+async function ingestCepr() {
+  const xml = await fetchText(CEPR_RSS_URL);
+  const items = extractRssItems(xml);
+  const papers = [];
+  const rawRecords = [];
+
+  for (const item of items) {
+    const sourceId = extractXml(item, "cepr:dp_number");
+    const title = parseCeprTitle(extractXml(item, "title"), sourceId);
+    const abstract = extractXml(item, "description");
+    const authors = parseCeprAuthors(extractXml(item, "dc:creator"));
+    const date = parseRssDate(extractXml(item, "pubDate"));
+    const url = extractXml(item, "link");
+    const programmeAreas = extractXml(item, "cepr:programme_areas");
+    const text = `${title} ${abstract} ${programmeAreas}`;
+    const fields = tagWithRules(text, rules.fields);
+    const methods = unique(tagWithRules(text, rules.methods));
+    const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
+    const datasets = unique(tagWithRules(text, rules.datasets));
+    const outcomes = unique(tagWithRules(text, rules.outcomes));
+    const geography = unique(tagWithRules(text, rules.geography));
+    const jelCodes = unique(inferJelCodes(text));
+
+    rawRecords.push({
+      source: "CEPR",
+      title,
+      authors,
+      date,
+      abstract,
+      url,
+      sourceId,
+      programmeAreas,
+    });
+
+    if (!title || fields.length === 0) {
+      continue;
+    }
+
+    papers.push({
+      id: `cepr-${String(sourceId).toLowerCase()}`,
+      title,
+      authors,
+      year: Number(date.slice(0, 4)),
+      date,
+      abstract,
+      tldr: buildTldr(abstract),
+      fields,
+      methods: finalMethods,
+      datasets,
+      outcomes,
+      geography,
+      jelCodes,
+      reasonChips: buildReasonChips({
+        source: "CEPR",
+        fields,
+        methods: finalMethods,
+        datasets,
+        newThisWeek: false,
+        hasPdf: false,
+      }),
+      identifiers: {
+        titleKey: titleKey(title),
+        firstAuthorKey: firstAuthorKey(authors),
+        sourceIds: [sourceId],
+      },
+      versions: [
+        {
+          source: "CEPR",
+          label: `Discussion Paper ${sourceId}`,
+          date,
+          url,
+          sourceId,
+        },
+      ],
+      sourceNote: `Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.${programmeAreas ? ` CEPR programme areas: ${programmeAreas}.` : ""}`,
+    });
+  }
+
+  return { papers, rawRecords, totalResults: items.length };
+}
+
 async function ingestTopJournal({ source, title: journalTitle, issn }) {
   const endpoint = `https://api.crossref.org/journals/${issn}/works?filter=type:journal-article,from-pub-date:${TOP_JOURNAL_FROM_DATE},until-pub-date:${TODAY}&sort=published&order=desc&rows=${TOP_JOURNAL_ROWS}`;
   const data = await fetchJson(endpoint);
@@ -997,32 +1109,6 @@ async function ingestTopJournals() {
   return { papers, records, journals };
 }
 
-async function ingestCeprStatus() {
-  let html;
-  try {
-    html = await fetchText(CEPR_URL);
-  } catch (error) {
-    return {
-      status: "blocked",
-      reason: `CEPR did not return crawlable HTML to direct ingestion (${error.message}). The prototype uses CEPR fixtures until we choose a compliant ingestion path.`,
-    };
-  }
-
-  if (/Just a moment|Cloudflare|Enable JavaScript and cookies/i.test(html)) {
-    return {
-      status: "blocked",
-      reason:
-        "CEPR served a Cloudflare challenge to direct ingestion. The prototype uses CEPR fixtures until we choose a compliant ingestion path.",
-    };
-  }
-
-  return {
-    status: "reachable",
-    reason:
-      "CEPR returned HTML. A production parser still needs to extract cards and detail links from the listing.",
-  };
-}
-
 const generatedAt = new Date().toISOString();
 const snapshot = {
   generatedAt,
@@ -1051,10 +1137,13 @@ const snapshot = {
       error: null,
     },
     cepr: {
-      endpoint: CEPR_URL,
+      endpoint: CEPR_RSS_URL,
+      listingEndpoint: CEPR_SEARCH_URL,
       status: "unknown",
+      totalResults: 0,
+      records: [],
       reason: null,
-      fixtureRecords: ceprFixtures.length,
+      fixtureRecords: 0,
       error: null,
     },
   },
@@ -1063,6 +1152,7 @@ const snapshot = {
 let nberPapers = [];
 let wpsPapers = [];
 let topJournalPapers = [];
+let ceprPapers = [];
 
 try {
   const nber = await ingestNber();
@@ -1102,15 +1192,23 @@ try {
 }
 
 try {
-  const cepr = await ingestCeprStatus();
-  snapshot.sources.cepr.status = cepr.status;
-  snapshot.sources.cepr.reason = cepr.reason;
+  const cepr = await ingestCepr();
+  ceprPapers = cepr.papers;
+  snapshot.sources.cepr.records = cepr.rawRecords;
+  snapshot.sources.cepr.totalResults = cepr.totalResults;
+  snapshot.sources.cepr.status = "ok";
+  snapshot.sources.cepr.reason =
+    "Using CEPR's official Discussion Papers RSS feed instead of direct HTML scraping.";
 } catch (error) {
-  snapshot.sources.cepr.status = "error";
+  ceprPapers = ceprFixtures;
+  snapshot.sources.cepr.status = "fallback";
+  snapshot.sources.cepr.fixtureRecords = ceprFixtures.length;
+  snapshot.sources.cepr.reason =
+    "CEPR RSS ingestion failed; using local CEPR fixtures for this generated snapshot.";
   snapshot.sources.cepr.error = error.message;
 }
 
-const sourcePapers = [...nberPapers, ...wpsPapers, ...topJournalPapers, ...ceprFixtures];
+const sourcePapers = [...nberPapers, ...wpsPapers, ...topJournalPapers, ...ceprPapers];
 const canonicalization = canonicalizePapers(sourcePapers);
 
 const catalog = {
@@ -1139,5 +1237,5 @@ await writeFile(
 );
 
 console.log(
-  `Wrote catalog: ${canonicalization.canonicalRecords} canonical papers from ${canonicalization.sourceRecords} source records (${canonicalization.mergedRecords} merged); CEPR ${snapshot.sources.cepr.status}`,
+  `Wrote catalog: ${canonicalization.canonicalRecords} canonical papers from ${canonicalization.sourceRecords} source records (${canonicalization.mergedRecords} merged); CEPR ${snapshot.sources.cepr.status} (${ceprPapers.length} visible)`,
 );
