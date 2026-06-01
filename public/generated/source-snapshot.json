@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-01T02:50:20.620Z",
+  "generatedAt": "2026-06-01T02:56:33.322Z",
   "sources": {
     "nber": {
       "endpoint": "https://www.nber.org/api/v1/working_page_listing/contentType/working_paper/_/_/search?page=1&perPage=20&sortBy=public_date&sortOrder=desc",
@@ -784,35 +784,35 @@
           "endpoint": "https://api.crossref.org/journals/0002-8282/works?filter=type:journal-article,from-pub-date:2025-01-01,until-pub-date:2026-06-01&sort=published&order=desc&rows=40",
           "status": "ok",
           "totalResults": 198,
-          "visibleRecords": 25,
+          "visibleRecords": 19,
           "error": null
         },
         "QJE": {
           "endpoint": "https://api.crossref.org/journals/0033-5533/works?filter=type:journal-article,from-pub-date:2025-01-01,until-pub-date:2026-06-01&sort=published&order=desc&rows=40",
           "status": "ok",
           "totalResults": 86,
-          "visibleRecords": 33,
+          "visibleRecords": 23,
           "error": null
         },
         "JPE": {
           "endpoint": "https://api.crossref.org/journals/0022-3808/works?filter=type:journal-article,from-pub-date:2025-01-01,until-pub-date:2026-06-01&sort=published&order=desc&rows=40",
           "status": "ok",
           "totalResults": 204,
-          "visibleRecords": 4,
+          "visibleRecords": 3,
           "error": null
         },
         "Econometrica": {
           "endpoint": "https://api.crossref.org/journals/0012-9682/works?filter=type:journal-article,from-pub-date:2025-01-01,until-pub-date:2026-06-01&sort=published&order=desc&rows=40",
           "status": "ok",
           "totalResults": 124,
-          "visibleRecords": 16,
+          "visibleRecords": 8,
           "error": null
         },
         "ReStud": {
           "endpoint": "https://api.crossref.org/journals/0034-6527/works?filter=type:journal-article,from-pub-date:2025-01-01,until-pub-date:2026-06-01&sort=published&order=desc&rows=40",
           "status": "ok",
           "totalResults": 157,
-          "visibleRecords": 30,
+          "visibleRecords": 15,
           "error": null
         }
       },
@@ -2916,18 +2916,19 @@
           },
           {
             "source": "Econometrica",
-            "title": "Dynamic Incentives in Incompletely Specified Environments",
+            "title": "The Complexity of Multidimensional Learning in Agriculture",
             "authors": [
-              "Gabriel Carroll"
+              "Rachid Laajaj",
+              "Karen Macours"
             ],
             "date": "2026-01-01",
-            "abstract": "Consider a repeated interaction where it is unknown which of various stage games will be played each period. This framework separates the basic logic of intertemporal incentives from the requirement that any given strategy profile yields a well‐defined payoff vector. A natural solution concept is ex post perfect equilibrium: strategies must form a subgame‐perfect equilibrium for any realization of the sequence of stage games. When there is one long‐run player and others are short‐run, and public randomization is available, we can adapt the standard recursive approach to determine the maximum feasible gap between reward and punishment for the long‐run player. This allows us to identify which actions can be played in equilibrium and, assuming perfect monitoring, to fully characterize what outcome paths can arise. With multiple long‐run players or no public randomization, the approach fails; a diagnostic of this failure is that optimal penal codes may no longer exist.",
-            "url": "https://doi.org/10.3982/ecta23373",
-            "doi": "10.3982/ecta23373",
+            "abstract": "Studies on agricultural technology adoption often focus on one input, practice, or package, which is analytically useful, but may overlook the complexities involved with multidimensional learning needed for a lot of agricultural decisions. In Kenya, we study farmers' dynamic learning (from oneself and others) and adoption decisions over six seasons after randomly inviting them to participate in agronomic research trials, comparing different combinations of inputs during three consecutive seasons. As a response to the trials, adoption increases steadily despite the absence of positive profits multiple seasons after exposure to the trials. Know‐how increases rapidly and faster for high skill farmers who experiment the most, at the cost of making new mistakes. The findings are consistent with a theoretical model with multidimensionality of input and practice decisions and differential learning from one's own experience by skills, where complementarities imply that adoption of an input requires finding how to re‐optimize other dimensions, which adds to the cost of adoption.",
+            "url": "https://doi.org/10.3982/ecta22974",
+            "doi": "10.3982/ecta22974",
             "journalTitle": "Econometrica",
             "volume": "94",
             "issue": "2",
-            "page": "375-406"
+            "page": "465-503"
           },
           {
             "source": "Econometrica",
@@ -2948,19 +2949,18 @@
           },
           {
             "source": "Econometrica",
-            "title": "The Complexity of Multidimensional Learning in Agriculture",
+            "title": "Dynamic Incentives in Incompletely Specified Environments",
             "authors": [
-              "Rachid Laajaj",
-              "Karen Macours"
+              "Gabriel Carroll"
             ],
             "date": "2026-01-01",
-            "abstract": "Studies on agricultural technology adoption often focus on one input, practice, or package, which is analytically useful, but may overlook the complexities involved with multidimensional learning needed for a lot of agricultural decisions. In Kenya, we study farmers' dynamic learning (from oneself and others) and adoption decisions over six seasons after randomly inviting them to participate in agronomic research trials, comparing different combinations of inputs during three consecutive seasons. As a response to the trials, adoption increases steadily despite the absence of positive profits multiple seasons after exposure to the trials. Know‐how increases rapidly and faster for high skill farmers who experiment the most, at the cost of making new mistakes. The findings are consistent with a theoretical model with multidimensionality of input and practice decisions and differential learning from one's own experience by skills, where complementarities imply that adoption of an input requires finding how to re‐optimize other dimensions, which adds to the cost of adoption.",
-            "url": "https://doi.org/10.3982/ecta22974",
-            "doi": "10.3982/ecta22974",
+            "abstract": "Consider a repeated interaction where it is unknown which of various stage games will be played each period. This framework separates the basic logic of intertemporal incentives from the requirement that any given strategy profile yields a well‐defined payoff vector. A natural solution concept is ex post perfect equilibrium: strategies must form a subgame‐perfect equilibrium for any realization of the sequence of stage games. When there is one long‐run player and others are short‐run, and public randomization is available, we can adapt the standard recursive approach to determine the maximum feasible gap between reward and punishment for the long‐run player. This allows us to identify which actions can be played in equilibrium and, assuming perfect monitoring, to fully characterize what outcome paths can arise. With multiple long‐run players or no public randomization, the approach fails; a diagnostic of this failure is that optimal penal codes may no longer exist.",
+            "url": "https://doi.org/10.3982/ecta23373",
+            "doi": "10.3982/ecta23373",
             "journalTitle": "Econometrica",
             "volume": "94",
             "issue": "2",
-            "page": "465-503"
+            "page": "375-406"
           },
           {
             "source": "Econometrica",
@@ -3056,19 +3056,6 @@
           },
           {
             "source": "Econometrica",
-            "title": "The Econometric Society Annual Reports Report of the Editors of the Monograph Series",
-            "authors": [],
-            "date": "2026-01-01",
-            "abstract": "",
-            "url": "https://doi.org/10.3982/ecta941mono",
-            "doi": "10.3982/ecta941mono",
-            "journalTitle": "Econometrica",
-            "volume": "94",
-            "issue": "1",
-            "page": "299-301"
-          },
-          {
-            "source": "Econometrica",
             "title": "Backmatter of Econometrica Vol. 94 Iss. 1",
             "authors": [],
             "date": "2026-01-01",
@@ -3079,6 +3066,19 @@
             "volume": "94",
             "issue": "1",
             "page": "iii-v"
+          },
+          {
+            "source": "Econometrica",
+            "title": "The Econometric Society Annual Reports Report of the Editors of the Monograph Series",
+            "authors": [],
+            "date": "2026-01-01",
+            "abstract": "",
+            "url": "https://doi.org/10.3982/ecta941mono",
+            "doi": "10.3982/ecta941mono",
+            "journalTitle": "Econometrica",
+            "volume": "94",
+            "issue": "1",
+            "page": "299-301"
           },
           {
             "source": "Econometrica",
@@ -3509,20 +3509,6 @@
           },
           {
             "source": "ReStud",
-            "title": "Input Sourcing under Climate Risk: Evidence from U.S. Manufacturing Firms",
-            "authors": [
-              "Joaquin Blaum",
-              "Federico Esposito",
-              "Sebastian Heise"
-            ],
-            "date": "2026-05-14",
-            "abstract": "We study the effect of risk on how firms organize their supply chains. We use transaction-level data on U.S. manufacturing imports to construct a novel measure of input sourcing risk based on the historical volatility of ocean shipping times. Our measure isolates the unexpected component of shipping times that is induced by weather conditions along more than 331,000 maritime routes. We first document that unexpected shipping delays significantly reduce importers’ sales, profits, and employment. We then show that firms actively diversify weather risk by using more routes and foreign suppliers, although their import values decline. To rationalize these findings, we introduce shipping time risk into a general equilibrium model of importing with firm heterogeneity. Our quantitative analysis predicts substantial costs for the U.S. economy associated with supply chain risk.",
-            "url": "https://doi.org/10.1093/restud/rdag031",
-            "doi": "10.1093/restud/rdag031",
-            "journalTitle": "The Review of Economic Studies"
-          },
-          {
-            "source": "ReStud",
             "title": "A Model of Multiple Hypothesis Testing",
             "authors": [
               "Davide Viviano",
@@ -3533,6 +3519,20 @@
             "abstract": "Multiple hypothesis testing (MHT) practices vary widely, without consensus on which are appropriate when. This article provides an economic foundation for these practices designed to capture leading examples, such as regulatory approval on the basis of clinical trials. MHT adjustments are appropriate in our framework to the extent that research costs are invariant to the number of hypotheses. Control of average size, as for example via a Bonferroni correction, emerges in the limit case where all costs are fixed; in the opposite limit, where costs vary in proportion to the hypothesis count, no correction is needed. We illustrate implications by calculating explicit critical values using data on actual costs in the drug approval process and in program evaluation research; these suggest that some MHT adjustment is warranted in these applications, but not as much as implied by standard practice.",
             "url": "https://doi.org/10.1093/restud/rdag026",
             "doi": "10.1093/restud/rdag026",
+            "journalTitle": "The Review of Economic Studies"
+          },
+          {
+            "source": "ReStud",
+            "title": "Input Sourcing under Climate Risk: Evidence from U.S. Manufacturing Firms",
+            "authors": [
+              "Joaquin Blaum",
+              "Federico Esposito",
+              "Sebastian Heise"
+            ],
+            "date": "2026-05-14",
+            "abstract": "We study the effect of risk on how firms organize their supply chains. We use transaction-level data on U.S. manufacturing imports to construct a novel measure of input sourcing risk based on the historical volatility of ocean shipping times. Our measure isolates the unexpected component of shipping times that is induced by weather conditions along more than 331,000 maritime routes. We first document that unexpected shipping delays significantly reduce importers’ sales, profits, and employment. We then show that firms actively diversify weather risk by using more routes and foreign suppliers, although their import values decline. To rationalize these findings, we introduce shipping time risk into a general equilibrium model of importing with firm heterogeneity. Our quantitative analysis predicts substantial costs for the U.S. economy associated with supply chain risk.",
+            "url": "https://doi.org/10.1093/restud/rdag031",
+            "doi": "10.1093/restud/rdag031",
             "journalTitle": "The Review of Economic Studies"
           },
           {

@@ -163,24 +163,24 @@ const rules = {
     {
       tag: "Education",
       pattern:
-        /\b(education|school|schools|student|students|teacher|teachers|college|university|tuition|degree|degrees|enrollment|classroom|test scores?)\b/i,
+        /\b(education|educational|school|schools|schooling|student|students|teacher|teachers|college|university|tuition|degree|degrees|enrollment|classroom|curriculum|test scores?|learning outcomes?|human capital training)\b/i,
     },
     {
       tag: "Labor",
       pattern:
-        /\b(labo[u]?r|employment|employed|unemployment|wage|wages|earnings|income|worker|workers|work|hours|job|jobs|human capital|occupation|labor supply|youth employment)\b/i,
+        /\b(labo[u]?r|employment|employed|unemployment|wage|wages|earnings|income|worker|workers|hours worked|work hours|job|jobs|human capital|occupation|occupations|labor supply|labour supply|youth employment|child penalty|monopsony|firm-worker|workforce)\b/i,
     },
     {
       tag: "Public Finance",
       pattern:
-        /\b(tax|taxes|taxation|government|public|fiscal|debt|municipal|policy|policies|spending|subsidy|subsidies|transfer|transfers|regulation|inflation|cpi|welfare|social security|medicare|medicaid)\b/i,
+        /\b(public finance|tax|taxes|taxation|income tax|corporate tax|fiscal|public debt|government debt|government spending|public spending|budget deficits?|municipal|public services?|public sector|subsidy|subsidies|transfer payments?|cash transfers?|social insurance|social security|medicare|medicaid|unemployment insurance|welfare programs?|pensions?|healthcare markets?|public procurement)\b/i,
     },
   ],
   methods: [
     {
       tag: "DiD",
       pattern:
-        /\b(difference[- ]in[- ]differences|diff[- ]in[- ]diff|staggered|treated|treatment and control|policy rollout|rollout|expanded from|eligibility)\b/i,
+        /\b(difference[- ]in[- ]differences|diff[- ]in[- ]diff|staggered adoption|staggered design|treated and control|treatment and control|policy rollout|rollout|expanded from|eligibility threshold|pre[- ]post)\b/i,
     },
     {
       tag: "IV",
@@ -193,7 +193,7 @@ const rules = {
     {
       tag: "RCT",
       pattern:
-        /\b(randomized design|randomized|randomised|random assignment|randomly assigned|field experiment|experiment|trial)\b/i,
+        /\b(randomized design|randomized controlled|randomized trial|randomised controlled|randomised trial|random assignment|randomly assigned|field experiment|online experiment|incentivized experiment|experimental evaluation|trial)\b/i,
     },
     {
       tag: "Event Study",
@@ -206,7 +206,7 @@ const rules = {
     },
     {
       tag: "Theory",
-      pattern: /\b(theory|theoretical|model predicts|mechanism|equilibrium|welfare theorem)\b/i,
+      pattern: /\b(theory|theoretical model|model predicts|mechanism design|equilibrium|welfare theorem)\b/i,
     },
   ],
   datasets: [
@@ -216,8 +216,11 @@ const rules = {
     { tag: "LEHD", pattern: /\b(lehd|longitudinal employer-household dynamics)\b/i },
     { tag: "PSID", pattern: /\b(psid|panel study of income dynamics)\b/i },
     { tag: "NLSY", pattern: /\b(nlsy|national longitudinal survey)\b/i },
-    { tag: "Survey", pattern: /\b(survey|surveys|questionnaire|respondents?)\b/i },
-    { tag: "Experiment", pattern: /\b(experiment|randomized|randomised|trial)\b/i },
+    { tag: "Survey", pattern: /\b(survey data|surveys|questionnaire|respondents?)\b/i },
+    {
+      tag: "Experiment",
+      pattern: /\b(field experiment|online experiment|randomized|randomised|trial|experimental evaluation)\b/i,
+    },
     { tag: "Administrative data", pattern: /\b(administrative|records?|registry|registries|panel of|holdings data)\b/i },
   ],
   outcomes: [
@@ -229,7 +232,7 @@ const rules = {
     { tag: "Taxes", pattern: /\b(tax|taxes|taxation)\b/i },
     { tag: "Government debt", pattern: /\b(debt|borrowing costs?|bond spreads?)\b/i },
     { tag: "Inflation measurement", pattern: /\b(inflation|cpi|price index)\b/i },
-    { tag: "Regulation", pattern: /\b(regulation|regulating|regulated)\b/i },
+    { tag: "Regulation", pattern: /\b(regulation|regulating|regulated|regulatory)\b/i },
     { tag: "Fertility", pattern: /\b(fertility|births?)\b/i },
   ],
   geography: [

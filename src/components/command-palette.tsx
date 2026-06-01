@@ -59,7 +59,7 @@ const navigationItems: PaletteItem[] = [
     id: "nav-saved",
     title: "Saved",
     subtitle: "Browser-local saved papers",
-    href: "/papers?saved=1",
+    href: "/saved",
     icon: BookMarked,
     keywords: "saved starred bookmarks",
     group: "Navigation",

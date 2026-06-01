@@ -1,0 +1,121 @@
+"use client";
+
+import { BookMarked, Check, Clipboard, FileText, Search } from "lucide-react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import type { Paper } from "@/lib/catalog";
+import { PaperCard } from "./paper-card";
+import { useSavedPapers } from "./save-button";
+
+export function SavedView({ papers }: { papers: Paper[] }) {
+  const savedIds = useSavedPapers();
+  const [copied, setCopied] = useState(false);
+
+  const savedPapers = useMemo(
+    () => papers.filter((paper) => savedIds.includes(paper.id)),
+    [papers, savedIds],
+  );
+  const sourceCount = new Set(savedPapers.flatMap((paper) => paper.versions.map((v) => v.source)))
+    .size;
+  const pdfLinkCount = savedPapers.filter((paper) =>
+    paper.versions.some((version) => version.pdfUrl),
+  ).length;
+
+  async function copySourceLinks() {
+    const text = savedPapers
+      .map((paper) => {
+        const primary = paper.versions[0];
+        return `${paper.title}\n${paper.authors.join(", ")}\n${primary.url}`;
+      })
+      .join("\n\n");
+
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1600);
+  }
+
+  return (
+    <div>
+      <header className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <div className="text-[12px] font-medium text-[color:var(--fg-faint)]">
+              Saved desk
+            </div>
+            <h1 className="mt-1.5 text-[24px] font-semibold tracking-tight sm:text-[28px]">
+              Saved papers
+            </h1>
+            <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-[color:var(--fg-muted)]">
+              A browser-local reading queue. No account, no server sync, no PDF storage.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/papers"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[color:var(--border)] px-2.5 text-[12px] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+            >
+              <Search className="h-3.5 w-3.5" />
+              Browse catalog
+            </Link>
+            <button
+              type="button"
+              onClick={copySourceLinks}
+              disabled={savedPapers.length === 0}
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[color:var(--border)] px-2.5 text-[12px] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              {copied ? <Check className="h-3.5 w-3.5" /> : <Clipboard className="h-3.5 w-3.5" />}
+              {copied ? "Copied" : "Copy links"}
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-5 grid gap-2 sm:grid-cols-3 lg:max-w-2xl">
+          <Metric label="Saved" value={savedPapers.length.toString()} />
+          <Metric label="Sources" value={sourceCount.toString()} />
+          <Metric label="PDF links" value={pdfLinkCount.toString()} />
+        </div>
+      </header>
+
+      {savedPapers.length > 0 ? (
+        <section>
+          {savedPapers.map((paper) => (
+            <PaperCard key={paper.id} paper={paper} />
+          ))}
+        </section>
+      ) : (
+        <section className="grid min-h-[420px] place-items-center px-6 py-16 text-center">
+          <div className="max-w-sm">
+            <div className="mx-auto grid h-10 w-10 place-items-center rounded-lg border border-[color:var(--border)] bg-[color:var(--bg-soft)]">
+              <BookMarked className="h-4 w-4 text-[color:var(--fg-faint)]" />
+            </div>
+            <h2 className="mt-4 text-[15px] font-medium text-[color:var(--fg)]">
+              No saved papers yet
+            </h2>
+            <p className="mt-2 text-[13px] leading-6 text-[color:var(--fg-muted)]">
+              Use the star on any paper row or dossier to build a local reading queue.
+            </p>
+            <Link
+              href="/papers"
+              className="mt-4 inline-flex h-8 items-center gap-1.5 rounded-md bg-[color:var(--fg)] px-3 text-[12px] font-medium text-[color:var(--fg-on-fill)]"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              Open papers
+            </Link>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
+
+function Metric({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] px-3 py-2 shadow-[var(--shadow-sm)]">
+      <div className="text-[11px] font-medium text-[color:var(--fg-faint)]">{label}</div>
+      <div className="mt-1 font-mono text-[14px] font-medium text-[color:var(--fg)]">
+        {value}
+      </div>
+    </div>
+  );
+}

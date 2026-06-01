@@ -19,7 +19,7 @@ const nav = [
   { href: "/papers?method=DiD", label: "Methods", icon: FlaskConical },
   { href: "/papers?dataset=Administrative%20data", label: "Datasets", icon: Database },
   { href: "/sources", label: "Sources", icon: Activity },
-  { href: "/papers?saved=1", label: "Saved", icon: BookMarked },
+  { href: "/saved", label: "Saved", icon: BookMarked },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {

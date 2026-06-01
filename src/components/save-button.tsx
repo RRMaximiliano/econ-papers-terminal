@@ -3,7 +3,7 @@
 import { Star } from "lucide-react";
 import { useSyncExternalStore } from "react";
 
-const storageKey = "econ-papers-terminal:saved";
+export const savedPapersStorageKey = "econ-papers-terminal:saved";
 
 function parseSaved(value: string | null) {
   if (!value) {
@@ -27,7 +27,7 @@ function readSaved() {
     return new Set<string>();
   }
 
-  return parseSaved(window.localStorage.getItem(storageKey));
+  return parseSaved(window.localStorage.getItem(savedPapersStorageKey));
 }
 
 function getSavedSnapshot() {
@@ -35,7 +35,7 @@ function getSavedSnapshot() {
     return "[]";
   }
 
-  return window.localStorage.getItem(storageKey) ?? "[]";
+  return window.localStorage.getItem(savedPapersStorageKey) ?? "[]";
 }
 
 function subscribeSaved(callback: () => void) {
@@ -63,7 +63,7 @@ export function SaveButton({ paperId }: { paperId: string }) {
       next.add(paperId);
     }
 
-    window.localStorage.setItem(storageKey, JSON.stringify(Array.from(next)));
+    window.localStorage.setItem(savedPapersStorageKey, JSON.stringify(Array.from(next)));
     window.dispatchEvent(new Event("saved-papers-change"));
   }
 
