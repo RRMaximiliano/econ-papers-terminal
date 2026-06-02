@@ -1,26 +1,9 @@
-import {
-  Activity,
-  BookMarked,
-  Database,
-  FileText,
-  FlaskConical,
-  Library,
-  Radio,
-  Search,
-} from "lucide-react";
+import { Search } from "lucide-react";
 import Link from "next/link";
-import { fieldJournalSources, sortedPapers, topFiveSources } from "@/lib/catalog";
+import { Suspense } from "react";
+import { fieldJournalSources, sortedPapers, sources, topFiveSources } from "@/lib/catalog";
 import { CommandPalette } from "./command-palette";
-
-const nav = [
-  { href: "/", label: "Feed", icon: Radio },
-  { href: "/papers", label: "Papers", icon: FileText },
-  { href: "/papers?field=Labor", label: "Fields", icon: Library },
-  { href: "/papers?method=DiD", label: "Methods", icon: FlaskConical },
-  { href: "/papers?dataset=Administrative%20data", label: "Datasets", icon: Database },
-  { href: "/sources", label: "Sources", icon: Activity },
-  { href: "/saved", label: "Saved", icon: BookMarked },
-];
+import { SidebarNav } from "./sidebar-nav";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const papers = sortedPapers();
@@ -33,6 +16,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const fieldJournalCount = papers.filter((paper) =>
     paper.versions.some((v) => fieldJournalSources.includes(v.source)),
   ).length;
+  const lensCounts = {
+    labor: papers.filter((paper) => paper.fields.includes("Labor")).length,
+    publicFinance: papers.filter((paper) => paper.fields.includes("Public Finance")).length,
+    education: papers.filter((paper) => paper.fields.includes("Education")).length,
+    did: papers.filter((paper) => paper.methods.includes("DiD")).length,
+    iv: papers.filter((paper) => paper.methods.includes("IV")).length,
+    administrativeData: papers.filter((paper) => paper.datasets.includes("Administrative data")).length,
+    nber: nberCount,
+    cepr: ceprCount,
+    wps: wpsCount,
+  };
 
   return (
     <div className="min-h-dvh bg-[color:var(--bg)] text-[color:var(--fg)]">
@@ -57,21 +51,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <CommandPalette papers={papers} />
             </div>
 
-            <nav className="space-y-0.5 px-2 py-2">
-              {nav.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="flex h-8 items-center gap-2 rounded-md px-2 text-[13px] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
-                  >
-                    <Icon className="h-3.5 w-3.5 text-[color:var(--fg-faint)]" />
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
+            <Suspense fallback={<div className="px-2 py-2" />}>
+              <SidebarNav
+                counts={{
+                  papers: papers.length,
+                  sources: sources.length,
+                  ...lensCounts,
+                }}
+              />
+            </Suspense>
 
             <div className="mt-auto border-t border-[color:var(--border)] p-2">
               <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">

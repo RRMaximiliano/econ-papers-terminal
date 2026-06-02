@@ -108,6 +108,15 @@ export function PapersBrowser({
       return haystack.includes(query);
     });
   }, [filters, papers, savedIds]);
+  const view = getCatalogView(filters);
+  const activeFilters = [
+    filters.source !== "All" ? `Source: ${filters.source}` : null,
+    filters.field !== "All" ? `Field: ${filters.field}` : null,
+    filters.method !== "All" ? `Method: ${filters.method}` : null,
+    filters.dataset !== "All" ? `Dataset: ${filters.dataset}` : null,
+    filters.jel !== "All" ? `JEL: ${filters.jel}` : null,
+    filters.savedOnly ? "Saved only" : null,
+  ].filter(Boolean);
 
   return (
     <div>
@@ -115,15 +124,26 @@ export function PapersBrowser({
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="text-[12px] font-medium text-[color:var(--fg-faint)]">
-              Catalog
+              {view.eyebrow}
             </div>
             <h1 className="mt-1.5 text-[24px] font-semibold tracking-tight sm:text-[28px]">
-              Papers
+              {view.title}
             </h1>
             <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-[color:var(--fg-muted)]">
-              Search and filter canonical papers by source, field, method, dataset, year, and
-              JEL-like tags. Saved papers are local to this browser.
+              {view.description}
             </p>
+            {activeFilters.length > 0 ? (
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {activeFilters.map((filter) => (
+                  <span
+                    key={filter}
+                    className="inline-flex h-5 items-center rounded-[4px] bg-[color:var(--chip-default-bg)] px-2 font-mono text-[10.5px] text-[color:var(--chip-default-fg)]"
+                  >
+                    {filter}
+                  </span>
+                ))}
+              </div>
+            ) : null}
           </div>
 
           <div className="font-mono text-[12px] text-[color:var(--fg-faint)]">
@@ -214,6 +234,69 @@ export function PapersBrowser({
       </section>
     </div>
   );
+}
+
+function getCatalogView(filters: Filters) {
+  if (filters.savedOnly) {
+    return {
+      eyebrow: "Reading queue",
+      title: "Saved papers",
+      description:
+        "Browser-local saved papers. Use this as a lightweight reading queue without storing PDFs.",
+    };
+  }
+
+  if (filters.field !== "All") {
+    return {
+      eyebrow: "Field lens",
+      title: `${filters.field} papers`,
+      description:
+        "A focused catalog view for this field, still searchable by source, method, dataset, and JEL-like tags.",
+    };
+  }
+
+  if (filters.method !== "All") {
+    return {
+      eyebrow: "Method lens",
+      title: `${filters.method} papers`,
+      description:
+        "A focused catalog view for papers tagged with this empirical or theoretical method.",
+    };
+  }
+
+  if (filters.dataset !== "All") {
+    return {
+      eyebrow: "Dataset lens",
+      title: `${filters.dataset} papers`,
+      description:
+        "A focused catalog view for papers tagged with this data source or data family.",
+    };
+  }
+
+  if (filters.source !== "All") {
+    return {
+      eyebrow: "Source lens",
+      title: `${filters.source} papers`,
+      description:
+        "A focused catalog view for this source. Source labels are provenance filters, not quality scores.",
+    };
+  }
+
+  if (filters.jel !== "All") {
+    return {
+      eyebrow: "JEL lens",
+      title: `${filters.jel} papers`,
+      description:
+        "A focused catalog view for papers tagged with this JEL-like code from deterministic metadata rules.",
+    };
+  }
+
+  return {
+    eyebrow: "Catalog",
+    title: "Papers",
+    description:
+      "Search and filter canonical papers by source, field, method, dataset, year, and JEL-like tags. Saved papers are local to this browser.",
+  };
 }
 
 function Select({
