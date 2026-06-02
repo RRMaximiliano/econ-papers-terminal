@@ -9,7 +9,7 @@ import {
   Search,
 } from "lucide-react";
 import Link from "next/link";
-import { sortedPapers } from "@/lib/catalog";
+import { fieldJournalSources, sortedPapers, topFiveSources } from "@/lib/catalog";
 import { CommandPalette } from "./command-palette";
 
 const nav = [
@@ -28,9 +28,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const wpsCount = papers.filter((paper) => paper.versions.some((v) => v.source === "WPS")).length;
   const ceprCount = papers.filter((paper) => paper.versions.some((v) => v.source === "CEPR")).length;
   const topFiveCount = papers.filter((paper) =>
-    paper.versions.some((v) =>
-      ["AER", "QJE", "JPE", "Econometrica", "ReStud"].includes(v.source),
-    ),
+    paper.versions.some((v) => topFiveSources.includes(v.source)),
+  ).length;
+  const fieldJournalCount = papers.filter((paper) =>
+    paper.versions.some((v) => fieldJournalSources.includes(v.source)),
   ).length;
 
   return (
@@ -82,6 +83,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <Metric value={nberCount.toString()} label="NBER" />
                   <Metric value={wpsCount.toString()} label="WPS" />
                   <Metric value={topFiveCount.toString()} label="Top 5" />
+                  <Metric value={fieldJournalCount.toString()} label="Field J" />
                   <Metric value={ceprCount.toString()} label="CEPR" />
                   <Metric value="0" label="PDFs stored" />
                 </div>

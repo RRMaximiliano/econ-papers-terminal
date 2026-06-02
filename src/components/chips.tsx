@@ -9,6 +9,16 @@ const sourceClasses: Record<PaperSource, string> = {
   JPE: "bg-[color:var(--chip-yellow-bg)] text-[color:var(--chip-yellow-fg)]",
   Econometrica: "bg-[color:var(--chip-pink-bg)] text-[color:var(--chip-pink-fg)]",
   ReStud: "bg-[color:var(--chip-brown-bg)] text-[color:var(--chip-brown-fg)]",
+  "AEJ Applied": "bg-[color:var(--chip-blue-bg)] text-[color:var(--chip-blue-fg)]",
+  "AEJ Policy": "bg-[color:var(--chip-purple-bg)] text-[color:var(--chip-purple-fg)]",
+  "AEJ Macro": "bg-[color:var(--chip-gray-bg)] text-[color:var(--chip-gray-fg)]",
+  "AEJ Micro": "bg-[color:var(--chip-green-bg)] text-[color:var(--chip-green-fg)]",
+  "AER Insights": "bg-[color:var(--chip-red-bg)] text-[color:var(--chip-red-fg)]",
+  JPubE: "bg-[color:var(--chip-orange-bg)] text-[color:var(--chip-orange-fg)]",
+  JOLE: "bg-[color:var(--chip-green-bg)] text-[color:var(--chip-green-fg)]",
+  EER: "bg-[color:var(--chip-blue-bg)] text-[color:var(--chip-blue-fg)]",
+  JDE: "bg-[color:var(--chip-brown-bg)] text-[color:var(--chip-brown-fg)]",
+  EJ: "bg-[color:var(--chip-yellow-bg)] text-[color:var(--chip-yellow-fg)]",
 };
 
 export function SourceChip({ source }: { source: PaperSource }) {

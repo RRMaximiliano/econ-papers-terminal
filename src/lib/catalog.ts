@@ -8,7 +8,17 @@ export type PaperSource =
   | "QJE"
   | "JPE"
   | "Econometrica"
-  | "ReStud";
+  | "ReStud"
+  | "AEJ Applied"
+  | "AEJ Policy"
+  | "AEJ Macro"
+  | "AEJ Micro"
+  | "AER Insights"
+  | "JPubE"
+  | "JOLE"
+  | "EER"
+  | "JDE"
+  | "EJ";
 
 export type PaperField = "Labor" | "Public Finance" | "Education";
 
@@ -67,6 +77,37 @@ export const sources: PaperSource[] = [
   "JPE",
   "Econometrica",
   "ReStud",
+  "AEJ Applied",
+  "AEJ Policy",
+  "AEJ Macro",
+  "AEJ Micro",
+  "AER Insights",
+  "JPubE",
+  "JOLE",
+  "EER",
+  "JDE",
+  "EJ",
+];
+
+export const topFiveSources: PaperSource[] = [
+  "AER",
+  "QJE",
+  "JPE",
+  "Econometrica",
+  "ReStud",
+];
+
+export const fieldJournalSources: PaperSource[] = [
+  "AEJ Applied",
+  "AEJ Policy",
+  "AEJ Macro",
+  "AEJ Micro",
+  "AER Insights",
+  "JPubE",
+  "JOLE",
+  "EER",
+  "JDE",
+  "EJ",
 ];
 
 export const methods: PaperMethod[] = [

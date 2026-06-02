@@ -2,12 +2,15 @@
 
 Prototype research terminal for academic economics papers, built for daily discovery by PhD researchers.
 
-The app shows recent papers from NBER, World Bank Policy Research Working Papers, CEPR, and top-five economics journals. It stores source links and metadata only; it does not download or store PDFs.
+The app shows recent papers from NBER, World Bank Policy Research Working Papers, CEPR, top-five economics journals, AEA field journals, and selected field journals. It stores source links and metadata only; it does not download or store PDFs.
 
 ## Current Scope
 
 - Fields: labor, public finance, education
-- Sources: NBER, CEPR, WPS, AER, QJE, JPE, Econometrica, ReStud
+- Working paper sources: NBER, CEPR, WPS
+- Top-five journals: AER, QJE, JPE, Econometrica, ReStud
+- AEA field journals: AEJ Applied, AEJ Policy, AEJ Macro, AEJ Micro, AER Insights
+- Field journals: Journal of Public Economics, Journal of Labor Economics, Economics of Education Review, Journal of Development Economics, The Economic Journal
 - Source chips and deterministic relevance tags, with no author prestige score
 - Browser-local saved papers
 - Canonical paper dossiers with multiple versions when DOI/title-author matches are detected

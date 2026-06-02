@@ -3,7 +3,7 @@ import catalog from "@/generated/catalog.json";
 import { SourceChip } from "@/components/chips";
 import { AppShell } from "@/components/shell";
 import type { PaperSource } from "@/lib/catalog";
-import { papers } from "@/lib/catalog";
+import { fieldJournalSources, papers, topFiveSources } from "@/lib/catalog";
 
 type SourceRow = {
   key: string;
@@ -17,12 +17,19 @@ type SourceRow = {
   source?: PaperSource;
 };
 
-type TopFiveSource = "AER" | "QJE" | "JPE" | "Econometrica" | "ReStud";
-
-const topFiveSources: TopFiveSource[] = ["AER", "QJE", "JPE", "Econometrica", "ReStud"];
-
 export default function SourcesPage() {
   const status = catalog.sourceStatus;
+  const journalStatuses = status.topJournals.journals as Record<
+    string,
+    {
+      endpoint?: string;
+      group?: string;
+      status?: string;
+      title?: string;
+      totalResults?: number;
+    }
+  >;
+  const journalRecords = status.topJournals.records as Record<string, unknown[] | undefined>;
   const rows: SourceRow[] = [
     {
       key: "nber",
@@ -55,17 +62,18 @@ export default function SourcesPage() {
       endpoint: status.cepr.endpoint,
       note: status.cepr.reason,
     },
-    ...topFiveSources.map((source) => {
-      const journal = status.topJournals.journals[source];
+    ...[...topFiveSources, ...fieldJournalSources].map((source) => {
+      const journal = journalStatuses[source];
       return {
         key: source,
-        label: source,
+        label: journal?.title ?? source,
         source,
         status: journal?.status ?? "unknown",
         visible: visibleCount(source),
-        raw: status.topJournals.records[source]?.length ?? 0,
+        raw: journalRecords[source]?.length ?? 0,
         total: journal?.totalResults ?? 0,
         endpoint: journal?.endpoint,
+        note: journal?.group,
       };
     }),
   ];
