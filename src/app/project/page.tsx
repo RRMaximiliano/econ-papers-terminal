@@ -22,7 +22,7 @@ export default function ProjectPage() {
             <span>V1 research terminal</span>
           </div>
           <h1 className="mt-3 max-w-4xl text-[27px] font-semibold leading-tight tracking-tight text-[color:var(--fg)] sm:text-[34px]">
-            Economics paper discovery for PhD researchers
+            Economics paper discovery
           </h1>
           <p className="mt-3 max-w-3xl text-[13px] leading-6 text-[color:var(--fg-muted)]">
             This project is a links-first discovery terminal for academic economics papers. It

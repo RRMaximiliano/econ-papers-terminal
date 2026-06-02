@@ -1,6 +1,6 @@
 # Econ Papers Terminal
 
-Prototype research terminal for academic economics papers, built for daily discovery by PhD researchers.
+Prototype research terminal for academic economics papers, built for daily discovery by economics researchers.
 
 The app shows recent papers from NBER, World Bank Policy Research Working Papers, CEPR, top-five economics journals, AEA field journals, and selected field journals. It stores source links and metadata only; it does not download or store PDFs.
 
