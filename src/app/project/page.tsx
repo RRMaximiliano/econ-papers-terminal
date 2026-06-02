@@ -4,12 +4,6 @@ import { fieldJournalSources, sources, topFiveSources } from "@/lib/catalog";
 
 const workingPaperSources = ["NBER", "CEPR", "WPS"];
 const fieldScopes = ["Labor", "Public Finance", "Education"];
-const nonGoals = [
-  "No author prestige score",
-  "No hidden paper quality rank",
-  "No PDF storage",
-  "No uncurated OpenAlex feed in V1",
-];
 
 export default function ProjectPage() {
   return (
@@ -78,7 +72,6 @@ export default function ProjectPage() {
               deterministic source and metadata labels, and the app stores source links rather than
               downloaded PDFs.
             </p>
-            <ChipList items={nonGoals} />
           </ProjectSection>
         </section>
       </div>
