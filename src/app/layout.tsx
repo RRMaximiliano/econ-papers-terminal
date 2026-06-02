@@ -28,7 +28,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full">
+      <body className="h-full overflow-hidden bg-[color:var(--bg)] text-[color:var(--fg)]">
         <script
           dangerouslySetInnerHTML={{
             __html:

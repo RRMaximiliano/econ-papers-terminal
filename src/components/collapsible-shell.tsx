@@ -35,16 +35,16 @@ export function CollapsibleShell({
   }
 
   return (
-    <div className="min-h-dvh bg-[color:var(--bg)] text-[color:var(--fg)]">
-      <div className="flex min-h-dvh">
+    <div className="h-dvh overflow-hidden bg-[color:var(--bg)] text-[color:var(--fg)]">
+      <div className="flex h-full overflow-hidden">
         <aside
           data-shell-sidebar="true"
           aria-hidden={collapsed}
-          className={`hidden w-[248px] shrink-0 border-r border-[color:var(--border)] bg-[color:var(--sidebar)] transition-[margin,opacity] duration-200 lg:block ${
+          className={`hidden h-full w-[248px] shrink-0 flex-col overflow-y-auto border-r border-[color:var(--border)] bg-[color:var(--sidebar)] transition-[margin,opacity] duration-200 lg:flex ${
             collapsed ? "-ml-[248px] opacity-0" : "ml-0 opacity-100"
           }`}
         >
-          <div className="sticky top-0 flex h-dvh flex-col">
+          <div className="flex min-h-full flex-col">
             <div className="border-b border-[color:var(--border)] px-3 py-3">
               <div className="flex items-center gap-1">
                 <Link href="/" className="flex min-w-0 flex-1 items-center gap-2 rounded-md">
@@ -77,7 +77,7 @@ export function CollapsibleShell({
           </div>
         </aside>
 
-        <main className="min-w-0 flex-1">
+        <main className="h-full min-w-0 flex-1 overflow-y-auto">
           <div className="sticky top-0 z-30 hidden h-10 items-center justify-between border-b border-[color:var(--border)] bg-[color:var(--bg-translucent)] px-3 backdrop-blur lg:flex">
             <div className="flex min-w-0 items-center gap-2">
               <button
