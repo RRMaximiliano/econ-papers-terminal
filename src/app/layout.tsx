@@ -25,9 +25,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('sidebar:collapsed')==='1')document.documentElement.setAttribute('data-sidebar-collapsed','')}catch(e){}",
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

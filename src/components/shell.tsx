@@ -1,7 +1,6 @@
-import { Search } from "lucide-react";
-import Link from "next/link";
 import { Suspense } from "react";
 import { fieldJournalSources, sortedPapers, sources, topFiveSources } from "@/lib/catalog";
+import { CollapsibleShell } from "./collapsible-shell";
 import { CommandPalette } from "./command-palette";
 import { SidebarNav } from "./sidebar-nav";
 
@@ -29,79 +28,40 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-dvh bg-[color:var(--bg)] text-[color:var(--fg)]">
-      <div className="grid min-h-dvh grid-cols-1 lg:grid-cols-[248px_1fr]">
-        <aside className="hidden border-r border-[color:var(--border)] bg-[color:var(--sidebar)] lg:block">
-          <div className="sticky top-0 flex h-dvh flex-col">
-            <div className="border-b border-[color:var(--border)] px-3 py-3">
-              <Link href="/" className="flex items-center gap-2">
-                <span className="grid h-[26px] w-[26px] place-items-center rounded-md bg-[color:var(--fg)] font-mono text-[12px] font-bold text-[color:var(--fg-on-fill)]">
-                  E
-                </span>
-                <span>
-                  <span className="block text-[14px] font-semibold leading-none tracking-tight">Econ Papers</span>
-                  <span className="mt-0.5 block text-[11px] text-[color:var(--fg-faint)]">
-                    Research terminal
-                  </span>
-                </span>
-              </Link>
+    <CollapsibleShell
+      command={<CommandPalette papers={papers} />}
+      nav={
+        <Suspense fallback={<div className="px-2 py-2" />}>
+          <SidebarNav
+            counts={{
+              papers: papers.length,
+              sources: sources.length,
+              ...lensCounts,
+            }}
+          />
+        </Suspense>
+      }
+      metrics={
+        <div className="mt-auto border-t border-[color:var(--border)] p-2">
+          <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
+            <div className="text-[11px] font-medium text-[color:var(--fg-faint)]">
+              Corpus slice
             </div>
-
-            <div className="border-b border-[color:var(--border)] px-2 py-2">
-              <CommandPalette papers={papers} />
-            </div>
-
-            <Suspense fallback={<div className="px-2 py-2" />}>
-              <SidebarNav
-                counts={{
-                  papers: papers.length,
-                  sources: sources.length,
-                  ...lensCounts,
-                }}
-              />
-            </Suspense>
-
-            <div className="mt-auto border-t border-[color:var(--border)] p-2">
-              <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
-                <div className="text-[11px] font-medium text-[color:var(--fg-faint)]">
-                  Corpus slice
-                </div>
-                <div className="mt-2 grid grid-cols-2 gap-2 font-mono">
-                  <Metric value={papers.length.toString()} label="papers" />
-                  <Metric value={nberCount.toString()} label="NBER" />
-                  <Metric value={wpsCount.toString()} label="WPS" />
-                  <Metric value={topFiveCount.toString()} label="Top 5" />
-                  <Metric value={fieldJournalCount.toString()} label="Field J" />
-                  <Metric value={ceprCount.toString()} label="CEPR" />
-                  <Metric value="0" label="PDFs stored" />
-                </div>
-              </div>
+            <div className="mt-2 grid grid-cols-2 gap-2 font-mono">
+              <Metric value={papers.length.toString()} label="papers" />
+              <Metric value={nberCount.toString()} label="NBER" />
+              <Metric value={wpsCount.toString()} label="WPS" />
+              <Metric value={topFiveCount.toString()} label="Top 5" />
+              <Metric value={fieldJournalCount.toString()} label="Field J" />
+              <Metric value={ceprCount.toString()} label="CEPR" />
+              <Metric value="0" label="PDFs stored" />
             </div>
           </div>
-        </aside>
-
-        <main className="min-w-0">
-          <div className="sticky top-0 z-20 border-b border-[color:var(--border)] bg-[color:var(--bg-translucent)] px-3 py-2 backdrop-blur lg:hidden">
-            <div className="flex items-center justify-between">
-              <Link href="/" className="flex items-center gap-2 text-[14px] font-semibold">
-                <span className="grid h-7 w-7 place-items-center rounded-md bg-[color:var(--fg)] font-mono text-[12px] font-bold text-[color:var(--fg-on-fill)]">
-                  E
-                </span>
-                Econ Papers
-              </Link>
-              <Link
-                href="/papers"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[color:var(--border)]"
-                aria-label="Search papers"
-              >
-                <Search className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-          {children}
-        </main>
-      </div>
-    </div>
+        </div>
+      }
+    >
+      {children}
+    </CollapsibleShell>
   );
 }
 

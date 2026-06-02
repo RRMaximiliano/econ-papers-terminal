@@ -79,6 +79,17 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+html[data-sidebar-collapsed] [data-shell-sidebar] {
+  margin-left: -248px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-sidebar-collapsed] [data-shell-open-sidebar] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 button,
 input,
 select {
