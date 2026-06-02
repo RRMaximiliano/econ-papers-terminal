@@ -70,26 +70,25 @@ export function CollapsibleShell({
           </div>
         </aside>
 
+        <button
+          type="button"
+          data-shell-open-sidebar="true"
+          onClick={() => setSidebarCollapsed(false)}
+          className={`fixed left-2 top-2 z-50 hidden h-7 w-7 place-items-center rounded-md border border-[color:var(--border)] bg-[color:var(--bg-translucent)] text-[color:var(--fg-faint)] shadow-[var(--shadow-sm)] backdrop-blur transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] lg:grid ${
+            collapsed ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
+          aria-label="Open sidebar"
+          title="Open sidebar"
+        >
+          <RailToggleIcon className="h-4 w-4" />
+        </button>
+
         <main className="h-full min-w-0 flex-1 overflow-y-auto">
           <div className="sticky top-0 z-30 hidden h-10 items-center justify-between border-b border-[color:var(--border)] bg-[color:var(--bg-translucent)] px-3 backdrop-blur lg:flex">
             <div className="mx-auto flex h-full w-full max-w-[912px] items-center justify-between">
-              <div className="flex min-w-0 items-center gap-2">
-                <button
-                  type="button"
-                  data-shell-open-sidebar="true"
-                  onClick={() => setSidebarCollapsed(false)}
-                  className={`-ml-1 grid h-7 w-7 shrink-0 place-items-center rounded-md text-[color:var(--fg-faint)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] ${
-                    collapsed ? "opacity-100" : "pointer-events-none opacity-0"
-                  }`}
-                  aria-label="Open sidebar"
-                  title="Open sidebar"
-                >
-                  <RailToggleIcon className="h-4 w-4" />
-                </button>
-                <span className="truncate text-[13px] font-medium text-[color:var(--fg)]">
-                  {pageTitle(pathname)}
-                </span>
-              </div>
+              <span className="min-w-0 truncate text-[13px] font-medium text-[color:var(--fg)]">
+                {pageTitle(pathname)}
+              </span>
 
               <div className="hidden w-60 md:block">{command}</div>
             </div>
