@@ -80,19 +80,6 @@ export default function ProjectPage() {
             </p>
             <ChipList items={nonGoals} />
           </ProjectSection>
-
-          <ProjectSection eyebrow="Operations" title="Static catalog workflow">
-            <p>
-              The current version commits generated catalog artifacts to the repository. Refreshes
-              are controlled locally, reviewed through source summaries and diffs, then deployed as
-              a static Next.js app.
-            </p>
-            <div className="mt-4 grid gap-2 font-mono text-[11px] text-[color:var(--fg-muted)]">
-              <CommandLine>npm run ingest:deep</CommandLine>
-              <CommandLine>npm run summary</CommandLine>
-              <CommandLine>npm run validate</CommandLine>
-            </div>
-          </ProjectSection>
         </section>
       </div>
     </AppShell>
@@ -162,14 +149,6 @@ function ChipList({ items }: { items: readonly string[] }) {
           {item}
         </span>
       ))}
-    </div>
-  );
-}
-
-function CommandLine({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="w-fit rounded-md border border-[color:var(--border)] bg-[color:var(--bg)] px-2 py-1">
-      {children}
     </div>
   );
 }
