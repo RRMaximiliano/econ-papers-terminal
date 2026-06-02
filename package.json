@@ -7,7 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "ingest": "node scripts/ingest-nber-cepr.mjs"
+    "ingest": "node scripts/ingest-nber-cepr.mjs",
+    "ingest:quick": "NBER_PER_PAGE=10 WPS_ROWS=10 TOP_JOURNAL_ROWS=12 node scripts/ingest-nber-cepr.mjs",
+    "ingest:full": "NBER_PER_PAGE=40 WPS_ROWS=40 TOP_JOURNAL_ROWS=80 node scripts/ingest-nber-cepr.mjs",
+    "summary": "node scripts/catalog-summary.mjs",
+    "refresh": "npm run ingest && npm run summary",
+    "validate": "npm run lint && npm run build"
   },
   "dependencies": {
     "lucide-react": "^1.17.0",

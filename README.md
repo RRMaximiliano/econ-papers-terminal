@@ -28,7 +28,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Ingestion
 
 ```bash
-npm run ingest
+npm run refresh
 ```
 
 The ingestion script writes:
@@ -39,15 +39,18 @@ The ingestion script writes:
 Useful knobs:
 
 ```bash
-NBER_PER_PAGE=40 WPS_ROWS=40 TOP_JOURNAL_ROWS=80 npm run ingest
+npm run ingest:quick
+npm run ingest:full
+npm run summary
 ```
 
 CEPR uses the official Discussion Papers RSS feed at `https://cepr.org/rss/discussion-paper`.
 The older local CEPR fixtures remain only as an error fallback if the RSS feed is unavailable during generation.
 
+V1 commits generated JSON artifacts and deploys statically. See [docs/ingestion-strategy.md](docs/ingestion-strategy.md).
+
 ## Validation
 
 ```bash
-npm run lint
-npm run build
+npm run validate
 ```
