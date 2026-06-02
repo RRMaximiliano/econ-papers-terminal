@@ -98,6 +98,12 @@ const topJournalSources = [
     issn: "0013-0133",
     group: "Field journal",
   },
+  {
+    source: "ReStat",
+    title: "The Review of Economics and Statistics",
+    issn: "0034-6535",
+    group: "Field journal",
+  },
 ];
 const CEPR_RSS_URL = "https://cepr.org/rss/discussion-paper";
 const CEPR_SEARCH_URL =

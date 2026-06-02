@@ -10,7 +10,7 @@ The app shows recent papers from NBER, World Bank Policy Research Working Papers
 - Working paper sources: NBER, CEPR, WPS
 - Top-five journals: AER, QJE, JPE, Econometrica, ReStud
 - AEA field journals: AEJ Applied, AEJ Policy, AEJ Macro, AEJ Micro, AER Insights
-- Field journals: Journal of Public Economics, Journal of Labor Economics, Economics of Education Review, Journal of Development Economics, The Economic Journal
+- Field journals: Journal of Public Economics, Journal of Labor Economics, Economics of Education Review, Journal of Development Economics, The Economic Journal, Review of Economics and Statistics
 - Source chips and deterministic relevance tags, with no author prestige score
 - Browser-local saved papers
 - Canonical paper dossiers with multiple versions when DOI/title-author matches are detected

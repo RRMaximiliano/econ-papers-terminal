@@ -19,6 +19,7 @@ const sourceClasses: Record<PaperSource, string> = {
   EER: "bg-[color:var(--chip-blue-bg)] text-[color:var(--chip-blue-fg)]",
   JDE: "bg-[color:var(--chip-brown-bg)] text-[color:var(--chip-brown-fg)]",
   EJ: "bg-[color:var(--chip-yellow-bg)] text-[color:var(--chip-yellow-fg)]",
+  ReStat: "bg-[color:var(--chip-purple-bg)] text-[color:var(--chip-purple-fg)]",
 };
 
 export function SourceChip({ source }: { source: PaperSource }) {

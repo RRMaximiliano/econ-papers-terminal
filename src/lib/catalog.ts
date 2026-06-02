@@ -18,7 +18,8 @@ export type PaperSource =
   | "JOLE"
   | "EER"
   | "JDE"
-  | "EJ";
+  | "EJ"
+  | "ReStat";
 
 export type PaperField = "Labor" | "Public Finance" | "Education";
 
@@ -116,6 +117,7 @@ export const sources: PaperSource[] = [
   "EER",
   "JDE",
   "EJ",
+  "ReStat",
 ];
 
 export const topFiveSources: PaperSource[] = [
@@ -137,6 +139,7 @@ export const fieldJournalSources: PaperSource[] = [
   "EER",
   "JDE",
   "EJ",
+  "ReStat",
 ];
 
 export const methods: PaperMethod[] = [
