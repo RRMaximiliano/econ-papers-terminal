@@ -1,11 +1,11 @@
 import { SavedView } from "@/components/saved-view";
 import { AppShell } from "@/components/shell";
-import { sortedPapers } from "@/lib/catalog";
+import { paperListItems } from "@/lib/catalog";
 
 export default function SavedPage() {
   return (
     <AppShell>
-      <SavedView papers={sortedPapers()} />
+      <SavedView papers={paperListItems()} />
     </AppShell>
   );
 }

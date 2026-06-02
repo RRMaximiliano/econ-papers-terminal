@@ -72,25 +72,27 @@ export function CollapsibleShell({
 
         <main className="h-full min-w-0 flex-1 overflow-y-auto">
           <div className="sticky top-0 z-30 hidden h-10 items-center justify-between border-b border-[color:var(--border)] bg-[color:var(--bg-translucent)] px-3 backdrop-blur lg:flex">
-            <div className="flex min-w-0 items-center gap-2">
-              <button
-                type="button"
-                data-shell-open-sidebar="true"
-                onClick={() => setSidebarCollapsed(false)}
-                className={`-ml-1 grid h-7 w-7 shrink-0 place-items-center rounded-md text-[color:var(--fg-faint)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] ${
-                  collapsed ? "opacity-100" : "pointer-events-none opacity-0"
-                }`}
-                aria-label="Open sidebar"
-                title="Open sidebar"
-              >
-                <RailToggleIcon className="h-4 w-4" />
-              </button>
-              <span className="truncate text-[13px] font-medium text-[color:var(--fg)]">
-                {pageTitle(pathname)}
-              </span>
-            </div>
+            <div className="mx-auto flex h-full w-full max-w-[912px] items-center justify-between">
+              <div className="flex min-w-0 items-center gap-2">
+                <button
+                  type="button"
+                  data-shell-open-sidebar="true"
+                  onClick={() => setSidebarCollapsed(false)}
+                  className={`-ml-1 grid h-7 w-7 shrink-0 place-items-center rounded-md text-[color:var(--fg-faint)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] ${
+                    collapsed ? "opacity-100" : "pointer-events-none opacity-0"
+                  }`}
+                  aria-label="Open sidebar"
+                  title="Open sidebar"
+                >
+                  <RailToggleIcon className="h-4 w-4" />
+                </button>
+                <span className="truncate text-[13px] font-medium text-[color:var(--fg)]">
+                  {pageTitle(pathname)}
+                </span>
+              </div>
 
-            <div className="hidden w-60 md:block">{command}</div>
+              <div className="hidden w-60 md:block">{command}</div>
+            </div>
           </div>
 
           <div className="sticky top-0 z-20 border-b border-[color:var(--border)] bg-[color:var(--bg-translucent)] px-3 py-2 backdrop-blur lg:hidden">
@@ -110,7 +112,7 @@ export function CollapsibleShell({
               </Link>
             </div>
           </div>
-          {children}
+          <div className="mx-auto w-full max-w-[912px]">{children}</div>
         </main>
       </div>
     </div>

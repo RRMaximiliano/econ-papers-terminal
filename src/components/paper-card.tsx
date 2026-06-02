@@ -1,10 +1,16 @@
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import Link from "next/link";
-import type { Paper } from "@/lib/catalog";
+import type { PaperListItem } from "@/lib/catalog";
 import { ReasonChip, SourceChip } from "./chips";
 import { SaveButton } from "./save-button";
 
-export function PaperCard({ paper, compact = false }: { paper: Paper; compact?: boolean }) {
+export function PaperCard({
+  paper,
+  compact = false,
+}: {
+  paper: PaperListItem;
+  compact?: boolean;
+}) {
   const primaryVersion = paper.versions[0];
 
   return (

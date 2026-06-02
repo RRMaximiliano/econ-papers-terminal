@@ -1294,6 +1294,16 @@ const catalog = {
     mergedGroups: canonicalization.mergedGroups,
   },
 };
+const commandCatalog = canonicalization.papers.map((paper) => ({
+  id: paper.id,
+  title: paper.title,
+  authors: paper.authors,
+  fields: paper.fields,
+  methods: paper.methods,
+  datasets: paper.datasets,
+  jelCodes: paper.jelCodes,
+  versions: paper.versions,
+}));
 
 await mkdir(new URL("../src/generated", import.meta.url), { recursive: true });
 await mkdir(new URL("../public/generated", import.meta.url), { recursive: true });
@@ -1306,6 +1316,11 @@ await writeFile(
 await writeFile(
   new URL("../public/generated/source-snapshot.json", import.meta.url),
   `${JSON.stringify(snapshot, null, 2)}\n`,
+);
+
+await writeFile(
+  new URL("../public/generated/command-catalog.json", import.meta.url),
+  `${JSON.stringify(commandCatalog)}\n`,
 );
 
 console.log(

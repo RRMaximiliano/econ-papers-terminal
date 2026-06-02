@@ -2,7 +2,7 @@
 
 import { Search, SlidersHorizontal } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { Paper, PaperField, PaperMethod, PaperSource } from "@/lib/catalog";
+import type { PaperField, PaperListItem, PaperMethod, PaperSource } from "@/lib/catalog";
 import { fields, methods, sources } from "@/lib/catalog";
 import { PaperCard } from "./paper-card";
 
@@ -10,7 +10,7 @@ type FeedMode = "latest" | "for-you";
 
 const FEED_PAGE_SIZE = 80;
 
-export function FeedView({ papers }: { papers: Paper[] }) {
+export function FeedView({ papers }: { papers: PaperListItem[] }) {
   const [mode, setMode] = useState<FeedMode>("latest");
   const [query, setQuery] = useState("");
   const [watchedFields, setWatchedFields] = useState<PaperField[]>([]);
@@ -23,7 +23,7 @@ export function FeedView({ papers }: { papers: Paper[] }) {
     watchedFields.length + watchedMethods.length + watchedSources.length;
 
   const visiblePapers = useMemo(() => {
-    function relevanceScore(paper: Paper) {
+    function relevanceScore(paper: PaperListItem) {
       const fieldHits = paper.fields.filter((field) => watchedFields.includes(field)).length;
       const methodHits = paper.methods.filter((method) => watchedMethods.includes(method)).length;
       const sourceHits = paper.versions.filter((version) =>
@@ -53,7 +53,6 @@ export function FeedView({ papers }: { papers: Paper[] }) {
 
       const haystack = [
         paper.title,
-        paper.abstract,
         paper.authors.join(" "),
         paper.fields.join(" "),
         paper.methods.join(" "),
@@ -128,7 +127,7 @@ export function FeedView({ papers }: { papers: Paper[] }) {
                 setQuery(event.target.value);
                 setVisibleLimit(FEED_PAGE_SIZE);
               }}
-              placeholder="Search title, abstract, JEL, method, dataset..."
+              placeholder="Search title, author, JEL, method, dataset..."
               className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-[color:var(--fg-faint)]"
             />
             <kbd className="hidden h-[18px] items-center rounded-[5px] border border-[color:var(--border)] px-1.5 font-mono text-[10.5px] text-[color:var(--fg-faint)] sm:inline-flex">

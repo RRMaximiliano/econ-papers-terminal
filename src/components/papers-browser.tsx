@@ -2,7 +2,7 @@
 
 import { Filter, Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { Paper, PaperField, PaperMethod, PaperSource } from "@/lib/catalog";
+import type { PaperField, PaperListItem, PaperMethod, PaperSource } from "@/lib/catalog";
 import { fields, methods, sources } from "@/lib/catalog";
 import { PaperCard } from "./paper-card";
 import { useSavedPapers } from "./save-button";
@@ -27,6 +27,8 @@ const initialFilters: Filters = {
   savedOnly: false,
 };
 
+const CATALOG_PAGE_SIZE = 80;
+
 export function PapersBrowser({
   papers,
   datasets,
@@ -38,7 +40,7 @@ export function PapersBrowser({
   initialDataset = "All",
   initialJel = "All",
 }: {
-  papers: Paper[];
+  papers: PaperListItem[];
   datasets: string[];
   jelCodes: string[];
   initialSavedOnly?: boolean;
@@ -49,6 +51,7 @@ export function PapersBrowser({
   initialJel?: string;
 }) {
   const savedIds = useSavedPapers();
+  const [visibleLimit, setVisibleLimit] = useState(CATALOG_PAGE_SIZE);
   const [filters, setFilters] = useState<Filters>({
     ...initialFilters,
     source: initialSource,
@@ -95,7 +98,6 @@ export function PapersBrowser({
 
       const haystack = [
         paper.title,
-        paper.abstract,
         paper.authors.join(" "),
         paper.fields.join(" "),
         paper.methods.join(" "),
@@ -109,6 +111,8 @@ export function PapersBrowser({
     });
   }, [filters, papers, savedIds]);
   const view = getCatalogView(filters);
+  const renderedPapers = visiblePapers.slice(0, visibleLimit);
+  const remainingPapers = visiblePapers.length - renderedPapers.length;
   const activeFilters = [
     filters.source !== "All" ? `Source: ${filters.source}` : null,
     filters.field !== "All" ? `Field: ${filters.field}` : null,
@@ -117,6 +121,11 @@ export function PapersBrowser({
     filters.jel !== "All" ? `JEL: ${filters.jel}` : null,
     filters.savedOnly ? "Saved only" : null,
   ].filter(Boolean);
+
+  function updateFilters(nextFilters: Partial<Filters>) {
+    setFilters((currentFilters) => ({ ...currentFilters, ...nextFilters }));
+    setVisibleLimit(CATALOG_PAGE_SIZE);
+  }
 
   return (
     <div>
@@ -156,8 +165,8 @@ export function PapersBrowser({
             <Search className="h-4 w-4 text-[color:var(--fg-faint)]" />
             <input
               value={filters.query}
-              onChange={(event) => setFilters({ ...filters, query: event.target.value })}
-              placeholder="Search title, author, abstract, field, method, dataset, JEL..."
+              onChange={(event) => updateFilters({ query: event.target.value })}
+              placeholder="Search title, author, field, method, dataset, JEL..."
               className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-[color:var(--fg-faint)]"
             />
           </label>
@@ -172,7 +181,7 @@ export function PapersBrowser({
                 label="Source"
                 value={filters.source}
                 onChange={(value) =>
-                  setFilters({ ...filters, source: value as PaperSource | "All" })
+                  updateFilters({ source: value as PaperSource | "All" })
                 }
                 options={["All", ...sources]}
               />
@@ -180,7 +189,7 @@ export function PapersBrowser({
                 label="Field"
                 value={filters.field}
                 onChange={(value) =>
-                  setFilters({ ...filters, field: value as PaperField | "All" })
+                  updateFilters({ field: value as PaperField | "All" })
                 }
                 options={["All", ...fields]}
               />
@@ -188,25 +197,25 @@ export function PapersBrowser({
                 label="Method"
                 value={filters.method}
                 onChange={(value) =>
-                  setFilters({ ...filters, method: value as PaperMethod | "All" })
+                  updateFilters({ method: value as PaperMethod | "All" })
                 }
                 options={["All", ...methods]}
               />
               <Select
                 label="Dataset"
                 value={filters.dataset}
-                onChange={(value) => setFilters({ ...filters, dataset: value })}
+                onChange={(value) => updateFilters({ dataset: value })}
                 options={["All", ...datasets]}
               />
               <Select
                 label="JEL"
                 value={filters.jel}
-                onChange={(value) => setFilters({ ...filters, jel: value })}
+                onChange={(value) => updateFilters({ jel: value })}
                 options={["All", ...jelCodes]}
               />
               <button
                 type="button"
-                onClick={() => setFilters({ ...filters, savedOnly: !filters.savedOnly })}
+                onClick={() => updateFilters({ savedOnly: !filters.savedOnly })}
                 className={`rounded-md px-3 py-2 text-left text-[12px] transition ${
                   filters.savedOnly
                     ? "bg-[color:var(--chip-yellow-bg)] text-[color:var(--chip-yellow-fg)]"
@@ -225,7 +234,22 @@ export function PapersBrowser({
 
       <section>
         {visiblePapers.length > 0 ? (
-          visiblePapers.map((paper) => <PaperCard key={paper.id} paper={paper} />)
+          <>
+            {renderedPapers.map((paper) => (
+              <PaperCard key={paper.id} paper={paper} />
+            ))}
+            {remainingPapers > 0 ? (
+              <div className="px-4 py-5 text-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleLimit((limit) => limit + CATALOG_PAGE_SIZE)}
+                  className="inline-flex h-8 items-center justify-center rounded-md border border-[color:var(--border)] bg-[color:var(--bg)] px-3 text-[12px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+                >
+                  Show next {Math.min(CATALOG_PAGE_SIZE, remainingPapers)} papers
+                </button>
+              </div>
+            ) : null}
+          </>
         ) : (
           <div className="px-6 py-16 text-center text-[13px] text-[color:var(--muted)]">
             No papers match the current filters.

@@ -13,9 +13,9 @@ import {
   Search,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
-import type { Paper } from "@/lib/catalog";
+import type { PaperCommandItem } from "@/lib/catalog";
 import { fields, methods, sources } from "@/lib/catalog";
 
 type PaletteItem = {
@@ -76,8 +76,9 @@ const navigationItems: PaletteItem[] = [
   },
 ];
 
-export function CommandPalette({ papers }: { papers: Paper[] }) {
+export function CommandPalette() {
   const router = useRouter();
+  const [papers, setPapers] = useState<PaperCommandItem[]>([]);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -156,11 +157,27 @@ export function CommandPalette({ papers }: { papers: Paper[] }) {
       .map((result) => result.item);
   }, [filterItems, open, papers, query]);
 
+  const loadPaperCommands = useCallback(async () => {
+    if (papers.length > 0) {
+      return;
+    }
+
+    const response = await fetch("/generated/command-catalog.json");
+    if (!response.ok) {
+      return;
+    }
+
+    setPapers((await response.json()) as PaperCommandItem[]);
+  }, [papers.length]);
+
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         resetSearch();
+        if (!open) {
+          void loadPaperCommands();
+        }
         setOpen(!open);
       }
 
@@ -172,7 +189,7 @@ export function CommandPalette({ papers }: { papers: Paper[] }) {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open]);
+  }, [loadPaperCommands, open]);
 
   useEffect(() => {
     if (open) {
@@ -188,6 +205,7 @@ export function CommandPalette({ papers }: { papers: Paper[] }) {
   function openPalette() {
     resetSearch();
     setOpen(true);
+    void loadPaperCommands();
   }
 
   function closePalette() {

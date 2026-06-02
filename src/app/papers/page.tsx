@@ -5,7 +5,7 @@ import {
   allJelCodes,
   fields,
   methods,
-  sortedPapers,
+  paperListItems,
   sources,
 } from "@/lib/catalog";
 import type { PaperField, PaperMethod, PaperSource } from "@/lib/catalog";
@@ -30,7 +30,7 @@ export default async function PapersPage({ searchParams }: PageProps) {
     <AppShell>
       <PapersBrowser
         key={filterKey}
-        papers={sortedPapers()}
+        papers={paperListItems()}
         datasets={datasets}
         jelCodes={jelCodes}
         initialSavedOnly={saved}

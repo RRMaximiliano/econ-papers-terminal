@@ -68,6 +68,28 @@ export type Paper = {
   sourceNote: string;
 };
 
+export type PaperListItem = Pick<
+  Paper,
+  | "id"
+  | "title"
+  | "authors"
+  | "year"
+  | "date"
+  | "tldr"
+  | "fields"
+  | "methods"
+  | "datasets"
+  | "outcomes"
+  | "jelCodes"
+  | "reasonChips"
+  | "versions"
+>;
+
+export type PaperCommandItem = Pick<
+  Paper,
+  "id" | "title" | "authors" | "fields" | "methods" | "datasets" | "jelCodes" | "versions"
+>;
+
 export const sources: PaperSource[] = [
   "NBER",
   "CEPR",
@@ -124,19 +146,63 @@ export const methods: PaperMethod[] = [
 export const fields: PaperField[] = ["Labor", "Public Finance", "Education"];
 
 export const papers = catalog.papers as Paper[];
+const sortedPaperList = [...papers].sort((a, b) => b.date.localeCompare(a.date));
+const listPaperItems = sortedPaperList.map(toPaperListItem);
+const commandPaperItems = sortedPaperList.map(toPaperCommandItem);
+const datasetList = Array.from(new Set(papers.flatMap((paper) => paper.datasets))).sort();
+const jelCodeList = Array.from(new Set(papers.flatMap((paper) => paper.jelCodes))).sort();
 
 export function getPaper(id: string) {
   return papers.find((paper) => paper.id === id);
 }
 
 export function sortedPapers() {
-  return [...papers].sort((a, b) => b.date.localeCompare(a.date));
+  return sortedPaperList;
+}
+
+export function paperListItems() {
+  return listPaperItems;
+}
+
+export function paperCommandItems() {
+  return commandPaperItems;
 }
 
 export function allDatasets() {
-  return Array.from(new Set(papers.flatMap((paper) => paper.datasets))).sort();
+  return datasetList;
 }
 
 export function allJelCodes() {
-  return Array.from(new Set(papers.flatMap((paper) => paper.jelCodes))).sort();
+  return jelCodeList;
+}
+
+function toPaperListItem(paper: Paper): PaperListItem {
+  return {
+    id: paper.id,
+    title: paper.title,
+    authors: paper.authors,
+    year: paper.year,
+    date: paper.date,
+    tldr: paper.tldr,
+    fields: paper.fields,
+    methods: paper.methods,
+    datasets: paper.datasets,
+    outcomes: paper.outcomes,
+    jelCodes: paper.jelCodes,
+    reasonChips: paper.reasonChips,
+    versions: paper.versions,
+  };
+}
+
+function toPaperCommandItem(paper: Paper): PaperCommandItem {
+  return {
+    id: paper.id,
+    title: paper.title,
+    authors: paper.authors,
+    fields: paper.fields,
+    methods: paper.methods,
+    datasets: paper.datasets,
+    jelCodes: paper.jelCodes,
+    versions: paper.versions,
+  };
 }

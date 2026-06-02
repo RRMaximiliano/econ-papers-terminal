@@ -3,11 +3,11 @@
 import { BookMarked, Check, Clipboard, FileText, Search } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { Paper } from "@/lib/catalog";
+import type { PaperListItem } from "@/lib/catalog";
 import { PaperCard } from "./paper-card";
 import { useSavedPapers } from "./save-button";
 
-export function SavedView({ papers }: { papers: Paper[] }) {
+export function SavedView({ papers }: { papers: PaperListItem[] }) {
   const savedIds = useSavedPapers();
   const [copied, setCopied] = useState(false);
 
