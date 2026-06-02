@@ -8,12 +8,15 @@ import { PaperCard } from "./paper-card";
 
 type FeedMode = "latest" | "for-you";
 
+const FEED_PAGE_SIZE = 80;
+
 export function FeedView({ papers }: { papers: Paper[] }) {
   const [mode, setMode] = useState<FeedMode>("latest");
   const [query, setQuery] = useState("");
   const [watchedFields, setWatchedFields] = useState<PaperField[]>([]);
   const [watchedMethods, setWatchedMethods] = useState<PaperMethod[]>([]);
   const [watchedSources, setWatchedSources] = useState<PaperSource[]>([]);
+  const [visibleLimit, setVisibleLimit] = useState(FEED_PAGE_SIZE);
   const latestDate = papers[0]?.date ?? "";
   const latestDateCount = papers.filter((paper) => paper.date === latestDate).length;
   const activeWatchlistCount =
@@ -78,11 +81,14 @@ export function FeedView({ papers }: { papers: Paper[] }) {
     watchedMethods,
     watchedSources,
   ]);
+  const renderedPapers = visiblePapers.slice(0, visibleLimit);
+  const remainingPapers = visiblePapers.length - renderedPapers.length;
 
   function clearWatchlistFilters() {
     setWatchedFields([]);
     setWatchedMethods([]);
     setWatchedSources([]);
+    setVisibleLimit(FEED_PAGE_SIZE);
   }
 
   return (
@@ -118,7 +124,10 @@ export function FeedView({ papers }: { papers: Paper[] }) {
             <Search className="h-4 w-4 text-[color:var(--faint)]" />
             <input
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setVisibleLimit(FEED_PAGE_SIZE);
+              }}
               placeholder="Search title, abstract, JEL, method, dataset..."
               className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-[color:var(--fg-faint)]"
             />
@@ -130,14 +139,20 @@ export function FeedView({ papers }: { papers: Paper[] }) {
           <div className="flex w-fit rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-1 shadow-[var(--shadow-sm)]">
             <button
               type="button"
-              onClick={() => setMode("latest")}
+              onClick={() => {
+                setMode("latest");
+                setVisibleLimit(FEED_PAGE_SIZE);
+              }}
               className={mode === "latest" ? "segmented-active" : "segmented"}
             >
               Latest
             </button>
             <button
               type="button"
-              onClick={() => setMode("for-you")}
+              onClick={() => {
+                setMode("for-you");
+                setVisibleLimit(FEED_PAGE_SIZE);
+              }}
               className={mode === "for-you" ? "segmented-active" : "segmented"}
             >
               For You
@@ -155,7 +170,10 @@ export function FeedView({ papers }: { papers: Paper[] }) {
               <ToggleChip
                 key={field}
                 active={watchedFields.includes(field)}
-                onClick={() => setWatchedFields(toggle(watchedFields, field))}
+                onClick={() => {
+                  setWatchedFields(toggle(watchedFields, field));
+                  setVisibleLimit(FEED_PAGE_SIZE);
+                }}
               >
                 {field}
               </ToggleChip>
@@ -166,7 +184,10 @@ export function FeedView({ papers }: { papers: Paper[] }) {
               <ToggleChip
                 key={method}
                 active={watchedMethods.includes(method)}
-                onClick={() => setWatchedMethods(toggle(watchedMethods, method))}
+                onClick={() => {
+                  setWatchedMethods(toggle(watchedMethods, method));
+                  setVisibleLimit(FEED_PAGE_SIZE);
+                }}
               >
                 {method}
               </ToggleChip>
@@ -177,7 +198,10 @@ export function FeedView({ papers }: { papers: Paper[] }) {
               <ToggleChip
                 key={source}
                 active={watchedSources.includes(source)}
-                onClick={() => setWatchedSources(toggle(watchedSources, source))}
+                onClick={() => {
+                  setWatchedSources(toggle(watchedSources, source));
+                  setVisibleLimit(FEED_PAGE_SIZE);
+                }}
               >
                 {source}
               </ToggleChip>
@@ -204,7 +228,22 @@ export function FeedView({ papers }: { papers: Paper[] }) {
 
       <section className="divide-y divide-[color:var(--divider)]">
         {visiblePapers.length > 0 ? (
-          visiblePapers.map((paper) => <PaperCard key={paper.id} paper={paper} />)
+          <>
+            {renderedPapers.map((paper) => (
+              <PaperCard key={paper.id} paper={paper} />
+            ))}
+            {remainingPapers > 0 ? (
+              <div className="px-4 py-5 text-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleLimit((limit) => limit + FEED_PAGE_SIZE)}
+                  className="inline-flex h-8 items-center justify-center rounded-md border border-[color:var(--border)] bg-[color:var(--bg)] px-3 text-[12px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+                >
+                  Show next {Math.min(FEED_PAGE_SIZE, remainingPapers)} papers
+                </button>
+              </div>
+            ) : null}
+          </>
         ) : (
           <div className="px-6 py-16 text-center">
             <p className="text-[13px] text-[color:var(--fg-muted)]">

@@ -107,6 +107,10 @@ export function CommandPalette({ papers }: { papers: Paper[] }) {
   );
 
   const items = useMemo(() => {
+    if (!open) {
+      return [];
+    }
+
     const normalizedQuery = normalize(query);
     const paperItems = papers.map((paper) => ({
       id: `paper-${paper.id}`,
@@ -140,7 +144,7 @@ export function CommandPalette({ papers }: { papers: Paper[] }) {
       .sort((a, b) => b.score - a.score)
       .slice(0, 14)
       .map((result) => result.item);
-  }, [filterItems, papers, query]);
+  }, [filterItems, open, papers, query]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -208,11 +212,11 @@ export function CommandPalette({ papers }: { papers: Paper[] }) {
       <button
         type="button"
         onClick={openPalette}
-        className="flex h-8 w-full items-center justify-between gap-2 rounded-md px-2 text-[13px] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+        className="flex h-7 w-full items-center justify-between gap-2 rounded-md border border-[color:var(--border)] bg-[color:var(--bg)] pl-2 pr-1 text-[12px] text-[color:var(--fg-faint)] transition-colors hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
       >
         <span className="flex min-w-0 items-center gap-2">
           <Search className="h-3.5 w-3.5 text-[color:var(--fg-faint)]" />
-          <span className="truncate">Command search</span>
+          <span className="truncate">Search...</span>
         </span>
         <kbd className="rounded-[4px] border border-[color:var(--border)] px-1.5 font-mono text-[10px] text-[color:var(--fg-faint)]">
           Cmd K

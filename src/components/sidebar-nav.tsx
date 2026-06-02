@@ -30,17 +30,16 @@ type SidebarCounts = {
 type NavItem = {
   href: string;
   label: string;
-  detail: string;
   icon: LucideIcon;
   count?: string | number;
 };
 
-const primaryItems: NavItem[] = [
-  { href: "/", label: "Feed", detail: "Daily radar", icon: Radio },
-  { href: "/papers", label: "Papers", detail: "Full catalog", icon: FileText },
-  { href: "/sources", label: "Sources", detail: "Ingestion map", icon: Activity },
-  { href: "/saved", label: "Saved", detail: "Local queue", icon: BookMarked },
+const homeItems: NavItem[] = [{ href: "/", label: "Feed", icon: Radio }];
+const browseItems: NavItem[] = [
+  { href: "/papers", label: "Papers", icon: FileText },
+  { href: "/sources", label: "Sources", icon: Activity },
 ];
+const personalItems: NavItem[] = [{ href: "/saved", label: "Saved", icon: BookMarked }];
 
 export function SidebarNav({ counts }: { counts: SidebarCounts }) {
   const pathname = usePathname();
@@ -49,42 +48,36 @@ export function SidebarNav({ counts }: { counts: SidebarCounts }) {
     {
       href: "/papers?field=Labor",
       label: "Labor",
-      detail: "Field",
       icon: Library,
       count: counts.labor,
     },
     {
       href: "/papers?field=Public%20Finance",
       label: "Public Finance",
-      detail: "Field",
       icon: Library,
       count: counts.publicFinance,
     },
     {
       href: "/papers?field=Education",
       label: "Education",
-      detail: "Field",
       icon: Library,
       count: counts.education,
     },
     {
       href: "/papers?method=DiD",
       label: "DiD",
-      detail: "Method",
       icon: FlaskConical,
       count: counts.did,
     },
     {
       href: "/papers?method=IV",
       label: "IV",
-      detail: "Method",
       icon: FlaskConical,
       count: counts.iv,
     },
     {
       href: "/papers?dataset=Administrative%20data",
       label: "Administrative data",
-      detail: "Dataset",
       icon: Database,
       count: counts.administrativeData,
     },
@@ -93,26 +86,23 @@ export function SidebarNav({ counts }: { counts: SidebarCounts }) {
     {
       href: "/papers?source=NBER",
       label: "NBER",
-      detail: "Working papers",
       icon: Database,
       count: counts.nber,
     },
     {
       href: "/papers?source=CEPR",
       label: "CEPR",
-      detail: "Discussion papers",
       icon: Database,
       count: counts.cepr,
     },
     {
       href: "/papers?source=WPS",
       label: "World Bank WPS",
-      detail: "Policy research",
       icon: Database,
       count: counts.wps,
     },
   ];
-  const primaryWithCounts = primaryItems.map((item) => {
+  const browseWithCounts = browseItems.map((item) => {
     if (item.href === "/papers") {
       return { ...item, count: counts.papers };
     }
@@ -123,16 +113,16 @@ export function SidebarNav({ counts }: { counts: SidebarCounts }) {
   });
 
   return (
-    <nav className="min-h-0 flex-1 overflow-y-auto px-2 py-2">
-      <NavGroup
-        items={primaryWithCounts}
-        pathname={pathname}
-        searchParams={searchParams}
-      />
-      <SectionLabel>Quick lenses</SectionLabel>
-      <NavGroup items={lensItems} pathname={pathname} searchParams={searchParams} compact />
-      <SectionLabel>Source filters</SectionLabel>
-      <NavGroup items={sourceItems} pathname={pathname} searchParams={searchParams} compact />
+    <nav className="min-h-0 flex-1 overflow-y-auto">
+      <NavGroup items={homeItems} pathname={pathname} searchParams={searchParams} />
+      <SectionLabel>Browse</SectionLabel>
+      <NavGroup items={browseWithCounts} pathname={pathname} searchParams={searchParams} />
+      <SectionLabel>Lenses</SectionLabel>
+      <NavGroup items={lensItems} pathname={pathname} searchParams={searchParams} />
+      <SectionLabel>Sources</SectionLabel>
+      <NavGroup items={sourceItems} pathname={pathname} searchParams={searchParams} />
+      <SectionLabel>Personal</SectionLabel>
+      <NavGroup items={personalItems} pathname={pathname} searchParams={searchParams} />
     </nav>
   );
 }
@@ -141,21 +131,18 @@ function NavGroup({
   items,
   pathname,
   searchParams,
-  compact = false,
 }: {
   items: NavItem[];
   pathname: string;
   searchParams: ReturnType<typeof useSearchParams>;
-  compact?: boolean;
 }) {
   return (
-    <div className={compact ? "space-y-0.5" : "space-y-1"}>
+    <div className="space-y-0.5">
       {items.map((item) => (
         <SidebarLink
           key={item.href}
           item={item}
           active={isActive(item.href, pathname, searchParams)}
-          compact={compact}
         />
       ))}
     </div>
@@ -165,15 +152,13 @@ function NavGroup({
 function SidebarLink({
   item,
   active,
-  compact,
 }: {
   item: NavItem;
   active: boolean;
-  compact: boolean;
 }) {
   const Icon = item.icon;
   const baseClass =
-    "group flex items-center gap-2 rounded-md px-2 transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]";
+    "group flex h-[28px] items-center gap-2 rounded-md px-2 text-[14px] transition-colors hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]";
   const activeClass = active
     ? "bg-[color:var(--bg-active)] text-[color:var(--fg)]"
     : "text-[color:var(--fg-muted)]";
@@ -182,23 +167,16 @@ function SidebarLink({
     <Link
       href={item.href}
       aria-current={active ? "page" : undefined}
-      className={`${baseClass} ${activeClass} ${compact ? "min-h-7 py-1" : "min-h-9 py-1.5"}`}
+      className={`${baseClass} ${activeClass}`}
     >
       <Icon
-        className={`h-3.5 w-3.5 shrink-0 ${
+        className={`h-[15px] w-[15px] shrink-0 ${
           active ? "text-[color:var(--fg)]" : "text-[color:var(--fg-faint)]"
         }`}
       />
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13px] font-medium leading-none">{item.label}</span>
-        {!compact ? (
-          <span className="mt-1 block truncate text-[10.5px] leading-none text-[color:var(--fg-faint)]">
-            {item.detail}
-          </span>
-        ) : null}
-      </span>
+      <span className="min-w-0 flex-1 truncate">{item.label}</span>
       {item.count !== undefined ? (
-        <span className="rounded-[4px] bg-[color:var(--chip-default-bg)] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[color:var(--fg-faint)]">
+        <span className="ml-auto min-w-[2ch] text-right font-mono text-[11px] tabular-nums text-[color:var(--fg-faint)]">
           {item.count}
         </span>
       ) : null}
@@ -208,7 +186,7 @@ function SidebarLink({
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="px-2 pb-1 pt-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+    <div className="px-2 pb-1 pt-5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
       {children}
     </div>
   );
