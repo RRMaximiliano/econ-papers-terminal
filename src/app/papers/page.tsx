@@ -24,10 +24,12 @@ export default async function PapersPage({ searchParams }: PageProps) {
   const method = valueIn(params?.method, methods) ?? "All";
   const dataset = valueIn(params?.dataset, datasets) ?? "All";
   const jel = valueIn(params?.jel, jelCodes) ?? "All";
+  const filterKey = [source, field, method, dataset, jel, saved ? "saved" : "all"].join(":");
 
   return (
     <AppShell>
       <PapersBrowser
+        key={filterKey}
         papers={sortedPapers()}
         datasets={datasets}
         jelCodes={jelCodes}
