@@ -14,6 +14,8 @@ export function FeedView({ papers }: { papers: Paper[] }) {
   const [watchedFields, setWatchedFields] = useState<PaperField[]>([]);
   const [watchedMethods, setWatchedMethods] = useState<PaperMethod[]>([]);
   const [watchedSources, setWatchedSources] = useState<PaperSource[]>([]);
+  const latestDate = papers[0]?.date ?? "";
+  const latestDateCount = papers.filter((paper) => paper.date === latestDate).length;
   const activeWatchlistCount =
     watchedFields.length + watchedMethods.length + watchedSources.length;
 
@@ -86,21 +88,46 @@ export function FeedView({ papers }: { papers: Paper[] }) {
   return (
     <div>
       <header className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <div className="text-[12px] font-medium text-[color:var(--fg-faint)]">
-              Daily field radar
+        <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+              <span>Daily field radar</span>
+              <span className="hidden h-px w-6 bg-[color:var(--border-strong)] sm:block" />
+              <span>{latestDate}</span>
             </div>
-            <h1 className="mt-1.5 text-[24px] font-semibold tracking-tight sm:text-[28px]">
-              New papers in labor, public finance, and education
+            <h1 className="mt-3 max-w-4xl text-[27px] font-semibold leading-tight tracking-tight text-[color:var(--fg)] sm:text-[34px]">
+              Economics papers worth scanning today
             </h1>
-            <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-[color:var(--fg-muted)]">
-              Source and relevance chips explain why each paper appears. No author prestige score,
-              no PDF storage, no hidden quality rank.
+            <p className="mt-3 max-w-3xl text-[13px] leading-6 text-[color:var(--fg-muted)]">
+              A links-first feed across NBER, CEPR, World Bank WPS, top-five journals, AEA field
+              journals, and selected field journals. Relevance chips are deterministic metadata,
+              not prestige scores.
             </p>
           </div>
 
-          <div className="flex rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-1 shadow-[var(--shadow-sm)]">
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--border)] shadow-[var(--shadow-sm)]">
+            <FeedStat value={papers.length.toString()} label="papers" />
+            <FeedStat value={sources.length.toString()} label="sources" />
+            <FeedStat value={latestDateCount.toString()} label="latest batch" />
+            <FeedStat value="0" label="PDFs stored" />
+          </div>
+        </div>
+
+        <div className="mt-5 grid gap-3 border-y border-[color:var(--border)] py-3 lg:grid-cols-[minmax(260px,1fr)_auto_auto] lg:items-center">
+          <label className="flex h-9 items-center gap-2 rounded-md border border-[color:var(--border-strong)] bg-[color:var(--bg)] px-3 transition focus-within:border-[color:var(--focus-ring)] focus-within:shadow-[0_0_0_2px_#2383e22e]">
+            <Search className="h-4 w-4 text-[color:var(--faint)]" />
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search title, abstract, JEL, method, dataset..."
+              className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-[color:var(--fg-faint)]"
+            />
+            <kbd className="hidden h-[18px] items-center rounded-[5px] border border-[color:var(--border)] px-1.5 font-mono text-[10.5px] text-[color:var(--fg-faint)] sm:inline-flex">
+              Cmd K
+            </kbd>
+          </label>
+
+          <div className="flex w-fit rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-1 shadow-[var(--shadow-sm)]">
             <button
               type="button"
               onClick={() => setMode("latest")}
@@ -116,75 +143,61 @@ export function FeedView({ papers }: { papers: Paper[] }) {
               For You
             </button>
           </div>
+
+          <div className="font-mono text-[12px] text-[color:var(--fg-faint)] lg:text-right">
+            {visiblePapers.length} of {papers.length} visible
+          </div>
         </div>
 
-        <div className="mt-5 grid gap-3 lg:grid-cols-[minmax(240px,1fr)_minmax(280px,560px)]">
-          <label className="flex h-9 items-center gap-2 rounded-md border border-[color:var(--border-strong)] bg-[color:var(--bg)] px-3 transition focus-within:border-[color:var(--focus-ring)] focus-within:shadow-[0_0_0_2px_#2383e22e]">
-            <Search className="h-4 w-4 text-[color:var(--faint)]" />
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search title, abstract, JEL, method, dataset..."
-              className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-[color:var(--fg-faint)]"
-            />
-            <kbd className="hidden h-[18px] items-center rounded-[5px] border border-[color:var(--border)] px-1.5 font-mono text-[10.5px] text-[color:var(--fg-faint)] sm:inline-flex">
-              Cmd K
-            </kbd>
-          </label>
+        <div className="mt-4 grid gap-2">
+          <WatchlistRow label="Fields">
+            {fields.map((field) => (
+              <ToggleChip
+                key={field}
+                active={watchedFields.includes(field)}
+                onClick={() => setWatchedFields(toggle(watchedFields, field))}
+              >
+                {field}
+              </ToggleChip>
+            ))}
+          </WatchlistRow>
+          <WatchlistRow label="Methods">
+            {methods.slice(0, 5).map((method) => (
+              <ToggleChip
+                key={method}
+                active={watchedMethods.includes(method)}
+                onClick={() => setWatchedMethods(toggle(watchedMethods, method))}
+              >
+                {method}
+              </ToggleChip>
+            ))}
+          </WatchlistRow>
+          <WatchlistRow label="Sources">
+            {sources.map((source) => (
+              <ToggleChip
+                key={source}
+                active={watchedSources.includes(source)}
+                onClick={() => setWatchedSources(toggle(watchedSources, source))}
+              >
+                {source}
+              </ToggleChip>
+            ))}
+          </WatchlistRow>
 
-          <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-2 shadow-[var(--shadow-sm)]">
-            <div className="flex items-center justify-between gap-2 px-1 pb-1 text-[11px] font-medium text-[color:var(--fg-faint)]">
-              <span className="inline-flex items-center gap-2">
-                <SlidersHorizontal className="h-3.5 w-3.5" />
-                Watchlist filters
-              </span>
-              <span className="font-mono text-[10.5px] tabular-nums">
-                {visiblePapers.length}/{papers.length}
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {fields.map((field) => (
-                <ToggleChip
-                  key={field}
-                  active={watchedFields.includes(field)}
-                  onClick={() => setWatchedFields(toggle(watchedFields, field))}
-                >
-                  {field}
-                </ToggleChip>
-              ))}
-              {methods.slice(0, 5).map((method) => (
-                <ToggleChip
-                  key={method}
-                  active={watchedMethods.includes(method)}
-                  onClick={() => setWatchedMethods(toggle(watchedMethods, method))}
-                >
-                  {method}
-                </ToggleChip>
-              ))}
-              {sources.map((source) => (
-                <ToggleChip
-                  key={source}
-                  active={watchedSources.includes(source)}
-                  onClick={() => setWatchedSources(toggle(watchedSources, source))}
-                >
-                  {source}
-                </ToggleChip>
-              ))}
-            </div>
-            <div className="mt-2 flex items-center justify-between gap-2 px-1">
-              <p className="text-[11.5px] text-[color:var(--fg-faint)]">
-                Select chips to narrow the feed; For You changes ordering.
-              </p>
-              {activeWatchlistCount > 0 && (
-                <button
-                  type="button"
-                  onClick={clearWatchlistFilters}
-                  className="shrink-0 rounded-md px-1.5 py-0.5 text-[11.5px] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
+          <div className="flex min-h-6 flex-wrap items-center justify-between gap-2 pt-1 text-[11.5px] text-[color:var(--fg-faint)]">
+            <span className="inline-flex items-center gap-2">
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              <span className="font-mono tabular-nums">{activeWatchlistCount} active watchlist filters</span>
+            </span>
+            {activeWatchlistCount > 0 && (
+              <button
+                type="button"
+                onClick={clearWatchlistFilters}
+                className="shrink-0 rounded-md px-1.5 py-0.5 text-[11.5px] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+              >
+                Clear
+              </button>
+            )}
           </div>
         </div>
       </header>
@@ -207,6 +220,28 @@ export function FeedView({ papers }: { papers: Paper[] }) {
           </div>
         )}
       </section>
+    </div>
+  );
+}
+
+function FeedStat({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="bg-[color:var(--bg)] px-3 py-3">
+      <div className="font-mono text-[18px] font-semibold leading-none tabular-nums text-[color:var(--fg)]">
+        {value}
+      </div>
+      <div className="mt-1 font-mono text-[10.5px] text-[color:var(--fg-faint)]">{label}</div>
+    </div>
+  );
+}
+
+function WatchlistRow({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="grid gap-2 md:grid-cols-[82px_1fr] md:items-start">
+      <div className="pt-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+        {label}
+      </div>
+      <div className="flex flex-wrap gap-1.5">{children}</div>
     </div>
   );
 }
