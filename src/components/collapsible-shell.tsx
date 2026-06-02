@@ -10,12 +10,10 @@ const STORAGE_KEY = "sidebar:collapsed";
 export function CollapsibleShell({
   children,
   command,
-  metrics,
   nav,
 }: {
   children: React.ReactNode;
   command: React.ReactNode;
-  metrics: React.ReactNode;
   nav: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -75,8 +73,7 @@ export function CollapsibleShell({
             </div>
 
             <div className="border-b border-[color:var(--border)] px-2 py-2">{command}</div>
-            {nav}
-            {metrics}
+            <div className="min-h-0 flex-1">{nav}</div>
           </div>
         </aside>
 

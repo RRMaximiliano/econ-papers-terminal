@@ -35,7 +35,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           />
         </Suspense>
       }
-      metrics={null}
     >
       {children}
     </CollapsibleShell>
