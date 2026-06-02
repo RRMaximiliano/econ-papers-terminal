@@ -7,6 +7,7 @@ import {
   Database,
   FileText,
   FlaskConical,
+  Info,
   Library,
   Radio,
   Search,
@@ -62,6 +63,15 @@ const navigationItems: PaletteItem[] = [
     href: "/saved",
     icon: BookMarked,
     keywords: "saved starred bookmarks",
+    group: "Navigation",
+  },
+  {
+    id: "nav-project",
+    title: "Project",
+    subtitle: "Scope, source policy, and V1 operating model",
+    href: "/project",
+    icon: Info,
+    keywords: "project about scope sources policy deployment ingestion",
     group: "Navigation",
   },
 ];

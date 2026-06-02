@@ -133,6 +133,9 @@ function pageTitle(pathname: string) {
   if (pathname === "/saved") {
     return "Saved";
   }
+  if (pathname === "/project") {
+    return "Project";
+  }
   return "Econ Papers";
 }
 

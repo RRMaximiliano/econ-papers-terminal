@@ -6,6 +6,7 @@ import {
   Database,
   FileText,
   FlaskConical,
+  Info,
   Library,
   Radio,
 } from "lucide-react";
@@ -40,6 +41,7 @@ const browseItems: NavItem[] = [
   { href: "/sources", label: "Sources", icon: Activity },
 ];
 const personalItems: NavItem[] = [{ href: "/saved", label: "Saved", icon: BookMarked }];
+const projectItems: NavItem[] = [{ href: "/project", label: "About project", icon: Info }];
 
 export function SidebarNav({ counts }: { counts: SidebarCounts }) {
   const pathname = usePathname();
@@ -123,6 +125,8 @@ export function SidebarNav({ counts }: { counts: SidebarCounts }) {
       <NavGroup items={sourceItems} pathname={pathname} searchParams={searchParams} />
       <SectionLabel>Personal</SectionLabel>
       <NavGroup items={personalItems} pathname={pathname} searchParams={searchParams} />
+      <SectionLabel>Project</SectionLabel>
+      <NavGroup items={projectItems} pathname={pathname} searchParams={searchParams} />
     </nav>
   );
 }
