@@ -90,6 +90,13 @@ export type PaperCommandItem = Pick<
   "id" | "title" | "authors" | "fields" | "methods" | "datasets" | "jelCodes" | "versions"
 >;
 
+export type CatalogSummary = {
+  totalPapers: number;
+  totalSources: number;
+  latestDate: string;
+  latestDateCount: number;
+};
+
 export const sources: PaperSource[] = [
   "NBER",
   "CEPR",
@@ -166,6 +173,16 @@ export function paperListItems() {
 
 export function paperCommandItems() {
   return commandPaperItems;
+}
+
+export function catalogSummary(): CatalogSummary {
+  const latestDate = sortedPaperList[0]?.date ?? "";
+  return {
+    totalPapers: sortedPaperList.length,
+    totalSources: sources.length,
+    latestDate,
+    latestDateCount: sortedPaperList.filter((paper) => paper.date === latestDate).length,
+  };
 }
 
 export function allDatasets() {

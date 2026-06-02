@@ -1304,6 +1304,21 @@ const commandCatalog = canonicalization.papers.map((paper) => ({
   jelCodes: paper.jelCodes,
   versions: paper.versions,
 }));
+const listCatalog = canonicalization.papers.map((paper) => ({
+  id: paper.id,
+  title: paper.title,
+  authors: paper.authors,
+  year: paper.year,
+  date: paper.date,
+  tldr: paper.tldr,
+  fields: paper.fields,
+  methods: paper.methods,
+  datasets: paper.datasets,
+  outcomes: paper.outcomes,
+  jelCodes: paper.jelCodes,
+  reasonChips: paper.reasonChips,
+  versions: paper.versions,
+}));
 
 await mkdir(new URL("../src/generated", import.meta.url), { recursive: true });
 await mkdir(new URL("../public/generated", import.meta.url), { recursive: true });
@@ -1321,6 +1336,11 @@ await writeFile(
 await writeFile(
   new URL("../public/generated/command-catalog.json", import.meta.url),
   `${JSON.stringify(commandCatalog)}\n`,
+);
+
+await writeFile(
+  new URL("../public/generated/list-catalog.json", import.meta.url),
+  `${JSON.stringify(listCatalog)}\n`,
 );
 
 console.log(

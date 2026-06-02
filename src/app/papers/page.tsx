@@ -3,9 +3,9 @@ import { AppShell } from "@/components/shell";
 import {
   allDatasets,
   allJelCodes,
+  catalogSummary,
   fields,
   methods,
-  paperListItems,
   sources,
 } from "@/lib/catalog";
 import type { PaperField, PaperMethod, PaperSource } from "@/lib/catalog";
@@ -30,7 +30,7 @@ export default async function PapersPage({ searchParams }: PageProps) {
     <AppShell>
       <PapersBrowser
         key={filterKey}
-        papers={paperListItems()}
+        summary={catalogSummary()}
         datasets={datasets}
         jelCodes={jelCodes}
         initialSavedOnly={saved}

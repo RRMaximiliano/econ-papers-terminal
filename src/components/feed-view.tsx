@@ -1,8 +1,14 @@
 "use client";
 
 import { Search, SlidersHorizontal } from "lucide-react";
-import { useMemo, useState } from "react";
-import type { PaperField, PaperListItem, PaperMethod, PaperSource } from "@/lib/catalog";
+import { useEffect, useMemo, useState } from "react";
+import type {
+  CatalogSummary,
+  PaperField,
+  PaperListItem,
+  PaperMethod,
+  PaperSource,
+} from "@/lib/catalog";
 import { fields, methods, sources } from "@/lib/catalog";
 import { PaperCard } from "./paper-card";
 
@@ -10,17 +16,43 @@ type FeedMode = "latest" | "for-you";
 
 const FEED_PAGE_SIZE = 80;
 
-export function FeedView({ papers }: { papers: PaperListItem[] }) {
+export function FeedView({ summary }: { summary: CatalogSummary }) {
+  const [papers, setPapers] = useState<PaperListItem[]>([]);
+  const [loadingPapers, setLoadingPapers] = useState(true);
   const [mode, setMode] = useState<FeedMode>("latest");
   const [query, setQuery] = useState("");
   const [watchedFields, setWatchedFields] = useState<PaperField[]>([]);
   const [watchedMethods, setWatchedMethods] = useState<PaperMethod[]>([]);
   const [watchedSources, setWatchedSources] = useState<PaperSource[]>([]);
   const [visibleLimit, setVisibleLimit] = useState(FEED_PAGE_SIZE);
-  const latestDate = papers[0]?.date ?? "";
-  const latestDateCount = papers.filter((paper) => paper.date === latestDate).length;
   const activeWatchlistCount =
     watchedFields.length + watchedMethods.length + watchedSources.length;
+
+  useEffect(() => {
+    let ignore = false;
+
+    async function loadPapers() {
+      const response = await fetch("/generated/list-catalog.json");
+      if (!response.ok) {
+        if (!ignore) {
+          setLoadingPapers(false);
+        }
+        return;
+      }
+
+      const nextPapers = (await response.json()) as PaperListItem[];
+      if (!ignore) {
+        setPapers(nextPapers);
+        setLoadingPapers(false);
+      }
+    }
+
+    void loadPapers();
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   const visiblePapers = useMemo(() => {
     function relevanceScore(paper: PaperListItem) {
@@ -98,7 +130,7 @@ export function FeedView({ papers }: { papers: PaperListItem[] }) {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
               <span>Daily field radar</span>
               <span className="hidden h-px w-6 bg-[color:var(--border-strong)] sm:block" />
-              <span>{latestDate}</span>
+              <span>{summary.latestDate}</span>
             </div>
             <h1 className="mt-3 max-w-4xl text-[27px] font-semibold leading-tight tracking-tight text-[color:var(--fg)] sm:text-[34px]">
               Economics papers worth scanning today
@@ -111,9 +143,9 @@ export function FeedView({ papers }: { papers: PaperListItem[] }) {
           </div>
 
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--border)] shadow-[var(--shadow-sm)]">
-            <FeedStat value={papers.length.toString()} label="papers" />
-            <FeedStat value={sources.length.toString()} label="sources" />
-            <FeedStat value={latestDateCount.toString()} label="latest batch" />
+            <FeedStat value={summary.totalPapers.toString()} label="papers" />
+            <FeedStat value={summary.totalSources.toString()} label="sources" />
+            <FeedStat value={summary.latestDateCount.toString()} label="latest batch" />
             <FeedStat value="0" label="PDFs stored" />
           </div>
         </div>
@@ -159,7 +191,9 @@ export function FeedView({ papers }: { papers: PaperListItem[] }) {
           </div>
 
           <div className="font-mono text-[12px] text-[color:var(--fg-faint)] lg:text-right">
-            {visiblePapers.length} of {papers.length} visible
+            {loadingPapers
+              ? "Loading papers"
+              : `${visiblePapers.length} of ${summary.totalPapers} visible`}
           </div>
         </div>
 
@@ -226,7 +260,9 @@ export function FeedView({ papers }: { papers: PaperListItem[] }) {
       </header>
 
       <section className="divide-y divide-[color:var(--divider)]">
-        {visiblePapers.length > 0 ? (
+        {loadingPapers ? (
+          <LoadingRows />
+        ) : visiblePapers.length > 0 ? (
           <>
             {renderedPapers.map((paper) => (
               <PaperCard key={paper.id} paper={paper} />
@@ -258,6 +294,20 @@ export function FeedView({ papers }: { papers: PaperListItem[] }) {
           </div>
         )}
       </section>
+    </div>
+  );
+}
+
+function LoadingRows() {
+  return (
+    <div className="divide-y divide-[color:var(--divider)]">
+      {Array.from({ length: 8 }, (_, index) => (
+        <div key={index} className="px-4 py-4 sm:px-6">
+          <div className="h-3 w-16 rounded bg-[color:var(--chip-default-bg)]" />
+          <div className="mt-3 h-4 w-3/4 rounded bg-[color:var(--chip-default-bg)]" />
+          <div className="mt-2 h-3 w-1/2 rounded bg-[color:var(--chip-default-bg)]" />
+        </div>
+      ))}
     </div>
   );
 }

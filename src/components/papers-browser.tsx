@@ -1,8 +1,14 @@
 "use client";
 
 import { Filter, Search } from "lucide-react";
-import { useMemo, useState } from "react";
-import type { PaperField, PaperListItem, PaperMethod, PaperSource } from "@/lib/catalog";
+import { useEffect, useMemo, useState } from "react";
+import type {
+  CatalogSummary,
+  PaperField,
+  PaperListItem,
+  PaperMethod,
+  PaperSource,
+} from "@/lib/catalog";
 import { fields, methods, sources } from "@/lib/catalog";
 import { PaperCard } from "./paper-card";
 import { useSavedPapers } from "./save-button";
@@ -30,7 +36,7 @@ const initialFilters: Filters = {
 const CATALOG_PAGE_SIZE = 80;
 
 export function PapersBrowser({
-  papers,
+  summary,
   datasets,
   jelCodes,
   initialSavedOnly = false,
@@ -40,7 +46,7 @@ export function PapersBrowser({
   initialDataset = "All",
   initialJel = "All",
 }: {
-  papers: PaperListItem[];
+  summary: CatalogSummary;
   datasets: string[];
   jelCodes: string[];
   initialSavedOnly?: boolean;
@@ -51,6 +57,8 @@ export function PapersBrowser({
   initialJel?: string;
 }) {
   const savedIds = useSavedPapers();
+  const [papers, setPapers] = useState<PaperListItem[]>([]);
+  const [loadingPapers, setLoadingPapers] = useState(true);
   const [visibleLimit, setVisibleLimit] = useState(CATALOG_PAGE_SIZE);
   const [filters, setFilters] = useState<Filters>({
     ...initialFilters,
@@ -61,6 +69,32 @@ export function PapersBrowser({
     jel: initialJel,
     savedOnly: initialSavedOnly,
   });
+
+  useEffect(() => {
+    let ignore = false;
+
+    async function loadPapers() {
+      const response = await fetch("/generated/list-catalog.json");
+      if (!response.ok) {
+        if (!ignore) {
+          setLoadingPapers(false);
+        }
+        return;
+      }
+
+      const nextPapers = (await response.json()) as PaperListItem[];
+      if (!ignore) {
+        setPapers(nextPapers);
+        setLoadingPapers(false);
+      }
+    }
+
+    void loadPapers();
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   const visiblePapers = useMemo(() => {
     return papers.filter((paper) => {
@@ -156,7 +190,9 @@ export function PapersBrowser({
           </div>
 
           <div className="font-mono text-[12px] text-[color:var(--fg-faint)]">
-            {visiblePapers.length} of {papers.length} visible
+            {loadingPapers
+              ? "Loading papers"
+              : `${visiblePapers.length} of ${summary.totalPapers} visible`}
           </div>
         </div>
 
@@ -233,7 +269,9 @@ export function PapersBrowser({
       </header>
 
       <section>
-        {visiblePapers.length > 0 ? (
+        {loadingPapers ? (
+          <LoadingRows />
+        ) : visiblePapers.length > 0 ? (
           <>
             {renderedPapers.map((paper) => (
               <PaperCard key={paper.id} paper={paper} />
@@ -256,6 +294,20 @@ export function PapersBrowser({
           </div>
         )}
       </section>
+    </div>
+  );
+}
+
+function LoadingRows() {
+  return (
+    <div className="divide-y divide-[color:var(--divider)]">
+      {Array.from({ length: 8 }, (_, index) => (
+        <div key={index} className="px-4 py-4 sm:px-6">
+          <div className="h-3 w-16 rounded bg-[color:var(--chip-default-bg)]" />
+          <div className="mt-3 h-4 w-3/4 rounded bg-[color:var(--chip-default-bg)]" />
+          <div className="mt-2 h-3 w-1/2 rounded bg-[color:var(--chip-default-bg)]" />
+        </div>
+      ))}
     </div>
   );
 }
