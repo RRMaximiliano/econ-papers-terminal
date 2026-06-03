@@ -109,20 +109,23 @@ export default function ChangelogPage() {
           {entries.map((entry) => (
             <article
               key={entry.date}
-              className="grid gap-4 px-4 py-5 sm:px-6 lg:grid-cols-[180px_minmax(0,1fr)]"
+              className="grid gap-3 px-4 py-5 sm:px-6 lg:grid-cols-[150px_minmax(0,1fr)] lg:gap-8"
             >
-              <h2 className="font-mono text-[12px] font-medium text-[color:var(--fg)]">
+              <h2 className="font-mono text-[12px] font-medium leading-7 text-[color:var(--fg)]">
                 {entry.date}
               </h2>
-              <ul className="grid gap-2 text-[13px] leading-6 text-[color:var(--fg-muted)]">
+              <ul className="grid gap-2.5 text-[13px] leading-6 text-[color:var(--fg-muted)]">
                 {entry.items.map((item) => (
-                  <li key={`${entry.date}-${item.kind}-${item.text}`} className="flex gap-2">
+                  <li
+                    key={`${entry.date}-${item.kind}-${item.text}`}
+                    className="grid grid-cols-[76px_minmax(0,1fr)] items-start gap-3"
+                  >
                     <span
-                      className={`shrink-0 font-mono text-[11px] font-medium ${kindClass[item.kind]}`}
+                      className={`pt-[3px] font-mono text-[10px] font-medium uppercase leading-5 tracking-[0.04em] ${kindClass[item.kind]}`}
                     >
                       {item.kind}
                     </span>
-                    <span>{item.text}</span>
+                    <span className="min-w-0 pt-px">{item.text}</span>
                   </li>
                 ))}
               </ul>
