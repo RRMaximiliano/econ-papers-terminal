@@ -217,6 +217,9 @@ function pageTitle(pathname: string) {
   if (pathname === "/project") {
     return "Project";
   }
+  if (pathname === "/changelog") {
+    return "Changelog";
+  }
   return "Econ Papers";
 }
 

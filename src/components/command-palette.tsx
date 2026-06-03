@@ -8,6 +8,7 @@ import {
   FileText,
   FlaskConical,
   Gamepad2,
+  History,
   Info,
   Library,
   Radio,
@@ -82,6 +83,15 @@ const navigationItems: PaletteItem[] = [
     href: "/project",
     icon: Info,
     keywords: "project about scope sources policy deployment ingestion",
+    group: "Navigation",
+  },
+  {
+    id: "nav-changelog",
+    title: "Changelog",
+    subtitle: "Notable updates and fixes",
+    href: "/changelog",
+    icon: History,
+    keywords: "changelog release notes updates fixes improvements",
     group: "Navigation",
   },
 ];

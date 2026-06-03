@@ -12,14 +12,11 @@ import type {
 import { fields, methods, sources } from "@/lib/catalog";
 import { PaperCard } from "./paper-card";
 
-type FeedMode = "latest" | "for-you";
-
 const FEED_PAGE_SIZE = 80;
 
 export function FeedView({ summary }: { summary: CatalogSummary }) {
   const [papers, setPapers] = useState<PaperListItem[]>([]);
   const [loadingPapers, setLoadingPapers] = useState(true);
-  const [mode, setMode] = useState<FeedMode>("latest");
   const [query, setQuery] = useState("");
   const [watchedFields, setWatchedFields] = useState<PaperField[]>([]);
   const [watchedMethods, setWatchedMethods] = useState<PaperMethod[]>([]);
@@ -55,28 +52,27 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
   }, []);
 
   const visiblePapers = useMemo(() => {
-    function relevanceScore(paper: PaperListItem) {
-      const fieldHits = paper.fields.filter((field) => watchedFields.includes(field)).length;
-      const methodHits = paper.methods.filter((method) => watchedMethods.includes(method)).length;
-      const sourceHits = paper.versions.filter((version) =>
-        watchedSources.includes(version.source),
-      ).length;
-      const dateBoost = Number(paper.date.replaceAll("-", ""));
-      return fieldHits * 20 + methodHits * 12 + sourceHits * 10 + dateBoost / 100000000;
-    }
-
     const normalizedQuery = query.trim().toLowerCase();
-    const filtered = papers.filter((paper) => {
-      if (activeWatchlistCount > 0) {
-        const sourceMatch = paper.versions.some((version) =>
-          watchedSources.includes(version.source),
-        );
-        const fieldMatch = paper.fields.some((field) => watchedFields.includes(field));
-        const methodMatch = paper.methods.some((method) => watchedMethods.includes(method));
+    return papers.filter((paper) => {
+      if (
+        watchedSources.length > 0 &&
+        !paper.versions.some((version) => watchedSources.includes(version.source))
+      ) {
+        return false;
+      }
 
-        if (!sourceMatch && !fieldMatch && !methodMatch) {
-          return false;
-        }
+      if (
+        watchedFields.length > 0 &&
+        !paper.fields.some((field) => watchedFields.includes(field))
+      ) {
+        return false;
+      }
+
+      if (
+        watchedMethods.length > 0 &&
+        !paper.methods.some((method) => watchedMethods.includes(method))
+      ) {
+        return false;
       }
 
       if (!normalizedQuery) {
@@ -97,15 +93,7 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
 
       return haystack.includes(normalizedQuery);
     });
-
-    if (mode === "latest") {
-      return filtered;
-    }
-
-    return [...filtered].sort((a, b) => relevanceScore(b) - relevanceScore(a));
   }, [
-    activeWatchlistCount,
-    mode,
     papers,
     query,
     watchedFields,
@@ -143,7 +131,7 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
           </div>
         </div>
 
-        <div className="mt-5 grid gap-3 border-y border-[color:var(--border)] py-3 lg:grid-cols-[minmax(260px,1fr)_auto_auto] lg:items-center">
+        <div className="mt-5 grid gap-3 border-y border-[color:var(--border)] py-3 lg:grid-cols-[minmax(260px,1fr)_auto] lg:items-center">
           <label className="flex h-9 items-center gap-2 rounded-md border border-[color:var(--border-strong)] bg-[color:var(--bg)] px-3 transition focus-within:border-[color:var(--focus-ring)] focus-within:shadow-[0_0_0_2px_#2383e22e]">
             <Search className="h-4 w-4 text-[color:var(--faint)]" />
             <input
@@ -159,29 +147,6 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
               Cmd K
             </kbd>
           </label>
-
-          <div className="flex w-fit rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-1 shadow-[var(--shadow-sm)]">
-            <button
-              type="button"
-              onClick={() => {
-                setMode("latest");
-                setVisibleLimit(FEED_PAGE_SIZE);
-              }}
-              className={mode === "latest" ? "segmented-active" : "segmented"}
-            >
-              Latest
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMode("for-you");
-                setVisibleLimit(FEED_PAGE_SIZE);
-              }}
-              className={mode === "for-you" ? "segmented-active" : "segmented"}
-            >
-              For You
-            </button>
-          </div>
 
           <div className="font-mono text-[12px] text-[color:var(--fg-faint)] lg:text-right">
             {loadingPapers

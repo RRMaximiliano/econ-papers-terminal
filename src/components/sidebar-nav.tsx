@@ -7,6 +7,7 @@ import {
   FileText,
   FlaskConical,
   Gamepad2,
+  History,
   Info,
   Library,
   Radio,
@@ -45,7 +46,10 @@ const personalItems: NavItem[] = [
   { href: "/saved", label: "Saved", icon: BookMarked },
   { href: "/game", label: "Paper Swipe", icon: Gamepad2 },
 ];
-const projectItems: NavItem[] = [{ href: "/project", label: "About project", icon: Info }];
+const projectItems: NavItem[] = [
+  { href: "/project", label: "About project", icon: Info },
+  { href: "/changelog", label: "Changelog", icon: History },
+];
 
 export function SidebarNav({ counts }: { counts: SidebarCounts }) {
   const pathname = usePathname();
