@@ -1,0 +1,442 @@
+[
+  {
+    "id": "eer-10-1016-j-econedurev-2026-102786",
+    "doi": "10.1016/j.econedurev.2026.102786",
+    "title": "Sorting, peer effects and school effectiveness in private and public schools",
+    "sourceName": "SSRN working-paper abstract",
+    "sourceUrl": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5258445",
+    "abstract": "Using longitudinal student-level data for a population of students enrolled under a mature voucher program, we estimate an empirical model of test scores that allows us to decompose the private/public test score gap into components accounted for by student ability, peer ability, and school effectiveness. We find that private schools score substantially above the public school mean primarily because they cream-skim high ability students, and this cream-skimming benefits private school students via meaningful peer effects. Conditional on these peer effects, the average private school is no more effective than the average public school. The exception is Catholic private schools, which are more effective in numeracy. Counterfactual policy simulations suggest that private school cream-skimming has little effect on the average outcomes of public school students."
+  },
+  {
+    "id": "jole-10-1086-741129",
+    "doi": "10.1086/741129",
+    "title": "How Does the Earned Income Tax Credit Work? Exploring the Role of Commuting and Personal Transportation",
+    "sourceName": "author publication page",
+    "sourceUrl": "https://ofdavis.com/papers/eitc/",
+    "abstract": "Despite ample evidence that the Earned Income Tax Credit (EITC) boosts labor supply, its underlying mechanisms remain underexplored. This study examines the hypothesis that the EITC supports employment by helping recipients afford personal transportation. I build a simulated instrument leveraging metro-level variation in EITC exposure to compare responses to policy changes between areas with varying commuting characteristics. Estimated employment effects are roughly 20% smaller where public transportation is abundant and 20% larger in car-dependent areas. Additional analyses show significant associations between EITC expansion and car ownership. The paper also presents new evidence on state-level EITCs and the 2009 EITC expansion."
+  },
+  {
+    "id": "jole-10-1086-740218",
+    "doi": "10.1086/740218",
+    "title": "Robots and Workers",
+    "sourceName": "MIT Stone Center research page",
+    "sourceUrl": "https://shapingwork.mit.edu/research/robots-and-workers/",
+    "abstract": "The researchers estimate the effects of robot adoption on workers in the Netherlands using a large employer-employee panel dataset spanning 2009-2020. Their results show that directly-affected workers, such as blue-collar workers performing routine or replaceable tasks, face lower earnings and employment rates, while indirectly-affected workers gain from robot adoption. About half of these effects are due to worker heterogeneity: robot-adopting firms hire workers with greater earnings potential, even before they adopt robots, and do so particularly in occupations that are not directly impacted by robots. The authors also find that robot adoption reduces employment but increases wages in competing firms."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2026-102789",
+    "doi": "10.1016/j.econedurev.2026.102789",
+    "title": "College peer effects, gender, and STEM",
+    "sourceName": "ScienceDirect abstract page",
+    "sourceUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0272775726000312",
+    "abstract": "Women remain significantly underrepresented in Science, Technology, Engineering, and Mathematics (STEM) fields. We examine whether the ability of male and female college peers contributes to this gap. Using administrative data from Chile covering 33 universities and over 100 college majors, we exploit variation in peer composition across cohorts within programs to identify causal effects. We track long-term outcomes including graduation, labor market performance, fertility, and marriage. Our results reveal substantial peer ability effects specific to women in STEM. Higher-ability female peers increase women's probability of graduating from STEM programs, while higher-ability male peers decrease it. In the longer run, higher-ability male peers also reduce women's employment, earnings, and work experience, while higher-ability female peers reduce fertility. We find no comparable effects for women in non-STEM fields or for men. These findings reveal that the ability of male versus female peers plays a critical role in shaping women's outcomes specifically in STEM environments."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2026-102787",
+    "doi": "10.1016/j.econedurev.2026.102787",
+    "title": "Teacher quality and gender-differentiated long-term outcomes: Evidence from rural China",
+    "sourceName": "ScienceDirect abstract page",
+    "sourceUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0272775726000294",
+    "abstract": "This study examines the long-term effects of teacher quality improvement on gender-differentiated outcomes in rural China. Using nationally representative survey data and a cohort difference-in-differences design, we exploit the staggered implementation of China's Special Post Teacher Program as a quasi-natural experiment. We find that exposure increases schooling attainment and cognitive performance for both genders, with larger gains for females. These gender differences in educational impacts are more pronounced in areas with higher female teacher representation. Moreover, gender-differentiated effects also appear in later-life outcomes: exposed women are more likely to enter cognitively intensive occupations, delay marriage, have fewer children, and exhibit higher levels of political engagement. Overall, the findings suggest that improvements in teacher quality can have lasting and gender-differentiated effects extending beyond schooling."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2026-102796",
+    "doi": "10.1016/j.econedurev.2026.102796",
+    "title": "The great recession, college enrollment, and the dynamics of student debt",
+    "sourceName": "SSRN working-paper abstract",
+    "sourceUrl": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5900031",
+    "abstract": "We examine the Great Recession's long-term impact on federal student loan borrowing and repayment, using detailed federal administrative records and leveraging comparisons across labor markets with varying unemployment severity. A one percentage point increase in recession unemployment caused 7% higher outstanding debt and 6% more defaults. By 2019, the recession accounted for 19-32% of undergraduate debt increases and 10-25% of default increases across institutional sectors. Borrowers enrolled at the onset of the recession experienced the largest effects on debt accumulation and repayment distress. For this group, recession-induced borrowing is linked with sustained declines in program completion, suggesting reduced financial welfare."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2026-102776",
+    "doi": "10.1016/j.econedurev.2026.102776",
+    "title": "Bridging the gap: The effect of National Operational Program (PON) on primary school performance",
+    "sourceName": "ScienceDirect abstract page",
+    "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S027277572600018X",
+    "abstract": "This paper studies the effect of Italy's National Operational Program on primary school performance. Using a matching difference-in-differences approach, the results show that participation in PON projects leads to meaningful improvements in primary-school achievement. In second grade, treated schools improve cheating-corrected INVALSI scores by roughly 0.09-0.10 standard deviations in both mathematics and language. Similar positive effects emerge in fifth grade, where performance rises by approximately 0.12 standard deviations in mathematics and 0.11 standard deviations in language. Event-study estimates reveal that these gains materialize immediately after treatment, peak one to two years following project initiation, and then gradually attenuate, consistent with the short duration of most PON interventions."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2026-102775",
+    "doi": "10.1016/j.econedurev.2026.102775",
+    "title": "Racial and gendered impacts of international students on domestic peers",
+    "sourceName": "IDEAS/RePEc abstract",
+    "sourceUrl": "https://ideas.repec.org/p/iza/izadps/dp18341.html",
+    "abstract": "This paper examines the impact of international students on the academic outcomes of domestic peers in introductory economics courses. We address the potential endogeneity of class selection by focusing on first-year students enrolling in a large public flagship university, for whom class assignment is likely to be quasi-random conditional on a rich set of controls. Results suggest an increased share of international student peers reduces the likelihood of majoring in economics for domestic White and Asian men while increasing the likelihood of majoring in economics for domestic men from underrepresented racial and ethnic groups. There is also evidence that higher shares of international student peers increase the likelihood that domestic White and Asian men major in business and decrease the likelihood that some men drop out of college. Additional analyses point to introductory course grades as possible mechanisms, as a higher international peer share is associated with higher domestic student grades. Results for men enrolled in large introductory economics classes are similar to the main results for men overall and are also similar for women."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2026-102770",
+    "doi": "10.1016/j.econedurev.2026.102770",
+    "title": "The role of individual institutions in creating effective and efficient transfer pathways from community college to bachelor's degree",
+    "sourceName": "SSRN working-paper abstract",
+    "sourceUrl": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5012011",
+    "abstract": "Community colleges potentially offer a cost-effective path to earning a bachelor's degree, though this path is bumpy for many students. This paper investigates how transfer pathways could be improved, with a focus on the role of specific institutions. We study the universe of all new undergraduates in the U.S. that receive Federal student aid tracked across all institutions for eight years. We first find that BA aspirants that start at a community college are 21.6 percentage points less likely to earn a BA than similar students who start directly at a four-year college, though they accumulate $3,400 less loan debt to do so. We then use the large number of cross-institution transfers occurring in the U.S. student population to identify the contribution of individual institutions to these patterns while controlling for unobserved student factors. We find substantial variation in institutional impacts on persistence and debt accumulation, but feasible improvements in individual community colleges' ability to retain students are unlikely to bring meaningful pathway improvement. Stronger pathways between specific two- and four-year institutions are likely to generate greater increases in BA degree attainment."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2025-102699",
+    "doi": "10.1016/j.econedurev.2025.102699",
+    "title": "State differences in pathways to school leadership and in achievement growth",
+    "sourceName": "author publication page",
+    "sourceUrl": "https://hanushek.stanford.edu/publications/state-differences-pathways-school-leadership-and-achievement-growth",
+    "abstract": "States regulate entry into principalships, including requirements for prior experience as a teacher or assistant principal, to guard against poor school leadership and bad outcomes for students. Such requirements might be expected to reduce the variation in principal quality and achievement growth by excluding applicants in the lower tail of the effectiveness distribution, but differences in state standardized tests, family circumstances, state economic conditions, and myriad state and local policies and conditions prevent direct analyses of their effects on principal quality. To learn more about their likely impacts, we describe pathways to the principalship in terms of prior teaching experience, assistant principal experience, and principal experience across six states. There are sizeable differences across states in the shares of principals without prior experience as a teacher or assistant principal but only modest differences in estimates of the variance of principal effectiveness, suggesting that prior experience requirements create barriers to becoming a principal and do not succeed in raising the principal effectiveness floor."
+  },
+  {
+    "id": "jde-10-1016-j-jdeveco-2026-103816",
+    "doi": "10.1016/j.jdeveco.2026.103816",
+    "title": "Domestic outsourcing and employment security",
+    "sourceName": "ScienceDirect abstract page",
+    "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0304387826000994",
+    "abstract": "Domestic outsourcing is known to reduce worker wages, but its effect on employment security, a key dimension of job quality, has not been studied. Using Brazil's comprehensive employee-employer linked data, we find that outsourcing reduces exit from formal employment among cleaners and security guards during their first few years of tenure. The observed reduction in employment hazard is larger in cities with greater volatility in labor demand. The reduction is not attributable to differences in worker characteristics or differential exposure to local labor market shocks. The estimates suggest that outsourcing had larger positive effects on the net present value of worker earnings than implied by wage differentials alone. The patterns are consistent with a search-theoretic model in which outsourcing eases reassignment across firms."
+  },
+  {
+    "id": "jde-10-1016-j-jdeveco-2026-103790",
+    "doi": "10.1016/j.jdeveco.2026.103790",
+    "title": "Does restricting access to credit affect learning outcomes? Evidence from a regulatory shock to microfinance in India",
+    "sourceName": "IDEAS/RePEc abstract",
+    "sourceUrl": "https://ideas.repec.org/p/iza/izadps/dp17404.html",
+    "abstract": "This study examines how restricted access to microfinance by households affects children's learning outcomes, utilizing a unique natural experiment that halted all microfinance operations in Andhra Pradesh, India, in 2010. The analysis exploits quasi-random variation in district-level exposure to the shock in states other than Andhra Pradesh, as the regulation affected lenders' liquidity nationwide. Using difference-in-differences and event-study designs, we find a significant and persistent decline in children's learning outcomes. The restoration of credit access does not fully reverse these effects, highlighting the long-term consequences of short-term financial disruptions. As plausible mechanisms, we find a shift in enrollment from private to government schools, lower household spending on education, reduced food expenditure impacting nutrition, and a decline in mothers' employment. Heterogeneity analysis reveals that the adverse effects were more prominent for girls and younger children."
+  },
+  {
+    "id": "jole-10-1086-739080",
+    "doi": "10.1086/739080",
+    "title": "Minimum Wages and Insurance within the Firm",
+    "sourceName": "EconPapers/RePEc abstract",
+    "sourceUrl": "https://econpapers.repec.org/RePEc:bon:boncrc:crctr224_2022_326",
+    "abstract": "Minimum wages alter the allocation of firm-idiosyncratic risk across workers. To establish this result, we focus on Italy, and leverage employer-employee data matched to firm balance sheets and hand-collected wage floors. We find a relatively larger pass-through of firm-specific labor-demand shocks into wages for the workers whose earnings are far from the floors, but who are employed by establishments intensive in minimum-wage workers. We study the welfare implications of this fact using an incomplete-market model. The asymmetric pass-through uncovers a novel channel which tilts the benefits of removing minimum wages toward high-paid employees at the expense of low-wage workers."
+  },
+  {
+    "id": "jole-10-1086-739204",
+    "doi": "10.1086/739204",
+    "title": "Computerization of Office Jobs",
+    "sourceName": "Fachportal Padagogik abstract",
+    "sourceUrl": "https://www.fachportal-paedagogik.de/literatur/vollanzeige.html?FId=3568342",
+    "abstract": "Using online job postings for office and administrative support jobs, we show that when firms adopt new software they increase the skills required of job applicants and change the task content of such jobs to become higher-skill. We aggregate these patterns to the local labor-market level, and find that an increase in office and administrative support technology usage reduces employment in those occupations but increases overall employment. We find aggregate wages fall for workers without a college degree. These results are consistent with technological adoption inducing a realignment in task assignment across occupations, leading office support occupations to become higher skill."
+  },
+  {
+    "id": "jole-10-1086-739202",
+    "doi": "10.1086/739202",
+    "title": "Accident-Induced Absence from Work and Wage Growth",
+    "sourceName": "MKE working-paper abstract",
+    "sourceUrl": "https://www.mktudegy.hu/MKE-WP-38877/",
+    "abstract": "How do short absences from work affect workers' labor trajectory? We use linked employer-employee administrative data from Hungary, with rich administrative health records, and use unexpected and mild accidents with no permanent labor productivity losses as exogenous drivers of short absences. Our difference-in-differences results show that, relative to the counterfactual of no accident, even short periods of absence due to accidents decrease wages for up to two years by 1.5 percent, and workers end up with lower-paying firms. Missed opportunities to move to higher-paying firms account for 7-37 percent of the wage loss over a two-year period."
+  },
+  {
+    "id": "jole-10-1086-739082",
+    "doi": "10.1086/739082",
+    "title": "Why Don't Jobseekers Search More? Barriers and Returns to Search on a Job Matching Platform",
+    "sourceName": "G2LM-LIC working-paper abstract",
+    "sourceUrl": "https://g2lm-lic.iza.org/publications/wp/why-dont-jobseekers-search-more-barriers-and-returns-to-search-on-a-job-matching-platform/",
+    "abstract": "Understanding specific barriers to job search and returns to relaxing these barriers is important for economists and policymakers. An experiment that changes the default process for initiating job applications increases applications by 600% on a search platform in Pakistan. Perhaps surprisingly, the marginal treatment-induced applications have approximately constant rather than decreasing returns. These results are consistent with a directed search model in which some jobseekers miss some high-return vacancies due to psychological costs of initiating applications. These findings show that small reductions in search costs can substantially improve search outcomes in environments with some relatively inactive jobseekers."
+  },
+  {
+    "id": "jole-10-1086-739054",
+    "doi": "10.1086/739054",
+    "title": "Immigrants' Return Intentions and Labor Market Behavior When the Home Country is Unsafe",
+    "sourceName": "IAB publication abstract",
+    "sourceUrl": "https://fdz.iab.de/publication/?id=15204046",
+    "abstract": "This paper investigates whether shocks to safety conditions in the home country affect immigrants' return intentions and labor market behavior. For identification, we exploit the quasi-random occurrence of violent events in the home country relative to the timing of interviews and job separations in Germany. We show that immigrants interviewed after a violent event in their home country are more likely to wish to remain in Germany permanently. If immigrants enter unemployment following a violent event in their home country, they increase their job search effort and find employment faster, at the cost of accepting lower wages and working in less productive firms."
+  },
+  {
+    "id": "jole-10-1086-739053",
+    "doi": "10.1086/739053",
+    "title": "The Dynamics of Exploiting Overconfident Workers",
+    "sourceName": "author publication page",
+    "sourceUrl": "https://nicolasklein.com/papers/published-papers/",
+    "abstract": "We develop a model of a long-term employment relationship in which a firm may have an incentive to reassign a worker who has proved himself to be good at his current job even if he is not well suited for the new position. This occurs because, once a worker's talent becomes evident, the firm can no longer exploit his overconfidence, which reduces the profitability of his current employment. The model studies how firms can profit from workers' biased beliefs over time and how job assignments respond dynamically as information about ability is revealed."
+  },
+  {
+    "id": "jole-10-1086-739022",
+    "doi": "10.1086/739022",
+    "title": "Preventing School Dropout at Scale: Experimental Evidence from Guatemala",
+    "sourceName": "CEDLAS working-paper abstract",
+    "sourceUrl": "https://www.cedlas.econo.unlp.edu.ar/wp/wp-content/uploads/doc_cedlas285_act.pdf?dl=0",
+    "abstract": "We evaluate a randomized dropout prevention program across 4,000 schools in Guatemala, where 30% of children leave school during the primary-to-secondary transition. Schools were assigned to receive a guidance manual and training; the manual, the training and a list of high-risk students; the manual, the training, the list, and behavioral nudges; or control. All treatments reduced dropout in the transition from primary to secondary by 1.2 percentage points from a 34% base, but effects faded after two years. Still, the program increased years of schooling by 0.012, and its low cost and successful large-scale implementation make it a promising, cost-effective approach to increasing schooling in resource-constrained contexts."
+  },
+  {
+    "id": "jole-10-1086-739018",
+    "doi": "10.1086/739018",
+    "title": "The Impact of Religious Diversity on Students' Academic and Behavioral Outcomes",
+    "sourceName": "EconPapers/RePEc abstract",
+    "sourceUrl": "https://econpapers.repec.org/RePEc:sfu:sfudps:dp23-12",
+    "abstract": "This paper explores how religious diversity affects college students' academic performance and behavior towards members of other religions. Our setting is a secular four-year university located in Lebanon, a country that is deeply divided along religious lines. To identify causal effects, we exploit the university's random assignment of first-year students to peer groups. We proxy students' religious backgrounds by whether they attended secular, Christian, or Islamic high schools. We find that exposure to peers from different religious backgrounds increases Muslim students' enrollment in classes with non-Muslim instructors, suggesting that contact improves openness towards members of other religions. Inter-religious contact also impacts students' academic performance. While exposure to peers from non-Islamic high schools increases Muslim student GPA, exposure to peers from Islamic backgrounds reduces GPA among students from secular high schools."
+  },
+  {
+    "id": "jole-10-1086-737994",
+    "doi": "10.1086/737994",
+    "title": "Family Resources and Human Capital in the Great Recession",
+    "sourceName": "Fachportal Padagogik abstract",
+    "sourceUrl": "https://www.fachportal-paedagogik.de/literatur/vollanzeige.html?FId=3556421",
+    "abstract": "I study how the Great Recession impacted the human capital of young adults. Using a novel dataset from U.S. Census, I document that the negative effects of worse local economic shocks on educational attainment are concentrated among middle-class children. I then develop a model of selection into college and life-cycle earnings. Simulating a recession in the model produces a hollowing out of the middle in life-cycle earnings. An expansion to financial aid that insures against parental wealth shocks can mitigate these effects while being approximately revenue-neutral, and the presence of a recession makes progressive financial aid policy more cost-effective in general."
+  },
+  {
+    "id": "jole-10-1086-737987",
+    "doi": "10.1086/737987",
+    "title": "The Impact of Admission to a Selective College on Crime: Evidence from a Tuition-Free University in Brazil",
+    "sourceName": "Boise State publication page",
+    "sourceUrl": "https://www.boisestate.edu/cobe-economics/2025/08/05/the-impact-of-admission-to-a-selective-college-on-crime-evidence-from-a-tuition-free-university-in-brazil/",
+    "abstract": "We investigate the effect of admission to a top-quality, tuition-free university on future criminal charges. Using data on students' application to a public university and the universe of criminal records in Brazil, we document that admitted students are 69% less likely to be prosecuted in the decade following application. This effect is mostly driven by a reduction in violent crimes among low-income men. Changes in educational attainment, incapacitation, financial distress, unemployment, and earnings do not explain our findings. Our results suggest that the returns to expanding access of low-income students to high-quality universities extend far beyond job opportunities."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2026-102791",
+    "doi": "10.1016/j.econedurev.2026.102791",
+    "title": "Scholarships and student effort - The transition from Ser Pilo Paga to Excelencia",
+    "sourceName": "EurekaMag article summary",
+    "sourceUrl": "https://eurekamag.com/research/106/586/106586012.php",
+    "abstract": "Shortly after the new president of Colombia took office in 2018, the Minister of Education announced the ending of the Ser Pilo Paga scholarship program. The scholarship, awarded on both the basis of need and merit, provided awardees with funding covering both tuition costs and a living stipend at any high-quality university in the country. It was replaced by a new scholarship, Generacion E - Excelencia, which was formally identical in terms of benefits and requirements. Exploiting the need-based eligibility threshold using a regression discontinuity design, we find that this policy transition reduced test scores for eligible students. An analysis of how this transition affected the socioeconomic composition of the highest performers shows that the representation of eligible students decreased. These findings underscore the importance of program visibility and trust in sustaining the behavioral effects of financial aid."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2026-102794",
+    "doi": "10.1016/j.econedurev.2026.102794",
+    "title": "The long-term health consequences of expanding access to higher education",
+    "sourceName": "EurekaMag article summary",
+    "sourceUrl": "https://eurekamag.com/research/105/911/105911864.php",
+    "abstract": "This study examines whether increasing young individuals' access to higher education by creating and expanding higher education institutions affects their survival or mental health, or those of their parents. The quasi-experimental analysis leverages changes in access to university resulting from the geographical expansion of the Finnish university system in the 1960s and 1970s. The results suggest that greater access to university for 19-year-olds reduces their probability of mental health-related hospitalization and drug use while also generating positive spillovers on their mothers' longevity. However, the authors do not find strong effects on individuals' early mortality, fathers' old-age survival, or parental mental health."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2026-102792",
+    "doi": "10.1016/j.econedurev.2026.102792",
+    "title": "Inequality and within-school student-teacher assignment patterns",
+    "sourceName": "ScienceDirect abstract page",
+    "sourceUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0272775726000348",
+    "abstract": "A major goal of U.S. education policy over the past half century has been to promote more equitable access to high-quality teachers. While most of the research and policy on this topic focuses on between-school differences in access to high-quality teachers, the teacher value-added literature shows that nearly all of the variation in teacher quality is within schools. In this paper, we focus on within-school patterns of student-teacher matching using administrative records from a state in the southeastern United States. We develop a measure of within-school matching based on student achievement and teacher value-added. On average, schools systematically match students to teachers in ways that expand achievement gaps, and within-school matching accounts for more than one-third of overall system-level matching. Using a series of fixed effects regressions, we show that within-school matching increases achievement gaps. These results suggest that improving the equity of within-school student-teacher assignments is a promising and low-cost strategy to improve educational opportunity for low-achieving students and reduce achievement gaps."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2026-102793",
+    "doi": "10.1016/j.econedurev.2026.102793",
+    "title": "Human capital and racial and ethnic gaps in mid-life labor market outcomes: Evidence from High School and Beyond 1980",
+    "sourceName": "ScienceDirect abstract page",
+    "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S027277572600035X",
+    "abstract": "We document the role of premarket human capital in explaining racial and ethnic income disparities in labor market outcomes for individuals from their late 20s to mid-50s. Using comprehensive measures of the human capital students possess at the end of high school, including scores on achievement tests in reading comprehension, vocabulary, and math, GPA, and detailed school context measures, we study Black-White and Hispanic-White gaps across various economic outcomes. We find that human capital at high school completion largely determines racial and ethnic differences in mid-life labor market outcomes, explaining up to 87% of gaps in some outcomes. Our analysis examines men and women separately to provide a comprehensive picture of how human capital relates to racial and ethnic disparities across genders. Finally, we show that the Black-White income gap for this cohort widened from early career to mid-life, with the explanatory power of human capital increasing as people grew older."
+  },
+  {
+    "id": "jde-10-1016-j-jdeveco-2026-103801",
+    "doi": "10.1016/j.jdeveco.2026.103801",
+    "title": "Number one girl: Female top scorers and peer academic performance in junior high schools",
+    "sourceName": "ScienceDirect abstract page",
+    "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0304387826000842",
+    "abstract": "In a tournament-style education system, the high salience of ordinal academic rankings may amplify top performers' influence as role models. This paper investigates how the gender of the top scorer in the class affects peer students' outcomes in Chinese junior high schools. Leveraging a regression discontinuity design that exploits minimal score differences between the top-performing female and male students in a class, we find that having a female first-ranked student in a major exam significantly improves subsequent academic performance among girls, while no comparable effects are observed among boys. This gender-specific effect potentially operates through multiple channels: when a female student ranks first in the class, other girls exhibit higher levels of self-confidence, academic aspirations, study effort, and receive more parental support. The impact is particularly pronounced among academically lower-ranked girls and those from disadvantaged families."
+  },
+  {
+    "id": "jde-10-1016-j-jdeveco-2026-103812",
+    "doi": "10.1016/j.jdeveco.2026.103812",
+    "title": "Restricting video games in China: Effects on time use, educational achievement, and health",
+    "sourceName": "ScienceDirect abstract page",
+    "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0304387826000957",
+    "abstract": "In 2021, the Chinese government introduced a highly restrictive policy that sharply limited minors' access to online video games, effectively eliminating weekday play and allowing only minimal play on weekends and holidays. Using nationally representative survey data and a difference-in-differences design, I find that the policy sharply reduced minors' gaming engagement and overall Internet use, reflecting substantial but incomplete compliance. However, these behavioral changes did not produce detectable short-run improvements in academic performance, nor clear evidence of an increase in study time. The health-related evidence is more limited, with no clear physical-health gains and suggestive indications of reduced mental well-being. Complementary evidence from city-level administrative data and a regression kink design likewise shows no robust effects on exam outcomes."
+  },
+  {
+    "id": "jde-10-1016-j-jdeveco-2026-103798",
+    "doi": "10.1016/j.jdeveco.2026.103798",
+    "title": "The stalled quiet revolution: Population control, skewed sex ratios, and the widening gender gap in labor force participation",
+    "sourceName": "SSRN working-paper abstract",
+    "sourceUrl": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5294938",
+    "abstract": "China's declining female labor force participation stands in stark contrast to the global quiet revolution of rising women's economic engagement. This paper offers a novel explanation rooted in the long-term unintended effects of population control policies and the skewed sex ratios they generated in marriage and labor markets. Using a cohort difference-in-differences strategy, we find that the introduction of China's One-Child Policy significantly reduced women's labor force participation by 13% relative to their male counterparts. The widening gender gap is primarily driven by male-biased sex ratios resulting from the policy. Women exposed to the more skewed sex ratio exhibit higher marriage and fertility rates, greater intra-household bargaining power, extended leisure time, and fewer ambition-related psychological traits. Labor market distortion's crowding-out effect on women's employment plays a secondary role."
+  },
+  {
+    "id": "jde-10-1016-j-jdeveco-2026-103828",
+    "doi": "10.1016/j.jdeveco.2026.103828",
+    "title": "Who bears the cost: Financial frictions and labor markdown",
+    "sourceName": "ScienceDirect abstract page",
+    "sourceUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0304387826001112",
+    "abstract": "We present evidence of a connection between bank concentration and labor markdown in China. Using a large dataset on bank branch distribution and firm performance in China, we document that financial friction in the local market leads to significantly higher firm-level labor markdowns but has little impact on firms' product markup and profitability. This suggests that firms pass the impact of financial friction to the labor market by exploiting labor when faced with higher financial costs. Such transmission of financial friction is more salient among low-skill-intensity or non-state-owned firms, and greater labor mobility facilitates the transmission. Our findings highlight the distributional effect of financial friction in the economy: labor, especially low-skilled labor, rather than capital, eventually bears the cost of financial friction."
+  },
+  {
+    "id": "jole-10-1086-736549",
+    "doi": "10.1086/736549",
+    "title": "Lifetime Consequences of Lost Instructional Time in the Classroom: Evidence from Shortened School Years",
+    "sourceName": "SSRN working-paper abstract",
+    "sourceUrl": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4196288",
+    "abstract": "This study estimates the lifetime effects of lost instructional time in the classroom on labor market performance. For identification, I use historical shifts in the school year schedule in Germany, which substantially shortened the duration of the affected school years with no adjustments in the core curriculum. The lost in-school instruction was mainly compensated for by assigning additional homework. Applying a difference-in-differences design to social security records, I find adverse effects of the policy on earnings and employment over nearly the entire occupational career. Unfavorable impacts on human capital are a plausible mechanism behind the deteriorated labor market outcomes. The earnings losses are driven by men, for whom the policy also elevated income inequality due to larger harm occurring at the bottom of the income distribution."
+  },
+  {
+    "id": "jole-10-1086-736552",
+    "doi": "10.1086/736552",
+    "title": "The Heterogeneous Effects of Large and Small Minimum Wage Changes: Evidence Using a Partially Pre-Committed Analysis Plan",
+    "sourceName": "IDEAS/RePEc abstract",
+    "sourceUrl": "https://ideas.repec.org/p/iza/izadps/dp14747.html",
+    "abstract": "This paper advances the use of pre-analysis plans in non-experimental research settings. In a study of recent minimum wage changes, we demonstrate how analyses of medium- and long-run impacts of policy interventions can be pre-specified as extensions to short-run analyses. Further, our pre-analysis plan includes comparisons of the effects of large versus small minimum wage increases, which is a theoretically motivated dimension of heterogeneity. The project's initial analyses explored CPS and ACS data from 2011 through 2015, and the pre-committed extension incorporated data through 2019. Averaging across the specifications in the pre-analysis plan, we estimate that relatively large minimum wage increases reduced employment rates among low-skilled individuals by just over 2.5 percentage points. Estimated effects of relatively small minimum wage increases are, on average, economically and statistically indistinguishable from zero."
+  },
+  {
+    "id": "jole-10-1086-736154",
+    "doi": "10.1086/736154",
+    "title": "College Counseling in the Classroom: Randomized Evaluation of a Teacher-Based Approach to College Advising",
+    "sourceName": "ERIC abstract",
+    "sourceUrl": "https://eric.ed.gov/?id=ED672339",
+    "abstract": "Guidance counselors provide the main source of college advising for low-income high school students, but are woefully understaffed in high-need schools. This paper evaluates an approach to school-based college advising that relies on teachers rather than counselors. Using a randomized control trial in sixty-two Michigan high schools, I estimate the effects of a college planning course for high school seniors on postsecondary enrollment, persistence, and degree receipt. The course teaches about postsecondary education opportunities, application processes, and strategies for persisting toward a degree. I find no effect of the course on the number of students entering college, but an increase in the number persisting and earning a degree, particularly among low-income students. This is due to a shift in the composition of enrollees toward higher-achieving students."
+  },
+  {
+    "id": "jole-10-1086-736151",
+    "doi": "10.1086/736151",
+    "title": "Female-Specific Labor Regulation and Employment: Historical Evidence from the United States",
+    "sourceName": "IDEAS/RePEc abstract",
+    "sourceUrl": "https://ideas.repec.org/p/ces/ceswps/_11546.html",
+    "abstract": "By the end of the nineteenth century, labor legislation for women had become a prominent issue in the United States, with most states enacting at least one female-specific work regulation. We examine the impact of three previously unexplored legislation: seating, health and safety, and night-work regulations. Given that not all states adopted these laws, and the staggered nature of adoption, we rely on a difference-in-differences design to estimate effects on female gainful employment. Our findings indicate that laws regulating health and safety conditions and restricting women's night work increased the likelihood of female employment by about 4% to 8%, accounting for about 10% to 20% of the total increase during our period of analysis. Heterogeneous effects show that younger and married women without children witnessed the largest increase in employment likelihood."
+  },
+  {
+    "id": "jole-10-1086-735551",
+    "doi": "10.1086/735551",
+    "title": "Minimum Wage Effects and Monopsony Explanations",
+    "sourceName": "IRLE working-paper abstract",
+    "sourceUrl": "https://irle.berkeley.edu/publications/working-papers/minimum-wage-effects-and-monopsony-explanations/",
+    "abstract": "We present the first causal analysis of a seven-year run-up of minimum wages to $15. Using a novel stacked county-level synthetic control estimator and data on fast-food restaurants, we find substantial pay growth and no disemployment. Our results hold among lower-wage counties and counties without local minimum wages. Minimum wage increases reduce separation rates and raise wages faster than prices at McDonald's stores; both findings imply a monopsonistic labor market with declining rents. In the tight post-pandemic labor market, when labor supply becomes more elastic, we find positive employment effects. These become larger and statistically significant after addressing pandemic-response confounds."
+  },
+  {
+    "id": "jole-10-1086-737992",
+    "doi": "10.1086/737992",
+    "title": "Exam Reward Structure, Gender Performance Gaps, and Labor Market Outcomes",
+    "sourceName": "SSRN working-paper abstract",
+    "sourceUrl": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4354209",
+    "abstract": "We analyze how higher task rewards affect the gender performance gap using data from a selective Brazilian university's admission exam. Our data allow us to control for applicants' major-choice self-selection issues flexibly and to track applicants' labor market outcomes years later. We find that women's performance decreases relative to men's in higher-reward subjects due to differing exam strategies. Looking at future labor market outcomes, we find that performing well on higher-reward subjects positively relates to wages. However, our findings cast doubt on whether gender differences in prioritizing rewarding tasks in an exam environment can explain the gender wage gap."
+  },
+  {
+    "id": "jole-10-1086-737996",
+    "doi": "10.1086/737996",
+    "title": "The Effect of Maternal Labor Supply on Children: Evidence from Bunching",
+    "sourceName": "Fachportal Padagogik abstract",
+    "sourceUrl": "https://www.fachportal-paedagogik.de/literatur/vollanzeige.html?FId=3556416",
+    "abstract": "We study the effect of maternal labor supply in the first three years of life on early childhood cognitive skills. We pay particular attention to heterogeneous effects by the skill of the mother, by the intensity of her labor supply, and by her pre-birth wages. We correct for selection using a control function approach which uses the fact that many mothers are bunched at zero working hours: skill variation in the children of these bunched mothers is informative about the effect of unobservables on skills. We find that maternal labor supply typically has a significant, negative effect on children's early cognitive skills, with more negative effects for higher-skill mothers. By contrast, we do not find significant heterogeneity by the pre-birth wage rate of the mother."
+  },
+  {
+    "id": "jole-10-1086-733494",
+    "doi": "10.1086/733494",
+    "title": "Does Monitoring Change Teacher Pedagogy and Student Outcomes?",
+    "sourceName": "EdWorkingPapers abstract",
+    "sourceUrl": "https://edworkingpapers.com/ai22-510",
+    "abstract": "In theory, monitoring can improve employee motivation and effort, particularly in settings lacking measurable outputs, but research assessing monitoring as a motivator is limited to laboratory settings. To address this gap, I leverage exogenous variation in the presence and intensity of teacher monitoring, in the form of unannounced in-class observations as part of D.C. Public Schools' IMPACT program. As monitoring intensifies, teachers use more individualized teaching and emphasize higher-level learning. When teachers are unmonitored, their students have lower test scores and increased suspensions. This novel evidence validates monitoring as a potential tool for enhancing teacher pedagogy and employee performance more broadly."
+  },
+  {
+    "id": "jole-10-1086-733493",
+    "doi": "10.1086/733493",
+    "title": "The Economics of Gender-Specific Minimum Wage Legislation",
+    "sourceName": "IDEAS/RePEc abstract",
+    "sourceUrl": "https://ideas.repec.org/p/iza/izadps/dp17016.html",
+    "abstract": "Using full-count U.S. census data, we study the impact of early twentieth-century state-industry-specific minimum wage laws that primarily targeted female employees. Our triple-difference estimates suggest a null impact of the minimum wage laws, potentially reflecting disemployment effects and positive selection bias among workers remaining in the labor force. When comparing county-industry trends between counties straddling state borders, female employment is lower by around 3.1% in affected county-industry cells. We further investigate implications for own-wage elasticity of labor demand as a function of cross-industry concentration, channels of substitution between men and women, and heterogeneity by marital status."
+  },
+  {
+    "id": "jole-10-1086-733491",
+    "doi": "10.1086/733491",
+    "title": "Like Mother, Like Child? The Rise of Women's Intergenerational Income Persistence in Sweden and the United States",
+    "sourceName": "openICPSR project summary",
+    "sourceUrl": "https://www.openicpsr.org/openicpsr/project/209068/version/V1/view",
+    "abstract": "We examine intergenerational mobility in Sweden and the United States since 1985, focusing on labor incomes of men, women, and households. Increased persistence among women, alongside stable father-son persistence, contributes to an overall mobility decline. Surprisingly, mother-son and mother-daughter persistence show similar rising trends and levels across countries, despite Sweden's earlier rise in women's labor force participation and lower conventionally measured persistence. The results show that changing women's labor market attachment is central to understanding recent trends in intergenerational income persistence."
+  },
+  {
+    "id": "jde-10-1016-j-jdeveco-2026-103792",
+    "doi": "10.1016/j.jdeveco.2026.103792",
+    "title": "Minimum wages, low-wage workers, and compliance under imperfect enforcement",
+    "sourceName": "ScienceDirect abstract page",
+    "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0304387826000751",
+    "abstract": "This paper examines the impact of a substantial minimum wage increase in Uruguay, a middle-income developing economy, on labor market outcomes. Using administrative data and a difference-in-differences approach, we study the effects of a 2005 reform that raised the real minimum wage by 80 percent within a year. We find large and persistent wage gains for low-paid workers, with no statistically significant effects on employment or hours worked. Beyond labor market outcomes, we document a temporary decline in compliance with the statutory wage floor, particularly among smaller firms, followed by a gradual strengthening of enforcement. Overall, our results highlight how enforcement capacity and institutional features shape the effects of minimum wage reforms in developing economies."
+  },
+  {
+    "id": "jole-10-1086-740192",
+    "doi": "10.1086/740192",
+    "title": "The Effect of Child Support on Fathers’ Labor Supply",
+    "sourceName": "SSRN working-paper abstract",
+    "sourceUrl": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4736784",
+    "abstract": "Child support frequently increases with the noncustodial fathers' incomes. I study the effect on their work incentives. For identification, I exploit the end of child support when the children involved reach emancipation age. Empirically, child support paid drops to near zero on emancipation; fathers correspondingly increase their work hours and annual earnings. Formally, each 10 percentage point increase in the child support rate leads to an 8-11 percent decrease in labor supply conditional on working. I find weaker extensive margin responses. In a structural model, I map these estimates to the intertemporal elasticity of labor supply."
+  },
+  {
+    "id": "jole-10-1086-739017",
+    "doi": "10.1086/739017",
+    "title": "Task Mismatch and Salary Penalties: Evidence from the Biomedical Ph.D. Labor Market",
+    "sourceName": "IDEAS/RePEc abstract",
+    "sourceUrl": "https://ideas.repec.org/p/nbr/nberwo/30919.html",
+    "abstract": "We use the labor market for doctorates in the biomedical sciences, where career dislocation is common, as a case study of skill-task mismatch and its consequences. Using longitudinal, worker-level data on biomedical doctorates, we investigate mismatch as an explanation for the negative pecuniary returns to postdoc training. Our data contain unique worker-level job task information that allows us to compare the skills acquired in the years just after graduation to the tasks required in later employment. Our findings reveal a postdoc salary penalty when task mismatch is high, which is frequent, and a salary premium when skills align with tasks. Differences in accumulated task-specific human capital explain the between-sector heterogeneity in the returns to postdoctoral training, including the large and persistent salary penalties from postdoctoral training in industry, and the penalty overall. Task mismatch as a cost of pursuing risky careers in science and in other fields requiring large upfront investments in task-specific human capital has received little attention in the empirical labor literature."
+  },
+  {
+    "id": "jole-10-1086-737991",
+    "doi": "10.1086/737991",
+    "title": "Stepping Down from Lifelong Posts: Layoffs, Fertility, and Educational Attainment in Urban China",
+    "sourceName": "SSRN working-paper abstract",
+    "sourceUrl": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4296350",
+    "abstract": "We analyze how layoffs affect child quantity and quality, by exploiting the downsizing of China's state-owned enterprises between 1995 and 2004. It induced a layoff of more than 47 million workers who had previously held permanent jobs. Difference-in-differences estimates indicate that layoffs increased birth rates, driven mainly by layoffs of female workers. This occurs on two margins: women's selection into earlier motherhood and increased births of subsequent children. We also find that the layoffs reduced children's educational attainment, driven by negative parental selection and reduced educational investments during schooling. This evidence suggests that negative income shocks affect both the size and quality of the involved cohorts."
+  },
+  {
+    "id": "jole-10-1086-736153",
+    "doi": "10.1086/736153",
+    "title": "Do Recruiters Penalize Men Who Prefer Low Hours? Evidence from Online Labor Market Data",
+    "sourceName": "IDEAS/RePEc abstract",
+    "sourceUrl": "https://ideas.repec.org/p/iza/izadps/dp16845.html",
+    "abstract": "Part-time work is a popular way to reconcile work and family responsibilities. This study investigates how easy it is for men and women to get part-time jobs. To assess this question, I first analyze the hiring decisions of recruiters who screen jobseekers on an online recruiting platform and estimate contact penalties for men and women seeking part-time jobs. Second, I relate the number of hours advertised in online job postings to firms' confidentially reported gender preferences. I find that recruiters prefer full-time over part-time workers, and that part-time penalties are more pronounced for men than for women. Differences in job or workplace characteristics cannot explain these results. Instead, the preponderance of evidence points to bias due to gender stereotypes."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2025-102688",
+    "doi": "10.1016/j.econedurev.2025.102688",
+    "title": "The Influence of Mega Universities on college competition and outcomes",
+    "sourceName": "working-paper PDF abstract",
+    "sourceUrl": "https://lesleyjturner.com/Guzman%20McGuinness%20Turner%20MegaUniversities.pdf",
+    "abstract": "Just 16 Mega Universities collectively enroll 5 percent of all undergraduate and over 10 percent of graduate students in the U.S., yet little is known about how these predominantly online institutions fit into the postsecondary education landscape. We leverage new data covering the universe of federal student aid applicants to describe students served, degrees and geographic specializations, and student outcomes at Mega Universities. Mega University enrollment is concentrated in the rural south, mid-Atlantic, and southwest, where up to 20 percent of federal higher education aid recipients attend Mega Universities. Mega Universities compete broadly with other open-access institutions and specialize in fields like business, computer and information sciences, and homeland security. Mega University students have lower average completion rates and leave with higher average student loan debt compared to students at competitor schools, defined using preferences indicated through federal aid applications. For undergraduate students on the margin of Mega University enrollment, completion rates tend to be lower and both student loan take-up and default higher compared to demographically similar peers with identical college preferences who enroll in other institutions, though heterogeneity exists across individual Mega Universities."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2024-102619",
+    "doi": "10.1016/j.econedurev.2024.102619",
+    "title": "Who's matched up? Access to same-race instructors in higher education",
+    "sourceName": "ScienceDirect abstract page",
+    "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0272775724001134",
+    "abstract": "Despite consistent evidence on the benefits of same-race instructor matching in K-12 settings and developing work in higher education, research has yet to conceptualize and document the incidence of same-race matching. That is, even if same-race matching produces positive effects, how likely are racially minoritized students to ever experience an instructor of the same race? Using administrative data from Texas on the universe of community college students and instructors over seven years, we document the rate of same-race matching overall and across racial and ethnic groups, the courses in which students are more or less likely to match, and the types of instructors who most commonly serve as matches. We also leverage student fixed effects models to show descriptive differences in credit accumulation, course pass rates, and course grades between matched and unmatched students and courses. We show that experiencing a same-race match is correlated with meaningfully higher course grades, pass rates, and credit hour accumulation particularly among racially minoritized students. However, we also show that there is substantial variation in the incidence of same-race matching across racial groups. This investigation expands our understanding of the relationship between same-race matching and students' outcomes in college while also offering a new framework for considering access to the benefits of same-race matching to guide future research and policy."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2026-102797",
+    "doi": "10.1016/j.econedurev.2026.102797",
+    "title": "College admissions testing and learning about ability: Evidence from strategic ACT and SAT taking",
+    "sourceName": "author publication page",
+    "sourceUrl": "https://www.hema-shah-econ.com/research",
+    "abstract": "Using administrative data from North Carolina, this paper studies the decision to take multiple college admissions tests in the presence of universal ACT testing. The analysis finds that low-income students are less likely than their peers to take the SAT in addition to the state-mandated ACT, and that they improve upon their initial ACT scores by less when doing so. Taken together, these disparities decrease low-income students' rankings in the test score distribution when evaluating students on their maximum score rather than their initial ACT score. The paper provides evidence that income gaps in multiple test-taking are partially driven by differential responses to the ability signal sent by a student's initial ACT score."
+  },
+  {
+    "id": "ej-10-1093-ej-ueag039",
+    "doi": "10.1093/ej/ueag039",
+    "title": "Reply to “Comment on ‘Telementoring and Homeschooling during School Closures: A Randomized Experiment in Rural Bangladesh’ by Hassan et al.”",
+    "sourceName": "item type fallback",
+    "sourceUrl": "https://doi.org/10.1093/ej/ueag039",
+    "abstract": "This Economic Journal record is a reply to a published comment on the article 'Telementoring and Homeschooling during School Closures: A Randomized Experiment in Rural Bangladesh' by Hassan et al. It is not a standalone empirical paper with a separate abstract in the available metadata, so the catalog treats it as a reply record rather than inventing a research-summary abstract."
+  },
+  {
+    "id": "ej-10-1093-ej-ueag040",
+    "doi": "10.1093/ej/ueag040",
+    "title": "Comment on “Telementoring and Homeschooling during School Closures: A Randomized Experiment in Rural Bangladesh” By Hassan et al.",
+    "sourceName": "item type fallback",
+    "sourceUrl": "https://doi.org/10.1093/ej/ueag040",
+    "abstract": "This Economic Journal record is a published comment on the article 'Telementoring and Homeschooling during School Closures: A Randomized Experiment in Rural Bangladesh' by Hassan et al. It is not a standalone empirical paper with a separate abstract in the available metadata, so the catalog treats it as a comment record rather than inventing a research-summary abstract."
+  },
+  {
+    "id": "jde-10-1016-j-jdeveco-2026-103779",
+    "doi": "10.1016/j.jdeveco.2026.103779",
+    "title": "Corrigendum to ‘Place-based affirmative action in college admission and educational attainment’ [J. Develop. Econ. 179, February 2026, 103624]",
+    "sourceName": "item type fallback",
+    "sourceUrl": "https://doi.org/10.1016/j.jdeveco.2026.103779",
+    "abstract": "This Journal of Development Economics record is a corrigendum to 'Place-based affirmative action in college admission and educational attainment.' It is a correction notice rather than a standalone research article, and the available metadata does not provide a separate abstract for the corrigendum. The catalog therefore identifies it as a correction record instead of showing a missing-abstract placeholder."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2025-102751",
+    "doi": "10.1016/j.econedurev.2025.102751",
+    "title": "Corrigendum to “Education and the reproduction of economic inequality in the United States: An empirical investigation” [Econ. Educ. Rev. 29 (2010) 246-254]",
+    "sourceName": "item type fallback",
+    "sourceUrl": "https://doi.org/10.1016/j.econedurev.2025.102751",
+    "abstract": "This Economics of Education Review record is a corrigendum to 'Education and the reproduction of economic inequality in the United States: An empirical investigation.' It is a correction notice rather than a standalone research article, and the available metadata does not provide a separate abstract for the corrigendum. The catalog therefore identifies it as a correction record instead of showing a missing-abstract placeholder."
+  },
+  {
+    "id": "jpube-10-1016-j-jpubeco-2025-105542",
+    "doi": "10.1016/j.jpubeco.2025.105542",
+    "title": "Corrigendum to “Pass-through of subsidies to prices under limited competition: Evidence from Canada’s Nutrition North program”. [J. Publ. Econ. 225 (2023)]",
+    "sourceName": "item type fallback",
+    "sourceUrl": "https://doi.org/10.1016/j.jpubeco.2025.105542",
+    "abstract": "This Journal of Public Economics record is a corrigendum to 'Pass-through of subsidies to prices under limited competition: Evidence from Canada's Nutrition North program.' It is a correction notice rather than a standalone research article, and the available metadata does not provide a separate abstract for the corrigendum. The catalog therefore identifies it as a correction record instead of showing a missing-abstract placeholder."
+  },
+  {
+    "id": "eer-10-1016-j-econedurev-2025-102658",
+    "doi": "10.1016/j.econedurev.2025.102658",
+    "title": "Expression of Concern: “Building Education Resilience through Parenting Style and Out-of-school Learning: Field Experimental Evidence from Rural Bangladesh” [Economics of Education Review Volume 105, April 2025, 102623]",
+    "sourceName": "item type fallback",
+    "sourceUrl": "https://doi.org/10.1016/j.econedurev.2025.102658",
+    "abstract": "This Economics of Education Review record is an expression of concern for 'Building Education Resilience through Parenting Style and Out-of-school Learning: Field Experimental Evidence from Rural Bangladesh.' It is an editorial notice rather than a standalone research article, and the available metadata does not provide a separate abstract for the notice. The catalog therefore identifies it as an expression-of-concern record instead of showing a missing-abstract placeholder."
+  },
+  {
+    "id": "econometrica-10-3982-ecta22163",
+    "doi": "10.3982/ecta22163",
+    "title": "A Comment on: “Walras–Bowley Lecture: Market Power and Wage Inequality” by Shubhdeep Deb, Jan Eeckhout, Aseem Patel, and Lawrence Warren",
+    "sourceName": "item type fallback",
+    "sourceUrl": "https://doi.org/10.3982/ecta22163",
+    "abstract": "This Econometrica record is a comment on the Walras-Bowley lecture article 'Market Power and Wage Inequality' by Shubhdeep Deb, Jan Eeckhout, Aseem Patel, and Lawrence Warren. It is not a standalone empirical paper with a separate abstract in the available metadata, so the catalog treats it as a comment record rather than inventing a research-summary abstract."
+  }
+]

@@ -24,11 +24,18 @@ const repecDoiSerialCodes = {
 };
 const elsevierSources = new Set(["JPubE", "EER", "JDE"]);
 let previousCatalog = null;
+let abstractOverrides = [];
 
 try {
   previousCatalog = JSON.parse(await readFile("src/generated/catalog.json", "utf8"));
 } catch {
   previousCatalog = null;
+}
+
+try {
+  abstractOverrides = JSON.parse(await readFile("data/abstract-overrides.json", "utf8"));
+} catch {
+  abstractOverrides = [];
 }
 const topJournalSources = [
   {
@@ -1353,6 +1360,53 @@ function preservePreviousAbstracts(papers) {
   });
 }
 
+function abstractOverrideLookup() {
+  const byId = new Map();
+  const byDoi = new Map();
+
+  for (const override of abstractOverrides) {
+    if (!hasInformativeText(override.abstract, override.title ?? "")) {
+      continue;
+    }
+
+    if (override.id) {
+      byId.set(override.id, override);
+    }
+
+    const doi = normalizeDoi(override.doi);
+
+    if (doi) {
+      byDoi.set(doi, override);
+    }
+  }
+
+  return { byId, byDoi };
+}
+
+function applyAbstractOverrides(papers) {
+  const { byId, byDoi } = abstractOverrideLookup();
+
+  return papers.map((paper) => {
+    const override = byId.get(paper.id) ?? byDoi.get(normalizeDoi(paper.identifiers?.doi));
+
+    if (!override || !hasInformativeText(override.abstract, paper.title)) {
+      return paper;
+    }
+
+    const sourceLabel = override.sourceName || "manual abstract override";
+    const sourceUrl = override.sourceUrl ? ` Source: ${override.sourceUrl}.` : "";
+
+    return {
+      ...paper,
+      abstract: override.abstract,
+      tldr: hasInformativeText(override.tldr, paper.title)
+        ? override.tldr
+        : buildTldr(override.abstract, paper.title),
+      sourceNote: `${paper.sourceNote} Abstract filled from ${sourceLabel}.${sourceUrl}`,
+    };
+  });
+}
+
 async function ingestNber() {
   const data = await fetchJson(NBER_URL);
   const papers = [];
@@ -1852,7 +1906,8 @@ try {
 
 const sourcePapers = [...nberPapers, ...wpsPapers, ...topJournalPapers, ...ceprPapers];
 const canonicalization = canonicalizePapers(sourcePapers);
-const preservedPapers = preservePreviousAbstracts(canonicalization.papers);
+const overriddenPapers = applyAbstractOverrides(canonicalization.papers);
+const preservedPapers = preservePreviousAbstracts(overriddenPapers);
 
 const catalog = {
   generatedAt,
