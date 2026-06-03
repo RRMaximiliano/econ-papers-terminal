@@ -39,11 +39,11 @@ export function PaperCard({
             {paper.authors.join(", ")}
           </p>
 
-          {!compact && (
+          {!compact && paper.tldr ? (
             <p className="mt-1.5 line-clamp-2 max-w-3xl text-[12.5px] leading-relaxed text-[color:var(--fg-muted)]">
               {paper.tldr}
             </p>
-          )}
+          ) : null}
 
           <div className="mt-2 flex flex-wrap gap-1">
             {paper.reasonChips.slice(0, compact ? 4 : 7).map((chip) => (

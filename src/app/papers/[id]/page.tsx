@@ -86,17 +86,27 @@ export default async function PaperPage({ params }: PageProps) {
 
         <div className="grid gap-0 lg:grid-cols-[1fr_340px]">
           <main className="min-w-0 border-b border-[color:var(--border)] lg:border-b-0 lg:border-r lg:border-[color:var(--border)]">
-            <section className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
-              <SectionLabel>TL;DR</SectionLabel>
-              <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[color:var(--fg)]">
-                {paper.tldr}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-1">
-                {paper.reasonChips.map((chip) => (
-                  <ReasonChip key={chip}>{chip}</ReasonChip>
-                ))}
-              </div>
-            </section>
+            {paper.tldr ? (
+              <section className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
+                <SectionLabel>TL;DR</SectionLabel>
+                <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[color:var(--fg)]">
+                  {paper.tldr}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-1">
+                  {paper.reasonChips.map((chip) => (
+                    <ReasonChip key={chip}>{chip}</ReasonChip>
+                  ))}
+                </div>
+              </section>
+            ) : (
+              <section className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
+                <div className="flex flex-wrap gap-1">
+                  {paper.reasonChips.map((chip) => (
+                    <ReasonChip key={chip}>{chip}</ReasonChip>
+                  ))}
+                </div>
+              </section>
+            )}
 
             <section className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
               <SectionLabel icon={Tags}>Metadata matches</SectionLabel>

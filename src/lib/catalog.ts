@@ -162,14 +162,38 @@ const commandPaperItems = sortedPaperList.map(toPaperCommandItem);
 const datasetList = Array.from(new Set(papers.flatMap((paper) => paper.datasets))).sort();
 const jelCodeList = Array.from(new Set(papers.flatMap((paper) => paper.jelCodes))).sort();
 const missingCrossrefAbstractPattern = /^Crossref metadata did not include an abstract/i;
+const missingAbstractText = "Abstract not available from source metadata yet.";
+
+function normalizeComparableText(value: string) {
+  return value
+    .trim()
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function hasInformativeText(text: string, title = "") {
+  const value = text.trim();
+
+  if (value.length < 40 || missingCrossrefAbstractPattern.test(value)) {
+    return false;
+  }
+
+  if (title && normalizeComparableText(value) === normalizeComparableText(title)) {
+    return false;
+  }
+
+  return true;
+}
 
 export function getPaper(id: string) {
   return papers.find((paper) => paper.id === id);
 }
 
-export function hasUsableAbstract(paper: Pick<Paper, "abstract">) {
-  const abstract = paper.abstract.trim();
-  return abstract.length > 0 && !missingCrossrefAbstractPattern.test(abstract);
+export function hasUsableAbstract(paper: Pick<Paper, "abstract" | "title">) {
+  return hasInformativeText(paper.abstract, paper.title);
 }
 
 export function paperAbstractDisplay(paper: Pick<Paper, "abstract" | "tldr" | "title">) {
@@ -181,9 +205,17 @@ export function paperAbstractDisplay(paper: Pick<Paper, "abstract" | "tldr" | "t
     };
   }
 
+  if (hasInformativeText(paper.tldr, paper.title)) {
+    return {
+      label: "Summary",
+      text: paper.tldr.trim(),
+      hasAbstract: false,
+    };
+  }
+
   return {
-    label: "Summary",
-    text: paper.tldr.trim() || paper.title,
+    label: "Abstract",
+    text: missingAbstractText,
     hasAbstract: false,
   };
 }

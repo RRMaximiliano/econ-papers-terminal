@@ -8,6 +8,13 @@ const TOP_JOURNAL_ROWS = Number(process.env.TOP_JOURNAL_ROWS ?? 40);
 const TOP_JOURNAL_FROM_DATE = process.env.TOP_JOURNAL_FROM_DATE ?? "2025-01-01";
 const OPENALEX_MAILTO = process.env.OPENALEX_MAILTO ?? "";
 const TODAY = new Date().toISOString().slice(0, 10);
+const missingAbstractPatterns = [
+  /^Crossref metadata did not include an abstract/i,
+  /^No abstract available/i,
+];
+const repecSerialCodes = {
+  JPubE: "pubeco",
+};
 const topJournalSources = [
   {
     source: "AER",
@@ -366,7 +373,34 @@ function cleanCrossrefAbstract(value = "") {
   return stripHtml(value).replace(/^Abstract\s+/i, "");
 }
 
+function normalizeComparableText(value = "") {
+  return stripHtml(value)
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function isTitleLikeText(value = "", title = "") {
+  const normalizedValue = normalizeComparableText(value);
+  const normalizedTitle = normalizeComparableText(title);
+
+  return Boolean(normalizedValue && normalizedTitle && normalizedValue === normalizedTitle);
+}
+
+function hasInformativeText(value = "", title = "") {
+  const text = stripHtml(value);
+
+  if (text.length < 40 || isTitleLikeText(text, title)) {
+    return false;
+  }
+
+  return !missingAbstractPatterns.some((pattern) => pattern.test(text));
+}
+
 const openAlexAbstractCache = new Map();
+const repecAbstractCache = new Map();
 
 function openAlexWorkUrl(doi) {
   const params = OPENALEX_MAILTO ? `?mailto=${encodeURIComponent(OPENALEX_MAILTO)}` : "";
@@ -415,12 +449,69 @@ async function fetchOpenAlexAbstract(doi) {
   }
 }
 
-async function resolveJournalAbstract({ crossrefAbstract, doi }) {
-  if (crossrefAbstract) {
+function repecUrlFromCrossrefItem(source, item) {
+  const serialCode = repecSerialCodes[source];
+  const textMiningUrl = (item.link ?? []).find((link) =>
+    /api\.elsevier\.com\/content\/article\/PII:/i.test(link.URL ?? ""),
+  )?.URL;
+  const pii = textMiningUrl?.match(/PII:([^?]+)/i)?.[1]?.toLowerCase();
+  const year = parseCrossrefDate(item).slice(0, 4);
+  const volume = item.volume;
+  const issue = String(item.issue || "C").toLowerCase();
+
+  if (!serialCode || !pii || !volume || !year) {
+    return "";
+  }
+
+  return `https://ideas.repec.org/a/eee/${serialCode}/v${volume}y${year}i${issue}s${pii}.html`;
+}
+
+function extractIdeasAbstract(html) {
+  const abstractBody = firstMatch(html, /<div\s+id=["']abstract-body["']>\s*([\s\S]*?)\s*<\/div>/i);
+
+  if (abstractBody) {
+    return stripHtml(abstractBody);
+  }
+
+  const description = extractMeta(html, "description").replace(/^Downloadable\s+\(with restrictions\)!\s*/i, "");
+  return stripHtml(description);
+}
+
+async function fetchRepecAbstract({ source, item, title }) {
+  const url = repecUrlFromCrossrefItem(source, item);
+
+  if (!url) {
+    return "";
+  }
+
+  if (repecAbstractCache.has(url)) {
+    return repecAbstractCache.get(url);
+  }
+
+  try {
+    const html = await fetchText(url);
+    const abstract = extractIdeasAbstract(html);
+    const informativeAbstract = hasInformativeText(abstract, title) ? abstract : "";
+    repecAbstractCache.set(url, informativeAbstract);
+    return informativeAbstract;
+  } catch {
+    repecAbstractCache.set(url, "");
+    return "";
+  }
+}
+
+async function resolveJournalAbstract({ crossrefAbstract, doi, item, source, title }) {
+  if (hasInformativeText(crossrefAbstract, title)) {
     return crossrefAbstract;
   }
 
-  return fetchOpenAlexAbstract(doi);
+  const openAlexAbstract = await fetchOpenAlexAbstract(doi);
+
+  if (hasInformativeText(openAlexAbstract, title)) {
+    return openAlexAbstract;
+  }
+
+  return fetchRepecAbstract({ source, item, title });
 }
 
 async function fetchJson(url) {
@@ -535,7 +626,11 @@ function inferJelCodes(text) {
   return jelRules.filter((rule) => rule.pattern.test(text)).map((rule) => rule.code);
 }
 
-function buildTldr(abstract) {
+function buildTldr(abstract, title = "") {
+  if (!hasInformativeText(abstract, title)) {
+    return "";
+  }
+
   const firstSentence = abstract.match(/^(.+?[.!?])\s/)?.[1] ?? abstract;
   const compact = firstSentence.length > 220 ? `${firstSentence.slice(0, 217).trim()}...` : firstSentence;
   return compact;
@@ -1127,7 +1222,7 @@ async function ingestTopJournal({ source, title: journalTitle, issn }) {
     const date = parseCrossrefDate(item);
     const authors = crossrefAuthors(item.author);
     const doi = item.DOI;
-    const abstract = await resolveJournalAbstract({ crossrefAbstract, doi });
+    const abstract = await resolveJournalAbstract({ crossrefAbstract, doi, item, source, title });
     const text = `${title} ${abstract} ${(item.subject ?? []).join(" ")}`;
     const fields = tagWithRules(text, rules.fields);
     const methods = unique(tagWithRules(text, rules.methods));
@@ -1166,7 +1261,7 @@ async function ingestTopJournal({ source, title: journalTitle, issn }) {
       year: Number(date.slice(0, 4)),
       date,
       abstract,
-      tldr: buildTldr(abstract || title),
+      tldr: buildTldr(abstract, title),
       fields,
       methods: finalMethods,
       datasets,
