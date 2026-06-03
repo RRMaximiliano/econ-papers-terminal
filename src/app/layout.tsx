@@ -14,8 +14,27 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Econ Papers",
-  description: "A Sophon-like research terminal for economics papers.",
+  metadataBase: new URL("https://econ-papers-terminal.app"),
+  title: {
+    default: "Econ Papers",
+    template: "%s | Econ Papers",
+  },
+  description:
+    "A curated economics paper feed for tracking new work from NBER, CEPR, World Bank WPS, top economics journals, AEA field journals, and selected field journals.",
+  openGraph: {
+    title: "Econ Papers",
+    description:
+      "A curated economics paper feed for tracking new work from NBER, CEPR, World Bank WPS, top economics journals, AEA field journals, and selected field journals.",
+    url: "https://econ-papers-terminal.app",
+    siteName: "Econ Papers",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Econ Papers",
+    description:
+      "A curated economics paper feed for tracking new work from NBER, CEPR, World Bank WPS, top economics journals, AEA field journals, and selected field journals.",
+  },
 };
 
 export default function RootLayout({
