@@ -1,7 +1,7 @@
 "use client";
 
-import { Filter, Search } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { Check, ChevronDown, Filter, Search } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type {
   CatalogSummary,
   PaperField,
@@ -207,8 +207,8 @@ export function PapersBrowser({
             />
           </label>
 
-          <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
-            <div className="mb-2 flex items-center gap-2 text-[11px] font-medium text-[color:var(--fg-faint)]">
+          <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-2.5 shadow-[var(--shadow-sm)]">
+            <div className="mb-2 flex items-center gap-2 px-1 text-[11px] font-medium text-[color:var(--fg-faint)]">
               <Filter className="h-3.5 w-3.5" />
               Filters
             </div>
@@ -252,16 +252,24 @@ export function PapersBrowser({
               <button
                 type="button"
                 onClick={() => updateFilters({ savedOnly: !filters.savedOnly })}
-                className={`rounded-md px-3 py-2 text-left text-[12px] transition ${
+                className={`group min-w-0 rounded-md border px-2.5 py-2 text-left transition ${
                   filters.savedOnly
-                    ? "bg-[color:var(--chip-yellow-bg)] text-[color:var(--chip-yellow-fg)]"
-                    : "bg-[color:var(--chip-default-bg)] text-[color:var(--chip-default-fg)] hover:bg-[color:var(--bg-hover)]"
+                    ? "border-[color:var(--chip-yellow-fg)] bg-[color:var(--chip-yellow-bg)]"
+                    : "border-[color:var(--border)] bg-[color:var(--bg)] hover:border-[color:var(--border-strong)] hover:bg-[color:var(--bg-hover)]"
                 }`}
               >
-                <span className="block text-[11px] text-[color:var(--fg-faint)]">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
                   Saved
                 </span>
-                {filters.savedOnly ? "Saved only" : "All papers"}
+                <span
+                  className={`mt-1 block truncate text-[12.5px] font-medium ${
+                    filters.savedOnly
+                      ? "text-[color:var(--chip-yellow-fg)]"
+                      : "text-[color:var(--fg)]"
+                  }`}
+                >
+                  {filters.savedOnly ? "Saved only" : "All papers"}
+                </span>
               </button>
             </div>
           </div>
@@ -386,22 +394,112 @@ function Select({
   onChange: (value: string) => void;
   options: string[];
 }) {
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    function handlePointerDown(event: PointerEvent) {
+      const target = event.target as Node;
+      if (buttonRef.current?.contains(target) || menuRef.current?.contains(target)) {
+        return;
+      }
+      setOpen(false);
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  function selectOption(option: string) {
+    onChange(option);
+    setOpen(false);
+    requestAnimationFrame(() => buttonRef.current?.focus());
+  }
+
   return (
-    <label className="block rounded-md bg-[color:var(--chip-default-bg)] px-2 py-1.5">
-      <span className="block text-[11px] text-[color:var(--fg-faint)]">
-        {label}
-      </span>
-      <select
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="mt-0.5 w-full bg-transparent text-[12px] text-[color:var(--fg)] outline-none"
+    <div className="relative min-w-0">
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={() => setOpen((currentOpen) => !currentOpen)}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            setOpen(true);
+          }
+        }}
+        className={`group block w-full min-w-0 rounded-md border bg-[color:var(--bg)] px-2.5 py-2 text-left transition hover:border-[color:var(--border-strong)] hover:bg-[color:var(--bg-hover)] ${
+          open
+            ? "border-[color:var(--focus-ring)] shadow-[0_0_0_2px_var(--accent-soft)]"
+            : "border-[color:var(--border)]"
+        }`}
+        aria-haspopup="listbox"
+        aria-expanded={open}
       >
-        {options.map((option) => (
-          <option key={option} value={option}>
-            {option}
-          </option>
-        ))}
-      </select>
-    </label>
+        <span className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+          {label}
+        </span>
+        <span className="mt-1 flex min-w-0 items-center gap-2">
+          <span className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-[color:var(--fg)]">
+            {value}
+          </span>
+          <ChevronDown
+            className={`h-3.5 w-3.5 shrink-0 text-[color:var(--fg-faint)] transition group-hover:text-[color:var(--fg)] ${
+              open ? "rotate-180 text-[color:var(--fg)]" : ""
+            }`}
+          />
+        </span>
+      </button>
+
+      {open ? (
+        <div
+          ref={menuRef}
+          role="listbox"
+          aria-label={label}
+          className="absolute left-0 top-full z-50 mt-1 max-h-72 min-w-full overflow-y-auto rounded-md border border-[color:var(--border-strong)] bg-[color:var(--bg-elevated)] p-1 shadow-[var(--shadow-pop)]"
+        >
+          {options.map((option) => {
+            const selected = option === value;
+
+            return (
+              <button
+                key={option}
+                type="button"
+                role="option"
+                aria-selected={selected}
+                onClick={() => selectOption(option)}
+                className={`flex h-8 w-full min-w-40 items-center gap-2 rounded-[4px] px-2 text-left text-[12.5px] transition ${
+                  selected
+                    ? "bg-[color:var(--bg-active)] text-[color:var(--fg)]"
+                    : "text-[color:var(--fg-muted)] hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+                }`}
+              >
+                <span className="min-w-0 flex-1 truncate">{option}</span>
+                {selected ? (
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[color:var(--accent)]" />
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
   );
 }

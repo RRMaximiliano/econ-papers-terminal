@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #ffffff;
-  --bg-soft: #f7f7f5;
-  --bg-hover: #37352f14;
-  --bg-active: #37352f24;
+  --bg-soft: #fafafa;
+  --bg-hover: #f5f5f5;
+  --bg-active: #ededed;
   --bg-elevated: #ffffff;
   --bg-translucent: rgba(255, 255, 255, 0.88);
-  --fg: #37352f;
-  --fg-muted: #7d7c78;
-  --fg-faint: #a5a4a1;
+  --fg: #171717;
+  --fg-muted: #666666;
+  --fg-faint: #8f8f8f;
   --fg-on-fill: #ffffff;
-  --border: #37352f17;
-  --border-strong: #37352f29;
-  --divider: #37352f12;
-  --selection: #2383e247;
-  --focus-ring: #2383e28c;
+  --border: #eaeaea;
+  --border-strong: #d4d4d4;
+  --divider: #eeeeee;
+  --selection: #0070f333;
+  --focus-ring: #0070f366;
   --shadow-sm: 0 1px 2px #0f0f0f0a;
   --shadow-pop: 0 14px 28px #0f0f0f1a, 0 10px 20px #0f0f0f14;
   --radius-sm: 3px;
@@ -42,21 +42,22 @@
   --chip-pink-fg: #ad1a72;
   --chip-red-bg: #e3696033;
   --chip-red-fg: #9f2319;
+  --scrollbar-thumb: #17171733;
   --muted: var(--fg-muted);
   --faint: var(--fg-faint);
   --surface: var(--bg);
   --surface-soft: var(--bg-soft);
   --surface-hover: var(--bg-hover);
   --sidebar: var(--bg-soft);
-  --accent: #2383e2;
-  --accent-soft: #2383e21f;
+  --accent: #0070f3;
+  --accent-soft: #0070f31f;
 }
 
 @theme inline {
   --color-background: var(--bg);
   --color-foreground: var(--fg);
   --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-mono: var(--font-geist-mono);
 }
 
 * {
@@ -90,6 +91,18 @@ html[data-sidebar-collapsed] [data-shell-open-sidebar] {
   pointer-events: auto;
 }
 
+[data-theme-icon="sun"] {
+  display: none;
+}
+
+html[data-theme="dark"] [data-theme-icon="moon"] {
+  display: none;
+}
+
+html[data-theme="dark"] [data-theme-icon="sun"] {
+  display: block;
+}
+
 button,
 input,
 select {
@@ -119,7 +132,7 @@ option {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #37352f33;
+  background-color: var(--scrollbar-thumb);
   background-clip: padding-box;
   border: 3px solid transparent;
   border-radius: 999px;
@@ -150,46 +163,46 @@ option {
   color: var(--fg-on-fill);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #191919;
-    --bg-soft: #202020;
-    --bg-hover: #ffffff0e;
-    --bg-active: #ffffff18;
-    --bg-elevated: #2a2a2a;
-    --bg-translucent: rgba(25, 25, 25, 0.88);
-    --fg: #ffffffcf;
-    --fg-muted: #838383;
-    --fg-faint: #595959;
-    --fg-on-fill: #37352f;
-    --border: #ffffff18;
-    --border-strong: #ffffff2d;
-    --divider: #ffffff0e;
-    --chip-default-bg: #ffffff0f;
-    --chip-default-fg: #ffffffcf;
-    --chip-gray-bg: #979a9b33;
-    --chip-gray-fg: #d5d7d9;
-    --chip-brown-bg: #b8896633;
-    --chip-brown-fg: #dcb291;
-    --chip-orange-bg: #fa822733;
-    --chip-orange-fg: #ffa86e;
-    --chip-yellow-bg: #ffc43333;
-    --chip-yellow-fg: #ffde82;
-    --chip-green-bg: #4ea16938;
-    --chip-green-fg: #97d2a5;
-    --chip-blue-bg: #4e9cca38;
-    --chip-blue-fg: #84c5f0;
-    --chip-purple-bg: #9a6db838;
-    --chip-purple-fg: #c7a2e8;
-    --chip-pink-bg: #ce749a38;
-    --chip-pink-fg: #eda2c5;
-    --chip-red-bg: #e369603d;
-    --chip-red-fg: #ff9990;
-    --accent: #4b9ce2;
-    --accent-soft: #4b9ce226;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background-color: #ffffff29;
-  }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-soft: #0a0a0a;
+  --bg-hover: #1f1f1f;
+  --bg-active: #2a2a2a;
+  --bg-elevated: #111111;
+  --bg-translucent: rgba(0, 0, 0, 0.86);
+  --fg: #ededed;
+  --fg-muted: #a1a1a1;
+  --fg-faint: #666666;
+  --fg-on-fill: #000000;
+  --border: #242424;
+  --border-strong: #333333;
+  --divider: #1f1f1f;
+  --selection: #3291ff33;
+  --focus-ring: #3291ff73;
+  --shadow-sm: 0 1px 2px #00000066;
+  --shadow-pop: 0 18px 42px #00000073, 0 8px 20px #00000059;
+  --chip-default-bg: #1f1f1f;
+  --chip-default-fg: #d4d4d4;
+  --chip-gray-bg: #262626;
+  --chip-gray-fg: #d4d4d4;
+  --chip-brown-bg: #3a2b21;
+  --chip-brown-fg: #d6b49a;
+  --chip-orange-bg: #3d2614;
+  --chip-orange-fg: #f0a15f;
+  --chip-yellow-bg: #332b12;
+  --chip-yellow-fg: #d8c36a;
+  --chip-green-bg: #16351f;
+  --chip-green-fg: #7ecb8f;
+  --chip-blue-bg: #102a43;
+  --chip-blue-fg: #79b8ff;
+  --chip-purple-bg: #2a2140;
+  --chip-purple-fg: #b59aff;
+  --chip-pink-bg: #3a1f2c;
+  --chip-pink-fg: #e49ab9;
+  --chip-red-bg: #3a1d1d;
+  --chip-red-fg: #f28b82;
+  --scrollbar-thumb: #ffffff29;
+  --accent: #3291ff;
+  --accent-soft: #3291ff24;
 }

@@ -128,17 +128,17 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
         <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
-              <span>Daily field radar</span>
+              <span>Opinionated paper radar</span>
               <span className="hidden h-px w-6 bg-[color:var(--border-strong)] sm:block" />
               <span>{summary.latestDate}</span>
             </div>
             <h1 className="mt-3 max-w-4xl text-[27px] font-semibold leading-tight tracking-tight text-[color:var(--fg)] sm:text-[34px]">
-              Economics papers worth scanning today
+              Economics Paper Feed
             </h1>
             <p className="mt-3 max-w-3xl text-[13px] leading-6 text-[color:var(--fg-muted)]">
-              A links-first feed across NBER, CEPR, World Bank WPS, top-five journals, AEA field
-              journals, and selected field journals. Relevance chips are deterministic metadata,
-              not prestige scores.
+              A links-first filter for recent papers from the sources and fields I want to track:
+              NBER, CEPR, World Bank WPS, top-five journals, AEA field journals, and selected field
+              journals.
             </p>
           </div>
 

@@ -2,14 +2,42 @@
 
 import { BookMarked, Check, Clipboard, FileText, Search } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PaperListItem } from "@/lib/catalog";
 import { PaperCard } from "./paper-card";
 import { useSavedPapers } from "./save-button";
 
-export function SavedView({ papers }: { papers: PaperListItem[] }) {
+export function SavedView() {
   const savedIds = useSavedPapers();
   const [copied, setCopied] = useState(false);
+  const [papers, setPapers] = useState<PaperListItem[]>([]);
+  const [loadingPapers, setLoadingPapers] = useState(true);
+
+  useEffect(() => {
+    let ignore = false;
+
+    async function loadPapers() {
+      const response = await fetch("/generated/list-catalog.json");
+      if (!response.ok) {
+        if (!ignore) {
+          setLoadingPapers(false);
+        }
+        return;
+      }
+
+      const nextPapers = (await response.json()) as PaperListItem[];
+      if (!ignore) {
+        setPapers(nextPapers);
+        setLoadingPapers(false);
+      }
+    }
+
+    void loadPapers();
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   const savedPapers = useMemo(
     () => papers.filter((paper) => savedIds.includes(paper.id)),
@@ -77,7 +105,9 @@ export function SavedView({ papers }: { papers: PaperListItem[] }) {
         </div>
       </header>
 
-      {savedPapers.length > 0 ? (
+      {loadingPapers ? (
+        <LoadingRows />
+      ) : savedPapers.length > 0 ? (
         <section>
           {savedPapers.map((paper) => (
             <PaperCard key={paper.id} paper={paper} />
@@ -105,6 +135,20 @@ export function SavedView({ papers }: { papers: PaperListItem[] }) {
           </div>
         </section>
       )}
+    </div>
+  );
+}
+
+function LoadingRows() {
+  return (
+    <div className="divide-y divide-[color:var(--divider)]">
+      {Array.from({ length: 4 }, (_, index) => (
+        <div key={index} className="px-4 py-4 sm:px-6">
+          <div className="h-3 w-16 rounded bg-[color:var(--chip-default-bg)]" />
+          <div className="mt-3 h-4 w-3/4 rounded bg-[color:var(--chip-default-bg)]" />
+          <div className="mt-2 h-3 w-1/2 rounded bg-[color:var(--chip-default-bg)]" />
+        </div>
+      ))}
     </div>
   );
 }

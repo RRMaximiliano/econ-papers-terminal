@@ -1,11 +1,12 @@
 "use client";
 
-import { Search, Sparkles } from "lucide-react";
+import { Moon, Search, Sparkles, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const STORAGE_KEY = "sidebar:collapsed";
+const THEME_STORAGE_KEY = "theme";
 
 export function CollapsibleShell({
   children,
@@ -31,6 +32,18 @@ export function CollapsibleShell({
       }
     } catch {
       // Local storage can be unavailable in hardened browser contexts.
+    }
+  }
+
+  function toggleTheme() {
+    try {
+      const currentTheme =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const nextTheme = currentTheme === "dark" ? "light" : "dark";
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      document.documentElement.setAttribute("data-theme", nextTheme);
+    } catch {
+      // Theme switching is cosmetic; ignore storage errors in restricted contexts.
     }
   }
 
@@ -90,7 +103,10 @@ export function CollapsibleShell({
                 {pageTitle(pathname)}
               </span>
 
-              <div className="hidden w-60 md:block">{command}</div>
+              <div className="flex items-center gap-2">
+                <div className="hidden w-60 md:block">{command}</div>
+                <ThemeToggleButton onClick={toggleTheme} />
+              </div>
             </div>
           </div>
 
@@ -102,13 +118,16 @@ export function CollapsibleShell({
                 </span>
                 Econ Papers
               </Link>
-              <Link
-                href="/papers"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[color:var(--border)]"
-                aria-label="Search papers"
-              >
-                <Search className="h-4 w-4" />
-              </Link>
+              <div className="flex items-center gap-1.5">
+                <ThemeToggleButton onClick={toggleTheme} />
+                <Link
+                  href="/papers"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[color:var(--border)] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+                  aria-label="Search papers"
+                >
+                  <Search className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
           </div>
           <div className="mx-auto w-full max-w-[912px]">{children}</div>
@@ -138,6 +157,21 @@ function pageTitle(pathname: string) {
     return "Project";
   }
   return "Econ Papers";
+}
+
+function ThemeToggleButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[color:var(--border)] bg-[color:var(--bg)] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+      aria-label="Toggle light and dark theme"
+      title="Toggle theme"
+    >
+      <Moon className="h-4 w-4" data-theme-icon="moon" />
+      <Sun className="h-4 w-4" data-theme-icon="sun" />
+    </button>
+  );
 }
 
 function RailToggleIcon({
