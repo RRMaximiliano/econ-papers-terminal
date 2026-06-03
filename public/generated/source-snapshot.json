@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-03T19:12:06.702Z",
+  "generatedAt": "2026-06-03T19:49:47.883Z",
   "sources": {
     "nber": {
       "endpoint": "https://www.nber.org/api/v1/working_page_listing/contentType/working_paper/_/_/search?page=1&perPage=100&sortBy=public_date&sortOrder=desc",
@@ -1346,6 +1346,165 @@
         },
         {
           "source": "NBER",
+          "title": "Old Space, New Space: A Commercial Revolution in Innovation?",
+          "authors": [
+            "Ruben Gaetani",
+            "Alexander T. Whalley"
+          ],
+          "date": "2026-05-18",
+          "displayDate": "May 2026",
+          "abstract": "The emergence of firms like SpaceX and Blue Origin has made space a leading example of how private enterprise drives innovation, marking what many see as a sharp break between Old Space and New Space. Yet little systematic evidence documents when the transition to this new phase of space innovation occurred and which firms drove it. We use patent data to provide this measurement and find that the largest surge in space innovation occurred in the 1990s, coinciding with demand-side market creation, and preceding the entry of high-profile startups after 2005. Throughout this period and since, incumbent aerospace firms account for most of the space-related patenting, with entrants contributing a growing but minority share. The same geographic regions that dominated space innovation during the post-Apollo era remain dominant today. These patterns are consistent with directed technical change: incumbents direct R&D toward policy-created markets accessible from existing capabilities, while entrants bring science-based insights into domains requiring new paradigms. Our findings suggest that New Space is more closely connected to Old Space than prevailing narratives imply, and that government's most consequential role in space innovation may lie in constructing appropriable markets. We make patent data on space-related technologies available for future research.",
+          "url": "https://www.nber.org/papers/w35212",
+          "sourceId": "w35212",
+          "doi": "10.3386/w35212",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35212/w35212.pdf",
+          "newThisWeek": false,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "Sophisticated Borrowing Constraints and Macroeconomic Dynamics",
+          "authors": [
+            "Al-Mahdi Ebsim",
+            "Chen Lian",
+            "Yueran Ma",
+            "Pablo Ottonello",
+            "Diego J. Perez"
+          ],
+          "date": "2026-05-18",
+          "displayDate": "May 2026",
+          "abstract": "In traditional macro-finance models, firms' debt contracts impose hard borrowing constraints, which require indiscriminate reductions of borrowing and investment when adverse shocks tighten these limits, giving rise to financial acceleration. We study the macroeconomic implications of \"sophisticated borrowing constraints\" akin to financial covenants among large U.S. nonfinancial firms, commonly specified based on firms' debt relative to operating earnings. We model these constraints as debt thresholds that trigger a transfer of control rights to creditors when they are violated, in which case creditors influence firms' decisions to maximize their value instead of cutting credit unconditionally to adhere to fixed ratios. At the micro level, our model is quantitatively consistent with empirical patterns of investment and earnings around covenant violations. At the macro level, sophisticated borrowing constraints do not generate financial acceleration, because constraint tightening and violations do not induce creditors to downscale firms indiscriminately.",
+          "url": "https://www.nber.org/papers/w35213",
+          "sourceId": "w35213",
+          "doi": "10.3386/w35213",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35213/w35213.pdf",
+          "newThisWeek": false,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "The Psychology of Macroeconomic Expectations",
+          "authors": [
+            "Pedro Bordalo",
+            "Nicola Gennaioli",
+            "Florencio Lopez-de-Silanes",
+            "Simon G. Schröder",
+            "Andrei Shleifer",
+            "Maarten van Rooij"
+          ],
+          "date": "2026-05-18",
+          "displayDate": "May 2026",
+          "abstract": "We present a model of “animal spirits” in which context and emotions affect macroeconomic beliefs by shaping which experiences people recall to simulate similar future aggregate states. We test this mechanism by priming Dutch National Bank Survey respondents to recall personal financial or health adversities before eliciting inflation and home price expectations. The treatment causes instability in beliefs and reasoning tied to the measured similarity of the primed experiences to different macro states. This similarity structure also accounts for heterogeneity in beliefs and reasoning based on a range of other personal experiences we measure. The model micro founds several features of macroeconomic beliefs, including narratives, and yields a “confidence multiplier”: spending by some agents cues optimistic context for others, raising their spending.",
+          "url": "https://www.nber.org/papers/w35214",
+          "sourceId": "w35214",
+          "doi": "10.3386/w35214",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35214/w35214.pdf",
+          "newThisWeek": false,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "Valuing Disaster Prevention: Desert Locust Monitoring and Control",
+          "authors": [
+            "Joséphine Gantois",
+            "Anouch Missirian",
+            "Evelina Linnros",
+            "Anna Tompsett",
+            "Amir Jina",
+            "Gordon C. McCord",
+            "Eyal G. Frank"
+          ],
+          "date": "2026-05-18",
+          "displayDate": "May 2026",
+          "abstract": "Monitoring systems for disaster prevention are costly, and measuring benefits is difficult when monitoring effort is endogenous. We provide the first causal estimate of one such system's impact using three decades of desert locust monitoring data. We document conflict-induced interruptions to monitoring in remote breeding areas, reconstruct how infestations spread to populated areas, and show that exposure to locust swarms around birth decreases child height-for-age, increasing stunting risk by over 7 percentage points. Eliminating the locust monitoring system would induce annual losses of US$25 billion, implying a benefit-cost ratio between 160:1 and 680:1 from child nutrition benefits alone.",
+          "url": "https://www.nber.org/papers/w35215",
+          "sourceId": "w35215",
+          "doi": "10.3386/w35215",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35215/w35215.pdf",
+          "newThisWeek": false,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "Divergence in Climate Change Communication: LLM-Based Evidence from the IPCC and the Press",
+          "authors": [
+            "Sebastian Galiani",
+            "Franco Mettola La Giglia",
+            "Raul A. Sosa"
+          ],
+          "date": "2026-05-18",
+          "displayDate": "May 2026",
+          "abstract": "Public summaries of IPCC climate assessments lean toward the more severe end of the technical evidence. The pattern appears at two stages: the IPCC’s lead authors and member governments produce the Summary for Policymakers (SPM) from the Technical Summary (TS), and newspapers then cover the SPM. We use LLMs to score about 114,000 matched claim pairs from all six Assessment Reports (1990 to 2023) and ten major US and UK outlets. Both stages systematically shift toward the more severe end of the source while staying inside the IPCC’s accepted scientific ranges. The shift comes mainly from emphasizing higher-impact magnitudes within reported ranges, less from uncertainty compression, and almost none from selecting worst-case emissions scenarios. Left- and right-leaning outlets show similar patterns.",
+          "url": "https://www.nber.org/papers/w35216",
+          "sourceId": "w35216",
+          "doi": "10.3386/w35216",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35216/w35216.pdf",
+          "newThisWeek": false,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "The Limits of Political Representation: Evidence from India",
+          "authors": [
+            "Veda Narasimhan",
+            "Jeffrey Weaver"
+          ],
+          "date": "2026-05-18",
+          "displayDate": "May 2026",
+          "abstract": "Political inclusion is widely believed to improve governance, motivating the creation of elected representatives for highly localized constituencies. This paper studies 1.2 million \"hyperlocal\" representatives across 150,000 local governments in rural India. Exploiting discontinuities that determine the number and identity of these representatives, we assess how expanded representation affects governance outcomes. We find precisely estimated null effects on core functions, including public project management, intermediation in access to benefit programs, alignment of policy with citizen preferences, equity of benefit allocation, and oversight of public finances. These findings highlight the limits of expanding political representation if representative capacity is weak.",
+          "url": "https://www.nber.org/papers/w35217",
+          "sourceId": "w35217",
+          "doi": "10.3386/w35217",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35217/w35217.pdf",
+          "newThisWeek": false,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "Trust, Financial Literacy, and Financial Behaviors: Shaping Retirement Security",
+          "authors": [
+            "Maya Haran Rosen",
+            "Annamaria Lusardi",
+            "Olivia S. Mitchell"
+          ],
+          "date": "2026-05-18",
+          "displayDate": "May 2026",
+          "abstract": "We extend the literature on the importance of trust for financial behaviors by examining trust, financial literacy, and financial behavior related to retirement security. Using the Health and Retirement Study, we show that Trust in Financial Institutions aligns with behaviors supportive of retirement security, while Trust in Government Programs does not. We further document racial/ethnic differences: for White respondents, Trust in Financial Institutions relates positively to retirement outcomes, but not for Blacks or Hispanics. Moreover, Trust in Government Programs among minority households is linked to reduced stockholding and lower wealth accumulation. These findings inform efforts to strengthen retirement security.",
+          "url": "https://www.nber.org/papers/w35220",
+          "sourceId": "w35220",
+          "doi": "10.3386/w35220",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35220/w35220.pdf",
+          "newThisWeek": false,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "Proposed Mergers Where Efficiencies Are Needed Most Might Be the Least Likely to Deliver Them",
+          "authors": [
+            "Robert D. Metcalfe",
+            "Alexandre B. Sollaci",
+            "Chad Syverson"
+          ],
+          "date": "2026-05-18",
+          "displayDate": "May 2026",
+          "abstract": "Mergers are commonly evaluated by weighing their expected market power effects against any efficiency gains they create. The larger the market power effect of a proposed merger, the larger must be any efficiencies for it to raise social welfare. We show selection into merger proposal distorts the observed relationship between market power and efficiency effects. Even if market power and efficiency gains are independent (or even positively correlated) across all potential mergers, they will generally be negatively related among proposed mergers. This is because parties propose to merge only if the merger’s expected profitability exceeds a threshold, so the underlying components of profitability become substitutes in clearing that hurdle. It does not rely on managerial bias, behavioral frictions, or strategic misrepresentation. We demonstrate this negative correlation is present under very general conditions when the two effects are uncorrelated among all mergers. We also characterize conditions where this still holds even in the presence of positive underlying correlations and firms’ uncertainty about their own merger’s profitability. Policies that might raise the selection hurdle for proposed mergers do not alleviate the negative correlation; indeed, they would exacerbate it. Our analysis has direct implications for interpreting empirical merger retrospectives and for evaluating efficiency defenses in antitrust policy.",
+          "url": "https://www.nber.org/papers/w35221",
+          "sourceId": "w35221",
+          "doi": "10.3386/w35221",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35221/w35221.pdf",
+          "newThisWeek": false,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
           "title": "Global Policy Spillovers: How Environmental Policies Propagate through Product Attributes",
           "authors": [
             "Koichiro Ito",
@@ -1588,165 +1747,6 @@
         },
         {
           "source": "NBER",
-          "title": "Old Space, New Space: A Commercial Revolution in Innovation?",
-          "authors": [
-            "Ruben Gaetani",
-            "Alexander T. Whalley"
-          ],
-          "date": "2026-05-18",
-          "displayDate": "May 2026",
-          "abstract": "The emergence of firms like SpaceX and Blue Origin has made space a leading example of how private enterprise drives innovation, marking what many see as a sharp break between Old Space and New Space. Yet little systematic evidence documents when the transition to this new phase of space innovation occurred and which firms drove it. We use patent data to provide this measurement and find that the largest surge in space innovation occurred in the 1990s, coinciding with demand-side market creation, and preceding the entry of high-profile startups after 2005. Throughout this period and since, incumbent aerospace firms account for most of the space-related patenting, with entrants contributing a growing but minority share. The same geographic regions that dominated space innovation during the post-Apollo era remain dominant today. These patterns are consistent with directed technical change: incumbents direct R&D toward policy-created markets accessible from existing capabilities, while entrants bring science-based insights into domains requiring new paradigms. Our findings suggest that New Space is more closely connected to Old Space than prevailing narratives imply, and that government's most consequential role in space innovation may lie in constructing appropriable markets. We make patent data on space-related technologies available for future research.",
-          "url": "https://www.nber.org/papers/w35212",
-          "sourceId": "w35212",
-          "doi": "10.3386/w35212",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35212/w35212.pdf",
-          "newThisWeek": false,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "Sophisticated Borrowing Constraints and Macroeconomic Dynamics",
-          "authors": [
-            "Al-Mahdi Ebsim",
-            "Chen Lian",
-            "Yueran Ma",
-            "Pablo Ottonello",
-            "Diego J. Perez"
-          ],
-          "date": "2026-05-18",
-          "displayDate": "May 2026",
-          "abstract": "In traditional macro-finance models, firms' debt contracts impose hard borrowing constraints, which require indiscriminate reductions of borrowing and investment when adverse shocks tighten these limits, giving rise to financial acceleration. We study the macroeconomic implications of \"sophisticated borrowing constraints\" akin to financial covenants among large U.S. nonfinancial firms, commonly specified based on firms' debt relative to operating earnings. We model these constraints as debt thresholds that trigger a transfer of control rights to creditors when they are violated, in which case creditors influence firms' decisions to maximize their value instead of cutting credit unconditionally to adhere to fixed ratios. At the micro level, our model is quantitatively consistent with empirical patterns of investment and earnings around covenant violations. At the macro level, sophisticated borrowing constraints do not generate financial acceleration, because constraint tightening and violations do not induce creditors to downscale firms indiscriminately.",
-          "url": "https://www.nber.org/papers/w35213",
-          "sourceId": "w35213",
-          "doi": "10.3386/w35213",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35213/w35213.pdf",
-          "newThisWeek": false,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "The Psychology of Macroeconomic Expectations",
-          "authors": [
-            "Pedro Bordalo",
-            "Nicola Gennaioli",
-            "Florencio Lopez-de-Silanes",
-            "Simon G. Schröder",
-            "Andrei Shleifer",
-            "Maarten van Rooij"
-          ],
-          "date": "2026-05-18",
-          "displayDate": "May 2026",
-          "abstract": "We present a model of “animal spirits” in which context and emotions affect macroeconomic beliefs by shaping which experiences people recall to simulate similar future aggregate states. We test this mechanism by priming Dutch National Bank Survey respondents to recall personal financial or health adversities before eliciting inflation and home price expectations. The treatment causes instability in beliefs and reasoning tied to the measured similarity of the primed experiences to different macro states. This similarity structure also accounts for heterogeneity in beliefs and reasoning based on a range of other personal experiences we measure. The model micro founds several features of macroeconomic beliefs, including narratives, and yields a “confidence multiplier”: spending by some agents cues optimistic context for others, raising their spending.",
-          "url": "https://www.nber.org/papers/w35214",
-          "sourceId": "w35214",
-          "doi": "10.3386/w35214",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35214/w35214.pdf",
-          "newThisWeek": false,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "Valuing Disaster Prevention: Desert Locust Monitoring and Control",
-          "authors": [
-            "Joséphine Gantois",
-            "Anouch Missirian",
-            "Evelina Linnros",
-            "Anna Tompsett",
-            "Amir Jina",
-            "Gordon C. McCord",
-            "Eyal G. Frank"
-          ],
-          "date": "2026-05-18",
-          "displayDate": "May 2026",
-          "abstract": "Monitoring systems for disaster prevention are costly, and measuring benefits is difficult when monitoring effort is endogenous. We provide the first causal estimate of one such system's impact using three decades of desert locust monitoring data. We document conflict-induced interruptions to monitoring in remote breeding areas, reconstruct how infestations spread to populated areas, and show that exposure to locust swarms around birth decreases child height-for-age, increasing stunting risk by over 7 percentage points. Eliminating the locust monitoring system would induce annual losses of US$25 billion, implying a benefit-cost ratio between 160:1 and 680:1 from child nutrition benefits alone.",
-          "url": "https://www.nber.org/papers/w35215",
-          "sourceId": "w35215",
-          "doi": "10.3386/w35215",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35215/w35215.pdf",
-          "newThisWeek": false,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "Divergence in Climate Change Communication: LLM-Based Evidence from the IPCC and the Press",
-          "authors": [
-            "Sebastian Galiani",
-            "Franco Mettola La Giglia",
-            "Raul A. Sosa"
-          ],
-          "date": "2026-05-18",
-          "displayDate": "May 2026",
-          "abstract": "Public summaries of IPCC climate assessments lean toward the more severe end of the technical evidence. The pattern appears at two stages: the IPCC’s lead authors and member governments produce the Summary for Policymakers (SPM) from the Technical Summary (TS), and newspapers then cover the SPM. We use LLMs to score about 114,000 matched claim pairs from all six Assessment Reports (1990 to 2023) and ten major US and UK outlets. Both stages systematically shift toward the more severe end of the source while staying inside the IPCC’s accepted scientific ranges. The shift comes mainly from emphasizing higher-impact magnitudes within reported ranges, less from uncertainty compression, and almost none from selecting worst-case emissions scenarios. Left- and right-leaning outlets show similar patterns.",
-          "url": "https://www.nber.org/papers/w35216",
-          "sourceId": "w35216",
-          "doi": "10.3386/w35216",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35216/w35216.pdf",
-          "newThisWeek": false,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "The Limits of Political Representation: Evidence from India",
-          "authors": [
-            "Veda Narasimhan",
-            "Jeffrey Weaver"
-          ],
-          "date": "2026-05-18",
-          "displayDate": "May 2026",
-          "abstract": "Political inclusion is widely believed to improve governance, motivating the creation of elected representatives for highly localized constituencies. This paper studies 1.2 million \"hyperlocal\" representatives across 150,000 local governments in rural India. Exploiting discontinuities that determine the number and identity of these representatives, we assess how expanded representation affects governance outcomes. We find precisely estimated null effects on core functions, including public project management, intermediation in access to benefit programs, alignment of policy with citizen preferences, equity of benefit allocation, and oversight of public finances. These findings highlight the limits of expanding political representation if representative capacity is weak.",
-          "url": "https://www.nber.org/papers/w35217",
-          "sourceId": "w35217",
-          "doi": "10.3386/w35217",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35217/w35217.pdf",
-          "newThisWeek": false,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "Trust, Financial Literacy, and Financial Behaviors: Shaping Retirement Security",
-          "authors": [
-            "Maya Haran Rosen",
-            "Annamaria Lusardi",
-            "Olivia S. Mitchell"
-          ],
-          "date": "2026-05-18",
-          "displayDate": "May 2026",
-          "abstract": "We extend the literature on the importance of trust for financial behaviors by examining trust, financial literacy, and financial behavior related to retirement security. Using the Health and Retirement Study, we show that Trust in Financial Institutions aligns with behaviors supportive of retirement security, while Trust in Government Programs does not. We further document racial/ethnic differences: for White respondents, Trust in Financial Institutions relates positively to retirement outcomes, but not for Blacks or Hispanics. Moreover, Trust in Government Programs among minority households is linked to reduced stockholding and lower wealth accumulation. These findings inform efforts to strengthen retirement security.",
-          "url": "https://www.nber.org/papers/w35220",
-          "sourceId": "w35220",
-          "doi": "10.3386/w35220",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35220/w35220.pdf",
-          "newThisWeek": false,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
-          "title": "Proposed Mergers Where Efficiencies Are Needed Most Might Be the Least Likely to Deliver Them",
-          "authors": [
-            "Robert D. Metcalfe",
-            "Alexandre B. Sollaci",
-            "Chad Syverson"
-          ],
-          "date": "2026-05-18",
-          "displayDate": "May 2026",
-          "abstract": "Mergers are commonly evaluated by weighing their expected market power effects against any efficiency gains they create. The larger the market power effect of a proposed merger, the larger must be any efficiencies for it to raise social welfare. We show selection into merger proposal distorts the observed relationship between market power and efficiency effects. Even if market power and efficiency gains are independent (or even positively correlated) across all potential mergers, they will generally be negatively related among proposed mergers. This is because parties propose to merge only if the merger’s expected profitability exceeds a threshold, so the underlying components of profitability become substitutes in clearing that hurdle. It does not rely on managerial bias, behavioral frictions, or strategic misrepresentation. We demonstrate this negative correlation is present under very general conditions when the two effects are uncorrelated among all mergers. We also characterize conditions where this still holds even in the presence of positive underlying correlations and firms’ uncertainty about their own merger’s profitability. Policies that might raise the selection hurdle for proposed mergers do not alleviate the negative correlation; indeed, they would exacerbate it. Our analysis has direct implications for interpreting empirical merger retrospectives and for evaluating efficiency defenses in antitrust policy.",
-          "url": "https://www.nber.org/papers/w35221",
-          "sourceId": "w35221",
-          "doi": "10.3386/w35221",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35221/w35221.pdf",
-          "newThisWeek": false,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
           "title": "Flood Risk, Insurance, and Housing in the United States",
           "authors": [
             "Suvy Qin",
@@ -1806,118 +1806,113 @@
         },
         {
           "source": "NBER",
-          "title": "Extreme Equilibria: The Benefits of Correlation",
+          "title": "Opt In? Opt Out?",
           "authors": [
-            "Kirill Rudov",
-            "Fedor Sandomirskiy",
-            "Leeat Yariv"
+            "Alex Chan",
+            "Ayush Gupta",
+            "Yetong Xu"
           ],
           "date": "2026-05-11",
           "displayDate": "May 2026",
-          "abstract": "Correlated equilibria arise naturally when agents communicate or rely on intermediaries such as recommendation systems. We study when a given Nash equilibrium can be improved within the set of correlated equilibria for general objectives. Our key insight is a detail-free criterion: any Nash equilibrium with three or more randomizing agents is generically improvable. We refine this insight to specific classes of games and objectives, including Pareto and utilitarian welfare, and provide constructive methods to obtain improvements. Our findings underscore the ubiquity of improvable Nash equilibria and the crucial role of correlation in enhancing strategic outcomes.",
-          "url": "https://www.nber.org/papers/w35170",
-          "sourceId": "w35170",
-          "doi": "10.3386/w35170",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35170/w35170.pdf",
+          "abstract": "Cadaveric organ shortages leave thousands without life-saving transplants each year. Countries differ in using opt-in (informed consent) or opt-out (presumed consent) systems for donor registration. Using newly assembled cross-country panel data and an event-study design, this paper provides evidence that presumed-consent laws increase organ donation only when strictly enforced and family veto power is limited; weak opt-out regimes show negligible or even negative effects. A theoretical signaling model provides a plausible mechanism when opt-in or opt-out yields more donations, emphasizing the roles of donation propensity, signaling costs, and the family’s ability to overturn defaults. A large laboratory experiment further tests these mechanisms, showing that opt-in generally produces equal or higher donation rates unless signaling is costly and family veto power is minimal. The results underscore that defaults alone rarely increase donations unless paired with strong institutional enforcement.",
+          "url": "https://www.nber.org/papers/w35169",
+          "sourceId": "w35169",
+          "doi": "10.3386/w35169",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35169/w35169.pdf",
           "newThisWeek": false,
           "detailStatus": "ok",
           "detailError": null
         },
         {
           "source": "NBER",
-          "title": "What Does A Grade Mean? Informativeness and Strategic Manipulation of Grading Systems",
+          "title": "Competitive Exposure and Entrepreneurial Experimentation",
           "authors": [
-            "Joshua S. Gans",
-            "Scott Duke Kominers"
+            "Joshua S. Gans"
           ],
           "date": "2026-05-11",
           "displayDate": "May 2026",
-          "abstract": "When do university grades permit informative comparisons across courses, and how does transcript adjustment affect student and instructor incentives? A raw grade mixes student performance with course-specific conditions, so grade-only comparisons fail whenever course effects are large enough to reverse ability rankings at grade cutoffs. We show that full transcripts can recover comparable student signals through what we call eigengrades: course-adjusted reports that use common or externally anchored grading standards and enrollment overlap to identify centered student effects. In the scalar additive benchmark, row-mean, affinity-spectral, and graph-Laplacian methods recover the same object. Eigengrades are, therefore, not a separate source of identification; they are a representation of fixed-effect adjustment. The framework also clarifies limits: ordinary letter grades with unanchored course-specific cutoffs do not separate course difficulty from grading standards, and multidimensional transcripts identify a skill-match subspace rather than a unique universal ranking unless the institution specifies a benchmark. Finally, exact difficulty adjustment removes the direct report-mediated incentive to choose easier courses and eliminates a competitive enrollment channel behind grade inflation, while leaving other strategic and governance margins intact.",
-          "url": "https://www.nber.org/papers/w35183",
-          "sourceId": "w35183",
-          "doi": "10.3386/w35183",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35183/w35183.pdf",
+          "abstract": "Entrepreneurs learn by experimenting, but experiment choices are often public. A closed beta, private pilot, or public launch not only generates evidence; it also reveals what kind of entrepreneur would choose that action. We develop a dynamic model in which a founder chooses between stealthy and public experiments while potential entrants infer from both actions and outcomes. Public outcomes are modelled as garblings of the founder's private experimental evidence, so public leakage informs outsiders without giving the founder information beyond the private signal already observed. The key state variable is competitive exposure: the public runway before entry becomes attractive. Exposure is depleted by two forces, leakage burn from public outcomes, and action burn from public inference about experiment choice. This distinction implies that competition can distort experiment design without forcing earlier scale: lower-confidence founders choose stealthier tests, while higher-confidence founders spend exposure to obtain faster private learning through more public tests. Scale is accelerated only when exposure reduces the value of waiting more than it reduces the value of scaling. Finally, exogenous funding gates make observable scale more selective and, therefore, more informative to entrants. The analysis shows that entrepreneurial experimentation is not merely private learning under uncertainty; it is public action under competitive inference.",
+          "url": "https://www.nber.org/papers/w35172",
+          "sourceId": "w35172",
+          "doi": "10.3386/w35172",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35172/w35172.pdf",
           "newThisWeek": false,
           "detailStatus": "ok",
           "detailError": null
         },
         {
           "source": "NBER",
-          "title": "Growth is Getting Harder to Find, Not Ideas",
+          "title": "How does Medicare Eligibility affect Choice and Utilization? Evidence from Veterans",
           "authors": [
-            "Teresa C. Fort",
-            "Nathan Goldschlag",
-            "Jack Liang",
-            "Peter K. Schott",
-            "Nikolas Zolas"
+            "Marion Aouad",
+            "Liam Rose",
+            "Todd Wagner"
           ],
           "date": "2026-05-11",
           "displayDate": "May 2026",
-          "abstract": "Relatively flat US productivity growth versus rising R&D expenditures is often interpreted as evidence that ideas are getting harder to find. We build a new 45-year panel tracking the universe of US firms' patenting to investigate the micro underpinnings of this conclusion, separately examining the relationships between research inputs and ideas (patents) versus ideas and growth. We find that average patents per R&D input are increasing, the elasticity of patents to R&D inputs is flat or rising, and there is not systematic evidence of a secular decline in patenting after controlling for research inputs. We then document a positive, significant, and fairly steady relationship between firms' patent and labor productivity growth rates. Average firm growth after controlling for patent growth, however, declines. Together, these results suggest that firms' innovative efforts play a key role in sustaining growth that has not diminished over the last four decades.",
-          "url": "https://www.nber.org/papers/w35182",
-          "sourceId": "w35182",
-          "doi": "10.3386/w35182",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35182/w35182.pdf",
+          "abstract": "We examine how Medicare affects health care utilization for those who age in with a more narrow health insurance network by studying veterans enrolled in the Veterans Health Administration (VA). Given the limited geographic density of VA hospitals, we posit that Medicare expands the insurance network for VA enrollees. Using regression discontinuity methods, we find that veterans' inpatient hospitalization rate increases by approximately 3.3 percent at 65. Further, there are large reallocations across health insurance payers. Individuals increasingly use Medicare for hospitalizations once it becomes available, while VA, commercial, and other federal insurance programs are used less. We also find substantial reallocations among individuals that gain access to hospitals closer to their homes and among those who visit the hospital for more postponeable medical procedures. However, we do not find evidence that the average quality rating of the hospital selected at 65 changes nor do we find evidence that VA hospital wait times affect the move to Medicare; rather, individuals choose hospitals that are relatively closer. Lastly, our results suggest that Medicare may compete with other federal programs to provide health care for select populations, such as veterans.",
+          "url": "https://www.nber.org/papers/w35173",
+          "sourceId": "w35173",
+          "doi": "10.3386/w35173",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35173/w35173.pdf",
           "newThisWeek": false,
           "detailStatus": "ok",
           "detailError": null
         },
         {
           "source": "NBER",
-          "title": "Interest Rate Caps, Competition, and Strategic Borrowing: Evidence from Kenya",
+          "title": "Authority Figures and the Polarization of Gender Norms",
           "authors": [
-            "Aroon Narayanan",
-            "Tavneet Suri",
-            "Prashant Bharadwaj"
+            "Ali Abboud",
+            "Samuel Bazzi",
+            "Serena Canaan",
+            "Antoine Deeb",
+            "Pierre Mouganie"
           ],
           "date": "2026-05-11",
           "displayDate": "May 2026",
-          "abstract": "We study Kenya’s 2016 interest-rate regulation, which capped bank lending rates but left one digital platform, called M-Shwari, exempt on the lending side while imposing a deposit-rate floor across all lenders in the market. Using borrower-level administrative data, survey data, and an RD around the implementation date, we show three main results. First, lending on the exempt platform rose, but with the safest borrowers substituting away toward cheaper capped credit. Second, riskier borrowers increase their savings to build up their credit limits. Third, on the supply side, M-Shwari raises the limits for the safest borrowers in an attempt to retain them. We build and estimate a simple model of screening and credit limit-setting to interpret these reallocations and compute welfare. The observed carve-out for M-Shwari preserves access for high-risk borrowers but yields a slight aggregate welfare decline relative to pre-policy. However, a uniform (across all lenders) interest rate cap counterfactual generates substantially larger welfare losses by entirely eliminating credit for high-risk borrowers.",
-          "url": "https://www.nber.org/papers/w35166",
-          "sourceId": "w35166",
-          "doi": "10.3386/w35166",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35166/w35166.pdf",
+          "abstract": "This paper examines how authority figures in higher education shape gender norms over the long run. We exploit the random assignment of first-year students to faculty advisors at an elite university in the Middle East and combine administrative records with an alumni survey measuring gender attitudes up to 24 years later. Women assigned to female advisors adopt more egalitarian views about politics and work, while men become more conservative. These effects are strongest among religious students and in male-dominated STEM fields, where female authority is especially counter-stereotypical. The effects may persist through reinforcement, as women assigned to female advisors later sort toward female instructors and more gender-themed courses. Our results do not appear to be driven by generic exposure to successful women. Instead, they point to a distinct role for authority in transmitting gender norms: randomized exposure to high-achieving female peers has little effect, while the largest impacts come from senior and high-value-added female advisors. A simple framework combining belief updating and identity-based status threat helps explain these patterns of female empowerment and male backlash. More broadly, our findings reveal a progress paradox whereby gains in female representation in elite authority expand opportunities for women while intensifying backlash among men, thereby deepening gender polarization.",
+          "url": "https://www.nber.org/papers/w35174",
+          "sourceId": "w35174",
+          "doi": "10.3386/w35174",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35174/w35174.pdf",
           "newThisWeek": false,
           "detailStatus": "ok",
           "detailError": null
         },
         {
           "source": "NBER",
-          "title": "On the Negative Consequences of Low-Wage Offshoring for Innovation",
+          "title": "The Causal Effects of Expected Depreciations",
           "authors": [
-            "Wulong Gu",
-            "Alla Lileeva",
-            "Daniel Trefler"
+            "Martha Elena Delgado Rojas",
+            "Juan Herreño",
+            "Marc Hofstetter",
+            "Mathieu Pedemonte"
           ],
           "date": "2026-05-11",
           "displayDate": "May 2026",
-          "abstract": "Conventional wisdom holds that offshoring intermediates to China stimulates innovation. This is not entirely compelling. On the one hand, (a) offshoring lowers marginal costs and expands sales, thereby increasing the returns to innovation, especially for large firms. On the other hand, (b) offshoring low-quality intermediates reduces the costs of older-generation products, thereby reducing the returns to innovating into newer generations. We examine these two opposing forces over 2002-2011 for 6,024 Canadian firms. Our empirical strategy regresses measures of innovation, such as R&D, on imports of intermediate inputs. To address endogeneity, we construct a model-consistent shift-share instrument whose shocks are the often-dramatic improvements in the quality of HS6 Chinese intermediate inputs. We find that greater offshoring reduced R&D spending over 2002-2011 by 15% as (1) firms engaged in R&D in 2002 reduced their expenditures, and (2) firms not initially engaged in R&D were discouraged from starting up new R&D projects. Our model explains these findings: Rising quality of Chinese intermediates is a positive supply shock (rather than a negative China shock) that raises profits for all offshorers, raises innovation for the largest offshorers (channel a above), and lowers innovation for all other offshorers (channel b). These predictions are confirmed in the data.",
-          "url": "https://www.nber.org/papers/w35167",
-          "sourceId": "w35167",
-          "doi": "10.3386/w35167",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35167/w35167.pdf",
+          "abstract": "We construct a novel measure of one-year-ahead exchange rate forecasts and nowcasts for non-financial firms. We then study a randomized information intervention that provides a subset of firms with a publicly available exchange rate forecast. This information treatment persistently shifts exchange rate expectations and perceptions, with stronger effects for non-exporting firms. We link survey responses with administrative customs data and estimate a positive intertemporal elasticity of import demand to exogenous changes in expected future exchange rates. Our findings highlight the role of intertemporal substitution after anticipated changes in trade costs.",
+          "url": "https://www.nber.org/papers/w35175",
+          "sourceId": "w35175",
+          "doi": "10.3386/w35175",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35175/w35175.pdf",
           "newThisWeek": false,
           "detailStatus": "ok",
           "detailError": null
         },
         {
           "source": "NBER",
-          "title": "The Postpandemic U.S. Immigration Surge: New Facts and Inflationary Implications",
+          "title": "Measuring Water Misallocation in California",
           "authors": [
-            "Anton Cheremukhin",
-            "Sewon Hur",
-            "Ronald R. Mau",
-            "Karel Mertens",
-            "Alexander W. Richter",
-            "Xiaoqing Zhou"
+            "Will Rafey"
           ],
           "date": "2026-05-11",
           "displayDate": "May 2026",
-          "abstract": "The U.S. experienced an extraordinary surge in immigration from 2021 to 2024, which triggered widespread discussions about its macroeconomic impact, particularly on inflation. To determine the impact of the immigration surge, we first document the salient features of these new immigrants: they are primarily low-skilled relative to the existing workforce and more likely to be hand-to-mouth consumers. We then incorporate these features into a heterogeneous agent model with capital-skill complementarity. We find that the supply- and demand-side effects of the immigration surge roughly cancel out, causing a negligible response of inflation.",
-          "url": "https://www.nber.org/papers/w35168",
-          "sourceId": "w35168",
-          "doi": "10.3386/w35168",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35168/w35168.pdf",
+          "abstract": "This paper proposes and applies new methods to value water rights and assess misallocation across competing uses in California, the world’s fourth largest economy. The empirical strategy combines detailed microdata on farms, evapotranspiration, historical water rights, and the hydrological flow network in order to isolate sources of inefficiency within the hydrological network, assess distributional implications of water access under current property rights, and evaluate alternative mechanisms for water reallocation.",
+          "url": "https://www.nber.org/papers/w35176",
+          "sourceId": "w35176",
+          "doi": "10.3386/w35176",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35176/w35176.pdf",
           "newThisWeek": false,
           "detailStatus": "ok",
           "detailError": null
@@ -4952,21 +4947,6 @@
           },
           {
             "source": "AER",
-            "title": "Innovative Ideas and Gender (In)Equality",
-            "authors": [
-              "Marlène Koffi"
-            ],
-            "date": "2025-07-01",
-            "abstract": "This paper analyzes recognition of women's innovative ideas compared to men's using bibliometric data in economics, mathematics, and sociology. I establish similarities between papers to construct relevant counterfactual citations. On average, all-female papers receive 10 percent fewer citations than all-male papers, a disparity reduced by 40 percent when considering team sizes and disappearing in most fields with authors' publication records. Additionally, strong in-group preferences emerge: All-male teams omit more papers with women, and vice versa. Accounting for publication histories, female scholars are cited 0 percent (economics) to 11 percent (mathematics) less, with early-career women enduring a 9–14 percent citation penalty. (JEL A14, C45, I23, J16)",
-            "url": "https://doi.org/10.1257/aer.20211811",
-            "doi": "10.1257/aer.20211811",
-            "journalTitle": "American Economic Review",
-            "volume": "115",
-            "issue": "7",
-            "page": "2207-2236"
-          },
-          {
-            "source": "AER",
             "title": "The End of Privilege: A Reexamination of the Net Foreign Asset Position of the United States",
             "authors": [
               "Andrew Atkeson",
@@ -4981,6 +4961,21 @@
             "volume": "115",
             "issue": "7",
             "page": "2151-2206"
+          },
+          {
+            "source": "AER",
+            "title": "Innovative Ideas and Gender (In)Equality",
+            "authors": [
+              "Marlène Koffi"
+            ],
+            "date": "2025-07-01",
+            "abstract": "This paper analyzes recognition of women's innovative ideas compared to men's using bibliometric data in economics, mathematics, and sociology. I establish similarities between papers to construct relevant counterfactual citations. On average, all-female papers receive 10 percent fewer citations than all-male papers, a disparity reduced by 40 percent when considering team sizes and disappearing in most fields with authors' publication records. Additionally, strong in-group preferences emerge: All-male teams omit more papers with women, and vice versa. Accounting for publication histories, female scholars are cited 0 percent (economics) to 11 percent (mathematics) less, with early-career women enduring a 9–14 percent citation penalty. (JEL A14, C45, I23, J16)",
+            "url": "https://doi.org/10.1257/aer.20211811",
+            "doi": "10.1257/aer.20211811",
+            "journalTitle": "American Economic Review",
+            "volume": "115",
+            "issue": "7",
+            "page": "2207-2236"
           },
           {
             "source": "AER",
@@ -8192,6 +8187,19 @@
           },
           {
             "source": "JPE",
+            "title": "JPE Turnaround Times",
+            "authors": [],
+            "date": "2026-03-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1086/741087",
+            "doi": "10.1086/741087",
+            "journalTitle": "Journal of Political Economy",
+            "volume": "134",
+            "issue": "3",
+            "page": "1073-1073"
+          },
+          {
+            "source": "JPE",
             "title": "Automation and Polarization",
             "authors": [
               "Daron Acemoglu",
@@ -8205,19 +8213,6 @@
             "volume": "134",
             "issue": "3",
             "page": "1017-1072"
-          },
-          {
-            "source": "JPE",
-            "title": "JPE Turnaround Times",
-            "authors": [],
-            "date": "2026-03-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1086/741087",
-            "doi": "10.1086/741087",
-            "journalTitle": "Journal of Political Economy",
-            "volume": "134",
-            "issue": "3",
-            "page": "1073-1073"
           },
           {
             "source": "JPE",
@@ -8238,6 +8233,18 @@
           },
           {
             "source": "JPE",
+            "title": "Recent Referees",
+            "authors": [],
+            "date": "2026-02-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1086/741031",
+            "doi": "10.1086/741031",
+            "journalTitle": "Journal of Political Economy",
+            "volume": "134",
+            "issue": "2"
+          },
+          {
+            "source": "JPE",
             "title": "When Is the Use of Gaussian-Inverse Wishart-Haar Priors Appropriate?",
             "authors": [
               "Atsushi Inoue",
@@ -8251,35 +8258,6 @@
             "volume": "134",
             "issue": "2",
             "page": "773-794"
-          },
-          {
-            "source": "JPE",
-            "title": "Recent Referees",
-            "authors": [],
-            "date": "2026-02-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1086/741031",
-            "doi": "10.1086/741031",
-            "journalTitle": "Journal of Political Economy",
-            "volume": "134",
-            "issue": "2"
-          },
-          {
-            "source": "JPE",
-            "title": "Screening with Persuasion",
-            "authors": [
-              "Dirk Bergemann",
-              "Tibor Heumann",
-              "Stephen Morris"
-            ],
-            "date": "2026-02-01",
-            "abstract": "We analyze a nonlinear pricing model where the seller controls both product pricing (screening) and buyer information about their own values (persuasion). We prove that the optimal mechanism always consists of finitely many signals and items, even with a continuum of buyer values. The seller optimally pools buyer values and reduces product variety to minimize informational rents. We show that value pooling is optimal even for finite value distributions if their entropy exceeds a critical threshold. We also provide sufficient conditions under which the optimal menu restricts offering to a single item.",
-            "url": "https://doi.org/10.1086/738342",
-            "doi": "10.1086/738342",
-            "journalTitle": "Journal of Political Economy",
-            "volume": "134",
-            "issue": "2",
-            "page": "570-625"
           },
           {
             "source": "JPE",
@@ -8309,6 +8287,23 @@
             "volume": "134",
             "issue": "2",
             "page": "525-569"
+          },
+          {
+            "source": "JPE",
+            "title": "Screening with Persuasion",
+            "authors": [
+              "Dirk Bergemann",
+              "Tibor Heumann",
+              "Stephen Morris"
+            ],
+            "date": "2026-02-01",
+            "abstract": "We analyze a nonlinear pricing model where the seller controls both product pricing (screening) and buyer information about their own values (persuasion). We prove that the optimal mechanism always consists of finitely many signals and items, even with a continuum of buyer values. The seller optimally pools buyer values and reduces product variety to minimize informational rents. We show that value pooling is optimal even for finite value distributions if their entropy exceeds a critical threshold. We also provide sufficient conditions under which the optimal menu restricts offering to a single item.",
+            "url": "https://doi.org/10.1086/738342",
+            "doi": "10.1086/738342",
+            "journalTitle": "Journal of Political Economy",
+            "volume": "134",
+            "issue": "2",
+            "page": "570-625"
           },
           {
             "source": "JPE",
@@ -8401,6 +8396,19 @@
           },
           {
             "source": "JPE",
+            "title": "Do Mergers and Acquisitions Improve Efficiency? Evidence from Power Plants",
+            "authors": [
+              "Mert Demirer",
+              "Omer Karaduman"
+            ],
+            "date": "2026-01-07",
+            "abstract": "Using rich data on hourly physical productivity and thousands of ownership changes from US power plants, we study the effects of acquisitions on efficiency and underlying mechanisms. We find a 2% average increase in efficiency for acquired plants, beginning five months after acquisitions. Efficiency gains rise to 5% under direct ownership changes, with no significant change when only parent ownership changes. Investigating the mechanisms, three-quarters of the efficiency gain is attributed to increased productive efficiency, while the rest comes from dynamic efficiency through changes in production allocation. Our evidence suggests that high-productivity firms buy underperforming assets from low-productivity firms and make them as productive as their existing assets through operational improvements. Finally, acquired plants improve their performance beyond efficiency by increasing output and reducing outages.",
+            "url": "https://doi.org/10.1086/740222",
+            "doi": "10.1086/740222",
+            "journalTitle": "Journal of Political Economy"
+          },
+          {
+            "source": "JPE",
             "title": "Training, Communications Patterns, and Spillovers inside Organizations",
             "authors": [
               "Miguel Espinosa",
@@ -8412,19 +8420,6 @@
             "doi": "10.1086/740219",
             "journalTitle": "Journal of Political Economy",
             "page": "000-000"
-          },
-          {
-            "source": "JPE",
-            "title": "Do Mergers and Acquisitions Improve Efficiency? Evidence from Power Plants",
-            "authors": [
-              "Mert Demirer",
-              "Omer Karaduman"
-            ],
-            "date": "2026-01-07",
-            "abstract": "Using rich data on hourly physical productivity and thousands of ownership changes from US power plants, we study the effects of acquisitions on efficiency and underlying mechanisms. We find a 2% average increase in efficiency for acquired plants, beginning five months after acquisitions. Efficiency gains rise to 5% under direct ownership changes, with no significant change when only parent ownership changes. Investigating the mechanisms, three-quarters of the efficiency gain is attributed to increased productive efficiency, while the rest comes from dynamic efficiency through changes in production allocation. Our evidence suggests that high-productivity firms buy underperforming assets from low-productivity firms and make them as productive as their existing assets through operational improvements. Finally, acquired plants improve their performance beyond efficiency by increasing output and reducing outages.",
-            "url": "https://doi.org/10.1086/740222",
-            "doi": "10.1086/740222",
-            "journalTitle": "Journal of Political Economy"
           },
           {
             "source": "JPE",
@@ -8732,19 +8727,6 @@
           },
           {
             "source": "JPE",
-            "title": "JPE Turnaround Times",
-            "authors": [],
-            "date": "2025-12-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1086/739678",
-            "doi": "10.1086/739678",
-            "journalTitle": "Journal of Political Economy",
-            "volume": "133",
-            "issue": "12",
-            "page": "4102-4102"
-          },
-          {
-            "source": "JPE",
             "title": "Self-Fulfilling Debt Crises with Long Stagnations",
             "authors": [
               "Joao Ayres",
@@ -8760,6 +8742,19 @@
             "volume": "133",
             "issue": "12",
             "page": "4050-4101"
+          },
+          {
+            "source": "JPE",
+            "title": "JPE Turnaround Times",
+            "authors": [],
+            "date": "2025-12-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1086/739678",
+            "doi": "10.1086/739678",
+            "journalTitle": "Journal of Political Economy",
+            "volume": "133",
+            "issue": "12",
+            "page": "4102-4102"
           },
           {
             "source": "JPE",
@@ -10079,18 +10074,19 @@
           },
           {
             "source": "Econometrica",
-            "title": "Dynamic Incentives in Incompletely Specified Environments",
+            "title": "The Complexity of Multidimensional Learning in Agriculture",
             "authors": [
-              "Gabriel Carroll"
+              "Rachid Laajaj",
+              "Karen Macours"
             ],
             "date": "2026-01-01",
-            "abstract": "Consider a repeated interaction where it is unknown which of various stage games will be played each period. This framework separates the basic logic of intertemporal incentives from the requirement that any given strategy profile yields a well‐defined payoff vector. A natural solution concept is ex post perfect equilibrium: strategies must form a subgame‐perfect equilibrium for any realization of the sequence of stage games. When there is one long‐run player and others are short‐run, and public randomization is available, we can adapt the standard recursive approach to determine the maximum feasible gap between reward and punishment for the long‐run player. This allows us to identify which actions can be played in equilibrium and, assuming perfect monitoring, to fully characterize what outcome paths can arise. With multiple long‐run players or no public randomization, the approach fails; a diagnostic of this failure is that optimal penal codes may no longer exist.",
-            "url": "https://doi.org/10.3982/ecta23373",
-            "doi": "10.3982/ecta23373",
+            "abstract": "Studies on agricultural technology adoption often focus on one input, practice, or package, which is analytically useful, but may overlook the complexities involved with multidimensional learning needed for a lot of agricultural decisions. In Kenya, we study farmers' dynamic learning (from oneself and others) and adoption decisions over six seasons after randomly inviting them to participate in agronomic research trials, comparing different combinations of inputs during three consecutive seasons. As a response to the trials, adoption increases steadily despite the absence of positive profits multiple seasons after exposure to the trials. Know‐how increases rapidly and faster for high skill farmers who experiment the most, at the cost of making new mistakes. The findings are consistent with a theoretical model with multidimensionality of input and practice decisions and differential learning from one's own experience by skills, where complementarities imply that adoption of an input requires finding how to re‐optimize other dimensions, which adds to the cost of adoption.",
+            "url": "https://doi.org/10.3982/ecta22974",
+            "doi": "10.3982/ecta22974",
             "journalTitle": "Econometrica",
             "volume": "94",
             "issue": "2",
-            "page": "375-406"
+            "page": "465-503"
           },
           {
             "source": "Econometrica",
@@ -10111,19 +10107,18 @@
           },
           {
             "source": "Econometrica",
-            "title": "The Complexity of Multidimensional Learning in Agriculture",
+            "title": "Dynamic Incentives in Incompletely Specified Environments",
             "authors": [
-              "Rachid Laajaj",
-              "Karen Macours"
+              "Gabriel Carroll"
             ],
             "date": "2026-01-01",
-            "abstract": "Studies on agricultural technology adoption often focus on one input, practice, or package, which is analytically useful, but may overlook the complexities involved with multidimensional learning needed for a lot of agricultural decisions. In Kenya, we study farmers' dynamic learning (from oneself and others) and adoption decisions over six seasons after randomly inviting them to participate in agronomic research trials, comparing different combinations of inputs during three consecutive seasons. As a response to the trials, adoption increases steadily despite the absence of positive profits multiple seasons after exposure to the trials. Know‐how increases rapidly and faster for high skill farmers who experiment the most, at the cost of making new mistakes. The findings are consistent with a theoretical model with multidimensionality of input and practice decisions and differential learning from one's own experience by skills, where complementarities imply that adoption of an input requires finding how to re‐optimize other dimensions, which adds to the cost of adoption.",
-            "url": "https://doi.org/10.3982/ecta22974",
-            "doi": "10.3982/ecta22974",
+            "abstract": "Consider a repeated interaction where it is unknown which of various stage games will be played each period. This framework separates the basic logic of intertemporal incentives from the requirement that any given strategy profile yields a well‐defined payoff vector. A natural solution concept is ex post perfect equilibrium: strategies must form a subgame‐perfect equilibrium for any realization of the sequence of stage games. When there is one long‐run player and others are short‐run, and public randomization is available, we can adapt the standard recursive approach to determine the maximum feasible gap between reward and punishment for the long‐run player. This allows us to identify which actions can be played in equilibrium and, assuming perfect monitoring, to fully characterize what outcome paths can arise. With multiple long‐run players or no public randomization, the approach fails; a diagnostic of this failure is that optimal penal codes may no longer exist.",
+            "url": "https://doi.org/10.3982/ecta23373",
+            "doi": "10.3982/ecta23373",
             "journalTitle": "Econometrica",
             "volume": "94",
             "issue": "2",
-            "page": "465-503"
+            "page": "375-406"
           },
           {
             "source": "Econometrica",
@@ -10724,21 +10719,6 @@
           },
           {
             "source": "Econometrica",
-            "title": "Competing Platforms and Transport Equilibrium",
-            "authors": [
-              "Nicola Rosaia"
-            ],
-            "date": "2025-01-01",
-            "abstract": "I study whether platform competition in app‐based transportation generates waste and whether consolidating competing networks would improve efficiency. I build a spatial model of a ride‐hailing market where competing platforms set prices strategically and estimate it using detailed data from two major platforms in New York City. Comparing the status quo to simulated counterfactuals, I find that: (i) platform market power and the fragmentation of users across networks cause a $176 million annual loss in social welfare and waste 21% of driver‐generated traffic; (ii) a platform merger would trade off gains from pooling all users into a single network against harms from greater market power, reducing traffic by 8% but lowering consumer surplus by $77 million per year due to a 4% price hike; and (iii) interoperability regulations would bring these gains without undermining competition, reducing wasteful traffic by 6% while raising consumer surplus by $63 million per year.",
-            "url": "https://doi.org/10.3982/ecta21773",
-            "doi": "10.3982/ecta21773",
-            "journalTitle": "Econometrica",
-            "volume": "93",
-            "issue": "6",
-            "page": "2235-2271"
-          },
-          {
-            "source": "Econometrica",
             "title": "Private Information and Price Regulation in the US Credit Card Market",
             "authors": [
               "Scott T. Nelson"
@@ -10751,6 +10731,21 @@
             "volume": "93",
             "issue": "4",
             "page": "1371-1410"
+          },
+          {
+            "source": "Econometrica",
+            "title": "Competing Platforms and Transport Equilibrium",
+            "authors": [
+              "Nicola Rosaia"
+            ],
+            "date": "2025-01-01",
+            "abstract": "I study whether platform competition in app‐based transportation generates waste and whether consolidating competing networks would improve efficiency. I build a spatial model of a ride‐hailing market where competing platforms set prices strategically and estimate it using detailed data from two major platforms in New York City. Comparing the status quo to simulated counterfactuals, I find that: (i) platform market power and the fragmentation of users across networks cause a $176 million annual loss in social welfare and waste 21% of driver‐generated traffic; (ii) a platform merger would trade off gains from pooling all users into a single network against harms from greater market power, reducing traffic by 8% but lowering consumer surplus by $77 million per year due to a 4% price hike; and (iii) interoperability regulations would bring these gains without undermining competition, reducing wasteful traffic by 6% while raising consumer surplus by $63 million per year.",
+            "url": "https://doi.org/10.3982/ecta21773",
+            "doi": "10.3982/ecta21773",
+            "journalTitle": "Econometrica",
+            "volume": "93",
+            "issue": "6",
+            "page": "2235-2271"
           },
           {
             "source": "Econometrica",
@@ -10817,20 +10812,36 @@
           },
           {
             "source": "Econometrica",
-            "title": "Insurance and Inequality With Persistent Private Information",
+            "title": "Auctioning Control and Cash‐Flow Rights Separately",
             "authors": [
-              "Alexander W. Bloedel",
-              "R. Vijay Krishna",
-              "Oksana Leukhina"
+              "Tingjun Liu",
+              "Dan Bernhardt"
             ],
             "date": "2025-01-01",
-            "abstract": "We study the implications of optimal insurance provision for long‐run welfare and inequality in economies with persistent private information. A principal insures an agent whose private type follows an ergodic, finite‐state Markov chain. The optimal contract always induces immiseration : the agent's consumption and utility decrease without bound. Under positive serial correlation, it also backloads high‐powered incentives : the sensitivity of the agent's utility with respect to his reports increases without bound. These results extend—and help elucidate the limits of—the hallmark immiseration results for economies with i.i.d. private information. Numerically, we find that persistence yields faster immiseration, higher inequality, and novel short‐run distortions. Our analysis uses recursive methods for contracting with persistent types and allows for binding global incentive constraints.",
-            "url": "https://doi.org/10.3982/ecta20404",
-            "doi": "10.3982/ecta20404",
+            "abstract": "We consider a classical auction setting in which an asset/project is sold to buyers who privately receive signals about expected payoffs, and payoffs are more sensitive to a bidder's signal if he runs the project than if another bidder does. We show that a seller can increase revenues by sometimes allocating cash‐flow rights and control to different bidders, for example, with the highest bidder receiving cash flows and the second‐highest receiving control. Separation reduces a bidder's information rent, which depends on the importance of his private information for the value of his awarded cash flows. As project payoffs are most sensitive to a bidder's information if he controls the project, allocating cash flow to another bidder lowers bidders' informational advantage. As a result, when signals are close, the seller can increase revenues by splitting rights between the top two bidders.",
+            "url": "https://doi.org/10.3982/ecta21343",
+            "doi": "10.3982/ecta21343",
             "journalTitle": "Econometrica",
             "volume": "93",
             "issue": "3",
-            "page": "821-857"
+            "page": "859-889"
+          },
+          {
+            "source": "Econometrica",
+            "title": "Privatizing Disability Insurance",
+            "authors": [
+              "Arthur Seibold",
+              "Sebastian Seitz",
+              "Sebastian Siegloch"
+            ],
+            "date": "2025-01-01",
+            "abstract": "Public disability insurance (DI) programs in many countries face growing fiscal pressures, prompting efforts to reduce spending. In this paper, we investigate the welfare effects of expanding the role of private insurance markets in the face of public DI cuts. We exploit a reform that abolished one part of German public DI and use unique data from a large insurer. We document modest crowding‐out effects of the reform, such that private DI take‐up remains incomplete. We find no adverse selection in the private DI market. Instead, private DI tends to attract individuals with high income, high education, and low disability risk. Using a revealed preference approach, we estimate individual insurance valuations. Our welfare analysis finds that partial DI provision via the voluntary private market can improve welfare. However, distributional concerns may justify a full public DI mandate.",
+            "url": "https://doi.org/10.3982/ecta22113",
+            "doi": "10.3982/ecta22113",
+            "journalTitle": "Econometrica",
+            "volume": "93",
+            "issue": "5",
+            "page": "1697-1737"
           },
           {
             "source": "Econometrica",
@@ -10865,36 +10876,20 @@
           },
           {
             "source": "Econometrica",
-            "title": "Auctioning Control and Cash‐Flow Rights Separately",
+            "title": "Insurance and Inequality With Persistent Private Information",
             "authors": [
-              "Tingjun Liu",
-              "Dan Bernhardt"
+              "Alexander W. Bloedel",
+              "R. Vijay Krishna",
+              "Oksana Leukhina"
             ],
             "date": "2025-01-01",
-            "abstract": "We consider a classical auction setting in which an asset/project is sold to buyers who privately receive signals about expected payoffs, and payoffs are more sensitive to a bidder's signal if he runs the project than if another bidder does. We show that a seller can increase revenues by sometimes allocating cash‐flow rights and control to different bidders, for example, with the highest bidder receiving cash flows and the second‐highest receiving control. Separation reduces a bidder's information rent, which depends on the importance of his private information for the value of his awarded cash flows. As project payoffs are most sensitive to a bidder's information if he controls the project, allocating cash flow to another bidder lowers bidders' informational advantage. As a result, when signals are close, the seller can increase revenues by splitting rights between the top two bidders.",
-            "url": "https://doi.org/10.3982/ecta21343",
-            "doi": "10.3982/ecta21343",
+            "abstract": "We study the implications of optimal insurance provision for long‐run welfare and inequality in economies with persistent private information. A principal insures an agent whose private type follows an ergodic, finite‐state Markov chain. The optimal contract always induces immiseration : the agent's consumption and utility decrease without bound. Under positive serial correlation, it also backloads high‐powered incentives : the sensitivity of the agent's utility with respect to his reports increases without bound. These results extend—and help elucidate the limits of—the hallmark immiseration results for economies with i.i.d. private information. Numerically, we find that persistence yields faster immiseration, higher inequality, and novel short‐run distortions. Our analysis uses recursive methods for contracting with persistent types and allows for binding global incentive constraints.",
+            "url": "https://doi.org/10.3982/ecta20404",
+            "doi": "10.3982/ecta20404",
             "journalTitle": "Econometrica",
             "volume": "93",
             "issue": "3",
-            "page": "859-889"
-          },
-          {
-            "source": "Econometrica",
-            "title": "Privatizing Disability Insurance",
-            "authors": [
-              "Arthur Seibold",
-              "Sebastian Seitz",
-              "Sebastian Siegloch"
-            ],
-            "date": "2025-01-01",
-            "abstract": "Public disability insurance (DI) programs in many countries face growing fiscal pressures, prompting efforts to reduce spending. In this paper, we investigate the welfare effects of expanding the role of private insurance markets in the face of public DI cuts. We exploit a reform that abolished one part of German public DI and use unique data from a large insurer. We document modest crowding‐out effects of the reform, such that private DI take‐up remains incomplete. We find no adverse selection in the private DI market. Instead, private DI tends to attract individuals with high income, high education, and low disability risk. Using a revealed preference approach, we estimate individual insurance valuations. Our welfare analysis finds that partial DI provision via the voluntary private market can improve welfare. However, distributional concerns may justify a full public DI mandate.",
-            "url": "https://doi.org/10.3982/ecta22113",
-            "doi": "10.3982/ecta22113",
-            "journalTitle": "Econometrica",
-            "volume": "93",
-            "issue": "5",
-            "page": "1697-1737"
+            "page": "821-857"
           },
           {
             "source": "Econometrica",
@@ -11181,23 +11176,6 @@
           },
           {
             "source": "Econometrica",
-            "title": "Adaptive Maximization of Social Welfare",
-            "authors": [
-              "Nicolò Cesa-Bianchi",
-              "Roberto Colomboni",
-              "Maximilian Kasy"
-            ],
-            "date": "2025-01-01",
-            "abstract": "We consider the problem of repeatedly choosing policies to maximize social welfare. Welfare is a weighted sum of private utility and public revenue. Earlier outcomes inform later policies. Utility is not observed, but indirectly inferred. Response functions are learned through experimentation. We derive a lower bound on regret, and a matching adversarial upper bound for a variant of the Exp3 algorithm. Cumulative regret grows at a rate of T 2/3 . This implies that (i) welfare maximization is harder than the multiarmed bandit problem (with a rate of T 1/2 for finite policy sets), and (ii) our algorithm achieves the optimal rate. For the stochastic setting, if social welfare is concave, we can achieve a rate of T 1/2 (for continuous policy sets), using a dyadic search algorithm. We analyze an extension to nonlinear income taxation, and sketch an extension to commodity taxation. We compare our setting to monopoly pricing (which is easier), and price setting for bilateral trade (which is harder).",
-            "url": "https://doi.org/10.3982/ecta22351",
-            "doi": "10.3982/ecta22351",
-            "journalTitle": "Econometrica",
-            "volume": "93",
-            "issue": "3",
-            "page": "1073-1104"
-          },
-          {
-            "source": "Econometrica",
             "title": "How Well Does Bargaining Work in Consumer Markets? A Robust Bounds Approach",
             "authors": [
               "Joachim Freyberger",
@@ -11214,31 +11192,20 @@
           },
           {
             "source": "Econometrica",
-            "title": "Frontmatter of Econometrica Vol. 93 Iss. 5",
-            "authors": [],
-            "date": "2025-01-01",
-            "abstract": "",
-            "url": "https://doi.org/10.3982/ecta935fm",
-            "doi": "10.3982/ecta935fm",
-            "journalTitle": "Econometrica",
-            "volume": "93",
-            "issue": "5",
-            "page": "i-ii"
-          },
-          {
-            "source": "Econometrica",
-            "title": "A Comment on: “Presidential Address: Identity Politics” by Nicola Gennaioli and Guido Tabellini",
+            "title": "Adaptive Maximization of Social Welfare",
             "authors": [
-              "Francesco Trebbi"
+              "Nicolò Cesa-Bianchi",
+              "Roberto Colomboni",
+              "Maximilian Kasy"
             ],
             "date": "2025-01-01",
-            "abstract": "",
-            "url": "https://doi.org/10.3982/ecta24038",
-            "doi": "10.3982/ecta24038",
+            "abstract": "We consider the problem of repeatedly choosing policies to maximize social welfare. Welfare is a weighted sum of private utility and public revenue. Earlier outcomes inform later policies. Utility is not observed, but indirectly inferred. Response functions are learned through experimentation. We derive a lower bound on regret, and a matching adversarial upper bound for a variant of the Exp3 algorithm. Cumulative regret grows at a rate of T 2/3 . This implies that (i) welfare maximization is harder than the multiarmed bandit problem (with a rate of T 1/2 for finite policy sets), and (ii) our algorithm achieves the optimal rate. For the stochastic setting, if social welfare is concave, we can achieve a rate of T 1/2 (for continuous policy sets), using a dyadic search algorithm. We analyze an extension to nonlinear income taxation, and sketch an extension to commodity taxation. We compare our setting to monopoly pricing (which is easier), and price setting for bilateral trade (which is harder).",
+            "url": "https://doi.org/10.3982/ecta22351",
+            "doi": "10.3982/ecta22351",
             "journalTitle": "Econometrica",
             "volume": "93",
-            "issue": "6",
-            "page": "1969-1971"
+            "issue": "3",
+            "page": "1073-1104"
           },
           {
             "source": "Econometrica",
@@ -11259,19 +11226,31 @@
           },
           {
             "source": "Econometrica",
-            "title": "A Comment on: “Fisher–Schultz Lecture: Generic Machine Learning Inference on Heterogeneous Treatment Effects in Randomized Experiments, With an Application to Immunization in India” by Victor Chernozhukov, Mert Demirer, Esther Duflo, and Iván Fernández‐Val",
+            "title": "A Comment on: “Presidential Address: Identity Politics” by Nicola Gennaioli and Guido Tabellini",
             "authors": [
-              "Kosuke Imai",
-              "Michael Lingzhi Li"
+              "Francesco Trebbi"
             ],
             "date": "2025-01-01",
-            "abstract": "We examine the split‐sample robust inference (SSRI) methodology introduced by Chernozhukov, Demirer, Duflo, and Fernandez‐Val for quantifying uncertainty in heterogeneous treatment effect estimates produced by machine learning (ML) models. Although SSRI properly accounts for the additional variability due to sample splitting, its computational cost becomes prohibitive with complex ML models. We propose an alternative approach based on randomization inference (RI) that preserves the broad applicability of SSRI while eliminating the need for repeated sample splitting. Leveraging cross‐fitting and design‐based inference, the RI procedure yields valid confidence intervals with substantially reduced computational burden. Simulation studies demonstrate that the RI method preserves the statistical efficiency of SSRI while scaling to much larger applications and more complex settings.",
-            "url": "https://doi.org/10.3982/ecta22261",
-            "doi": "10.3982/ecta22261",
+            "abstract": "",
+            "url": "https://doi.org/10.3982/ecta24038",
+            "doi": "10.3982/ecta24038",
             "journalTitle": "Econometrica",
             "volume": "93",
-            "issue": "4",
-            "page": "1165-1170"
+            "issue": "6",
+            "page": "1969-1971"
+          },
+          {
+            "source": "Econometrica",
+            "title": "Frontmatter of Econometrica Vol. 93 Iss. 5",
+            "authors": [],
+            "date": "2025-01-01",
+            "abstract": "",
+            "url": "https://doi.org/10.3982/ecta935fm",
+            "doi": "10.3982/ecta935fm",
+            "journalTitle": "Econometrica",
+            "volume": "93",
+            "issue": "5",
+            "page": "i-ii"
           },
           {
             "source": "Econometrica",
@@ -11289,6 +11268,22 @@
             "volume": "93",
             "issue": "3",
             "page": "779-819"
+          },
+          {
+            "source": "Econometrica",
+            "title": "A Comment on: “Fisher–Schultz Lecture: Generic Machine Learning Inference on Heterogeneous Treatment Effects in Randomized Experiments, With an Application to Immunization in India” by Victor Chernozhukov, Mert Demirer, Esther Duflo, and Iván Fernández‐Val",
+            "authors": [
+              "Kosuke Imai",
+              "Michael Lingzhi Li"
+            ],
+            "date": "2025-01-01",
+            "abstract": "We examine the split‐sample robust inference (SSRI) methodology introduced by Chernozhukov, Demirer, Duflo, and Fernandez‐Val for quantifying uncertainty in heterogeneous treatment effect estimates produced by machine learning (ML) models. Although SSRI properly accounts for the additional variability due to sample splitting, its computational cost becomes prohibitive with complex ML models. We propose an alternative approach based on randomization inference (RI) that preserves the broad applicability of SSRI while eliminating the need for repeated sample splitting. Leveraging cross‐fitting and design‐based inference, the RI procedure yields valid confidence intervals with substantially reduced computational burden. Simulation studies demonstrate that the RI method preserves the statistical efficiency of SSRI while scaling to much larger applications and more complex settings.",
+            "url": "https://doi.org/10.3982/ecta22261",
+            "doi": "10.3982/ecta22261",
+            "journalTitle": "Econometrica",
+            "volume": "93",
+            "issue": "4",
+            "page": "1165-1170"
           },
           {
             "source": "Econometrica",
@@ -11826,22 +11821,6 @@
           },
           {
             "source": "Econometrica",
-            "title": "Running Primary Deficits Forever in a Dynamically Efficient Economy: Feasibility and Optimality",
-            "authors": [
-              "Andrew B. Abel",
-              "Stavros Panageas"
-            ],
-            "date": "2025-01-01",
-            "abstract": "Government debt can be rolled over forever without primary surpluses in some stochastic economies, including some economies that are dynamically efficient. In an overlapping‐generations model with constant growth rate, g , of labor‐augmenting productivity, and with shocks to the durability of capital, we show that along a balanced growth path, the maximum sustainable ratio of bonds to capital is attained when the risk‐free interest rate, r f , equals g . Furthermore, this maximal ratio maximizes utility per capita along a balanced growth path and ensures that the economy is dynamically efficient.",
-            "url": "https://doi.org/10.3982/ecta22749",
-            "doi": "10.3982/ecta22749",
-            "journalTitle": "Econometrica",
-            "volume": "93",
-            "issue": "5",
-            "page": "1601-1633"
-          },
-          {
-            "source": "Econometrica",
             "title": "The Econometric Society Annual Reports Report of the Secretary",
             "authors": [],
             "date": "2025-01-01",
@@ -11885,6 +11864,22 @@
           },
           {
             "source": "Econometrica",
+            "title": "Running Primary Deficits Forever in a Dynamically Efficient Economy: Feasibility and Optimality",
+            "authors": [
+              "Andrew B. Abel",
+              "Stavros Panageas"
+            ],
+            "date": "2025-01-01",
+            "abstract": "Government debt can be rolled over forever without primary surpluses in some stochastic economies, including some economies that are dynamically efficient. In an overlapping‐generations model with constant growth rate, g , of labor‐augmenting productivity, and with shocks to the durability of capital, we show that along a balanced growth path, the maximum sustainable ratio of bonds to capital is attained when the risk‐free interest rate, r f , equals g . Furthermore, this maximal ratio maximizes utility per capita along a balanced growth path and ensures that the economy is dynamically efficient.",
+            "url": "https://doi.org/10.3982/ecta22749",
+            "doi": "10.3982/ecta22749",
+            "journalTitle": "Econometrica",
+            "volume": "93",
+            "issue": "5",
+            "page": "1601-1633"
+          },
+          {
+            "source": "Econometrica",
             "title": "Adapting to Misspecification",
             "authors": [
               "Timothy B. Armstrong",
@@ -11918,6 +11913,22 @@
           },
           {
             "source": "Econometrica",
+            "title": "Structural Estimation of Higher Order Risk Preferences",
+            "authors": [
+              "Morten I. Lau",
+              "Hong Il Yoo"
+            ],
+            "date": "2025-01-01",
+            "abstract": "Structural measures of higher order risk attitudes have well‐developed foundations in Expected Utility Theory (EUT), but little is known about their empirical magnitudes. We introduce a novel experimental design and a companion econometric model that allows us to structurally estimate indices of risk aversion, prudence, and temperance under EUT without imposing restrictions on their interdependence. We find that indices of absolute risk aversion, prudence, and temperance exhibit distinct patterns of variation over income, and that predicted risk premia under EUT and Rank‐Dependent Utility Theory gradually converge as the order of risk increases. These findings are obscured by regular parametric utility functions, which inherently bias results toward prudence and temperance when subjects are risk averse. The results remain robust in subsamples of moderate size, which suggests that our approach can be adopted in broader studies that link higher order risk attitudes to other domains of latent individual preferences and economic behavior.",
+            "url": "https://doi.org/10.3982/ecta22260",
+            "doi": "10.3982/ecta22260",
+            "journalTitle": "Econometrica",
+            "volume": "93",
+            "issue": "5",
+            "page": "1855-1883"
+          },
+          {
+            "source": "Econometrica",
             "title": "Selecting the Most Effective Nudge: Evidence From a Large‐Scale Experiment on Immunization",
             "authors": [
               "Abhijit Banerjee",
@@ -11940,22 +11951,6 @@
             "volume": "93",
             "issue": "4",
             "page": "1183-1223"
-          },
-          {
-            "source": "Econometrica",
-            "title": "Structural Estimation of Higher Order Risk Preferences",
-            "authors": [
-              "Morten I. Lau",
-              "Hong Il Yoo"
-            ],
-            "date": "2025-01-01",
-            "abstract": "Structural measures of higher order risk attitudes have well‐developed foundations in Expected Utility Theory (EUT), but little is known about their empirical magnitudes. We introduce a novel experimental design and a companion econometric model that allows us to structurally estimate indices of risk aversion, prudence, and temperance under EUT without imposing restrictions on their interdependence. We find that indices of absolute risk aversion, prudence, and temperance exhibit distinct patterns of variation over income, and that predicted risk premia under EUT and Rank‐Dependent Utility Theory gradually converge as the order of risk increases. These findings are obscured by regular parametric utility functions, which inherently bias results toward prudence and temperance when subjects are risk averse. The results remain robust in subsamples of moderate size, which suggests that our approach can be adopted in broader studies that link higher order risk attitudes to other domains of latent individual preferences and economic behavior.",
-            "url": "https://doi.org/10.3982/ecta22260",
-            "doi": "10.3982/ecta22260",
-            "journalTitle": "Econometrica",
-            "volume": "93",
-            "issue": "5",
-            "page": "1855-1883"
           },
           {
             "source": "Econometrica",
@@ -12035,6 +12030,21 @@
           },
           {
             "source": "Econometrica",
+            "title": "Matching and Agglomeration: Theory and Evidence From Japanese Firm‐to‐Firm Trade",
+            "authors": [
+              "Yuhei Miyauchi"
+            ],
+            "date": "2024-01-01",
+            "abstract": "This paper shows that matching frictions and a thick market externality in firm‐to‐firm trade shape the agglomeration of economic activity. Using panel data of firm‐to‐firm trade in Japan, I demonstrate that firms gradually match with alternative suppliers following an unanticipated supplier bankruptcy, and that the rate of rematching increases in the geographic density of alternative suppliers. Motivated by these empirical findings, I develop a general equilibrium model of firm‐to‐firm matching in input trade across space. The model reveals that the thick market externality gives rise to an agglomeration externality affecting regional production and welfare. Using the calibrated model to the reduced‐form patterns of firm‐to‐firm matching, I estimate that the elasticity of a region's real wage with respect to population density due to the thick market externality is approximately 0.02. This finding highlights the substantial impact of the thick market externality on the overall agglomeration benefit.",
+            "url": "https://doi.org/10.3982/ecta19697",
+            "doi": "10.3982/ecta19697",
+            "journalTitle": "Econometrica",
+            "volume": "92",
+            "issue": "6",
+            "page": "1869-1905"
+          },
+          {
+            "source": "Econometrica",
             "title": "Endogenous Production Networks Under Supply Chain Uncertainty",
             "authors": [
               "Alexandr Kopytov",
@@ -12050,21 +12060,6 @@
             "volume": "92",
             "issue": "5",
             "page": "1621-1659"
-          },
-          {
-            "source": "Econometrica",
-            "title": "Matching and Agglomeration: Theory and Evidence From Japanese Firm‐to‐Firm Trade",
-            "authors": [
-              "Yuhei Miyauchi"
-            ],
-            "date": "2024-01-01",
-            "abstract": "This paper shows that matching frictions and a thick market externality in firm‐to‐firm trade shape the agglomeration of economic activity. Using panel data of firm‐to‐firm trade in Japan, I demonstrate that firms gradually match with alternative suppliers following an unanticipated supplier bankruptcy, and that the rate of rematching increases in the geographic density of alternative suppliers. Motivated by these empirical findings, I develop a general equilibrium model of firm‐to‐firm matching in input trade across space. The model reveals that the thick market externality gives rise to an agglomeration externality affecting regional production and welfare. Using the calibrated model to the reduced‐form patterns of firm‐to‐firm matching, I estimate that the elasticity of a region's real wage with respect to population density due to the thick market externality is approximately 0.02. This finding highlights the substantial impact of the thick market externality on the overall agglomeration benefit.",
-            "url": "https://doi.org/10.3982/ecta19697",
-            "doi": "10.3982/ecta19697",
-            "journalTitle": "Econometrica",
-            "volume": "92",
-            "issue": "6",
-            "page": "1869-1905"
           },
           {
             "source": "Econometrica",
@@ -14435,6 +14430,23 @@
           },
           {
             "source": "AEJ Applied",
+            "title": "The Impact of Dating Apps on Young Adults: Evidence from Tinder",
+            "authors": [
+              "Berkeren Büyükeren",
+              "Alexey Makarin",
+              "Heyu Xiong"
+            ],
+            "date": "2026-04-01",
+            "abstract": "Online dating apps have transformed the dating market, yet their broader effects remain unclear. We study Tinder's impact on college students using its initial marketing focus on Greek organizations for identification. We show that the full-scale launch of Tinder led to a sharp, persistent increase in sexual activity, but with little corresponding impact on the formation of long-term relationships or relationship quality. Dating outcome inequality, especially among men, rose, alongside rates of sexual assault and STDs. However, despite these changes, Tinder's introduction did not worsen students' mental health on average and may have even led to improvements for female students. (JEL I12, I23, J13, J16, L86)",
+            "url": "https://doi.org/10.1257/app.20240455",
+            "doi": "10.1257/app.20240455",
+            "journalTitle": "American Economic Journal Applied Economics",
+            "volume": "18",
+            "issue": "2",
+            "page": "61-106"
+          },
+          {
+            "source": "AEJ Applied",
             "title": "Ethnic Diversity, Historical Economic Exchange, and Development: Evidence from Andean Peru",
             "authors": [
               "Miriam Artiles"
@@ -14465,23 +14477,6 @@
             "volume": "18",
             "issue": "2",
             "page": "210-228"
-          },
-          {
-            "source": "AEJ Applied",
-            "title": "The Impact of Dating Apps on Young Adults: Evidence from Tinder",
-            "authors": [
-              "Berkeren Büyükeren",
-              "Alexey Makarin",
-              "Heyu Xiong"
-            ],
-            "date": "2026-04-01",
-            "abstract": "Online dating apps have transformed the dating market, yet their broader effects remain unclear. We study Tinder's impact on college students using its initial marketing focus on Greek organizations for identification. We show that the full-scale launch of Tinder led to a sharp, persistent increase in sexual activity, but with little corresponding impact on the formation of long-term relationships or relationship quality. Dating outcome inequality, especially among men, rose, alongside rates of sexual assault and STDs. However, despite these changes, Tinder's introduction did not worsen students' mental health on average and may have even led to improvements for female students. (JEL I12, I23, J13, J16, L86)",
-            "url": "https://doi.org/10.1257/app.20240455",
-            "doi": "10.1257/app.20240455",
-            "journalTitle": "American Economic Journal Applied Economics",
-            "volume": "18",
-            "issue": "2",
-            "page": "61-106"
           },
           {
             "source": "AEJ Applied",
@@ -17858,22 +17853,6 @@
           },
           {
             "source": "AEJ Policy",
-            "title": "Physician Group Influences on Treatment Intensity and Health: Evidence from Physician Switchers",
-            "authors": [
-              "Joseph J. Doyle",
-              "Becky Staiger"
-            ],
-            "date": "2025-05-01",
-            "abstract": "Treatment intensity varies remarkably across physicians, and physicians are increasingly working in groups. This paper tests whether group affiliation impacts physicians’ treatment intensity and patient health. Using Medicare inpatient claims data, we focus on internists who switch groups within the same hospital. Event studies show that internists who join more-intensive groups immediately increase their own intensity, with an elasticity of 0.27. This change is reflected in higher Medicare spending due to higher-priced services. We do not detect a change in health outcomes, suggesting that treatment intensity induced by group affiliation may not be productive.(JEL H51, I11, I13, I18, J44)",
-            "url": "https://doi.org/10.1257/pol.20220555",
-            "doi": "10.1257/pol.20220555",
-            "journalTitle": "American Economic Journal Economic Policy",
-            "volume": "17",
-            "issue": "2",
-            "page": "471-505"
-          },
-          {
-            "source": "AEJ Policy",
             "title": "The Effects of a Multifaceted Poverty Alleviation Program on Rural Income and Household Behavior in China",
             "authors": [
               "Rui Li",
@@ -17889,6 +17868,22 @@
             "volume": "17",
             "issue": "2",
             "page": "319-357"
+          },
+          {
+            "source": "AEJ Policy",
+            "title": "Physician Group Influences on Treatment Intensity and Health: Evidence from Physician Switchers",
+            "authors": [
+              "Joseph J. Doyle",
+              "Becky Staiger"
+            ],
+            "date": "2025-05-01",
+            "abstract": "Treatment intensity varies remarkably across physicians, and physicians are increasingly working in groups. This paper tests whether group affiliation impacts physicians’ treatment intensity and patient health. Using Medicare inpatient claims data, we focus on internists who switch groups within the same hospital. Event studies show that internists who join more-intensive groups immediately increase their own intensity, with an elasticity of 0.27. This change is reflected in higher Medicare spending due to higher-priced services. We do not detect a change in health outcomes, suggesting that treatment intensity induced by group affiliation may not be productive.(JEL H51, I11, I13, I18, J44)",
+            "url": "https://doi.org/10.1257/pol.20220555",
+            "doi": "10.1257/pol.20220555",
+            "journalTitle": "American Economic Journal Economic Policy",
+            "volume": "17",
+            "issue": "2",
+            "page": "471-505"
           },
           {
             "source": "AEJ Policy",
@@ -18963,6 +18958,21 @@
           },
           {
             "source": "AEJ Policy",
+            "title": "Saving Lives with Indexed Disaster Funds: Evidence from Mexico",
+            "authors": [
+              "Alejandro del Valle"
+            ],
+            "date": "2024-05-01",
+            "abstract": "Developing economies are not disproportionately exposed to natural disasters, but they experience significantly more deaths. Exploiting a discontinuity in the eligibility rules for Mexico’s indexed disaster fund (Fonden), I show that the accelerated reconstruction of public infrastructure can significantly mitigate the mortality impacts of disasters. Fonden’s impact is concentrated in areas with medical infrastructure and among conditions responsive to basic and freely available medical care. These findings suggest that Fonden operates by restoring access to health services. I also show that Fonden is cost-effective relative to other interventions and that its benefit–cost ratio is at least 3.2. (JEL D61, H12, H54, H84, I18, O13, Q54)",
+            "url": "https://doi.org/10.1257/pol.20220066",
+            "doi": "10.1257/pol.20220066",
+            "journalTitle": "American Economic Journal Economic Policy",
+            "volume": "16",
+            "issue": "2",
+            "page": "442-479"
+          },
+          {
+            "source": "AEJ Policy",
             "title": "Opposing Firm-Level Responses to the China Shock: Output Competition versus Input Supply",
             "authors": [
               "Philippe Aghion",
@@ -18979,21 +18989,6 @@
             "volume": "16",
             "issue": "2",
             "page": "249-269"
-          },
-          {
-            "source": "AEJ Policy",
-            "title": "Saving Lives with Indexed Disaster Funds: Evidence from Mexico",
-            "authors": [
-              "Alejandro del Valle"
-            ],
-            "date": "2024-05-01",
-            "abstract": "Developing economies are not disproportionately exposed to natural disasters, but they experience significantly more deaths. Exploiting a discontinuity in the eligibility rules for Mexico’s indexed disaster fund (Fonden), I show that the accelerated reconstruction of public infrastructure can significantly mitigate the mortality impacts of disasters. Fonden’s impact is concentrated in areas with medical infrastructure and among conditions responsive to basic and freely available medical care. These findings suggest that Fonden operates by restoring access to health services. I also show that Fonden is cost-effective relative to other interventions and that its benefit–cost ratio is at least 3.2. (JEL D61, H12, H54, H84, I18, O13, Q54)",
-            "url": "https://doi.org/10.1257/pol.20220066",
-            "doi": "10.1257/pol.20220066",
-            "journalTitle": "American Economic Journal Economic Policy",
-            "volume": "16",
-            "issue": "2",
-            "page": "442-479"
           },
           {
             "source": "AEJ Policy",
@@ -19381,22 +19376,6 @@
           },
           {
             "source": "AEJ Macro",
-            "title": "Banking Networks and Economic Growth: From Idiosyncratic Shocks to Aggregate Fluctuations",
-            "authors": [
-              "Shohini Kundu",
-              "Nishant Vats"
-            ],
-            "date": "2026-04-01",
-            "abstract": "This paper investigates the role of banking networks in the transmission of shocks across borders. Combining banking deregulation in the United States with state-level idiosyncratic demand shocks, we show that geographically diversified banks reallocate funds from economies experiencing negative shocks to unaffected regions. Our findings indicate that in the presence of idiosyncratic shocks, financial integration reduces business cycle comovement and synchronizes consumption patterns. Our findings contribute to explaining the Great Moderation and provide empirical support for theories that predict that banking integration facilitates the insurance of region-specific risk and the efficient allocation of resources as markets become more complete. (JEL E32, F65, G21, G28, J24, L14, R11)",
-            "url": "https://doi.org/10.1257/mac.20220153",
-            "doi": "10.1257/mac.20220153",
-            "journalTitle": "American Economic Journal Macroeconomics",
-            "volume": "18",
-            "issue": "2",
-            "page": "332-377"
-          },
-          {
-            "source": "AEJ Macro",
             "title": "You're the One That I Want! Understanding the Overrepresentation of Women in the Public Sector",
             "authors": [
               "Pedro Gomes",
@@ -19410,6 +19389,22 @@
             "volume": "18",
             "issue": "2",
             "page": "227-259"
+          },
+          {
+            "source": "AEJ Macro",
+            "title": "Banking Networks and Economic Growth: From Idiosyncratic Shocks to Aggregate Fluctuations",
+            "authors": [
+              "Shohini Kundu",
+              "Nishant Vats"
+            ],
+            "date": "2026-04-01",
+            "abstract": "This paper investigates the role of banking networks in the transmission of shocks across borders. Combining banking deregulation in the United States with state-level idiosyncratic demand shocks, we show that geographically diversified banks reallocate funds from economies experiencing negative shocks to unaffected regions. Our findings indicate that in the presence of idiosyncratic shocks, financial integration reduces business cycle comovement and synchronizes consumption patterns. Our findings contribute to explaining the Great Moderation and provide empirical support for theories that predict that banking integration facilitates the insurance of region-specific risk and the efficient allocation of resources as markets become more complete. (JEL E32, F65, G21, G28, J24, L14, R11)",
+            "url": "https://doi.org/10.1257/mac.20220153",
+            "doi": "10.1257/mac.20220153",
+            "journalTitle": "American Economic Journal Macroeconomics",
+            "volume": "18",
+            "issue": "2",
+            "page": "332-377"
           },
           {
             "source": "AEJ Macro",
@@ -20077,21 +20072,6 @@
           },
           {
             "source": "AEJ Macro",
-            "title": "Skill Remoteness and Post-Layoff Labor Market Outcomes",
-            "authors": [
-              "Claudia Macaluso"
-            ],
-            "date": "2025-04-01",
-            "abstract": "Local skill remoteness captures the dissimilarity between the skill profiles of a worker’s last job and other jobs in a local labor market. Higher skill remoteness at layoff is associated with persistently lower earnings after layoff, a higher probability of changing occupation, a lower probability of being reemployed at jobs with similar skill profiles, and a higher propensity to migrate. Jobs destroyed in recessions are also more skill remote than those lost in booms. The local skill remoteness of jobs is an empirically relevant factor to explain the severity and cyclicality of displaced workers’ earnings losses and reallocation patterns. (JEL E24, E32, J24, J31, J61, J63, R23)",
-            "url": "https://doi.org/10.1257/mac.20220062",
-            "doi": "10.1257/mac.20220062",
-            "journalTitle": "American Economic Journal Macroeconomics",
-            "volume": "17",
-            "issue": "2",
-            "page": "134-176"
-          },
-          {
-            "source": "AEJ Macro",
             "title": "The Geography of Consumption and Local Economic Shocks: The Case of the Great Recession",
             "authors": [
               "Abe Dunn",
@@ -20105,6 +20085,21 @@
             "volume": "17",
             "issue": "2",
             "page": "206-244"
+          },
+          {
+            "source": "AEJ Macro",
+            "title": "Skill Remoteness and Post-Layoff Labor Market Outcomes",
+            "authors": [
+              "Claudia Macaluso"
+            ],
+            "date": "2025-04-01",
+            "abstract": "Local skill remoteness captures the dissimilarity between the skill profiles of a worker’s last job and other jobs in a local labor market. Higher skill remoteness at layoff is associated with persistently lower earnings after layoff, a higher probability of changing occupation, a lower probability of being reemployed at jobs with similar skill profiles, and a higher propensity to migrate. Jobs destroyed in recessions are also more skill remote than those lost in booms. The local skill remoteness of jobs is an empirically relevant factor to explain the severity and cyclicality of displaced workers’ earnings losses and reallocation patterns. (JEL E24, E32, J24, J31, J61, J63, R23)",
+            "url": "https://doi.org/10.1257/mac.20220062",
+            "doi": "10.1257/mac.20220062",
+            "journalTitle": "American Economic Journal Macroeconomics",
+            "volume": "17",
+            "issue": "2",
+            "page": "134-176"
           },
           {
             "source": "AEJ Macro",
@@ -20653,22 +20648,6 @@
           },
           {
             "source": "AEJ Macro",
-            "title": "Crossing the Credit Channel: Credit Spreads and Firm Heterogeneity",
-            "authors": [
-              "Gareth Anderson",
-              "Ambrogio Cesa-Bianchi"
-            ],
-            "date": "2024-07-01",
-            "abstract": "Firms with high leverage experience a more pronounced increase in credit spreads than firms with low leverage in response to a monetary policy tightening. A large fraction of this increase is due to a component of credit spreads that is in excess of firms’ expected default risk. A stylized heterogeneous firm model with default risk, financially constrained intermediaries, and segmented financial markets is able to account for these facts. Our findings imply that financial intermediaries play an important role in shaping the transmission of monetary policy to firm-level outcomes. (JEL D22, E43, E44, E52, G32)",
-            "url": "https://doi.org/10.1257/mac.20210455",
-            "doi": "10.1257/mac.20210455",
-            "journalTitle": "American Economic Journal Macroeconomics",
-            "volume": "16",
-            "issue": "3",
-            "page": "417-446"
-          },
-          {
-            "source": "AEJ Macro",
             "title": "Measuring Employer-to-Employer Reallocation",
             "authors": [
               "Shigeru Fujita",
@@ -20683,6 +20662,22 @@
             "volume": "16",
             "issue": "3",
             "page": "1-51"
+          },
+          {
+            "source": "AEJ Macro",
+            "title": "Crossing the Credit Channel: Credit Spreads and Firm Heterogeneity",
+            "authors": [
+              "Gareth Anderson",
+              "Ambrogio Cesa-Bianchi"
+            ],
+            "date": "2024-07-01",
+            "abstract": "Firms with high leverage experience a more pronounced increase in credit spreads than firms with low leverage in response to a monetary policy tightening. A large fraction of this increase is due to a component of credit spreads that is in excess of firms’ expected default risk. A stylized heterogeneous firm model with default risk, financially constrained intermediaries, and segmented financial markets is able to account for these facts. Our findings imply that financial intermediaries play an important role in shaping the transmission of monetary policy to firm-level outcomes. (JEL D22, E43, E44, E52, G32)",
+            "url": "https://doi.org/10.1257/mac.20210455",
+            "doi": "10.1257/mac.20210455",
+            "journalTitle": "American Economic Journal Macroeconomics",
+            "volume": "16",
+            "issue": "3",
+            "page": "417-446"
           },
           {
             "source": "AEJ Macro",
@@ -21311,6 +21306,22 @@
           },
           {
             "source": "AEJ Micro",
+            "title": "On Taking a Skewed Risk More than Once",
+            "authors": [
+              "Sebastian Ebert Ebert",
+              "Mats Köster"
+            ],
+            "date": "2026-05-01",
+            "abstract": "Penny-picking refers to the often-observed phenomenon of repeatedly taking negatively skewed risks and seems directly at odds with evidence on (positive-)skewness-seeking as observed in static settings. We show that penny-picking may not only occur despite skewness-seeking, but—seemingly paradoxically—because of skewness-seeking. With sufficient time available, risks with arbitrary negative skewness can be gambled in such a way that, overall, skewness is positive. Therefore, classical behavioral theories like prospect theory straightforwardly explain penny-picking. More generally, we show that the versatile dynamics of skewness reconcile apparent preference reversals concerning the avoidance and acceptance of (skewed and non-skewed) risks. (JEL D81, D91, G11, G41)",
+            "url": "https://doi.org/10.1257/mic.20230279",
+            "doi": "10.1257/mic.20230279",
+            "journalTitle": "American Economic Journal Microeconomics",
+            "volume": "18",
+            "issue": "2",
+            "page": "395-425"
+          },
+          {
+            "source": "AEJ Micro",
             "title": "The Effect of Mergers on Innovation",
             "authors": [
               "Kaustav Das",
@@ -21325,22 +21336,6 @@
             "volume": "18",
             "issue": "2",
             "page": "348-394"
-          },
-          {
-            "source": "AEJ Micro",
-            "title": "On Taking a Skewed Risk More than Once",
-            "authors": [
-              "Sebastian Ebert Ebert",
-              "Mats Köster"
-            ],
-            "date": "2026-05-01",
-            "abstract": "Penny-picking refers to the often-observed phenomenon of repeatedly taking negatively skewed risks and seems directly at odds with evidence on (positive-)skewness-seeking as observed in static settings. We show that penny-picking may not only occur despite skewness-seeking, but—seemingly paradoxically—because of skewness-seeking. With sufficient time available, risks with arbitrary negative skewness can be gambled in such a way that, overall, skewness is positive. Therefore, classical behavioral theories like prospect theory straightforwardly explain penny-picking. More generally, we show that the versatile dynamics of skewness reconcile apparent preference reversals concerning the avoidance and acceptance of (skewed and non-skewed) risks. (JEL D81, D91, G11, G41)",
-            "url": "https://doi.org/10.1257/mic.20230279",
-            "doi": "10.1257/mic.20230279",
-            "journalTitle": "American Economic Journal Microeconomics",
-            "volume": "18",
-            "issue": "2",
-            "page": "395-425"
           },
           {
             "source": "AEJ Micro",
@@ -25134,21 +25129,6 @@
           },
           {
             "source": "JPubE",
-            "title": "The disenrollment and labor market effects of SNAP work requirements on parents",
-            "authors": [
-              "Jason Cook",
-              "Chloe N. East"
-            ],
-            "date": "2026-05-01",
-            "abstract": "We provide the first, modern, causal estimates of the Supplemental Nutrition Assistance Program’s (SNAP) General Work Requirement and Employment and Training (E&T) Program on parents. To do so, we use linked administrative panel data on program receipt and earnings. Parents do not increase their work, and are much less likely to receive SNAP after the requirements are imposed. The disenrollment effect is driven by the E&T Program and those who have weaker labor market attachment.",
-            "url": "https://doi.org/10.1016/j.jpubeco.2026.105631",
-            "doi": "10.1016/j.jpubeco.2026.105631",
-            "journalTitle": "Journal of Public Economics",
-            "volume": "257",
-            "page": "105631"
-          },
-          {
-            "source": "JPubE",
             "title": "What happens when women suddenly stop receiving cash transfers?",
             "authors": [
               "Nasir Iqbal",
@@ -25163,6 +25143,21 @@
             "journalTitle": "Journal of Public Economics",
             "volume": "257",
             "page": "105618"
+          },
+          {
+            "source": "JPubE",
+            "title": "The disenrollment and labor market effects of SNAP work requirements on parents",
+            "authors": [
+              "Jason Cook",
+              "Chloe N. East"
+            ],
+            "date": "2026-05-01",
+            "abstract": "We provide the first, modern, causal estimates of the Supplemental Nutrition Assistance Program’s (SNAP) General Work Requirement and Employment and Training (E&T) Program on parents. To do so, we use linked administrative panel data on program receipt and earnings. Parents do not increase their work, and are much less likely to receive SNAP after the requirements are imposed. The disenrollment effect is driven by the E&T Program and those who have weaker labor market attachment.",
+            "url": "https://doi.org/10.1016/j.jpubeco.2026.105631",
+            "doi": "10.1016/j.jpubeco.2026.105631",
+            "journalTitle": "Journal of Public Economics",
+            "volume": "257",
+            "page": "105631"
           },
           {
             "source": "JPubE",
@@ -26438,23 +26433,6 @@
           },
           {
             "source": "JPubE",
-            "title": "Corrigendum to “The influence of inheritances on wealth inequality in rich countries”. [J. Public Econ. 247 (2025) 105398]",
-            "authors": [
-              "Salvatore Morelli",
-              "Brian Nolan",
-              "Juan C. Palomino",
-              "Philippe Van Kerm"
-            ],
-            "date": "2025-12-01",
-            "abstract": "This paper uses survey data from Germany, Spain, France, Italy, Great Britain and the United States to analyze how inheritances impact wealth inequality in a range of rich countries. Adopting an influence function regression approach, the paper calculates the counterfactual effects of small increases in the share of recipients of different-sized wealth transfers in each country. Results suggest that while a marginal increase in inheritance recipients generally contracts wealth inequality measures—confirming a common finding in the literature that inter-generational transfers tend to reduce relative wealth inequality—an increase in recipients of ‘large’ inheritances has the opposite effect. We determine what ‘large’ means in this context by point-estimating the thresholds above which transfers become disequalising. We find that transfers above the ninety-fifth percentile of the national transfer distribution are generally associated with an increasing effect on wealth inequality. Such thresholds are then put in perspective against the inheritance tax schedules in place in the six countries analyzed. No unique pattern emerges. While the thresholds are very close to tax exemption thresholds in Britain and Germany, they are somewhat higher in France and Spain and they are much lower in Italy and the United States. (This abstract was borrowed from another version of this item.)",
-            "url": "https://doi.org/10.1016/j.jpubeco.2025.105511",
-            "doi": "10.1016/j.jpubeco.2025.105511",
-            "journalTitle": "Journal of Public Economics",
-            "volume": "252",
-            "page": "105511"
-          },
-          {
-            "source": "JPubE",
             "title": "Laptops in the long run: Evidence from the one laptop per child program in rural Peru",
             "authors": [
               "Santiago Cueto",
@@ -26470,6 +26448,23 @@
             "journalTitle": "Journal of Public Economics",
             "volume": "252",
             "page": "105538"
+          },
+          {
+            "source": "JPubE",
+            "title": "Corrigendum to “The influence of inheritances on wealth inequality in rich countries”. [J. Public Econ. 247 (2025) 105398]",
+            "authors": [
+              "Salvatore Morelli",
+              "Brian Nolan",
+              "Juan C. Palomino",
+              "Philippe Van Kerm"
+            ],
+            "date": "2025-12-01",
+            "abstract": "This paper uses survey data from Germany, Spain, France, Italy, Great Britain and the United States to analyze how inheritances impact wealth inequality in a range of rich countries. Adopting an influence function regression approach, the paper calculates the counterfactual effects of small increases in the share of recipients of different-sized wealth transfers in each country. Results suggest that while a marginal increase in inheritance recipients generally contracts wealth inequality measures—confirming a common finding in the literature that inter-generational transfers tend to reduce relative wealth inequality—an increase in recipients of ‘large’ inheritances has the opposite effect. We determine what ‘large’ means in this context by point-estimating the thresholds above which transfers become disequalising. We find that transfers above the ninety-fifth percentile of the national transfer distribution are generally associated with an increasing effect on wealth inequality. Such thresholds are then put in perspective against the inheritance tax schedules in place in the six countries analyzed. No unique pattern emerges. While the thresholds are very close to tax exemption thresholds in Britain and Germany, they are somewhat higher in France and Spain and they are much lower in Italy and the United States. (This abstract was borrowed from another version of this item.)",
+            "url": "https://doi.org/10.1016/j.jpubeco.2025.105511",
+            "doi": "10.1016/j.jpubeco.2025.105511",
+            "journalTitle": "Journal of Public Economics",
+            "volume": "252",
+            "page": "105511"
           },
           {
             "source": "JPubE",
@@ -27082,6 +27077,18 @@
           },
           {
             "source": "JPubE",
+            "title": "Editorial Board",
+            "authors": [],
+            "date": "2025-09-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1016/s0047-2727(25)00185-9",
+            "doi": "10.1016/s0047-2727(25)00185-9",
+            "journalTitle": "Journal of Public Economics",
+            "volume": "249",
+            "page": "105487"
+          },
+          {
+            "source": "JPubE",
             "title": "Discrimination and assimilation: Evidence from anti-Chinese sentiments in the United States",
             "authors": [
               "Gianandrea Lanzara",
@@ -27096,18 +27103,6 @@
             "journalTitle": "Journal of Public Economics",
             "volume": "249",
             "page": "105450"
-          },
-          {
-            "source": "JPubE",
-            "title": "Editorial Board",
-            "authors": [],
-            "date": "2025-09-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1016/s0047-2727(25)00185-9",
-            "doi": "10.1016/s0047-2727(25)00185-9",
-            "journalTitle": "Journal of Public Economics",
-            "volume": "249",
-            "page": "105487"
           },
           {
             "source": "JPubE",
@@ -30178,23 +30173,6 @@
           },
           {
             "source": "EER",
-            "title": "Educational pathways and earnings trajectories of second-generation immigrants in Australia: New insights from linked census-administrative data",
-            "authors": [
-              "Ha Trong Nguyen",
-              "Tomasz Zając",
-              "Wojtek Tomaszewski",
-              "Francis Mitrou"
-            ],
-            "date": "2025-12-01",
-            "abstract": "This study employs 2011 Census data linked to population-based administrative datasets to explore disparities in educational attainment and earnings trajectories among Australian-born children of diverse parental migration backgrounds from mid-adolescence to early adulthood. Non-English Speaking Background (NESB) second-generation immigrants exhibit superior academic outcomes, primarily driven by children of parents from select Asian countries. These individuals are more likely to complete higher education, particularly bachelor's and master's degrees, and specialise in fields such as management and commerce, health, natural and physical sciences, and engineering. Children of NESB immigrant parents initially earn less than their peers with Australian-born parents at ages 21–22. However, this gap closes by ages 23–24 and reverses by ages 26–27, with children of NESB fathers out-earning their counterparts by ages 28–29. Conversely, children of English-Speaking Background (ESB) immigrant parents, who exhibit weaker academic performance, also experience lower earnings compared to peers with Australian-born parents. This disparity emerges by ages 22–23 and widens throughout the study period, peaking at ages 28–29. The findings underscore the academic and economic advantages of NESB second-generation immigrants, contrasting with the challenges faced by ESB migrant counterparts. Overall, the results highlight the critical role of education in supporting the economic integration of migrants and their descendants in the host country.",
-            "url": "https://doi.org/10.1016/j.econedurev.2025.102716",
-            "doi": "10.1016/j.econedurev.2025.102716",
-            "journalTitle": "Economics of Education Review",
-            "volume": "109",
-            "page": "102716"
-          },
-          {
-            "source": "EER",
             "title": "Financial literacy calls the roll — The effectiveness of a financial education program in Italian schools",
             "authors": [
               "Tommaso Agasisti",
@@ -30210,6 +30188,23 @@
             "journalTitle": "Economics of Education Review",
             "volume": "109",
             "page": "102731"
+          },
+          {
+            "source": "EER",
+            "title": "Educational pathways and earnings trajectories of second-generation immigrants in Australia: New insights from linked census-administrative data",
+            "authors": [
+              "Ha Trong Nguyen",
+              "Tomasz Zając",
+              "Wojtek Tomaszewski",
+              "Francis Mitrou"
+            ],
+            "date": "2025-12-01",
+            "abstract": "This study employs 2011 Census data linked to population-based administrative datasets to explore disparities in educational attainment and earnings trajectories among Australian-born children of diverse parental migration backgrounds from mid-adolescence to early adulthood. Non-English Speaking Background (NESB) second-generation immigrants exhibit superior academic outcomes, primarily driven by children of parents from select Asian countries. These individuals are more likely to complete higher education, particularly bachelor's and master's degrees, and specialise in fields such as management and commerce, health, natural and physical sciences, and engineering. Children of NESB immigrant parents initially earn less than their peers with Australian-born parents at ages 21–22. However, this gap closes by ages 23–24 and reverses by ages 26–27, with children of NESB fathers out-earning their counterparts by ages 28–29. Conversely, children of English-Speaking Background (ESB) immigrant parents, who exhibit weaker academic performance, also experience lower earnings compared to peers with Australian-born parents. This disparity emerges by ages 22–23 and widens throughout the study period, peaking at ages 28–29. The findings underscore the academic and economic advantages of NESB second-generation immigrants, contrasting with the challenges faced by ESB migrant counterparts. Overall, the results highlight the critical role of education in supporting the economic integration of migrants and their descendants in the host country.",
+            "url": "https://doi.org/10.1016/j.econedurev.2025.102716",
+            "doi": "10.1016/j.econedurev.2025.102716",
+            "journalTitle": "Economics of Education Review",
+            "volume": "109",
+            "page": "102716"
           },
           {
             "source": "EER",
@@ -32148,20 +32143,6 @@
           },
           {
             "source": "JDE",
-            "title": "Temporary acceleration or long-term change? Experimental evidence on female empowerment and intimate partner violence in urban Liberia",
-            "authors": [
-              "David Sungho Park"
-            ],
-            "date": "2026-06-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103823",
-            "doi": "10.1016/j.jdeveco.2026.103823",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "182",
-            "page": "103823"
-          },
-          {
-            "source": "JDE",
             "title": "Parental mental health and the economic preferences of the next generation",
             "authors": [
               "Alexander Bertermann",
@@ -32174,6 +32155,20 @@
             "journalTitle": "Journal of Development Economics",
             "volume": "182",
             "page": "103785"
+          },
+          {
+            "source": "JDE",
+            "title": "Temporary acceleration or long-term change? Experimental evidence on female empowerment and intimate partner violence in urban Liberia",
+            "authors": [
+              "David Sungho Park"
+            ],
+            "date": "2026-06-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103823",
+            "doi": "10.1016/j.jdeveco.2026.103823",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "182",
+            "page": "103823"
           },
           {
             "source": "JDE",
@@ -32978,20 +32973,6 @@
           },
           {
             "source": "JDE",
-            "title": "Raising grievances to the state: The political economic effects of anti-corruption crackdowns on labor activism in China",
-            "authors": [
-              "Huiyi Chen"
-            ],
-            "date": "2026-04-01",
-            "abstract": "This paper studies how government actions shape workers’ expected returns to striking by exploiting China’s anti-corruption campaign as a natural experiment. Using a city-level dataset linking corruption inspections to strikes from 2011 to 2020, I show that strike incidents rise sharply after a city’s first high-profile inspection, driven largely by wage arrears from private firms and concentrated in the construction and manufacturing sectors. Strikes also spread through network channels, with later-treated and neighboring cities responding to inspections elsewhere. Evidence indicates that inspections weakened firm–government ties and shifted government attention, raising workers’ expected returns and revealing pre-existing grievances among workers.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103758",
-            "doi": "10.1016/j.jdeveco.2026.103758",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "181",
-            "page": "103758"
-          },
-          {
-            "source": "JDE",
             "title": "NAFTA and drug-related violence in Mexico",
             "authors": [
               "Eduardo Hidalgo",
@@ -33005,6 +32986,20 @@
             "journalTitle": "Journal of Development Economics",
             "volume": "181",
             "page": "103719"
+          },
+          {
+            "source": "JDE",
+            "title": "Raising grievances to the state: The political economic effects of anti-corruption crackdowns on labor activism in China",
+            "authors": [
+              "Huiyi Chen"
+            ],
+            "date": "2026-04-01",
+            "abstract": "This paper studies how government actions shape workers’ expected returns to striking by exploiting China’s anti-corruption campaign as a natural experiment. Using a city-level dataset linking corruption inspections to strikes from 2011 to 2020, I show that strike incidents rise sharply after a city’s first high-profile inspection, driven largely by wage arrears from private firms and concentrated in the construction and manufacturing sectors. Strikes also spread through network channels, with later-treated and neighboring cities responding to inspections elsewhere. Evidence indicates that inspections weakened firm–government ties and shifted government attention, raising workers’ expected returns and revealing pre-existing grievances among workers.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103758",
+            "doi": "10.1016/j.jdeveco.2026.103758",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "181",
+            "page": "103758"
           },
           {
             "source": "JDE",
@@ -33097,20 +33092,6 @@
           },
           {
             "source": "JDE",
-            "title": "The distribution game: Evidence from 200,000 campaign donors",
-            "authors": [
-              "Caíque Melo"
-            ],
-            "date": "2026-04-01",
-            "abstract": "This paper examines how reduced individual influence leads politicians to use public-sector employment as a compensatory instrument. Identification exploits a Brazilian reform imposing population-based ceilings on municipal council size, generating quasi-experimental variation in political leverage. I combine electoral records for city councilors, campaign donation data on roughly 200,000 individuals, and matched administrative labor-market records. Reduced influence raises the likelihood that campaign supporters obtain public-sector jobs by about 26%. These gains concentrate in managerial and supervisory positions, include upward reallocation of already employed insiders, and are associated with lower education and greater skill and pay mismatch. The results show that public employment operates as a personnel-based distributive instrument, through which politicians offset diminished influence, with consequences for bureaucratic quality and governance. • Reduced legislative influence increases public-sector hiring of political supporters. • Politicians substitute fiscal tools with public jobs when budget expansion is constrained. • Employment gains concentrate in discretionary, high-leverage administrative positions. • Ideologically aligned supporters benefit more from public-sector appointments. • Effects persist beyond elections and alter bureaucratic composition.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103749",
-            "doi": "10.1016/j.jdeveco.2026.103749",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "181",
-            "page": "103749"
-          },
-          {
-            "source": "JDE",
             "title": "Corrigendum to “Energy policies and pollution in two developing country cities: A quantitative model” [J. Dev. Econ. Vol. 171 (2024), 103348]",
             "authors": [
               "Rainald Borck",
@@ -33123,6 +33104,20 @@
             "journalTitle": "Journal of Development Economics",
             "volume": "181",
             "page": "103735"
+          },
+          {
+            "source": "JDE",
+            "title": "The distribution game: Evidence from 200,000 campaign donors",
+            "authors": [
+              "Caíque Melo"
+            ],
+            "date": "2026-04-01",
+            "abstract": "This paper examines how reduced individual influence leads politicians to use public-sector employment as a compensatory instrument. Identification exploits a Brazilian reform imposing population-based ceilings on municipal council size, generating quasi-experimental variation in political leverage. I combine electoral records for city councilors, campaign donation data on roughly 200,000 individuals, and matched administrative labor-market records. Reduced influence raises the likelihood that campaign supporters obtain public-sector jobs by about 26%. These gains concentrate in managerial and supervisory positions, include upward reallocation of already employed insiders, and are associated with lower education and greater skill and pay mismatch. The results show that public employment operates as a personnel-based distributive instrument, through which politicians offset diminished influence, with consequences for bureaucratic quality and governance. • Reduced legislative influence increases public-sector hiring of political supporters. • Politicians substitute fiscal tools with public jobs when budget expansion is constrained. • Employment gains concentrate in discretionary, high-leverage administrative positions. • Ideologically aligned supporters benefit more from public-sector appointments. • Effects persist beyond elections and alter bureaucratic composition.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103749",
+            "doi": "10.1016/j.jdeveco.2026.103749",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "181",
+            "page": "103749"
           },
           {
             "source": "JDE",
@@ -33927,20 +33922,6 @@
           },
           {
             "source": "JDE",
-            "title": "Unveiling the Cosmic Race: Skin tone and intergenerational economic disparities in Latin America and the Caribbean",
-            "authors": [
-              "L. Guillermo Woo-Mora"
-            ],
-            "date": "2026-02-01",
-            "abstract": "This paper examines how skin tone shapes intergenerational economic disparities across 25 Latin American and Caribbean countries. First, it analyzes the distribution of ethnoracial identities and skin tone, confirming Mestizo predominance and revealing how broad categories obscure substantial phenotypic diversity. Second, it documents non-linear gaps in income and education, with darker skin tones consistently linked to economic disadvantages. A variance decomposition shows that skin tone explains significant within-group variation, offering explanatory power beyond self-reported ethnoracial categories. Finally, using mothers’ education as a benchmark, the study provides novel cross-country evidence on skin tone gaps in absolute educational intergenerational mobility, revealing barriers to upward mobility for darker-skinned individuals. Robustness checks with machine-assessed skin tone data from Mexico, incorporating additional parental and contextual controls, confirm these disparities. These findings underscore the need to account for phenotypic variation when studying economic inequality in Latin America.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2025.103594",
-            "doi": "10.1016/j.jdeveco.2025.103594",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "179",
-            "page": "103594"
-          },
-          {
-            "source": "JDE",
             "title": "Social isolation induced negative emotions affect economic behavior: A natural experiment study",
             "authors": [
               "Shan Jin",
@@ -33955,6 +33936,20 @@
             "journalTitle": "Journal of Development Economics",
             "volume": "179",
             "page": "103677"
+          },
+          {
+            "source": "JDE",
+            "title": "Unveiling the Cosmic Race: Skin tone and intergenerational economic disparities in Latin America and the Caribbean",
+            "authors": [
+              "L. Guillermo Woo-Mora"
+            ],
+            "date": "2026-02-01",
+            "abstract": "This paper examines how skin tone shapes intergenerational economic disparities across 25 Latin American and Caribbean countries. First, it analyzes the distribution of ethnoracial identities and skin tone, confirming Mestizo predominance and revealing how broad categories obscure substantial phenotypic diversity. Second, it documents non-linear gaps in income and education, with darker skin tones consistently linked to economic disadvantages. A variance decomposition shows that skin tone explains significant within-group variation, offering explanatory power beyond self-reported ethnoracial categories. Finally, using mothers’ education as a benchmark, the study provides novel cross-country evidence on skin tone gaps in absolute educational intergenerational mobility, revealing barriers to upward mobility for darker-skinned individuals. Robustness checks with machine-assessed skin tone data from Mexico, incorporating additional parental and contextual controls, confirm these disparities. These findings underscore the need to account for phenotypic variation when studying economic inequality in Latin America.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2025.103594",
+            "doi": "10.1016/j.jdeveco.2025.103594",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "179",
+            "page": "103594"
           },
           {
             "source": "JDE",
@@ -35365,21 +35360,6 @@
           },
           {
             "source": "EJ",
-            "title": "Nonlinear Monetary Policy Tradeoffs",
-            "authors": [
-              "Davide Debortoli",
-              "Mario Forni",
-              "Luca Gambetti",
-              "Luca Sala"
-            ],
-            "date": "2025-12-08",
-            "abstract": "We measure the inflation-unemployment tradeoff associated with monetary easing and tightening, during booms and recessions, using a novel nonlinear Proxy-SVAR approach. We find evidence of significant nonlinearities for the U.S. economy (1973:M1 - 2019:M6): stimulating economic activity during recessions is associated with minimal costs in terms of inflation, and reducing inflation during booms delivers small costs in terms of unemployment. These results can be rationalized by a simple model with downward nominal wage rigidities, which is also used to assess the validity of our empirical approach.",
-            "url": "https://doi.org/10.1093/ej/ueaf132",
-            "doi": "10.1093/ej/ueaf132",
-            "journalTitle": "The Economic Journal"
-          },
-          {
-            "source": "EJ",
             "title": "Building Interpretable Climate Emulators for Economics",
             "authors": [
               "Aryan Eftekhari",
@@ -35393,6 +35373,21 @@
             "abstract": "We introduce a framework for developing efficient and interpretable climate emulators for economic models of climate change. The paper makes two main contributions. First, we propose a general framework for constructing carbon cycle emulators for macroeconomic models. The framework is implemented as a generalised linear multi-reservoir (box) model that conserves key physical quantities and can be customised for specific applications. We consider three versions of the carbon cycle emulator, which we evaluate within a simple representative agent economic model: (i) a three-box setting comparable to DICE-2016; (ii) a four-box extension; and (iii) a four-box version that explicitly captures land use change. While the three-box model reproduces benchmark results well, and the fourth reservoir adds little, incorporating the impact of land use change on the carbon storage capacity of the terrestrial biosphere substantially alters atmospheric carbon stocks, temperature trajectories and the optimal mitigation path. Second, we investigate pattern-scaling techniques that transform global mean temperature projections from climate emulators into spatially heterogeneous warming fields. We show how regional baseline climates, non-uniform warming and the associated uncertainties propagate into economic damages.",
             "url": "https://doi.org/10.1093/ej/ueaf131",
             "doi": "10.1093/ej/ueaf131",
+            "journalTitle": "The Economic Journal"
+          },
+          {
+            "source": "EJ",
+            "title": "Nonlinear Monetary Policy Tradeoffs",
+            "authors": [
+              "Davide Debortoli",
+              "Mario Forni",
+              "Luca Gambetti",
+              "Luca Sala"
+            ],
+            "date": "2025-12-08",
+            "abstract": "We measure the inflation-unemployment tradeoff associated with monetary easing and tightening, during booms and recessions, using a novel nonlinear Proxy-SVAR approach. We find evidence of significant nonlinearities for the U.S. economy (1973:M1 - 2019:M6): stimulating economic activity during recessions is associated with minimal costs in terms of inflation, and reducing inflation during booms delivers small costs in terms of unemployment. These results can be rationalized by a simple model with downward nominal wage rigidities, which is also used to assess the validity of our empirical approach.",
+            "url": "https://doi.org/10.1093/ej/ueaf132",
+            "doi": "10.1093/ej/ueaf132",
             "journalTitle": "The Economic Journal"
           },
           {
@@ -37256,6 +37251,21 @@
           },
           {
             "source": "ReStat",
+            "title": "Stimulus on the Home Front: The State-Level Effects of WWII Spending",
+            "authors": [
+              "Gillian Brunet"
+            ],
+            "date": "2026-05-01",
+            "abstract": "I use newly digitized contract data on U.S. war production spending over 1940–1945 to analyze the macroeconomic effects of U.S. military spending in World War II. I find personal income multipliers of 0.34 over two years and 0.49 over three years. Personal income multipliers may substantially understate gross domestic product multipliers, perhaps by as much as 50%. Employment estimates imply costs per job-year over the same time horizons of $405,013 and $232,268 in 2015 dollars, suggesting job creation was limited. I also find evidence of negative scale effects: larger positive spending shocks are associated with systematically smaller multiplier estimates.",
+            "url": "https://doi.org/10.1162/rest_a_01432",
+            "doi": "10.1162/rest_a_01432",
+            "journalTitle": "The Review of Economics and Statistics",
+            "volume": "108",
+            "issue": "3",
+            "page": "628-644"
+          },
+          {
+            "source": "ReStat",
             "title": "Hindsight Bias and Trust in Government",
             "authors": [
               "Holger Herz",
@@ -37271,21 +37281,6 @@
             "volume": "108",
             "issue": "3",
             "page": "572-581"
-          },
-          {
-            "source": "ReStat",
-            "title": "Stimulus on the Home Front: The State-Level Effects of WWII Spending",
-            "authors": [
-              "Gillian Brunet"
-            ],
-            "date": "2026-05-01",
-            "abstract": "I use newly digitized contract data on U.S. war production spending over 1940–1945 to analyze the macroeconomic effects of U.S. military spending in World War II. I find personal income multipliers of 0.34 over two years and 0.49 over three years. Personal income multipliers may substantially understate gross domestic product multipliers, perhaps by as much as 50%. Employment estimates imply costs per job-year over the same time horizons of $405,013 and $232,268 in 2015 dollars, suggesting job creation was limited. I also find evidence of negative scale effects: larger positive spending shocks are associated with systematically smaller multiplier estimates.",
-            "url": "https://doi.org/10.1162/rest_a_01432",
-            "doi": "10.1162/rest_a_01432",
-            "journalTitle": "The Review of Economics and Statistics",
-            "volume": "108",
-            "issue": "3",
-            "page": "628-644"
           },
           {
             "source": "ReStat",
@@ -37522,6 +37517,21 @@
           },
           {
             "source": "ReStat",
+            "title": "The Market-Expanding Role of Regulatory Approval in Medicine",
+            "authors": [
+              "Ben Berger",
+              "Amitabh Chandra",
+              "Craig Garthwaite"
+            ],
+            "date": "2026-03-24",
+            "abstract": "Regulatory review is often seen as a barrier to innovation, increasing costs and delaying new medicines. Yet approval may also expand markets by certifying quality and reducing uncertainty. We test this by studying FDA approval for follow-on indications—uses that physicians could already prescribe “offlabel” — and find approval raises use in newly approved diseases by 25 percent within a year, with larger increases in smaller off-label markets. Subsequent approvals in the same disease yield smaller gains. Our results suggest regulatory approval of medicines expands market size by increasing demand, rather than easing insurer-imposed restrictions, revealing limits to marketbased learning.",
+            "url": "https://doi.org/10.1162/rest.a.1741",
+            "doi": "10.1162/rest.a.1741",
+            "journalTitle": "The Review of Economics and Statistics",
+            "page": "1-28"
+          },
+          {
+            "source": "ReStat",
             "title": "Inference for Heterogeneous Effects using Low-Rank Estimation of Factor Slopes",
             "authors": [
               "Victor Chernozhukov",
@@ -37535,21 +37545,6 @@
             "doi": "10.1162/rest.a.1735",
             "journalTitle": "The Review of Economics and Statistics",
             "page": "1-45"
-          },
-          {
-            "source": "ReStat",
-            "title": "The Market-Expanding Role of Regulatory Approval in Medicine",
-            "authors": [
-              "Ben Berger",
-              "Amitabh Chandra",
-              "Craig Garthwaite"
-            ],
-            "date": "2026-03-24",
-            "abstract": "Regulatory review is often seen as a barrier to innovation, increasing costs and delaying new medicines. Yet approval may also expand markets by certifying quality and reducing uncertainty. We test this by studying FDA approval for follow-on indications—uses that physicians could already prescribe “offlabel” — and find approval raises use in newly approved diseases by 25 percent within a year, with larger increases in smaller off-label markets. Subsequent approvals in the same disease yield smaller gains. Our results suggest regulatory approval of medicines expands market size by increasing demand, rather than easing insurer-imposed restrictions, revealing limits to marketbased learning.",
-            "url": "https://doi.org/10.1162/rest.a.1741",
-            "doi": "10.1162/rest.a.1741",
-            "journalTitle": "The Review of Economics and Statistics",
-            "page": "1-28"
           },
           {
             "source": "ReStat",

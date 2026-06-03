@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 const NBER_PER_PAGE = Number(process.env.NBER_PER_PAGE ?? 20);
 const NBER_URL = `https://www.nber.org/api/v1/working_page_listing/contentType/working_paper/_/_/search?page=1&perPage=${NBER_PER_PAGE}&sortBy=public_date&sortOrder=desc`;
@@ -23,6 +23,13 @@ const repecDoiSerialCodes = {
   JPE: "jpolec",
 };
 const elsevierSources = new Set(["JPubE", "EER", "JDE"]);
+let previousCatalog = null;
+
+try {
+  previousCatalog = JSON.parse(await readFile("src/generated/catalog.json", "utf8"));
+} catch {
+  previousCatalog = null;
+}
 const topJournalSources = [
   {
     source: "AER",
@@ -467,7 +474,10 @@ function normalizedTitleWithAllowedPrefix(value = "") {
 }
 
 function authorKey(value = "") {
-  return normalizeComparableText(value)
+  const [lastNameFirst] = value.split(",");
+  const name = value.includes(",") ? lastNameFirst : value;
+
+  return normalizeComparableText(name)
     .split(" ")
     .filter((part) => part.length > 1)
     .at(-1) ?? "";
@@ -855,18 +865,34 @@ async function resolveJournalAbstract({ crossrefAbstract, doi, item, source, tit
 }
 
 async function fetchJson(url) {
-  const response = await fetch(url, {
-    headers: {
-      accept: "application/json,text/html;q=0.8,*/*;q=0.5",
-      "user-agent": "econ-papers-terminal/0.1 (+local prototype)",
-    },
-  });
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const response = await fetch(url, {
+      headers: {
+        accept: "application/json,text/html;q=0.8,*/*;q=0.5",
+        "user-agent": "econ-papers-terminal/0.1 (+local prototype)",
+      },
+    });
 
-  if (!response.ok) {
+    if (response.ok) {
+      return response.json();
+    }
+
+    if (response.status === 429 || response.status >= 500) {
+      const retryAfter = Number(response.headers.get("retry-after"));
+      if (response.status === 429 && Number.isFinite(retryAfter) && retryAfter > 60) {
+        throw new Error(`${response.status} ${response.statusText}`);
+      }
+      const delay = Number.isFinite(retryAfter) && retryAfter > 0
+        ? Math.min(retryAfter * 1000, 5000)
+        : 1200 * (attempt + 1);
+      await sleep(delay);
+      continue;
+    }
+
     throw new Error(`${response.status} ${response.statusText}`);
   }
 
-  return response.json();
+  throw new Error(`Failed to fetch JSON after retries: ${url}`);
 }
 
 async function fetchText(url) {
@@ -1281,6 +1307,50 @@ function canonicalizePapers(papers) {
         ids: group.map((paper) => paper.id),
       })),
   };
+}
+
+function previousCatalogLookup() {
+  const byId = new Map();
+  const byDoi = new Map();
+
+  for (const paper of previousCatalog?.papers ?? []) {
+    if (paper.id) {
+      byId.set(paper.id, paper);
+    }
+
+    const doi = normalizeDoi(paper.identifiers?.doi);
+
+    if (doi) {
+      byDoi.set(doi, paper);
+    }
+  }
+
+  return { byId, byDoi };
+}
+
+function preservePreviousAbstracts(papers) {
+  const { byId, byDoi } = previousCatalogLookup();
+
+  return papers.map((paper) => {
+    if (hasInformativeText(paper.abstract, paper.title)) {
+      return paper;
+    }
+
+    const previousPaper = byId.get(paper.id) ?? byDoi.get(normalizeDoi(paper.identifiers?.doi));
+
+    if (!previousPaper || !hasInformativeText(previousPaper.abstract, paper.title)) {
+      return paper;
+    }
+
+    return {
+      ...paper,
+      abstract: previousPaper.abstract,
+      tldr: hasInformativeText(previousPaper.tldr, paper.title)
+        ? previousPaper.tldr
+        : buildTldr(previousPaper.abstract, paper.title),
+      sourceNote: `${paper.sourceNote} Abstract preserved from a previous generated snapshot after the current refresh could not re-fetch an informative abstract.`,
+    };
+  });
 }
 
 async function ingestNber() {
@@ -1782,10 +1852,11 @@ try {
 
 const sourcePapers = [...nberPapers, ...wpsPapers, ...topJournalPapers, ...ceprPapers];
 const canonicalization = canonicalizePapers(sourcePapers);
+const preservedPapers = preservePreviousAbstracts(canonicalization.papers);
 
 const catalog = {
   generatedAt,
-  papers: canonicalization.papers,
+  papers: preservedPapers,
   sourceStatus: snapshot.sources,
   canonicalization: {
     sourceRecords: canonicalization.sourceRecords,
@@ -1794,7 +1865,7 @@ const catalog = {
     mergedGroups: canonicalization.mergedGroups,
   },
 };
-const commandCatalog = canonicalization.papers.map((paper) => ({
+const commandCatalog = preservedPapers.map((paper) => ({
   id: paper.id,
   title: paper.title,
   authors: paper.authors,
@@ -1804,7 +1875,7 @@ const commandCatalog = canonicalization.papers.map((paper) => ({
   jelCodes: paper.jelCodes,
   versions: paper.versions,
 }));
-const listCatalog = canonicalization.papers.map((paper) => ({
+const listCatalog = preservedPapers.map((paper) => ({
   id: paper.id,
   title: paper.title,
   authors: paper.authors,
