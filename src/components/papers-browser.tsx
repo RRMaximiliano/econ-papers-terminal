@@ -25,6 +25,12 @@ type Filters = {
   sort: SortKey;
 };
 
+type BrowserState = {
+  filters: Filters;
+  urlKey: string;
+  visibleLimit: number;
+};
+
 type SortKey = "Latest" | "Title A-Z" | "Source" | "Year";
 
 const initialFilters: Filters = {
@@ -70,8 +76,7 @@ export function PapersBrowser({
   const savedIds = useSavedPapers();
   const [papers, setPapers] = useState<PaperListItem[]>([]);
   const [loadingPapers, setLoadingPapers] = useState(true);
-  const [visibleLimit, setVisibleLimit] = useState(CATALOG_PAGE_SIZE);
-  const [filters, setFilters] = useState<Filters>({
+  const incomingFilters: Filters = {
     ...initialFilters,
     source: initialSource,
     field: initialField,
@@ -81,7 +86,23 @@ export function PapersBrowser({
     query: initialQuery,
     savedOnly: initialSavedOnly,
     sort: initialSort,
+  };
+  const incomingUrlKey = filtersToSearch(incomingFilters);
+  const [browserState, setBrowserState] = useState<BrowserState>({
+    filters: incomingFilters,
+    urlKey: incomingUrlKey,
+    visibleLimit: CATALOG_PAGE_SIZE,
   });
+
+  if (browserState.urlKey !== incomingUrlKey) {
+    setBrowserState({
+      filters: incomingFilters,
+      urlKey: incomingUrlKey,
+      visibleLimit: CATALOG_PAGE_SIZE,
+    });
+  }
+
+  const { filters, visibleLimit } = browserState;
 
   useEffect(() => {
     let ignore = false;
@@ -190,10 +211,14 @@ export function PapersBrowser({
   function updateFilters(nextFilters: Partial<Filters>, options: { syncUrl?: boolean } = {}) {
     const syncUrl = options.syncUrl ?? true;
     const updatedFilters = { ...filters, ...nextFilters };
-    setFilters(updatedFilters);
-    setVisibleLimit(CATALOG_PAGE_SIZE);
+    const updatedUrlKey = filtersToSearch(updatedFilters);
+    setBrowserState({
+      filters: updatedFilters,
+      urlKey: updatedUrlKey,
+      visibleLimit: CATALOG_PAGE_SIZE,
+    });
     if (syncUrl) {
-      window.history.replaceState(null, "", `${pathname}${filtersToSearch(updatedFilters)}`);
+      window.history.replaceState(null, "", `${pathname}${updatedUrlKey}`);
     }
   }
 
@@ -345,7 +370,12 @@ export function PapersBrowser({
               <div className="px-4 py-5 text-center">
                 <button
                   type="button"
-                  onClick={() => setVisibleLimit((limit) => limit + CATALOG_PAGE_SIZE)}
+                  onClick={() =>
+                    setBrowserState((state) => ({
+                      ...state,
+                      visibleLimit: state.visibleLimit + CATALOG_PAGE_SIZE,
+                    }))
+                  }
                   className="inline-flex h-8 items-center justify-center rounded-md border border-[color:var(--border)] bg-[color:var(--bg)] px-3 text-[12px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
                 >
                   Show next {Math.min(CATALOG_PAGE_SIZE, remainingPapers)} papers

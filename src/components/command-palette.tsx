@@ -253,7 +253,8 @@ export function CommandPalette() {
 
       {open ? (
         <div
-          className="fixed inset-0 z-50 bg-black/35 px-3 py-16 backdrop-blur-[2px] sm:px-6"
+          className="fixed inset-0 z-50 px-3 py-16 sm:px-6"
+          style={{ backgroundColor: "var(--overlay)" }}
           role="presentation"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
@@ -265,7 +266,7 @@ export function CommandPalette() {
             role="dialog"
             aria-modal="true"
             aria-label="Command search"
-            className="mx-auto max-w-2xl overflow-hidden rounded-lg border border-[color:var(--border-strong)] bg-[color:var(--bg-elevated)] shadow-[var(--shadow-pop)]"
+            className="mx-auto max-w-2xl overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--bg-elevated)] shadow-[var(--shadow-pop)]"
           >
             <label className="flex h-12 items-center gap-2 border-b border-[color:var(--border)] px-3">
               <Search className="h-4 w-4 text-[color:var(--fg-faint)]" />
