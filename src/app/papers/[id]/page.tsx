@@ -54,7 +54,7 @@ export default async function PaperPage({ params }: PageProps) {
                 {paper.versions.map((version) => (
                   <SourceChip key={`${version.source}-${version.sourceId}`} source={version.source} />
                 ))}
-                <span className="font-mono text-[11px] text-[color:var(--fg-faint)]">
+                <span className="inline-flex h-[18px] items-center rounded-[3px] bg-[color:var(--chip-default-bg)] px-[5px] font-mono text-[11px] leading-none text-[color:var(--chip-default-fg)]">
                   {paper.year}
                 </span>
               </div>
@@ -66,7 +66,13 @@ export default async function PaperPage({ params }: PageProps) {
               </p>
             </div>
 
-            <SaveButton paperId={paper.id} />
+            <div className="flex shrink-0 flex-wrap items-center gap-1.5 lg:justify-end">
+              {primaryVersion.pdfUrl ? (
+                <ExternalAction href={primaryVersion.pdfUrl} label="PDF" icon={FileText} />
+              ) : null}
+              <ExternalAction href={primaryVersion.url} label="Source" icon={LinkIcon} />
+              <SaveButton paperId={paper.id} />
+            </div>
           </div>
 
           <div className="mt-5 grid gap-2 sm:grid-cols-3 lg:max-w-3xl">
@@ -91,20 +97,19 @@ export default async function PaperPage({ params }: PageProps) {
             </section>
 
             <section className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
-              <SectionLabel icon={Tags}>Why this appears</SectionLabel>
-              <div className="mt-3 grid gap-3 md:grid-cols-3">
-                <ChipGroup
-                  label="Source"
+              <SectionLabel icon={Tags}>Metadata matches</SectionLabel>
+              <div className="mt-3 grid gap-px overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--border)] shadow-[var(--shadow-sm)] md:grid-cols-3">
+                <MetadataSummary
+                  label="Sources"
                   values={paper.versions.map((version) => version.source)}
                   source
                 />
-                <ChipGroup label="Field" values={paper.fields} />
-                <ChipGroup label="Method and data" values={[...paper.methods, ...paper.datasets]} />
+                <MetadataSummary label="Fields" values={paper.fields} />
+                <MetadataSummary
+                  label="Methods and data"
+                  values={[...paper.methods, ...paper.datasets]}
+                />
               </div>
-              <p className="mt-3 max-w-3xl text-[12.5px] leading-5 text-[color:var(--fg-muted)]">
-                This is a source-and-tag match. It is not ranked by author affiliation, citation
-                count, or hidden quality score.
-              </p>
             </section>
 
             <section className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
@@ -115,30 +120,43 @@ export default async function PaperPage({ params }: PageProps) {
             </section>
 
             <section className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
-              <SectionLabel icon={CalendarDays}>Versions and source links</SectionLabel>
-              <div className="mt-3 divide-y divide-[color:var(--divider)] rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] shadow-[var(--shadow-sm)]">
+              <SectionLabel icon={CalendarDays}>Source versions</SectionLabel>
+              <div className="mt-3 overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] shadow-[var(--shadow-sm)]">
+                <div className="hidden grid-cols-[92px_minmax(0,1fr)_92px_154px] border-b border-[color:var(--divider)] bg-[color:var(--bg-soft)] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)] md:grid">
+                  <span>Source</span>
+                  <span>Record</span>
+                  <span>Date</span>
+                  <span className="text-right">Links</span>
+                </div>
                 {paper.versions.map((version) => (
                   <div
                     key={`${version.source}-${version.sourceId}`}
-                    className="grid gap-2 px-3 py-3 text-[13px] sm:grid-cols-[1fr_auto]"
+                    className="grid gap-3 border-b border-[color:var(--divider)] px-3 py-3 text-[13px] last:border-b-0 md:grid-cols-[92px_minmax(0,1fr)_92px_154px] md:items-center"
                   >
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <SourceChip source={version.source} />
-                        <span className="min-w-0 truncate font-medium text-[color:var(--fg)]">
-                          {version.label}
-                        </span>
-                      </div>
-                      <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10.5px] text-[color:var(--fg-faint)]">
-                        <span>{version.date}</span>
-                        {version.sourceId ? <span>{version.sourceId}</span> : null}
-                      </div>
+                    <div className="flex items-center gap-2">
+                      <SourceChip source={version.source} />
+                      <span className="font-mono text-[10.5px] text-[color:var(--fg-faint)] md:hidden">
+                        {version.date}
+                      </span>
                     </div>
-                    <div className="flex items-center gap-1.5 sm:justify-end">
-                      {version.pdfUrl ? (
-                        <SourceLink href={version.pdfUrl} label="PDF" />
+                    <div className="min-w-0">
+                      <div className="font-medium leading-snug text-[color:var(--fg)]">
+                        {version.label}
+                      </div>
+                      {version.sourceId ? (
+                        <div className="mt-0.5 truncate font-mono text-[10.5px] text-[color:var(--fg-faint)]">
+                          {version.sourceId}
+                        </div>
                       ) : null}
-                      <SourceLink href={version.url} label="Source" />
+                    </div>
+                    <div className="hidden font-mono text-[11px] text-[color:var(--fg-muted)] md:block">
+                      {version.date}
+                    </div>
+                    <div className="flex items-center gap-1.5 md:justify-end">
+                      {version.pdfUrl ? (
+                        <ExternalAction href={version.pdfUrl} label="PDF" icon={FileText} compact />
+                      ) : null}
+                      <ExternalAction href={version.url} label="Source" icon={LinkIcon} compact />
                     </div>
                   </div>
                 ))}
@@ -157,18 +175,20 @@ export default async function PaperPage({ params }: PageProps) {
             ) : null}
           </main>
 
-          <aside className="px-4 py-5 sm:px-6">
-            <SectionLabel>Properties</SectionLabel>
-            <div className="mt-3 space-y-4">
+          <aside className="space-y-4 px-4 py-5 sm:px-6">
+            <MetadataPanel title="Research tags">
               <Property label="Fields" values={paper.fields} />
               <Property label="Methods" values={paper.methods} />
               <Property label="Datasets" values={paper.datasets} />
+            </MetadataPanel>
+
+            <MetadataPanel title="Classification">
               <Property label="Outcomes" values={paper.outcomes} />
               <Property label="Geography" values={paper.geography} />
               <Property label="JEL" values={paper.jelCodes} />
-            </div>
+            </MetadataPanel>
 
-            <div className="mt-6 rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
+            <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
               <SectionLabel icon={Fingerprint}>Canonical identifiers</SectionLabel>
               <div className="mt-3 space-y-2">
                 <Identifier label="Dossier ID" value={paper.id} />
@@ -181,7 +201,7 @@ export default async function PaperPage({ params }: PageProps) {
               </div>
             </div>
 
-            <div className="mt-6 rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
+            <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
               <SectionLabel icon={Info}>Source note</SectionLabel>
               <p className="mt-2 text-[12.5px] leading-5 text-[color:var(--fg-muted)]">
                 {paper.sourceNote}
@@ -218,21 +238,34 @@ function HeaderMetric({ label, value }: { label: string; value: string }) {
   );
 }
 
-function SourceLink({ href, label }: { href: string; label: string }) {
+function ExternalAction({
+  compact = false,
+  href,
+  icon: Icon,
+  label,
+}: {
+  compact?: boolean;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+}) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex h-7 items-center gap-1.5 rounded-md border border-[color:var(--border)] px-2 text-[12px] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+      className={`inline-flex items-center gap-1.5 rounded-md border border-[color:var(--border)] bg-[color:var(--bg)] text-[12px] font-medium text-[color:var(--fg-muted)] transition hover:border-[color:var(--border-strong)] hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] ${
+        compact ? "h-7 px-2" : "h-8 px-2.5"
+      }`}
     >
+      <Icon className="h-3.5 w-3.5" />
       {label}
-      <ExternalLink className="h-3 w-3" />
+      <ExternalLink className="h-3 w-3 opacity-70" />
     </a>
   );
 }
 
-function ChipGroup({
+function MetadataSummary({
   label,
   source = false,
   values,
@@ -242,17 +275,38 @@ function ChipGroup({
   values: string[];
 }) {
   return (
-    <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
-      <div className="text-[11px] font-medium text-[color:var(--fg-faint)]">{label}</div>
-      <div className="mt-2 flex flex-wrap gap-1">
-        {values.map((value) =>
-          source ? (
-            <SourceChip key={value} source={value as Paper["versions"][number]["source"]} />
-          ) : (
-            <ReasonChip key={value}>{value}</ReasonChip>
-          ),
+    <div className="bg-[color:var(--bg)] p-3">
+      <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+        {label}
+      </div>
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {values.length > 0 ? (
+          values.map((value) =>
+            source ? (
+              <SourceChip key={value} source={value as Paper["versions"][number]["source"]} />
+            ) : (
+              <ReasonChip key={value}>{value}</ReasonChip>
+            ),
+          )
+        ) : (
+          <span className="text-[12px] text-[color:var(--fg-faint)]">None tagged</span>
         )}
       </div>
+    </div>
+  );
+}
+
+function MetadataPanel({
+  children,
+  title,
+}: {
+  children: React.ReactNode;
+  title: string;
+}) {
+  return (
+    <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
+      <SectionLabel>{title}</SectionLabel>
+      <div className="mt-3 space-y-4">{children}</div>
     </div>
   );
 }

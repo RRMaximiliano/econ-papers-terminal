@@ -48,6 +48,22 @@ git diff src/generated/catalog.json public/generated/source-snapshot.json
 
 Commit generated artifacts only after checking the summary and source monitor counts.
 
+## GitHub Refresh Automation
+
+The repository includes `.github/workflows/refresh-catalog.yml`.
+
+It runs weekly and can also be triggered manually from GitHub Actions. The workflow:
+
+```bash
+npm ci
+npm run ingest:deep
+npm run summary
+npm run validate
+```
+
+If generated artifacts change, it opens or updates a pull request from
+`automation/refresh-catalog`. Review the summary output and generated JSON diff before merging.
+
 ## Source Policy
 
 Discovery sources are curated:

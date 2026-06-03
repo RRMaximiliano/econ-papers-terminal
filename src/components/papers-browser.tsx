@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, ChevronDown, Filter, Search } from "lucide-react";
+import { Check, ChevronDown, Filter, Search, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type {
   CatalogSummary,
@@ -21,7 +22,10 @@ type Filters = {
   dataset: string;
   jel: string;
   savedOnly: boolean;
+  sort: SortKey;
 };
+
+type SortKey = "Latest" | "Title A-Z" | "Source" | "Year";
 
 const initialFilters: Filters = {
   query: "",
@@ -31,9 +35,11 @@ const initialFilters: Filters = {
   dataset: "All",
   jel: "All",
   savedOnly: false,
+  sort: "Latest",
 };
 
 const CATALOG_PAGE_SIZE = 80;
+const sortOptions: SortKey[] = ["Latest", "Title A-Z", "Source", "Year"];
 
 export function PapersBrowser({
   summary,
@@ -45,6 +51,8 @@ export function PapersBrowser({
   initialMethod = "All",
   initialDataset = "All",
   initialJel = "All",
+  initialQuery = "",
+  initialSort = "Latest",
 }: {
   summary: CatalogSummary;
   datasets: string[];
@@ -55,7 +63,10 @@ export function PapersBrowser({
   initialMethod?: PaperMethod | "All";
   initialDataset?: string;
   initialJel?: string;
+  initialQuery?: string;
+  initialSort?: SortKey;
 }) {
+  const pathname = usePathname();
   const savedIds = useSavedPapers();
   const [papers, setPapers] = useState<PaperListItem[]>([]);
   const [loadingPapers, setLoadingPapers] = useState(true);
@@ -67,7 +78,9 @@ export function PapersBrowser({
     method: initialMethod,
     dataset: initialDataset,
     jel: initialJel,
+    query: initialQuery,
     savedOnly: initialSavedOnly,
+    sort: initialSort,
   });
 
   useEffect(() => {
@@ -97,7 +110,7 @@ export function PapersBrowser({
   }, []);
 
   const visiblePapers = useMemo(() => {
-    return papers.filter((paper) => {
+    const filteredPapers = papers.filter((paper) => {
       if (filters.savedOnly && !savedIds.includes(paper.id)) {
         return false;
       }
@@ -143,22 +156,49 @@ export function PapersBrowser({
 
       return haystack.includes(query);
     });
+
+    return [...filteredPapers].sort((left, right) => comparePapers(left, right, filters.sort));
   }, [filters, papers, savedIds]);
   const view = getCatalogView(filters);
   const renderedPapers = visiblePapers.slice(0, visibleLimit);
   const remainingPapers = visiblePapers.length - renderedPapers.length;
-  const activeFilters = [
-    filters.source !== "All" ? `Source: ${filters.source}` : null,
-    filters.field !== "All" ? `Field: ${filters.field}` : null,
-    filters.method !== "All" ? `Method: ${filters.method}` : null,
-    filters.dataset !== "All" ? `Dataset: ${filters.dataset}` : null,
-    filters.jel !== "All" ? `JEL: ${filters.jel}` : null,
-    filters.savedOnly ? "Saved only" : null,
-  ].filter(Boolean);
+  const activeFilters = (
+    [
+    filters.query.trim()
+      ? { key: "query", label: `Search: ${filters.query.trim()}`, next: { query: "" } }
+      : null,
+    filters.source !== "All"
+      ? { key: "source", label: `Source: ${filters.source}`, next: { source: "All" } }
+      : null,
+    filters.field !== "All"
+      ? { key: "field", label: `Field: ${filters.field}`, next: { field: "All" } }
+      : null,
+    filters.method !== "All"
+      ? { key: "method", label: `Method: ${filters.method}`, next: { method: "All" } }
+      : null,
+    filters.dataset !== "All"
+      ? { key: "dataset", label: `Dataset: ${filters.dataset}`, next: { dataset: "All" } }
+      : null,
+    filters.jel !== "All" ? { key: "jel", label: `JEL: ${filters.jel}`, next: { jel: "All" } } : null,
+    filters.savedOnly ? { key: "saved", label: "Saved only", next: { savedOnly: false } } : null,
+    filters.sort !== "Latest"
+      ? { key: "sort", label: `Sort: ${filters.sort}`, next: { sort: "Latest" } }
+      : null,
+  ] as Array<ActiveFilter | null>
+  ).filter((filter): filter is ActiveFilter => Boolean(filter));
 
-  function updateFilters(nextFilters: Partial<Filters>) {
-    setFilters((currentFilters) => ({ ...currentFilters, ...nextFilters }));
+  function updateFilters(nextFilters: Partial<Filters>, options: { syncUrl?: boolean } = {}) {
+    const syncUrl = options.syncUrl ?? true;
+    const updatedFilters = { ...filters, ...nextFilters };
+    setFilters(updatedFilters);
     setVisibleLimit(CATALOG_PAGE_SIZE);
+    if (syncUrl) {
+      window.history.replaceState(null, "", `${pathname}${filtersToSearch(updatedFilters)}`);
+    }
+  }
+
+  function clearFilters() {
+    updateFilters(initialFilters);
   }
 
   return (
@@ -178,13 +218,24 @@ export function PapersBrowser({
             {activeFilters.length > 0 ? (
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {activeFilters.map((filter) => (
-                  <span
-                    key={filter}
-                    className="inline-flex h-5 items-center rounded-[4px] bg-[color:var(--chip-default-bg)] px-2 font-mono text-[10.5px] text-[color:var(--chip-default-fg)]"
+                  <button
+                    key={filter.key}
+                    type="button"
+                    onClick={() => updateFilters(filter.next)}
+                    className="inline-flex h-6 items-center gap-1 rounded-[4px] bg-[color:var(--chip-default-bg)] px-2 font-mono text-[10.5px] text-[color:var(--chip-default-fg)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+                    aria-label={`Remove ${filter.label} filter`}
                   >
-                    {filter}
-                  </span>
+                    {filter.label}
+                    <X className="h-3 w-3" />
+                  </button>
                 ))}
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="inline-flex h-6 items-center rounded-[4px] border border-[color:var(--border)] px-2 text-[11px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+                >
+                  Clear filters
+                </button>
               </div>
             ) : null}
           </div>
@@ -212,7 +263,13 @@ export function PapersBrowser({
               <Filter className="h-3.5 w-3.5" />
               Filters
             </div>
-            <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-6">
+            <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-7">
+              <Select
+                label="Sort"
+                value={filters.sort}
+                onChange={(value) => updateFilters({ sort: value as SortKey })}
+                options={sortOptions}
+              />
               <Select
                 label="Source"
                 value={filters.source}
@@ -304,6 +361,63 @@ export function PapersBrowser({
       </section>
     </div>
   );
+}
+
+type ActiveFilter = {
+  key: string;
+  label: string;
+  next: Partial<Filters>;
+};
+
+function comparePapers(left: PaperListItem, right: PaperListItem, sort: SortKey) {
+  if (sort === "Title A-Z") {
+    return left.title.localeCompare(right.title) || right.date.localeCompare(left.date);
+  }
+
+  if (sort === "Source") {
+    return (
+      (left.versions[0]?.source ?? "").localeCompare(right.versions[0]?.source ?? "") ||
+      right.date.localeCompare(left.date)
+    );
+  }
+
+  if (sort === "Year") {
+    return right.year - left.year || right.date.localeCompare(left.date);
+  }
+
+  return right.date.localeCompare(left.date) || left.title.localeCompare(right.title);
+}
+
+function filtersToSearch(filters: Filters) {
+  const params = new URLSearchParams();
+
+  if (filters.query.trim()) {
+    params.set("q", filters.query.trim());
+  }
+  if (filters.source !== "All") {
+    params.set("source", filters.source);
+  }
+  if (filters.field !== "All") {
+    params.set("field", filters.field);
+  }
+  if (filters.method !== "All") {
+    params.set("method", filters.method);
+  }
+  if (filters.dataset !== "All") {
+    params.set("dataset", filters.dataset);
+  }
+  if (filters.jel !== "All") {
+    params.set("jel", filters.jel);
+  }
+  if (filters.savedOnly) {
+    params.set("saved", "1");
+  }
+  if (filters.sort !== "Latest") {
+    params.set("sort", filters.sort);
+  }
+
+  const queryString = params.toString();
+  return queryString ? `?${queryString}` : "";
 }
 
 function LoadingRows() {

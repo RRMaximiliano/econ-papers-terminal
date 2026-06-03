@@ -24,7 +24,11 @@ export default async function PapersPage({ searchParams }: PageProps) {
   const method = valueIn(params?.method, methods) ?? "All";
   const dataset = valueIn(params?.dataset, datasets) ?? "All";
   const jel = valueIn(params?.jel, jelCodes) ?? "All";
-  const filterKey = [source, field, method, dataset, jel, saved ? "saved" : "all"].join(":");
+  const query = stringValue(params?.q) ?? "";
+  const sort = valueIn(params?.sort, ["Latest", "Title A-Z", "Source", "Year"] as const) ?? "Latest";
+  const filterKey = [source, field, method, dataset, jel, saved ? "saved" : "all", query, sort].join(
+    ":",
+  );
 
   return (
     <AppShell>
@@ -39,6 +43,8 @@ export default async function PapersPage({ searchParams }: PageProps) {
         initialMethod={method as PaperMethod | "All"}
         initialDataset={dataset}
         initialJel={jel}
+        initialQuery={query}
+        initialSort={sort}
       />
     </AppShell>
   );
@@ -47,4 +53,8 @@ export default async function PapersPage({ searchParams }: PageProps) {
 function valueIn<T extends string>(value: string | string[] | undefined, allowed: T[]) {
   const candidate = Array.isArray(value) ? value[0] : value;
   return allowed.find((allowedValue) => allowedValue === candidate);
+}
+
+function stringValue(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
 }
