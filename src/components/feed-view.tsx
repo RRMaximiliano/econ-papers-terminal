@@ -125,7 +125,7 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
   return (
     <div>
       <header className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="grid gap-5">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
               <span>Opinionated paper radar</span>
@@ -140,13 +140,6 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
               NBER, CEPR, World Bank WPS, top-five journals, AEA field journals, and selected field
               journals.
             </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--border)] shadow-[var(--shadow-sm)]">
-            <FeedStat value={summary.totalPapers.toString()} label="papers" />
-            <FeedStat value={summary.totalSources.toString()} label="sources" />
-            <FeedStat value={summary.latestDateCount.toString()} label="latest batch" />
-            <FeedStat value="0" label="PDFs stored" />
           </div>
         </div>
 
@@ -197,64 +190,71 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
           </div>
         </div>
 
-        <div className="mt-4 grid gap-2">
-          <WatchlistRow label="Fields">
-            {fields.map((field) => (
-              <ToggleChip
-                key={field}
-                active={watchedFields.includes(field)}
-                onClick={() => {
-                  setWatchedFields(toggle(watchedFields, field));
-                  setVisibleLimit(FEED_PAGE_SIZE);
-                }}
-              >
-                {field}
-              </ToggleChip>
-            ))}
-          </WatchlistRow>
-          <WatchlistRow label="Methods">
-            {methods.slice(0, 5).map((method) => (
-              <ToggleChip
-                key={method}
-                active={watchedMethods.includes(method)}
-                onClick={() => {
-                  setWatchedMethods(toggle(watchedMethods, method));
-                  setVisibleLimit(FEED_PAGE_SIZE);
-                }}
-              >
-                {method}
-              </ToggleChip>
-            ))}
-          </WatchlistRow>
-          <WatchlistRow label="Sources">
-            {sources.map((source) => (
-              <ToggleChip
-                key={source}
-                active={watchedSources.includes(source)}
-                onClick={() => {
-                  setWatchedSources(toggle(watchedSources, source));
-                  setVisibleLimit(FEED_PAGE_SIZE);
-                }}
-              >
-                {source}
-              </ToggleChip>
-            ))}
-          </WatchlistRow>
-
-          <div className="flex min-h-6 flex-wrap items-center justify-between gap-2 pt-1 text-[11.5px] text-[color:var(--fg-faint)]">
-            <span className="inline-flex items-center gap-2">
+        <div className="mt-4 overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] shadow-[var(--shadow-sm)]">
+          <div className="flex min-h-10 flex-wrap items-center justify-between gap-2 border-b border-[color:var(--border)] px-3 py-2">
+            <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
               <SlidersHorizontal className="h-3.5 w-3.5" />
-              <span className="font-mono tabular-nums">{activeWatchlistCount} active watchlist filters</span>
-            </span>
-            {activeWatchlistCount > 0 && (
-              <button
-                type="button"
-                onClick={clearWatchlistFilters}
-                className="shrink-0 rounded-md px-1.5 py-0.5 text-[11.5px] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
-              >
-                Clear
-              </button>
-            )}
+              <span>Watchlist lenses</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-[11px] tabular-nums text-[color:var(--fg-faint)]">
+                {activeWatchlistCount} active
+              </span>
+              {activeWatchlistCount > 0 && (
+                <button
+                  type="button"
+                  onClick={clearWatchlistFilters}
+                  className="h-6 rounded-md border border-[color:var(--border)] bg-[color:var(--bg)] px-2 text-[11.5px] font-medium text-[color:var(--fg-muted)] transition hover:border-[color:var(--border-strong)] hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="divide-y divide-[color:var(--divider)]">
+            <WatchlistRow label="Field">
+              {fields.map((field) => (
+                <ToggleChip
+                  key={field}
+                  active={watchedFields.includes(field)}
+                  onClick={() => {
+                    setWatchedFields(toggle(watchedFields, field));
+                    setVisibleLimit(FEED_PAGE_SIZE);
+                  }}
+                >
+                  {field}
+                </ToggleChip>
+              ))}
+            </WatchlistRow>
+            <WatchlistRow label="Method">
+              {methods.slice(0, 5).map((method) => (
+                <ToggleChip
+                  key={method}
+                  active={watchedMethods.includes(method)}
+                  onClick={() => {
+                    setWatchedMethods(toggle(watchedMethods, method));
+                    setVisibleLimit(FEED_PAGE_SIZE);
+                  }}
+                >
+                  {method}
+                </ToggleChip>
+              ))}
+            </WatchlistRow>
+            <WatchlistRow label="Source">
+              {sources.map((source) => (
+                <ToggleChip
+                  key={source}
+                  active={watchedSources.includes(source)}
+                  onClick={() => {
+                    setWatchedSources(toggle(watchedSources, source));
+                    setVisibleLimit(FEED_PAGE_SIZE);
+                  }}
+                >
+                  {source}
+                </ToggleChip>
+              ))}
+            </WatchlistRow>
           </div>
         </div>
       </header>
@@ -312,20 +312,9 @@ function LoadingRows() {
   );
 }
 
-function FeedStat({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="bg-[color:var(--bg)] px-3 py-3">
-      <div className="font-mono text-[18px] font-semibold leading-none tabular-nums text-[color:var(--fg)]">
-        {value}
-      </div>
-      <div className="mt-1 font-mono text-[10.5px] text-[color:var(--fg-faint)]">{label}</div>
-    </div>
-  );
-}
-
 function WatchlistRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="grid gap-2 md:grid-cols-[82px_1fr] md:items-start">
+    <div className="grid gap-2 px-3 py-2.5 md:grid-cols-[86px_1fr] md:items-start">
       <div className="pt-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
         {label}
       </div>
@@ -356,8 +345,8 @@ function ToggleChip({
       aria-pressed={active}
       className={`h-6 cursor-pointer rounded-md border px-2 text-[12px] font-medium transition ${
         active
-          ? "border-[color:var(--chip-yellow-fg)] bg-[color:var(--chip-yellow-bg)] text-[color:var(--chip-yellow-fg)]"
-          : "border-transparent bg-[color:var(--chip-default-bg)] text-[color:var(--chip-default-fg)] hover:bg-[color:var(--bg-hover)]"
+          ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--fg-on-fill)] shadow-[var(--shadow-sm)]"
+          : "border-[color:var(--border)] bg-[color:var(--chip-default-bg)] text-[color:var(--chip-default-fg)] hover:border-[color:var(--border-strong)] hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
       }`}
     >
       {children}
