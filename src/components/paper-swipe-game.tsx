@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Paper, PaperField } from "@/lib/catalog";
-import { fields } from "@/lib/catalog";
+import { fields, paperAbstractDisplay } from "@/lib/catalog";
 import { ReasonChip, SourceChip } from "./chips";
 import { savePaperId, useSavedPapers } from "./save-button";
 
@@ -250,8 +250,7 @@ function Metric({ value, label }: { value: string; label: string }) {
 
 function PaperGameCard({ paper, ghost = false }: { paper: Paper; ghost?: boolean }) {
   const primaryVersion = paper.versions[0];
-  const bodyText = paper.abstract.trim() || paper.tldr;
-  const bodyLabel = paper.abstract.trim() ? "Abstract" : "Summary";
+  const body = paperAbstractDisplay(paper);
 
   return (
     <div
@@ -287,10 +286,10 @@ function PaperGameCard({ paper, ghost = false }: { paper: Paper; ghost?: boolean
 
           <div className="min-h-0 overflow-hidden rounded-md border border-[color:var(--border)] bg-[color:var(--bg-soft)]">
             <div className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
-              <div className="border-b border-[color:var(--border)] px-3 py-2">{bodyLabel}</div>
+              <div className="border-b border-[color:var(--border)] px-3 py-2">{body.label}</div>
             </div>
             <p className="max-h-full overflow-y-auto px-3 py-3 text-[14px] leading-7 text-[color:var(--fg)]">
-              {bodyText}
+              {body.text}
             </p>
           </div>
 
@@ -301,7 +300,12 @@ function PaperGameCard({ paper, ghost = false }: { paper: Paper; ghost?: boolean
               ))}
             </div>
             <Link
-              href={`/papers/${paper.id}`}
+              href={`/papers/${encodeURIComponent(paper.id)}`}
+              onPointerDown={(event) => event.stopPropagation()}
+              onPointerMove={(event) => event.stopPropagation()}
+              onPointerUp={(event) => event.stopPropagation()}
+              onClick={(event) => event.stopPropagation()}
+              draggable={false}
               className="inline-flex h-8 w-fit shrink-0 items-center gap-2 rounded-md border border-[color:var(--border)] px-3 text-[12px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
             >
               Open details

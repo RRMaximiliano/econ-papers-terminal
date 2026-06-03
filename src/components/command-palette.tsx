@@ -137,7 +137,7 @@ export function CommandPalette() {
       id: `paper-${paper.id}`,
       title: paper.title,
       subtitle: `${paper.versions.map((version) => version.source).join(", ")} - ${paper.authors.slice(0, 3).join(", ")}`,
-      href: `/papers/${paper.id}`,
+      href: `/papers/${encodeURIComponent(paper.id)}`,
       icon: ArrowUpRight,
       keywords: [
         paper.title,

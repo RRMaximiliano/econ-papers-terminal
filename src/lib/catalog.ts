@@ -161,9 +161,31 @@ const listPaperItems = sortedPaperList.map(toPaperListItem);
 const commandPaperItems = sortedPaperList.map(toPaperCommandItem);
 const datasetList = Array.from(new Set(papers.flatMap((paper) => paper.datasets))).sort();
 const jelCodeList = Array.from(new Set(papers.flatMap((paper) => paper.jelCodes))).sort();
+const missingCrossrefAbstractPattern = /^Crossref metadata did not include an abstract/i;
 
 export function getPaper(id: string) {
   return papers.find((paper) => paper.id === id);
+}
+
+export function hasUsableAbstract(paper: Pick<Paper, "abstract">) {
+  const abstract = paper.abstract.trim();
+  return abstract.length > 0 && !missingCrossrefAbstractPattern.test(abstract);
+}
+
+export function paperAbstractDisplay(paper: Pick<Paper, "abstract" | "tldr" | "title">) {
+  if (hasUsableAbstract(paper)) {
+    return {
+      label: "Abstract",
+      text: paper.abstract.trim(),
+      hasAbstract: true,
+    };
+  }
+
+  return {
+    label: "Summary",
+    text: paper.tldr.trim() || paper.title,
+    hasAbstract: false,
+  };
 }
 
 export function sortedPapers() {

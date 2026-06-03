@@ -12,6 +12,7 @@ export function PaperCard({
   compact?: boolean;
 }) {
   const primaryVersion = paper.versions[0];
+  const paperHref = `/papers/${encodeURIComponent(paper.id)}`;
 
   return (
     <article className="group border-b border-[color:var(--divider)] px-3 py-3 transition hover:bg-[color:var(--bg-hover)] sm:px-4">
@@ -28,7 +29,7 @@ export function PaperCard({
             </span>
           </div>
 
-          <Link href={`/papers/${paper.id}`} className="mt-2 block">
+          <Link href={paperHref} className="mt-2 block">
             <h2 className="line-clamp-2 text-[14px] font-medium leading-snug text-[color:var(--fg)] transition group-hover:text-[color:var(--fg)]">
               {paper.title}
             </h2>
@@ -54,7 +55,7 @@ export function PaperCard({
         <div className="flex shrink-0 items-center gap-1.5">
           <SaveButton paperId={paper.id} />
           <Link
-            href={`/papers/${paper.id}`}
+            href={paperHref}
             className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[color:var(--fg-faint)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
             aria-label={`Open ${paper.title}`}
             title="Open paper"

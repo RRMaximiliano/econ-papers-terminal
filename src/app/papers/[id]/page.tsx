@@ -15,7 +15,7 @@ import { ReasonChip, SourceChip } from "@/components/chips";
 import { SaveButton } from "@/components/save-button";
 import { AppShell } from "@/components/shell";
 import type { Paper } from "@/lib/catalog";
-import { getPaper, papers } from "@/lib/catalog";
+import { getPaper, paperAbstractDisplay, papers } from "@/lib/catalog";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -27,7 +27,8 @@ export function generateStaticParams() {
 
 export default async function PaperPage({ params }: PageProps) {
   const { id } = await params;
-  const paper = getPaper(id);
+  const decodedId = decodeURIComponent(id);
+  const paper = getPaper(decodedId);
 
   if (!paper) {
     notFound();
@@ -35,6 +36,7 @@ export default async function PaperPage({ params }: PageProps) {
 
   const primaryVersion = paper.versions[0];
   const relatedPapers = getRelatedPapers(paper);
+  const abstractDisplay = paperAbstractDisplay(paper);
 
   return (
     <AppShell>
@@ -113,9 +115,9 @@ export default async function PaperPage({ params }: PageProps) {
             </section>
 
             <section className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
-              <SectionLabel icon={FileText}>Abstract</SectionLabel>
+              <SectionLabel icon={FileText}>{abstractDisplay.label}</SectionLabel>
               <p className="mt-2 max-w-3xl text-[14px] leading-7 text-[color:var(--fg-muted)]">
-                {paper.abstract}
+                {abstractDisplay.text}
               </p>
             </section>
 

@@ -6,6 +6,7 @@ const WPS_ROWS = Number(process.env.WPS_ROWS ?? 20);
 const WPS_URL = `https://search.worldbank.org/api/v3/wds?format=json&fl=*&rows=${WPS_ROWS}&os=0&sort=docdt%20desc&docty_exact=Policy%20Research%20Working%20Paper`;
 const TOP_JOURNAL_ROWS = Number(process.env.TOP_JOURNAL_ROWS ?? 40);
 const TOP_JOURNAL_FROM_DATE = process.env.TOP_JOURNAL_FROM_DATE ?? "2025-01-01";
+const OPENALEX_MAILTO = process.env.OPENALEX_MAILTO ?? "";
 const TODAY = new Date().toISOString().slice(0, 10);
 const topJournalSources = [
   {
@@ -363,6 +364,63 @@ function decodeHtml(value = "") {
 
 function cleanCrossrefAbstract(value = "") {
   return stripHtml(value).replace(/^Abstract\s+/i, "");
+}
+
+const openAlexAbstractCache = new Map();
+
+function openAlexWorkUrl(doi) {
+  const params = OPENALEX_MAILTO ? `?mailto=${encodeURIComponent(OPENALEX_MAILTO)}` : "";
+  return `https://api.openalex.org/works/doi:${encodeURIComponent(doi)}${params}`;
+}
+
+function abstractFromOpenAlexIndex(index) {
+  if (!index || typeof index !== "object") {
+    return "";
+  }
+
+  const words = [];
+
+  for (const [word, positions] of Object.entries(index)) {
+    if (!Array.isArray(positions)) {
+      continue;
+    }
+
+    for (const position of positions) {
+      words[position] = word;
+    }
+  }
+
+  return words.filter(Boolean).join(" ").trim();
+}
+
+async function fetchOpenAlexAbstract(doi) {
+  const normalizedDoi = normalizeDoi(doi);
+
+  if (!normalizedDoi) {
+    return "";
+  }
+
+  if (openAlexAbstractCache.has(normalizedDoi)) {
+    return openAlexAbstractCache.get(normalizedDoi);
+  }
+
+  try {
+    const work = await fetchJson(openAlexWorkUrl(normalizedDoi));
+    const abstract = abstractFromOpenAlexIndex(work.abstract_inverted_index);
+    openAlexAbstractCache.set(normalizedDoi, abstract);
+    return abstract;
+  } catch {
+    openAlexAbstractCache.set(normalizedDoi, "");
+    return "";
+  }
+}
+
+async function resolveJournalAbstract({ crossrefAbstract, doi }) {
+  if (crossrefAbstract) {
+    return crossrefAbstract;
+  }
+
+  return fetchOpenAlexAbstract(doi);
 }
 
 async function fetchJson(url) {
@@ -1065,10 +1123,11 @@ async function ingestTopJournal({ source, title: journalTitle, issn }) {
 
   for (const item of data.message.items ?? []) {
     const title = stripHtml(item.title?.[0] ?? "");
-    const abstract = cleanCrossrefAbstract(item.abstract ?? "");
+    const crossrefAbstract = cleanCrossrefAbstract(item.abstract ?? "");
     const date = parseCrossrefDate(item);
     const authors = crossrefAuthors(item.author);
     const doi = item.DOI;
+    const abstract = await resolveJournalAbstract({ crossrefAbstract, doi });
     const text = `${title} ${abstract} ${(item.subject ?? []).join(" ")}`;
     const fields = tagWithRules(text, rules.fields);
     const methods = unique(tagWithRules(text, rules.methods));
@@ -1106,7 +1165,7 @@ async function ingestTopJournal({ source, title: journalTitle, issn }) {
       authors,
       year: Number(date.slice(0, 4)),
       date,
-      abstract: abstract || "Crossref metadata did not include an abstract for this record.",
+      abstract,
       tldr: buildTldr(abstract || title),
       fields,
       methods: finalMethods,
@@ -1137,7 +1196,7 @@ async function ingestTopJournal({ source, title: journalTitle, issn }) {
           sourceId: doi,
         },
       ],
-      sourceNote: `Generated from Crossref metadata for ${journalTitle}. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
+      sourceNote: `Generated from Crossref metadata for ${journalTitle}. Missing Crossref abstracts are enriched from OpenAlex when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
     });
   }
 
