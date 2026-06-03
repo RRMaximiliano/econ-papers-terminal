@@ -24,7 +24,7 @@ function shufflePapers(papers: Paper[]) {
 
 export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
   const savedIds = useSavedPapers();
-  const [paperOrder, setPaperOrder] = useState(() => shufflePapers(initialPapers));
+  const [paperOrder, setPaperOrder] = useState(initialPapers);
   const [field, setField] = useState<SwipeField>("All");
   const [reviewedIds, setReviewedIds] = useState<string[]>([]);
   const [dragStartX, setDragStartX] = useState<number | null>(null);

@@ -9,7 +9,7 @@ import { useSavedPapers } from "./save-button";
 
 export function SavedView() {
   const savedIds = useSavedPapers();
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "blocked">("idle");
   const [papers, setPapers] = useState<PaperListItem[]>([]);
   const [loadingPapers, setLoadingPapers] = useState(true);
 
@@ -57,9 +57,14 @@ export function SavedView() {
       })
       .join("\n\n");
 
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopyState("copied");
+    } catch {
+      setCopyState("blocked");
+    }
+
+    window.setTimeout(() => setCopyState("idle"), 1600);
   }
 
   return (
@@ -92,8 +97,16 @@ export function SavedView() {
               disabled={savedPapers.length === 0}
               className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[color:var(--border)] px-2.5 text-[12px] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] disabled:cursor-not-allowed disabled:opacity-45"
             >
-              {copied ? <Check className="h-3.5 w-3.5" /> : <Clipboard className="h-3.5 w-3.5" />}
-              {copied ? "Copied" : "Copy links"}
+              {copyState === "copied" ? (
+                <Check className="h-3.5 w-3.5" />
+              ) : (
+                <Clipboard className="h-3.5 w-3.5" />
+              )}
+              {copyState === "copied"
+                ? "Copied"
+                : copyState === "blocked"
+                  ? "Copy blocked"
+                  : "Copy links"}
             </button>
           </div>
         </div>
