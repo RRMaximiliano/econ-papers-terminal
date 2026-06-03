@@ -127,8 +127,8 @@ export function CollapsibleShell({
                   href="/"
                   className="flex min-w-0 items-center gap-2 text-[14px] font-semibold"
                 >
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-[color:var(--fg)] font-mono text-[12px] font-bold text-[color:var(--fg-on-fill)]">
-                    E
+                  <span className="grid h-[18px] w-[18px] shrink-0 place-items-center text-[color:var(--accent)]">
+                    <Sparkles className="h-4 w-4" />
                   </span>
                   <span className="truncate">Econ Papers</span>
                 </Link>
