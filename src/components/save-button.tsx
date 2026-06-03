@@ -30,6 +30,13 @@ function readSaved() {
   return parseSaved(window.localStorage.getItem(savedPapersStorageKey));
 }
 
+export function savePaperId(paperId: string) {
+  const next = readSaved();
+  next.add(paperId);
+  window.localStorage.setItem(savedPapersStorageKey, JSON.stringify(Array.from(next)));
+  window.dispatchEvent(new Event("saved-papers-change"));
+}
+
 function getSavedSnapshot() {
   if (typeof window === "undefined") {
     return "[]";

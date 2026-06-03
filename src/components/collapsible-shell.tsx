@@ -211,6 +211,9 @@ function pageTitle(pathname: string) {
   if (pathname === "/saved") {
     return "Saved";
   }
+  if (pathname === "/game") {
+    return "Paper Swipe";
+  }
   if (pathname === "/project") {
     return "Project";
   }

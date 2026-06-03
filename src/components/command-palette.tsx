@@ -7,6 +7,7 @@ import {
   Database,
   FileText,
   FlaskConical,
+  Gamepad2,
   Info,
   Library,
   Radio,
@@ -63,6 +64,15 @@ const navigationItems: PaletteItem[] = [
     href: "/saved",
     icon: BookMarked,
     keywords: "saved starred bookmarks",
+    group: "Navigation",
+  },
+  {
+    id: "nav-game",
+    title: "Paper Swipe",
+    subtitle: "Swipe through papers to save or skip",
+    href: "/game",
+    icon: Gamepad2,
+    keywords: "game paper swipe review queue save skip papers",
     group: "Navigation",
   },
   {

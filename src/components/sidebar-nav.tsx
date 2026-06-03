@@ -6,6 +6,7 @@ import {
   Database,
   FileText,
   FlaskConical,
+  Gamepad2,
   Info,
   Library,
   Radio,
@@ -40,7 +41,10 @@ const browseItems: NavItem[] = [
   { href: "/papers", label: "Papers", icon: FileText },
   { href: "/sources", label: "Sources", icon: Activity },
 ];
-const personalItems: NavItem[] = [{ href: "/saved", label: "Saved", icon: BookMarked }];
+const personalItems: NavItem[] = [
+  { href: "/saved", label: "Saved", icon: BookMarked },
+  { href: "/game", label: "Paper Swipe", icon: Gamepad2 },
+];
 const projectItems: NavItem[] = [{ href: "/project", label: "About project", icon: Info }];
 
 export function SidebarNav({ counts }: { counts: SidebarCounts }) {
