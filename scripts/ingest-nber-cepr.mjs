@@ -699,7 +699,7 @@ function repecUrlFromCrossrefItem(source, item) {
   const textMiningUrl = (item.link ?? []).find((link) =>
     /api\.elsevier\.com\/content\/article\/PII:/i.test(link.URL ?? ""),
   )?.URL;
-  const pii = textMiningUrl?.match(/PII:([^?]+)/i)?.[1]?.toLowerCase();
+  const pii = textMiningUrl?.match(/PII:S?([^?]+)/i)?.[1]?.toLowerCase();
   const year = parseCrossrefDate(item).slice(0, 4);
   const volume = item.volume;
   const issue = String(item.issue || "C").toLowerCase();
@@ -711,6 +711,26 @@ function repecUrlFromCrossrefItem(source, item) {
   return `https://ideas.repec.org/a/eee/${serialCode}/v${volume}y${year}i${issue}s${pii}.html`;
 }
 
+function econPapersMirrorUrl(ideasUrl) {
+  const elsevierMatch = ideasUrl.match(
+    /^https:\/\/ideas\.repec\.org\/a\/([^/]+)\/([^/]+)\/v([^y]+)y([^i]+)i([^s]+)s([^.]+)\.html$/i,
+  );
+
+  if (elsevierMatch) {
+    const [, provider, series, volume, year, issue, item] = elsevierMatch;
+    return `https://econpapers.repec.org/article/${provider}${series}/v_3a${volume}_3ay_3a${year}_3ai_3a${issue}_3as${item}.htm`;
+  }
+
+  const doiMatch = ideasUrl.match(/^https:\/\/ideas\.repec\.org\/a\/([^/]+)\/([^/]+)\/(doi.+)\.html$/i);
+
+  if (doiMatch) {
+    const [, provider, series, item] = doiMatch;
+    return `https://econpapers.repec.org/article/${provider}${series}/${item}.htm`;
+  }
+
+  return "";
+}
+
 function extractIdeasAbstract(html) {
   const abstractBody = firstMatch(html, /<div\s+id=["']abstract-body["']>\s*([\s\S]*?)\s*<\/div>/i);
 
@@ -720,6 +740,58 @@ function extractIdeasAbstract(html) {
 
   const description = extractMeta(html, "description").replace(/^Downloadable\s+\(with restrictions\)!\s*/i, "");
   return stripHtml(description);
+}
+
+function extractEconPapersAbstract(html) {
+  const citationAbstract = firstMatch(
+    html,
+    /<meta\s+name=["']citation_abstract["']\s+content=["']([^"']*)["']\s*\/?>/i,
+  );
+
+  if (citationAbstract) {
+    return stripHtml(citationAbstract);
+  }
+
+  return stripHtml(firstMatch(html, /Abstract:\s*([\s\S]*?)(?:<p>|<br|<meta|<\/td>)/i));
+}
+
+async function fetchRepecPageAbstract(url, extractor) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        headers: {
+          accept: "text/html,*/*;q=0.5",
+          "user-agent": "Mozilla/5.0 econ-papers-terminal/0.1 (+local prototype)",
+        },
+      });
+
+      if (response.status === 404) {
+        return "";
+      }
+
+      if (!response.ok) {
+        if (response.status >= 500 || response.status === 429) {
+          await sleep(500 * (attempt + 1));
+          continue;
+        }
+
+        return "";
+      }
+
+      const html = await response.text();
+      const abstract = extractor(html);
+
+      if (abstract) {
+        return abstract;
+      }
+    } catch {
+      // Retry transient source failures, then fall through to the next mirror.
+    }
+
+    await sleep(350 * (attempt + 1));
+  }
+
+  return "";
 }
 
 async function fetchRepecAbstract({ source, item, title }) {
@@ -734,8 +806,13 @@ async function fetchRepecAbstract({ source, item, title }) {
   }
 
   try {
-    const html = await fetchText(url);
-    const abstract = extractIdeasAbstract(html);
+    let abstract = await fetchRepecPageAbstract(url, extractIdeasAbstract);
+
+    if (!hasInformativeText(abstract, title)) {
+      const mirrorUrl = econPapersMirrorUrl(url);
+      abstract = mirrorUrl ? await fetchRepecPageAbstract(mirrorUrl, extractEconPapersAbstract) : "";
+    }
+
     const informativeAbstract = hasInformativeText(abstract, title) ? abstract : "";
     repecAbstractCache.set(url, informativeAbstract);
     return informativeAbstract;
