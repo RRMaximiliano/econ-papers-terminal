@@ -408,6 +408,8 @@ function hasInformativeText(value = "", title = "") {
 }
 
 const openAlexAbstractCache = new Map();
+const openAlexTitleAbstractCache = new Map();
+const nberTitleAbstractCache = new Map();
 const repecAbstractCache = new Map();
 const elsevierAbstractCache = new Map();
 
@@ -436,6 +438,85 @@ function abstractFromOpenAlexIndex(index) {
   return words.filter(Boolean).join(" ").trim();
 }
 
+function openAlexTitleSearchUrl(title) {
+  const params = new URLSearchParams({
+    search: title,
+    "per-page": "8",
+  });
+
+  if (OPENALEX_MAILTO) {
+    params.set("mailto", OPENALEX_MAILTO);
+  }
+
+  return `https://api.openalex.org/works?${params.toString()}`;
+}
+
+function crossrefTitleSearchUrl(title) {
+  const params = new URLSearchParams({
+    "query.title": title,
+    rows: "8",
+  });
+  return `https://api.crossref.org/works?${params.toString()}`;
+}
+
+function normalizedTitleWithAllowedPrefix(value = "") {
+  return normalizeComparableText(value).replace(
+    /^(data and code for|replication data for|replication package for)\s+/,
+    "",
+  );
+}
+
+function authorKey(value = "") {
+  return normalizeComparableText(value)
+    .split(" ")
+    .filter((part) => part.length > 1)
+    .at(-1) ?? "";
+}
+
+function openAlexAuthorNames(work) {
+  return (work.authorships ?? [])
+    .map((authorship) => authorship.author?.display_name)
+    .filter(Boolean);
+}
+
+function crossrefAuthorNames(item) {
+  return (item.author ?? [])
+    .map((author) => `${author.given ?? ""} ${author.family ?? ""}`.trim())
+    .filter(Boolean);
+}
+
+function hasAuthorOverlap(localAuthors, candidateAuthors) {
+  const localKeys = new Set(localAuthors.map(authorKey).filter(Boolean));
+
+  if (localKeys.size === 0 || candidateAuthors.length === 0) {
+    return true;
+  }
+
+  return candidateAuthors.some((author) => localKeys.has(authorKey(author)));
+}
+
+function isOpenAlexTitleMatch(work, title) {
+  const target = normalizeComparableText(title);
+  const candidate = normalizeComparableText(work.title ?? "");
+  const candidateWithoutPrefix = normalizedTitleWithAllowedPrefix(work.title ?? "");
+
+  return candidate === target || candidateWithoutPrefix === target;
+}
+
+function isAcceptableOpenAlexFallbackType(work, title) {
+  if (["report", "preprint", "article"].includes(work.type)) {
+    return true;
+  }
+
+  if (work.type !== "dataset") {
+    return false;
+  }
+
+  const candidate = normalizeComparableText(work.title ?? "");
+  const target = normalizeComparableText(title);
+  return candidate.startsWith(`data and code for ${target}`) || candidate.startsWith(`replication data for ${target}`);
+}
+
 async function fetchOpenAlexAbstract(doi) {
   const normalizedDoi = normalizeDoi(doi);
 
@@ -456,6 +537,96 @@ async function fetchOpenAlexAbstract(doi) {
     openAlexAbstractCache.set(normalizedDoi, "");
     return "";
   }
+}
+
+async function fetchOpenAlexTitleAbstract({ title, doi, authors }) {
+  const titleKey = normalizeComparableText(title);
+
+  if (!titleKey) {
+    return "";
+  }
+
+  if (openAlexTitleAbstractCache.has(titleKey)) {
+    return openAlexTitleAbstractCache.get(titleKey);
+  }
+
+  try {
+    const data = await fetchJson(openAlexTitleSearchUrl(title));
+    const normalizedDoi = normalizeDoi(doi);
+
+    for (const work of data.results ?? []) {
+      const workDoi = normalizeDoi(work.doi);
+
+      if (workDoi && normalizedDoi && workDoi === normalizedDoi) {
+        continue;
+      }
+
+      if (
+        !isOpenAlexTitleMatch(work, title) ||
+        !isAcceptableOpenAlexFallbackType(work, title) ||
+        !hasAuthorOverlap(authors, openAlexAuthorNames(work))
+      ) {
+        continue;
+      }
+
+      const abstract = abstractFromOpenAlexIndex(work.abstract_inverted_index);
+
+      if (hasInformativeText(abstract, title)) {
+        openAlexTitleAbstractCache.set(titleKey, abstract);
+        return abstract;
+      }
+    }
+  } catch {
+    // Leave the abstract empty if OpenAlex title search fails.
+  }
+
+  openAlexTitleAbstractCache.set(titleKey, "");
+  return "";
+}
+
+async function fetchNberTitleAbstract({ title, doi, authors }) {
+  const titleCacheKey = normalizeComparableText(title);
+
+  if (!titleCacheKey) {
+    return "";
+  }
+
+  if (nberTitleAbstractCache.has(titleCacheKey)) {
+    return nberTitleAbstractCache.get(titleCacheKey);
+  }
+
+  try {
+    const data = await fetchJson(crossrefTitleSearchUrl(title));
+    const normalizedDoi = normalizeDoi(doi);
+
+    for (const item of data.message?.items ?? []) {
+      const itemTitle = stripHtml(item.title?.[0] ?? "");
+      const itemDoi = normalizeDoi(item.DOI);
+      const nberPaperId = itemDoi.match(/^10\.3386\/(w\d+)$/i)?.[1]?.toLowerCase();
+
+      if (
+        !nberPaperId ||
+        (itemDoi && normalizedDoi && itemDoi === normalizedDoi) ||
+        normalizeComparableText(itemTitle) !== titleCacheKey ||
+        !hasAuthorOverlap(authors, crossrefAuthorNames(item))
+      ) {
+        continue;
+      }
+
+      const html = await fetchText(`https://www.nber.org/papers/${nberPaperId}`);
+      const abstract = extractNberAbstract(html, "");
+
+      if (hasInformativeText(abstract, title)) {
+        nberTitleAbstractCache.set(titleCacheKey, abstract);
+        return abstract;
+      }
+    }
+  } catch {
+    // Leave the abstract empty if Crossref or NBER lookup fails.
+  }
+
+  nberTitleAbstractCache.set(titleCacheKey, "");
+  return "";
 }
 
 function elsevierAbstractUrl(kind, doi) {
@@ -574,7 +745,7 @@ async function fetchRepecAbstract({ source, item, title }) {
   }
 }
 
-async function resolveJournalAbstract({ crossrefAbstract, doi, item, source, title }) {
+async function resolveJournalAbstract({ crossrefAbstract, doi, item, source, title, authors }) {
   if (hasInformativeText(crossrefAbstract, title)) {
     return crossrefAbstract;
   }
@@ -591,7 +762,19 @@ async function resolveJournalAbstract({ crossrefAbstract, doi, item, source, tit
     return openAlexAbstract;
   }
 
-  return fetchRepecAbstract({ source, item, title });
+  const repecAbstract = await fetchRepecAbstract({ source, item, title });
+
+  if (hasInformativeText(repecAbstract, title)) {
+    return repecAbstract;
+  }
+
+  const openAlexTitleAbstract = await fetchOpenAlexTitleAbstract({ title, doi, authors });
+
+  if (hasInformativeText(openAlexTitleAbstract, title)) {
+    return openAlexTitleAbstract;
+  }
+
+  return fetchNberTitleAbstract({ title, doi, authors });
 }
 
 async function fetchJson(url) {
@@ -1302,7 +1485,7 @@ async function ingestTopJournal({ source, title: journalTitle, issn }) {
     const date = parseCrossrefDate(item);
     const authors = crossrefAuthors(item.author);
     const doi = item.DOI;
-    const abstract = await resolveJournalAbstract({ crossrefAbstract, doi, item, source, title });
+    const abstract = await resolveJournalAbstract({ crossrefAbstract, doi, item, source, title, authors });
     const text = `${title} ${abstract} ${(item.subject ?? []).join(" ")}`;
     const fields = tagWithRules(text, rules.fields);
     const methods = unique(tagWithRules(text, rules.methods));
@@ -1371,7 +1554,7 @@ async function ingestTopJournal({ source, title: journalTitle, issn }) {
           sourceId: doi,
         },
       ],
-      sourceNote: `Generated from Crossref metadata for ${journalTitle}. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex, and RePEc/IDEAS when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
+      sourceNote: `Generated from Crossref metadata for ${journalTitle}. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
     });
   }
 
