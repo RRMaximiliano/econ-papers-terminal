@@ -1,18 +1,22 @@
 "use client";
 
-import { ArrowUpRight, Check, RotateCcw, X } from "lucide-react";
+import { ArrowUpRight, Check, RotateCcw, Undo2, X } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Paper, PaperField } from "@/lib/catalog";
 import { fields, paperAbstractDisplay } from "@/lib/catalog";
 import { ReasonChip, SourceChip } from "./chips";
-import { savePaperId, useSavedPapers } from "./save-button";
+import { removeSavedPaperId, savePaperId, useSavedPapers } from "./save-button";
 
 type SwipeField = PaperField | "All";
 type Action = "save" | "skip";
+type DragStart = { x: number; y: number };
+type ReviewRecord = { paperId: string; action: Action };
 
 const dragThreshold = 88;
+const mobileDragThreshold = 72;
 const maxDrag = 190;
+const mobileEdgeGuard = 24;
 const exitDistance = 720;
 const exitDuration = 180;
 
@@ -26,7 +30,10 @@ function shufflePapers(papers: Paper[]) {
 }
 
 function isInteractiveSwipeTarget(target: EventTarget | null) {
-  return target instanceof Element && Boolean(target.closest("a,button,input,select,textarea"));
+  return (
+    target instanceof Element &&
+    Boolean(target.closest("a,button,input,select,textarea,[data-swipe-ignore]"))
+  );
 }
 
 export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
@@ -34,10 +41,12 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
   const [paperOrder, setPaperOrder] = useState(initialPapers);
   const [field, setField] = useState<SwipeField>("All");
   const [reviewedIds, setReviewedIds] = useState<string[]>([]);
-  const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
+  const [dragStart, setDragStart] = useState<DragStart | null>(null);
   const [drag, setDrag] = useState({ x: 0, y: 0 });
   const [exitAction, setExitAction] = useState<Action | null>(null);
   const [lastAction, setLastAction] = useState<Action | null>(null);
+  const [reviewHistory, setReviewHistory] = useState<ReviewRecord[]>([]);
+  const [detailsPaper, setDetailsPaper] = useState<Paper | null>(null);
 
   const fieldPapers = useMemo(() => {
     if (field === "All") {
@@ -51,15 +60,19 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
   const queue = fieldPapers.filter((paper) => !reviewedSet.has(paper.id) && !savedSet.has(paper.id));
   const currentPaper = queue[0] ?? null;
   const nextPaper = queue[1] ?? null;
+  const lastReview = reviewHistory.at(-1) ?? null;
+  const selectedDetailsPaper = detailsPaper ?? currentPaper;
 
   function selectField(nextField: SwipeField) {
     setField(nextField);
     setPaperOrder(shufflePapers(initialPapers));
     setReviewedIds([]);
+    setReviewHistory([]);
     setDrag({ x: 0, y: 0 });
     setDragStart(null);
     setExitAction(null);
     setLastAction(null);
+    setDetailsPaper(null);
   }
 
   function advance(action: Action) {
@@ -72,8 +85,10 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
     }
 
     setLastAction(action);
+    setReviewHistory((history) => [...history, { paperId: currentPaper.id, action }]);
     setExitAction(action);
     setDragStart(null);
+    setDetailsPaper(null);
 
     window.setTimeout(() => {
       setReviewedIds((ids) => [...ids, currentPaper.id]);
@@ -85,10 +100,30 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
   function resetQueue() {
     setPaperOrder(shufflePapers(initialPapers));
     setReviewedIds([]);
+    setReviewHistory([]);
     setDrag({ x: 0, y: 0 });
     setDragStart(null);
     setExitAction(null);
     setLastAction(null);
+    setDetailsPaper(null);
+  }
+
+  function undoLastAction() {
+    if (!lastReview || exitAction) {
+      return;
+    }
+
+    if (lastReview.action === "save") {
+      removeSavedPaperId(lastReview.paperId);
+    }
+
+    setReviewedIds((ids) => ids.filter((id) => id !== lastReview.paperId));
+    setReviewHistory((history) => history.slice(0, -1));
+    setLastAction(reviewHistory.at(-2)?.action ?? null);
+    setDrag({ x: 0, y: 0 });
+    setDragStart(null);
+    setExitAction(null);
+    setDetailsPaper(null);
   }
 
   function onPointerDown(event: React.PointerEvent<HTMLElement>) {
@@ -96,7 +131,20 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
       return;
     }
 
-    event.currentTarget.setPointerCapture(event.pointerId);
+    const isMobileViewport = window.matchMedia("(max-width: 639px)").matches;
+    if (
+      isMobileViewport &&
+      (event.clientX < mobileEdgeGuard || event.clientX > window.innerWidth - mobileEdgeGuard)
+    ) {
+      return;
+    }
+
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Pointer capture is an enhancement; the gesture still works without it.
+    }
+
     setDragStart({ x: event.clientX, y: event.clientY });
   }
 
@@ -107,6 +155,11 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
 
     const nextX = Math.max(-maxDrag, Math.min(maxDrag, event.clientX - dragStart.x));
     const nextY = Math.max(-48, Math.min(48, event.clientY - dragStart.y));
+
+    if (Math.abs(nextX) > 4) {
+      event.preventDefault();
+    }
+
     setDrag({ x: nextX, y: nextY });
   }
 
@@ -115,12 +168,16 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
       return;
     }
 
-    if (drag.x > dragThreshold) {
+    const threshold = window.matchMedia("(max-width: 639px)").matches
+      ? mobileDragThreshold
+      : dragThreshold;
+
+    if (drag.x > threshold) {
       advance("save");
       return;
     }
 
-    if (drag.x < -dragThreshold) {
+    if (drag.x < -threshold) {
       advance("skip");
       return;
     }
@@ -128,6 +185,35 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
     setDrag({ x: 0, y: 0 });
     setDragStart(null);
   }
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (
+        event.target instanceof Element &&
+        event.target.closest("input,textarea,select,[contenteditable='true']")
+      ) {
+        return;
+      }
+
+      if (event.key === "ArrowRight" || event.key.toLowerCase() === "s") {
+        event.preventDefault();
+        advance("save");
+      }
+
+      if (event.key === "ArrowLeft" || event.key.toLowerCase() === "x") {
+        event.preventDefault();
+        advance("skip");
+      }
+
+      if (event.key.toLowerCase() === "u" || event.key === "Backspace") {
+        event.preventDefault();
+        undoLastAction();
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
 
   const activeX =
     exitAction === "save" ? exitDistance : exitAction === "skip" ? -exitDistance : drag.x;
@@ -141,49 +227,52 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
 
   return (
     <div>
-      <header className="border-b border-[color:var(--border)] px-4 py-4 sm:px-6 sm:py-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <header className="border-b border-[color:var(--border)] px-4 py-2.5 sm:px-6 sm:py-5">
+        <div className="flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
-            <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+            <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)] sm:text-[11px]">
               Review queue
             </div>
-            <h1 className="mt-2 text-[25px] font-semibold leading-tight tracking-tight text-[color:var(--fg)] sm:mt-3 sm:text-[34px]">
+            <h1 className="mt-1 text-[22px] font-semibold leading-tight tracking-tight text-[color:var(--fg)] sm:mt-3 sm:text-[34px]">
               Paper Swipe
             </h1>
-            <p className="mt-2 max-w-3xl text-[13px] leading-6 text-[color:var(--fg-muted)] sm:mt-3">
+            <p className="mt-1.5 max-w-3xl text-[12.5px] leading-5 text-[color:var(--fg-muted)] sm:mt-3 sm:text-[13px] sm:leading-6">
               Browse recent economics papers one card at a time. Save the ones worth returning to;
               skip the rest.
             </p>
           </div>
 
-          <div className="grid grid-cols-3 overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--border)] font-mono shadow-[var(--shadow-sm)] lg:min-w-[300px]">
+          <div className="hidden grid-cols-3 overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--border)] font-mono shadow-[var(--shadow-sm)] sm:grid lg:min-w-[300px]">
             <Metric value={queue.length.toString()} label="remaining" />
             <Metric value={reviewedIds.length.toString()} label="seen" />
             <Metric value={savedIds.length.toString()} label="saved" />
           </div>
         </div>
 
-        <div className="mt-5 overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] shadow-[var(--shadow-sm)]">
-          <div className="flex min-h-10 flex-wrap items-center justify-between gap-2 border-b border-[color:var(--border)] px-3 py-2">
+        <div className="mt-3 overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] shadow-[var(--shadow-sm)] sm:mt-5">
+          <div className="flex min-h-8 flex-wrap items-center justify-between gap-2 border-b border-[color:var(--border)] px-3 py-1 sm:min-h-10 sm:py-2">
             <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
               Field filter
+            </span>
+            <span className="font-mono text-[10.5px] text-[color:var(--fg-faint)] sm:hidden">
+              {queue.length} left
             </span>
             <button
               type="button"
               onClick={resetQueue}
-              className="inline-flex h-6 items-center gap-1 rounded-md border border-[color:var(--border)] px-2 text-[11.5px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+              className="hidden h-6 items-center gap-1 rounded-md border border-[color:var(--border)] px-2 text-[11.5px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] sm:inline-flex"
             >
               <RotateCcw className="h-3 w-3" />
               Reset
             </button>
           </div>
-          <div className="-mx-px flex gap-1.5 overflow-x-auto px-3 py-2.5 sm:flex-wrap sm:overflow-visible">
+          <div className="-mx-px flex gap-1.5 overflow-x-auto px-3 py-2 sm:flex-wrap sm:overflow-visible sm:py-2.5">
             {(["All", ...fields] as SwipeField[]).map((option) => (
               <button
                 key={option}
                 type="button"
                 onClick={() => selectField(option)}
-                className={`h-8 shrink-0 rounded-md border px-3 text-[12px] font-medium transition sm:h-7 sm:px-2.5 ${
+                className={`h-7 shrink-0 rounded-md border px-3 text-[12px] font-medium transition sm:px-2.5 ${
                   field === option
                     ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--fg-on-fill)]"
                     : "border-[color:var(--border)] bg-[color:var(--chip-default-bg)] text-[color:var(--chip-default-fg)] hover:border-[color:var(--border-strong)] hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
@@ -196,83 +285,80 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
         </div>
       </header>
 
-      <section className="px-3 py-4 sm:px-6 sm:py-5">
-        <div className="mx-auto grid max-w-[720px] gap-3 sm:gap-4">
-          <div className="flex items-center justify-between px-1 text-[12px] text-[color:var(--fg-faint)] sm:hidden">
-            <span>Swipe left to skip</span>
-            <span>Swipe right to save</span>
+      <section className="px-0 py-0 sm:px-6 sm:py-5">
+        <div className="mx-auto grid max-w-[1040px] gap-2 lg:grid-cols-[minmax(0,540px)_minmax(280px,1fr)] lg:items-start lg:gap-5">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-1.5 text-[11.5px] text-[color:var(--fg-faint)] sm:hidden">
+            <span>Left: skip</span>
+            <span className="h-1 w-10 rounded-full bg-[color:var(--border-strong)]" />
+            <span className="text-right">Right: save</span>
           </div>
 
-          <div className="relative h-[min(610px,calc(100dvh-265px))] min-h-[430px] touch-pan-y sm:h-[600px] sm:min-h-0">
-            <SwipeGlow action={dragDirection} progress={swipeProgress} />
-            {nextPaper ? (
-              <PaperGameCard paper={nextPaper} ghost style={{ transform: nextCardTransform }} />
-            ) : null}
+          <div className="grid gap-2 sm:gap-3 lg:gap-4">
+            <div className="relative mx-3 h-[calc(100dvh-360px)] min-h-[360px] overflow-hidden rounded-[20px] sm:mx-0 sm:h-[540px] sm:min-h-0 sm:overflow-visible sm:rounded-none lg:h-[440px]">
+              <SwipeGlow action={dragDirection} progress={swipeProgress} />
+              {nextPaper ? (
+                <PaperGameCard paper={nextPaper} ghost style={{ transform: nextCardTransform }} />
+              ) : null}
 
-            {currentPaper ? (
-              <article
-                onPointerDown={onPointerDown}
-                onPointerMove={onPointerMove}
-                onPointerUp={onPointerUp}
-                onPointerCancel={onPointerUp}
-                className="absolute inset-0 cursor-grab select-none overflow-hidden rounded-[14px] border border-[color:var(--border)] bg-[color:var(--bg-elevated)] p-4 shadow-[var(--shadow-pop)] will-change-transform active:cursor-grabbing sm:rounded-lg sm:p-5"
-                style={{
-                  transform: cardTransform,
-                  transition:
-                    dragStart === null || exitAction
-                      ? `transform ${exitAction ? exitDuration : 180}ms cubic-bezier(.2,.85,.25,1)`
-                      : "none",
-                  touchAction: "pan-y",
-                }}
-              >
-                <SwipeStamp action={dragDirection} progress={swipeProgress} />
-                <PaperGameCard paper={currentPaper} />
-              </article>
-            ) : (
-              <div className="grid h-full place-items-center rounded-[14px] border border-[color:var(--border)] bg-[color:var(--bg-soft)] px-6 text-center sm:rounded-lg">
-                <div className="max-w-sm">
-                  <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
-                    Queue cleared
+              {currentPaper ? (
+                <article
+                  onPointerDown={onPointerDown}
+                  onPointerMove={onPointerMove}
+                  onPointerUp={onPointerUp}
+                  onPointerCancel={onPointerUp}
+                  className="absolute inset-0 cursor-grab select-none overflow-hidden rounded-[20px] border border-[color:var(--border)] bg-[color:var(--bg-elevated)] p-4 shadow-[var(--shadow-pop)] will-change-transform active:cursor-grabbing sm:rounded-lg sm:p-5"
+                  style={{
+                    transform: cardTransform,
+                    transition:
+                      dragStart === null || exitAction
+                        ? `transform ${exitAction ? exitDuration : 180}ms cubic-bezier(.2,.85,.25,1)`
+                        : "none",
+                    touchAction: "none",
+                    overscrollBehavior: "contain",
+                  }}
+                >
+                  <SwipeDecisionOverlay action={dragDirection} progress={swipeProgress} />
+                  <SwipeStamp action={dragDirection} progress={swipeProgress} />
+                  <PaperGameCard paper={currentPaper} onOpenDetails={() => setDetailsPaper(currentPaper)} />
+                </article>
+              ) : (
+                <div className="grid h-full place-items-center rounded-[20px] border border-[color:var(--border)] bg-[color:var(--bg-soft)] px-6 text-center sm:rounded-lg">
+                  <div className="max-w-sm">
+                    <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+                      Queue cleared
+                    </div>
+                    <h2 className="mt-2 text-[20px] font-semibold text-[color:var(--fg)]">
+                      No more papers in this field.
+                    </h2>
+                    <p className="mt-2 text-[13px] leading-6 text-[color:var(--fg-muted)]">
+                      Reset the queue or choose a different field to keep reviewing.
+                    </p>
                   </div>
-                  <h2 className="mt-2 text-[20px] font-semibold text-[color:var(--fg)]">
-                    No more papers in this field.
-                  </h2>
-                  <p className="mt-2 text-[13px] leading-6 text-[color:var(--fg-muted)]">
-                    Reset the queue or choose a different field to keep reviewing.
-                  </p>
                 </div>
-              </div>
-            )}
-          </div>
-
-          <div className="sticky bottom-3 z-10 grid grid-cols-2 gap-2 rounded-[16px] border border-[color:var(--border)] bg-[color:var(--bg-translucent)] p-1.5 shadow-[var(--shadow-pop)] backdrop-blur sm:static sm:rounded-lg sm:bg-[color:var(--bg)] sm:shadow-[var(--shadow-sm)]">
-            <button
-              type="button"
-              onClick={() => advance("skip")}
-              disabled={!currentPaper}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-[12px] text-[13px] font-semibold text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] disabled:cursor-not-allowed disabled:opacity-45 sm:h-11 sm:rounded-md"
-            >
-              <X className="h-5 w-5 sm:h-4 sm:w-4" />
-              Skip
-            </button>
-            <button
-              type="button"
-              onClick={() => advance("save")}
-              disabled={!currentPaper}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-[12px] bg-[color:var(--fg)] text-[13px] font-semibold text-[color:var(--fg-on-fill)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45 sm:h-11 sm:rounded-md"
-            >
-              <Check className="h-5 w-5 sm:h-4 sm:w-4" />
-              Save
-            </button>
-          </div>
-
-          {lastAction ? (
-            <div className="text-center font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
-              Last action: {lastAction === "save" ? "saved" : "skipped"}
+              )}
             </div>
-          ) : null}
+
+            <ActionBar
+              currentPaper={currentPaper}
+              canUndo={Boolean(lastReview)}
+              onSkip={() => advance("skip")}
+              onSave={() => advance("save")}
+              onUndo={undoLastAction}
+              onReset={resetQueue}
+            />
+
+            {lastAction ? (
+              <div className="hidden text-center font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)] sm:block">
+                Last action: {lastAction === "save" ? "saved" : "skipped"}
+              </div>
+            ) : null}
+          </div>
+
+          <DesktopContextPanel paper={selectedDetailsPaper} canUndo={Boolean(lastReview)} />
         </div>
       </section>
+
+      <MobileDetailsSheet paper={detailsPaper} onClose={() => setDetailsPaper(null)} />
     </div>
   );
 }
@@ -288,14 +374,303 @@ function Metric({ value, label }: { value: string; label: string }) {
   );
 }
 
+function ActionBar({
+  currentPaper,
+  canUndo,
+  onSkip,
+  onSave,
+  onUndo,
+  onReset,
+}: {
+  currentPaper: Paper | null;
+  canUndo: boolean;
+  onSkip: () => void;
+  onSave: () => void;
+  onUndo: () => void;
+  onReset: () => void;
+}) {
+  return (
+    <div className="sticky bottom-0 z-10 grid grid-cols-[1fr_auto_1fr] gap-2 border-t border-[color:var(--border)] bg-[color:var(--bg-translucent)] px-3 pb-[calc(env(safe-area-inset-bottom)+10px)] pt-2 shadow-[var(--shadow-pop)] backdrop-blur sm:static sm:grid-cols-[1fr_auto_1fr] sm:rounded-lg sm:border sm:bg-[color:var(--bg)] sm:p-1.5 sm:shadow-[var(--shadow-sm)]">
+      <button
+        type="button"
+        onClick={onSkip}
+        disabled={!currentPaper}
+        title="Skip"
+        className="inline-flex h-12 items-center justify-center gap-2 rounded-[14px] border border-[color:var(--border)] bg-[color:var(--bg)] text-[13px] font-semibold text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] disabled:cursor-not-allowed disabled:opacity-45 sm:h-11 sm:rounded-md sm:border-0 sm:bg-transparent"
+      >
+        <X className="h-5 w-5 sm:h-4 sm:w-4" />
+        Skip
+      </button>
+      <button
+        type="button"
+        onClick={canUndo ? onUndo : onReset}
+        disabled={!canUndo && !currentPaper}
+        className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[color:var(--border)] bg-[color:var(--bg)] text-[color:var(--fg-muted)] shadow-[var(--shadow-sm)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] disabled:cursor-not-allowed disabled:opacity-45"
+        aria-label={canUndo ? "Undo last paper swipe" : "Reset paper swipe queue"}
+        title={canUndo ? "Undo last action" : "Reset"}
+      >
+        {canUndo ? <Undo2 className="h-4 w-4" /> : <RotateCcw className="h-4 w-4" />}
+      </button>
+      <button
+        type="button"
+        onClick={onSave}
+        disabled={!currentPaper}
+        title="Save"
+        className="inline-flex h-12 items-center justify-center gap-2 rounded-[14px] bg-[color:var(--fg)] text-[13px] font-semibold text-[color:var(--fg-on-fill)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45 sm:h-11 sm:rounded-md"
+      >
+        <Check className="h-5 w-5 sm:h-4 sm:w-4" />
+        Save
+      </button>
+    </div>
+  );
+}
+
+function PaperDetailsPanel({ paper, className = "" }: { paper: Paper | null; className?: string }) {
+  if (!paper) {
+    return (
+      <aside
+        className={`rounded-lg border border-[color:var(--border)] bg-[color:var(--bg-soft)] p-4 ${className}`}
+      >
+        <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+          Paper details
+        </div>
+        <p className="mt-3 text-[13px] leading-6 text-[color:var(--fg-muted)]">
+          Choose a field or reset the queue to continue reviewing papers.
+        </p>
+      </aside>
+    );
+  }
+
+  const primaryVersion = paper.versions[0];
+  const body = paperAbstractDisplay(paper);
+
+  return (
+    <aside
+      className={`sticky top-14 max-h-[calc(100dvh-72px)] overflow-y-auto rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-4 shadow-[var(--shadow-sm)] ${className}`}
+      data-swipe-ignore="true"
+    >
+      <div className="flex flex-wrap items-center gap-1.5">
+        <SourceChip source={primaryVersion.source} />
+        <span className="font-mono text-[11px] text-[color:var(--fg-faint)]">{paper.date}</span>
+      </div>
+      <h2 className="mt-3 text-[18px] font-semibold leading-snug text-[color:var(--fg)]">
+        {paper.title}
+      </h2>
+      <p className="mt-2 text-[12.5px] leading-5 text-[color:var(--fg-muted)]">
+        {paper.authors.join(", ")}
+      </p>
+
+      <div className="mt-4 grid gap-3">
+        <DetailGroup label="Fields" values={paper.fields} />
+        <DetailGroup label="Methods" values={paper.methods} />
+        <DetailGroup label="Datasets" values={paper.datasets} />
+        <DetailGroup label="JEL" values={paper.jelCodes} />
+      </div>
+
+      <section className="mt-4 rounded-md border border-[color:var(--border)] bg-[color:var(--bg-soft)]">
+        <div className="border-b border-[color:var(--border)] px-3 py-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+          {body.label}
+        </div>
+        <p className="px-3 py-3 text-[13px] leading-6 text-[color:var(--fg)]">{body.text}</p>
+      </section>
+
+      <section className="mt-4">
+        <div className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+          Source links
+        </div>
+        <div className="mt-2 grid gap-2">
+          {paper.versions.map((version) => (
+            <a
+              key={`${version.source}-${version.url}`}
+              href={version.url}
+              target="_blank"
+              rel="noreferrer"
+              className="flex min-w-0 items-center justify-between gap-2 rounded-md border border-[color:var(--border)] px-3 py-2 text-[12px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+            >
+              <span className="min-w-0 truncate">{version.label}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+            </a>
+          ))}
+          <Link
+            href={`/papers/${encodeURIComponent(paper.id)}`}
+            className="flex items-center justify-between gap-2 rounded-md border border-[color:var(--border)] px-3 py-2 text-[12px] font-semibold text-[color:var(--fg)] transition hover:bg-[color:var(--bg-hover)]"
+          >
+            Full paper page
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </section>
+    </aside>
+  );
+}
+
+function DesktopContextPanel({ paper, canUndo }: { paper: Paper | null; canUndo: boolean }) {
+  if (!paper) {
+    return (
+      <aside className="hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--bg-soft)] p-4 lg:block">
+        <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+          Review context
+        </div>
+        <p className="mt-3 text-[13px] leading-6 text-[color:var(--fg-muted)]">
+          Reset the queue or choose another field to continue.
+        </p>
+      </aside>
+    );
+  }
+
+  const primaryVersion = paper.versions[0];
+
+  return (
+    <aside
+      className="sticky top-14 hidden max-h-[calc(100dvh-72px)] overflow-y-auto rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-4 shadow-[var(--shadow-sm)] lg:block"
+      data-swipe-ignore="true"
+    >
+      <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+        Review context
+      </div>
+
+      <section className="mt-3 rounded-md border border-[color:var(--border)] bg-[color:var(--bg-soft)] p-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <SourceChip source={primaryVersion.source} />
+          <span className="font-mono text-[11px] text-[color:var(--fg-faint)]">{paper.date}</span>
+        </div>
+        <div className="mt-2 truncate font-mono text-[11px] text-[color:var(--fg-faint)]">
+          {primaryVersion.label}
+        </div>
+      </section>
+
+      <div className="mt-4 grid gap-3">
+        <DetailGroup label="Fields" values={paper.fields} />
+        <DetailGroup label="Methods" values={paper.methods} />
+        <DetailGroup label="Datasets" values={paper.datasets} />
+        <DetailGroup label="JEL" values={paper.jelCodes} />
+      </div>
+
+      <section className="mt-4">
+        <div className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+          Source links
+        </div>
+        <div className="mt-2 grid gap-2">
+          {paper.versions.map((version) => (
+            <a
+              key={`${version.source}-${version.url}`}
+              href={version.url}
+              target="_blank"
+              rel="noreferrer"
+              className="flex min-w-0 items-center justify-between gap-2 rounded-md border border-[color:var(--border)] px-3 py-2 text-[12px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+            >
+              <span className="min-w-0 truncate">{version.label}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+            </a>
+          ))}
+          <Link
+            href={`/papers/${encodeURIComponent(paper.id)}`}
+            className="flex items-center justify-between gap-2 rounded-md border border-[color:var(--border)] px-3 py-2 text-[12px] font-semibold text-[color:var(--fg)] transition hover:bg-[color:var(--bg-hover)]"
+          >
+            Full paper page
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </section>
+
+      <section className="mt-4 rounded-md border border-[color:var(--border)] bg-[color:var(--bg-soft)] p-3">
+        <div className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+          Keyboard
+        </div>
+        <div className="mt-2 grid gap-1.5 text-[12px] leading-5 text-[color:var(--fg-muted)]">
+          <KeyboardHint keys="→ or S" label="Save paper" />
+          <KeyboardHint keys="← or X" label="Skip paper" />
+          <KeyboardHint keys="U" label={canUndo ? "Undo last action" : "Undo when available"} />
+        </div>
+      </section>
+    </aside>
+  );
+}
+
+function KeyboardHint({ keys, label }: { keys: string; label: string }) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <span>{label}</span>
+      <kbd className="rounded border border-[color:var(--border)] bg-[color:var(--bg)] px-1.5 py-0.5 font-mono text-[10.5px] text-[color:var(--fg-faint)]">
+        {keys}
+      </kbd>
+    </div>
+  );
+}
+
+function DetailGroup({ label, values }: { label: string; values: string[] }) {
+  if (values.length === 0) {
+    return null;
+  }
+
+  return (
+    <div>
+      <div className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+        {label}
+      </div>
+      <div className="mt-1 flex flex-wrap gap-1.5">
+        {values.map((value) => (
+          <ReasonChip key={`${label}-${value}`}>{value}</ReasonChip>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MobileDetailsSheet({
+  paper,
+  onClose,
+}: {
+  paper: Paper | null;
+  onClose: () => void;
+}) {
+  if (!paper) {
+    return null;
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 lg:hidden">
+      <button
+        type="button"
+        className="absolute inset-0 cursor-default bg-black/20 backdrop-blur-[1px]"
+        aria-label="Close paper details"
+        onClick={onClose}
+      />
+      <div className="absolute inset-x-0 bottom-0 max-h-[92dvh] overflow-hidden rounded-t-[22px] border border-[color:var(--border)] bg-[color:var(--bg)] shadow-[var(--shadow-pop)]">
+        <div className="flex items-center justify-between border-b border-[color:var(--border)] px-4 py-3">
+          <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+            Paper details
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="grid h-8 w-8 place-items-center rounded-md text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+            aria-label="Close paper details"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+        <div className="max-h-[calc(92dvh-57px)] overflow-y-auto px-4 py-4">
+          <PaperDetailsPanel
+            paper={paper}
+            className="static max-h-none overflow-visible border-0 p-0 shadow-none"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function PaperGameCard({
   paper,
   ghost = false,
   style,
+  onOpenDetails,
 }: {
   paper: Paper;
   ghost?: boolean;
   style?: React.CSSProperties;
+  onOpenDetails?: () => void;
 }) {
   const primaryVersion = paper.versions[0];
   const body = paperAbstractDisplay(paper);
@@ -305,7 +680,7 @@ function PaperGameCard({
       style={style}
       className={
         ghost
-          ? "absolute inset-x-4 top-5 h-[calc(100%-18px)] rounded-[14px] border border-[color:var(--border)] bg-[color:var(--bg-soft)] opacity-75 shadow-[var(--shadow-sm)] transition-transform duration-150 sm:inset-x-3 sm:top-4 sm:h-[calc(100%-16px)] sm:rounded-lg"
+          ? "absolute inset-x-4 top-5 h-[calc(100%-18px)] rounded-[20px] border border-[color:var(--border)] bg-[color:var(--bg-soft)] opacity-75 shadow-[var(--shadow-sm)] transition-transform duration-150 sm:inset-x-3 sm:top-4 sm:h-[calc(100%-16px)] sm:rounded-lg"
           : "grid h-full grid-rows-[auto_auto_minmax(0,1fr)_auto] gap-3 sm:gap-4"
       }
     >
@@ -333,36 +708,77 @@ function PaperGameCard({
             </p>
           </div>
 
-          <div className="min-h-0 overflow-hidden rounded-[10px] border border-[color:var(--border)] bg-[color:var(--bg-soft)] sm:rounded-md">
+          <div
+            data-swipe-ignore="true"
+            className="min-h-0 overflow-hidden rounded-[14px] border border-[color:var(--border)] bg-[color:var(--bg-soft)] sm:rounded-md"
+          >
             <div className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
               <div className="border-b border-[color:var(--border)] px-3 py-2">{body.label}</div>
             </div>
-            <p className="max-h-full overflow-y-auto px-3 py-3 text-[13.5px] leading-7 text-[color:var(--fg)] sm:text-[14px]">
+            <p
+              className="max-h-full overflow-y-auto px-3 py-3 text-[13.5px] leading-7 text-[color:var(--fg)] sm:text-[14px]"
+              style={{ touchAction: "pan-y", overscrollBehavior: "contain" }}
+            >
               {body.text}
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-[color:var(--divider)] pt-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex min-w-0 flex-wrap gap-1.5">
-              {paper.reasonChips.slice(0, 6).map((chip) => (
+          <div
+            data-swipe-ignore="true"
+            className="flex flex-col gap-2 border-t border-[color:var(--divider)] pt-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-3"
+          >
+            <div className="flex min-w-0 flex-wrap gap-1.5 overflow-hidden sm:max-h-none">
+              {paper.reasonChips.slice(0, 4).map((chip) => (
                 <ReasonChip key={chip}>{chip}</ReasonChip>
               ))}
             </div>
-            <Link
-              href={`/papers/${encodeURIComponent(paper.id)}`}
+            <button
+              type="button"
               onPointerDown={(event) => event.stopPropagation()}
               onPointerMove={(event) => event.stopPropagation()}
               onPointerUp={(event) => event.stopPropagation()}
-              onClick={(event) => event.stopPropagation()}
-              draggable={false}
-              className="inline-flex h-8 w-fit shrink-0 items-center gap-2 rounded-md border border-[color:var(--border)] px-3 text-[12px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+              onClick={(event) => {
+                event.stopPropagation();
+                onOpenDetails?.();
+              }}
+              className="inline-flex h-9 w-full shrink-0 items-center justify-center gap-2 rounded-md border border-[color:var(--border)] px-3 text-[12px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] lg:hidden"
             >
               Open details
               <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
+            </button>
           </div>
         </>
       )}
+    </div>
+  );
+}
+
+function SwipeDecisionOverlay({ action, progress }: { action: Action | null; progress: number }) {
+  if (!action) {
+    return null;
+  }
+
+  const isSave = action === "save";
+
+  return (
+    <div
+      className={`pointer-events-none absolute inset-0 z-10 rounded-[inherit] transition-opacity ${
+        isSave
+          ? "bg-[linear-gradient(90deg,transparent_45%,var(--chip-green-bg))]"
+          : "bg-[linear-gradient(270deg,transparent_45%,var(--chip-red-bg))]"
+      }`}
+      style={{ opacity: Math.min(0.55, progress * 0.55) }}
+    >
+      <div
+        className={`absolute top-1/2 flex -translate-y-1/2 items-center gap-2 rounded-full border px-3 py-2 font-mono text-[12px] uppercase tracking-[0.08em] shadow-[var(--shadow-sm)] ${
+          isSave
+            ? "right-4 border-[color:var(--chip-green-fg)] bg-[color:var(--bg)] text-[color:var(--chip-green-fg)]"
+            : "left-4 border-[color:var(--chip-red-fg)] bg-[color:var(--bg)] text-[color:var(--chip-red-fg)]"
+        }`}
+      >
+        {isSave ? <Check className="h-4 w-4" /> : <X className="h-4 w-4" />}
+        {isSave ? "Save" : "Skip"}
+      </div>
     </div>
   );
 }
@@ -389,13 +805,14 @@ function SwipeStamp({ action, progress }: { action: Action | null; progress: num
 
   return (
     <div
-      className={`pointer-events-none absolute top-4 z-10 rounded-full border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] shadow-[var(--shadow-sm)] transition-opacity sm:rounded-md sm:px-2 sm:py-1 ${
+      className={`pointer-events-none absolute top-4 z-20 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] shadow-[var(--shadow-sm)] transition-opacity sm:rounded-md sm:px-2 sm:py-1 ${
         action === "save"
           ? "right-4 border-[color:var(--chip-green-fg)] bg-[color:var(--chip-green-bg)] text-[color:var(--chip-green-fg)]"
           : "left-4 border-[color:var(--chip-red-fg)] bg-[color:var(--chip-red-bg)] text-[color:var(--chip-red-fg)]"
       }`}
       style={{ opacity: Math.min(1, Math.max(0.28, progress)) }}
     >
+      {action === "save" ? <Check className="h-3.5 w-3.5" /> : <X className="h-3.5 w-3.5" />}
       {action === "save" ? "Save" : "Skip"}
     </div>
   );

@@ -37,6 +37,13 @@ export function savePaperId(paperId: string) {
   window.dispatchEvent(new Event("saved-papers-change"));
 }
 
+export function removeSavedPaperId(paperId: string) {
+  const next = readSaved();
+  next.delete(paperId);
+  window.localStorage.setItem(savedPapersStorageKey, JSON.stringify(Array.from(next)));
+  window.dispatchEvent(new Event("saved-papers-change"));
+}
+
 function getSavedSnapshot() {
   if (typeof window === "undefined") {
     return "[]";
