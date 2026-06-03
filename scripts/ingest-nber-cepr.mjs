@@ -7,6 +7,7 @@ const WPS_URL = `https://search.worldbank.org/api/v3/wds?format=json&fl=*&rows=$
 const TOP_JOURNAL_ROWS = Number(process.env.TOP_JOURNAL_ROWS ?? 40);
 const TOP_JOURNAL_FROM_DATE = process.env.TOP_JOURNAL_FROM_DATE ?? "2025-01-01";
 const OPENALEX_MAILTO = process.env.OPENALEX_MAILTO ?? "";
+const ELSEVIER_API_KEY = process.env.ELSEVIER_API_KEY ?? "";
 const TODAY = new Date().toISOString().slice(0, 10);
 const missingAbstractPatterns = [
   /^Crossref metadata did not include an abstract/i,
@@ -14,7 +15,14 @@ const missingAbstractPatterns = [
 ];
 const repecSerialCodes = {
   JPubE: "pubeco",
+  EER: "ecoedu",
+  JDE: "deveco",
 };
+const repecDoiSerialCodes = {
+  JOLE: "jlabec",
+  JPE: "jpolec",
+};
+const elsevierSources = new Set(["JPubE", "EER", "JDE"]);
 const topJournalSources = [
   {
     source: "AER",
@@ -401,6 +409,7 @@ function hasInformativeText(value = "", title = "") {
 
 const openAlexAbstractCache = new Map();
 const repecAbstractCache = new Map();
+const elsevierAbstractCache = new Map();
 
 function openAlexWorkUrl(doi) {
   const params = OPENALEX_MAILTO ? `?mailto=${encodeURIComponent(OPENALEX_MAILTO)}` : "";
@@ -449,7 +458,72 @@ async function fetchOpenAlexAbstract(doi) {
   }
 }
 
+function elsevierAbstractUrl(kind, doi) {
+  const encodedDoi = encodeURIComponent(normalizeDoi(doi));
+  return `https://api.elsevier.com/content/${kind}/doi/${encodedDoi}?httpAccept=text/xml&view=META_ABS`;
+}
+
+function extractElsevierAbstract(xml) {
+  const candidates = [
+    firstMatch(xml, /<dc:description[^>]*>([\s\S]*?)<\/dc:description>/i),
+    firstMatch(xml, /<description[^>]*>([\s\S]*?)<\/description>/i),
+    firstMatch(xml, /<ce:abstract[^>]*>([\s\S]*?)<\/ce:abstract>/i),
+    firstMatch(xml, /<abstracts[^>]*>([\s\S]*?)<\/abstracts>/i),
+    firstMatch(xml, /<abstract[^>]*>([\s\S]*?)<\/abstract>/i),
+  ];
+
+  return stripHtml(candidates.find((candidate) => stripHtml(candidate).length > 0) ?? "");
+}
+
+async function fetchElsevierAbstract({ doi, source, title }) {
+  const normalizedDoi = normalizeDoi(doi);
+
+  if (!ELSEVIER_API_KEY || !normalizedDoi || !elsevierSources.has(source)) {
+    return "";
+  }
+
+  if (elsevierAbstractCache.has(normalizedDoi)) {
+    return elsevierAbstractCache.get(normalizedDoi);
+  }
+
+  for (const kind of ["abstract", "article"]) {
+    try {
+      const response = await fetch(elsevierAbstractUrl(kind, normalizedDoi), {
+        headers: {
+          accept: "text/xml,application/xml;q=0.9,*/*;q=0.5",
+          "user-agent": "econ-papers-terminal/0.1 (+local prototype)",
+          "X-ELS-APIKey": ELSEVIER_API_KEY,
+        },
+      });
+
+      if (!response.ok) {
+        continue;
+      }
+
+      const xml = await response.text();
+      const abstract = extractElsevierAbstract(xml);
+
+      if (hasInformativeText(abstract, title)) {
+        elsevierAbstractCache.set(normalizedDoi, abstract);
+        return abstract;
+      }
+    } catch {
+      // Try the next Elsevier endpoint before giving up.
+    }
+  }
+
+  elsevierAbstractCache.set(normalizedDoi, "");
+  return "";
+}
+
 function repecUrlFromCrossrefItem(source, item) {
+  const doi = normalizeDoi(item.DOI);
+  const doiSerialCode = repecDoiSerialCodes[source];
+
+  if (doiSerialCode && doi) {
+    return `https://ideas.repec.org/a/ucp/${doiSerialCode}/doi${doi.replace("/", "-")}.html`;
+  }
+
   const serialCode = repecSerialCodes[source];
   const textMiningUrl = (item.link ?? []).find((link) =>
     /api\.elsevier\.com\/content\/article\/PII:/i.test(link.URL ?? ""),
@@ -503,6 +577,12 @@ async function fetchRepecAbstract({ source, item, title }) {
 async function resolveJournalAbstract({ crossrefAbstract, doi, item, source, title }) {
   if (hasInformativeText(crossrefAbstract, title)) {
     return crossrefAbstract;
+  }
+
+  const elsevierAbstract = await fetchElsevierAbstract({ doi, source, title });
+
+  if (hasInformativeText(elsevierAbstract, title)) {
+    return elsevierAbstract;
   }
 
   const openAlexAbstract = await fetchOpenAlexAbstract(doi);
@@ -1291,7 +1371,7 @@ async function ingestTopJournal({ source, title: journalTitle, issn }) {
           sourceId: doi,
         },
       ],
-      sourceNote: `Generated from Crossref metadata for ${journalTitle}. Missing Crossref abstracts are enriched from OpenAlex when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
+      sourceNote: `Generated from Crossref metadata for ${journalTitle}. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex, and RePEc/IDEAS when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
     });
   }
 
