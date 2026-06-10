@@ -9,6 +9,7 @@ const TOP_JOURNAL_FROM_DATE = process.env.TOP_JOURNAL_FROM_DATE ?? "2025-01-01";
 const OPENALEX_MAILTO = process.env.OPENALEX_MAILTO ?? "";
 const ELSEVIER_API_KEY = process.env.ELSEVIER_API_KEY ?? "";
 const TODAY = new Date().toISOString().slice(0, 10);
+const FETCH_TIMEOUT_MS = Number(process.env.FETCH_TIMEOUT_MS ?? 20000);
 const missingAbstractPatterns = [
   /^Crossref metadata did not include an abstract/i,
   /^No abstract available/i,
@@ -676,7 +677,7 @@ async function fetchElsevierAbstract({ doi, source, title }) {
 
   for (const kind of ["abstract", "article"]) {
     try {
-      const response = await fetch(elsevierAbstractUrl(kind, normalizedDoi), {
+      const response = await fetchWithTimeout(elsevierAbstractUrl(kind, normalizedDoi), {
         headers: {
           accept: "text/xml,application/xml;q=0.9,*/*;q=0.5",
           "user-agent": "econ-papers-terminal/0.1 (+local prototype)",
@@ -775,7 +776,7 @@ function extractEconPapersAbstract(html) {
 async function fetchRepecPageAbstract(url, extractor) {
   for (let attempt = 0; attempt < 3; attempt += 1) {
     try {
-      const response = await fetch(url, {
+      const response = await fetchWithTimeout(url, {
         headers: {
           accept: "text/html,*/*;q=0.5",
           "user-agent": "Mozilla/5.0 econ-papers-terminal/0.1 (+local prototype)",
@@ -873,12 +874,23 @@ async function resolveJournalAbstract({ crossrefAbstract, doi, item, source, tit
 
 async function fetchJson(url) {
   for (let attempt = 0; attempt < 5; attempt += 1) {
-    const response = await fetch(url, {
-      headers: {
-        accept: "application/json,text/html;q=0.8,*/*;q=0.5",
-        "user-agent": "econ-papers-terminal/0.1 (+local prototype)",
-      },
-    });
+    let response;
+
+    try {
+      response = await fetchWithTimeout(url, {
+        headers: {
+          accept: "application/json,text/html;q=0.8,*/*;q=0.5",
+          "user-agent": "econ-papers-terminal/0.1 (+local prototype)",
+        },
+      });
+    } catch (error) {
+      if (attempt < 4) {
+        await sleep(1200 * (attempt + 1));
+        continue;
+      }
+
+      throw error;
+    }
 
     if (response.ok) {
       return response.json();
@@ -903,7 +915,7 @@ async function fetchJson(url) {
 }
 
 async function fetchText(url) {
-  const response = await fetch(url, {
+  const response = await fetchWithTimeout(url, {
     headers: {
       accept: "text/html,*/*;q=0.5",
       "user-agent": "Mozilla/5.0 econ-papers-terminal/0.1 (+local prototype)",
@@ -1027,6 +1039,26 @@ function uniqueBy(values, keyFn) {
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function fetchWithTimeout(url, options = {}) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
+  try {
+    return await fetch(url, {
+      ...options,
+      signal: controller.signal,
+    });
+  } catch (error) {
+    if (error?.name === "AbortError") {
+      throw new Error(`Timed out after ${FETCH_TIMEOUT_MS}ms: ${url}`);
+    }
+
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function buildReasonChips({ source, fields, methods, datasets, newThisWeek, hasPdf }) {
