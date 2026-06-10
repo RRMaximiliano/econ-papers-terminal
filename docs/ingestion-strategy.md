@@ -52,7 +52,7 @@ Commit generated artifacts only after checking the summary and source monitor co
 
 The repository includes `.github/workflows/refresh-catalog.yml`.
 
-It runs weekly and can also be triggered manually from GitHub Actions. The workflow:
+It runs daily and can also be triggered manually from GitHub Actions. The workflow:
 
 ```bash
 npm ci
