@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, ArrowUpRight, Check, RotateCcw, Undo2, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, Download, RotateCcw, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { PaperGameItem as Paper, PaperField } from "@/lib/catalog";
@@ -1014,6 +1014,28 @@ function SessionPanel({
       return paper ? [{ record, paper }] : [];
     });
 
+  function exportHistory() {
+    const entries = parseStoredHistory(readHistorySnapshot());
+    const rows = entries.map((entry) => {
+      const paper = papersById.get(entry.paperId);
+      return {
+        ...entry,
+        title: paper?.title ?? null,
+        url: paper?.versions[0]?.url ?? null,
+      };
+    });
+    const blob = new Blob(
+      [JSON.stringify({ exportedAt: new Date().toISOString(), reviews: rows }, null, 2)],
+      { type: "application/json" },
+    );
+    const href = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = href;
+    anchor.download = "swipe-history.json";
+    anchor.click();
+    URL.revokeObjectURL(href);
+  }
+
   return (
     <aside
       className="sticky top-14 hidden max-h-[calc(100dvh-72px)] overflow-y-auto rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-4 shadow-[var(--shadow-sm)] lg:block"
@@ -1103,6 +1125,17 @@ function SessionPanel({
           <KeyboardHint keys="U" label="Undo last action" />
         </div>
       </section>
+
+      <div className="mt-4">
+        <button
+          type="button"
+          onClick={exportHistory}
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[color:var(--border)] px-2.5 text-[12px] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+        >
+          <Download className="h-3.5 w-3.5" />
+          Export history
+        </button>
+      </div>
     </aside>
   );
 }
