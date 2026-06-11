@@ -310,7 +310,7 @@ function ToggleChip({
       aria-pressed={active}
       className={`h-6 cursor-pointer rounded-md border px-2 text-[12px] font-medium transition ${
         active
-          ? "border-[color:var(--border-strong)] bg-[color:var(--bg-soft)] text-[color:var(--fg)]"
+          ? "border-[color:var(--border-strong)] bg-[color:var(--bg-active)] text-[color:var(--fg)]"
           : "border-transparent bg-transparent text-[color:var(--fg-muted)] hover:border-[color:var(--border)] hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
       }`}
     >
