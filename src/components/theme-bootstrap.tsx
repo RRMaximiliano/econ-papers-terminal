@@ -17,6 +17,7 @@ export function ThemeBootstrap() {
       } else {
         document.documentElement.removeAttribute("data-sidebar-collapsed");
       }
+      window.dispatchEvent(new Event("sidebar-collapsed-change"));
     } catch {
       document.documentElement.setAttribute("data-theme", "light");
     }

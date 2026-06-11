@@ -3,10 +3,22 @@
 import { Moon, Search, Sparkles, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "sidebar:collapsed";
 const THEME_STORAGE_KEY = "theme";
+
+function subscribeSidebarCollapsed(callback: () => void) {
+  if (typeof window === "undefined") {
+    return () => undefined;
+  }
+  window.addEventListener("sidebar-collapsed-change", callback);
+  return () => window.removeEventListener("sidebar-collapsed-change", callback);
+}
+
+function readSidebarCollapsed() {
+  return typeof document !== "undefined" && document.documentElement.hasAttribute("data-sidebar-collapsed");
+}
 
 export function CollapsibleShell({
   children,
@@ -18,13 +30,10 @@ export function CollapsibleShell({
   nav: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const [collapsed, setCollapsed] = useState(
-    () => typeof document !== "undefined" && document.documentElement.hasAttribute("data-sidebar-collapsed"),
-  );
+  const collapsed = useSyncExternalStore(subscribeSidebarCollapsed, readSidebarCollapsed, () => false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   function setSidebarCollapsed(nextCollapsed: boolean) {
-    setCollapsed(nextCollapsed);
     try {
       if (nextCollapsed) {
         window.localStorage.setItem(STORAGE_KEY, "1");
@@ -33,6 +42,7 @@ export function CollapsibleShell({
         window.localStorage.removeItem(STORAGE_KEY);
         document.documentElement.removeAttribute("data-sidebar-collapsed");
       }
+      window.dispatchEvent(new Event("sidebar-collapsed-change"));
     } catch {
       // Local storage can be unavailable in hardened browser contexts.
     }
