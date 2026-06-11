@@ -140,10 +140,22 @@ export function extractAllMeta(html, name) {
 }
 
 // ---------------------------------------------------------------------------
+// URL sanitizer
+// ---------------------------------------------------------------------------
+
+export function sanitizeExternalUrl(value) {
+  if (typeof value !== "string") {
+    return "";
+  }
+  const trimmed = value.trim();
+  return /^https?:\/\//i.test(trimmed) ? trimmed : "";
+}
+
+// ---------------------------------------------------------------------------
 // Date parsers
 // ---------------------------------------------------------------------------
 
-export function parseDate(publicationDate, displayDate) {
+export function parseDate(publicationDate, displayDate, context = "") {
   if (/^\d{4}\/\d{2}\/\d{2}$/.test(publicationDate)) {
     return publicationDate.replaceAll("/", "-");
   }
@@ -154,7 +166,11 @@ export function parseDate(publicationDate, displayDate) {
     return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}-01`;
   }
 
-  return new Date().toISOString().slice(0, 10);
+  const today = new Date().toISOString().slice(0, 10);
+  console.warn(
+    `parseDate: unparseable date — publicationDate=${JSON.stringify(publicationDate)} displayDate=${JSON.stringify(displayDate)}${context ? ` context=${context}` : ""}; falling back to today (${today})`,
+  );
+  return today;
 }
 
 export function parseCrossrefDate(item, today = new Date().toISOString().slice(0, 10)) {
@@ -177,17 +193,24 @@ export function parseCrossrefDate(item, today = new Date().toISOString().slice(0
   ].join("-");
 }
 
-export function parseWorldBankDate(docdt) {
+export function parseWorldBankDate(docdt, context = "") {
   if (typeof docdt === "string" && /^\d{4}-\d{2}-\d{2}/.test(docdt)) {
     return docdt.slice(0, 10);
   }
 
-  return new Date().toISOString().slice(0, 10);
+  const today = new Date().toISOString().slice(0, 10);
+  console.warn(
+    `parseWorldBankDate: unparseable date — docdt=${JSON.stringify(docdt)}${context ? ` context=${context}` : ""}; falling back to today (${today})`,
+  );
+  return today;
 }
 
-export function parseRssDate(pubDate, today = new Date().toISOString().slice(0, 10)) {
+export function parseRssDate(pubDate, today = new Date().toISOString().slice(0, 10), context = "") {
   const parsed = Date.parse(pubDate);
   if (Number.isNaN(parsed)) {
+    console.warn(
+      `parseRssDate: unparseable date — pubDate=${JSON.stringify(pubDate)}${context ? ` context=${context}` : ""}; falling back to today (${today})`,
+    );
     return today;
   }
 

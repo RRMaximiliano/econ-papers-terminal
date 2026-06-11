@@ -1,4 +1,4 @@
-import { test } from "node:test";
+import { test, mock } from "node:test";
 import assert from "node:assert/strict";
 import {
   canonicalizePapers,
@@ -6,6 +6,7 @@ import {
   extractXml,
   normalizeComparableText,
   parseDate,
+  sanitizeExternalUrl,
   stripHtml,
   tagWithRules,
 } from "../lib/ingest-core.mjs";
@@ -283,4 +284,70 @@ test("tagWithRules: multiple matching rules return multiple tags", () => {
   ];
   const result = tagWithRules("wage inequality in school districts", rules);
   assert.deepEqual(result, ["Labor", "Education"]);
+});
+
+// ---------------------------------------------------------------------------
+// 7. sanitizeExternalUrl
+// ---------------------------------------------------------------------------
+test("sanitizeExternalUrl: https URL is returned unchanged", () => {
+  assert.equal(sanitizeExternalUrl("https://x.org/a"), "https://x.org/a");
+});
+
+test("sanitizeExternalUrl: http URL is returned unchanged", () => {
+  assert.equal(sanitizeExternalUrl("http://x.org"), "http://x.org");
+});
+
+test("sanitizeExternalUrl: HTTPS uppercase URL is kept", () => {
+  assert.equal(sanitizeExternalUrl("HTTPS://X.ORG"), "HTTPS://X.ORG");
+});
+
+test("sanitizeExternalUrl: javascript: URL returns empty string", () => {
+  assert.equal(sanitizeExternalUrl("javascript:alert(1)"), "");
+});
+
+test("sanitizeExternalUrl: data: URL returns empty string", () => {
+  assert.equal(sanitizeExternalUrl("data:text/html,<h1>hi</h1>"), "");
+});
+
+test("sanitizeExternalUrl: protocol-relative URL returns empty string", () => {
+  assert.equal(sanitizeExternalUrl("//evil.example"), "");
+});
+
+test("sanitizeExternalUrl: URL with leading/trailing spaces is trimmed", () => {
+  assert.equal(sanitizeExternalUrl("  https://x.org "), "https://x.org");
+});
+
+test("sanitizeExternalUrl: undefined returns empty string", () => {
+  assert.equal(sanitizeExternalUrl(undefined), "");
+});
+
+test("sanitizeExternalUrl: null returns empty string", () => {
+  assert.equal(sanitizeExternalUrl(null), "");
+});
+
+test("sanitizeExternalUrl: number returns empty string", () => {
+  assert.equal(sanitizeExternalUrl(42), "");
+});
+
+// ---------------------------------------------------------------------------
+// 8. parseDate: warn-on-fallback
+// ---------------------------------------------------------------------------
+test("parseDate: garbage inputs return today's date AND emit a console.warn", () => {
+  const warnings = [];
+  const warnMock = mock.method(console, "warn", (...args) => {
+    warnings.push(args.join(" "));
+  });
+
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const result = parseDate("", "99999-Zz", "test-context");
+    assert.equal(result, today);
+    assert.ok(warnings.length >= 1, "Expected at least one console.warn call");
+    assert.ok(
+      warnings.some((msg) => msg.includes("test-context")),
+      `Expected warn to include context "test-context", got: ${warnings.join("; ")}`,
+    );
+  } finally {
+    warnMock.mock.restore();
+  }
 });
