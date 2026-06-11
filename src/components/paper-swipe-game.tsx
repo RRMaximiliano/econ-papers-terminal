@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowUpRight, Check, RotateCcw, Undo2, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, RotateCcw, Undo2, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Paper, PaperField } from "@/lib/catalog";
 import { fields, paperAbstractDisplay } from "@/lib/catalog";
 import { ReasonChip, SourceChip } from "./chips";
@@ -10,15 +10,22 @@ import { removeSavedPaperId, savePaperId, useSavedPapers } from "./save-button";
 
 type SwipeField = PaperField | "All";
 type Action = "save" | "skip";
+type SwipeDirection = Action | "details" | null;
 type DragStart = { x: number; y: number };
 type ReviewRecord = { paperId: string; action: Action };
+type VelocitySample = { x: number; t: number };
 
 const dragThreshold = 88;
 const mobileDragThreshold = 72;
-const maxDrag = 190;
+const detailsDragThreshold = 96;
+const flickVelocityThreshold = 0.55;
+const maxDrag = 220;
+const maxUpwardDrag = 160;
 const mobileEdgeGuard = 24;
 const exitDistance = 720;
 const exitDuration = 180;
+const seenStorageKey = "econ-papers-terminal:swipe-seen";
+const seenStorageLimit = 800;
 
 function shufflePapers(papers: Paper[]) {
   const shuffled = [...papers];
@@ -27,6 +34,61 @@ function shufflePapers(papers: Paper[]) {
     [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
   }
   return shuffled;
+}
+
+function parseSeen(value: string) {
+  try {
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed)
+      ? parsed.filter((entry): entry is string => typeof entry === "string")
+      : [];
+  } catch {
+    return [] as string[];
+  }
+}
+
+function readSeenSnapshot() {
+  if (typeof window === "undefined") {
+    return "[]";
+  }
+
+  return window.localStorage.getItem(seenStorageKey) ?? "[]";
+}
+
+function subscribeSeen(callback: () => void) {
+  if (typeof window === "undefined") {
+    return () => undefined;
+  }
+
+  window.addEventListener("storage", callback);
+  window.addEventListener("swipe-seen-change", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("swipe-seen-change", callback);
+  };
+}
+
+function writeSeenIds(ids: string[]) {
+  window.localStorage.setItem(seenStorageKey, JSON.stringify(ids.slice(-seenStorageLimit)));
+  window.dispatchEvent(new Event("swipe-seen-change"));
+}
+
+function addSeenId(paperId: string) {
+  writeSeenIds([...parseSeen(readSeenSnapshot()), paperId]);
+}
+
+function removeSeenId(paperId: string) {
+  writeSeenIds(parseSeen(readSeenSnapshot()).filter((id) => id !== paperId));
+}
+
+function clearSeenIds() {
+  writeSeenIds([]);
+}
+
+function vibrate(pattern: number | number[]) {
+  if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+    navigator.vibrate(pattern);
+  }
 }
 
 function isInteractiveSwipeTarget(target: EventTarget | null) {
@@ -38,15 +100,21 @@ function isInteractiveSwipeTarget(target: EventTarget | null) {
 
 export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
   const savedIds = useSavedPapers();
+  const seenSnapshot = useSyncExternalStore(subscribeSeen, readSeenSnapshot, () => "[]");
+  const reviewedIds = useMemo(() => parseSeen(seenSnapshot), [seenSnapshot]);
   const [paperOrder, setPaperOrder] = useState(initialPapers);
   const [field, setField] = useState<SwipeField>("All");
-  const [reviewedIds, setReviewedIds] = useState<string[]>([]);
   const [dragStart, setDragStart] = useState<DragStart | null>(null);
   const [drag, setDrag] = useState({ x: 0, y: 0 });
   const [exitAction, setExitAction] = useState<Action | null>(null);
   const [lastAction, setLastAction] = useState<Action | null>(null);
   const [reviewHistory, setReviewHistory] = useState<ReviewRecord[]>([]);
   const [detailsPaper, setDetailsPaper] = useState<Paper | null>(null);
+  const [announcement, setAnnouncement] = useState("");
+  const [restoring, setRestoring] = useState(false);
+  const [rotateSign, setRotateSign] = useState(1);
+
+  const velocitySamples = useRef<VelocitySample[]>([]);
 
   const fieldPapers = useMemo(() => {
     if (field === "All") {
@@ -63,16 +131,27 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
   const lastReview = reviewHistory.at(-1) ?? null;
   const selectedDetailsPaper = detailsPaper ?? currentPaper;
 
-  function selectField(nextField: SwipeField) {
-    setField(nextField);
-    setPaperOrder(shufflePapers(initialPapers));
-    setReviewedIds([]);
-    setReviewHistory([]);
+  const fieldTotal = fieldPapers.length;
+  const fieldDone = fieldTotal - queue.length;
+  const fieldSeen = useMemo(
+    () => fieldPapers.filter((paper) => reviewedSet.has(paper.id)).length,
+    [fieldPapers, reviewedSet],
+  );
+  const sessionSaves = reviewHistory.filter((record) => record.action === "save").length;
+  const sessionSkips = reviewHistory.length - sessionSaves;
+
+  function clearDragState() {
     setDrag({ x: 0, y: 0 });
     setDragStart(null);
     setExitAction(null);
-    setLastAction(null);
+    velocitySamples.current = [];
+  }
+
+  function selectField(nextField: SwipeField) {
+    setField(nextField);
+    setPaperOrder(shufflePapers(initialPapers));
     setDetailsPaper(null);
+    clearDragState();
   }
 
   function advance(action: Action) {
@@ -80,18 +159,23 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
       return;
     }
 
+    const advancedPaper = currentPaper;
+
     if (action === "save") {
-      savePaperId(currentPaper.id);
+      savePaperId(advancedPaper.id);
     }
 
+    vibrate(action === "save" ? 14 : 8);
+    setAnnouncement(`${action === "save" ? "Saved" : "Skipped"}: ${advancedPaper.title}`);
     setLastAction(action);
-    setReviewHistory((history) => [...history, { paperId: currentPaper.id, action }]);
+    setReviewHistory((history) => [...history, { paperId: advancedPaper.id, action }]);
     setExitAction(action);
     setDragStart(null);
     setDetailsPaper(null);
+    velocitySamples.current = [];
 
     window.setTimeout(() => {
-      setReviewedIds((ids) => [...ids, currentPaper.id]);
+      addSeenId(advancedPaper.id);
       setDrag({ x: 0, y: 0 });
       setExitAction(null);
     }, exitDuration);
@@ -99,13 +183,12 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
 
   function resetQueue() {
     setPaperOrder(shufflePapers(initialPapers));
-    setReviewedIds([]);
+    clearSeenIds();
     setReviewHistory([]);
-    setDrag({ x: 0, y: 0 });
-    setDragStart(null);
-    setExitAction(null);
     setLastAction(null);
     setDetailsPaper(null);
+    setAnnouncement("Queue reset");
+    clearDragState();
   }
 
   function undoLastAction() {
@@ -117,13 +200,33 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
       removeSavedPaperId(lastReview.paperId);
     }
 
-    setReviewedIds((ids) => ids.filter((id) => id !== lastReview.paperId));
+    removeSeenId(lastReview.paperId);
     setReviewHistory((history) => history.slice(0, -1));
     setLastAction(reviewHistory.at(-2)?.action ?? null);
-    setDrag({ x: 0, y: 0 });
+    setAnnouncement("Undid last action");
+    setDetailsPaper(null);
     setDragStart(null);
     setExitAction(null);
-    setDetailsPaper(null);
+    velocitySamples.current = [];
+
+    // Restored card flies back in from the side it exited toward.
+    const restoreX = lastReview.action === "save" ? exitDistance : -exitDistance;
+    setRestoring(true);
+    setDrag({ x: restoreX, y: -60 });
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setRestoring(false);
+        setDrag({ x: 0, y: 0 });
+      });
+    });
+  }
+
+  function openDetails(paper: Paper) {
+    vibrate(6);
+    setDetailsPaper(paper);
+    setDrag({ x: 0, y: 0 });
+    setDragStart(null);
+    velocitySamples.current = [];
   }
 
   function onPointerDown(event: React.PointerEvent<HTMLElement>) {
@@ -145,6 +248,9 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
       // Pointer capture is an enhancement; the gesture still works without it.
     }
 
+    const rect = event.currentTarget.getBoundingClientRect();
+    setRotateSign(event.clientY > rect.top + rect.height / 2 ? -1 : 1);
+    velocitySamples.current = [{ x: event.clientX, t: event.timeStamp }];
     setDragStart({ x: event.clientX, y: event.clientY });
   }
 
@@ -154,13 +260,29 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
     }
 
     const nextX = Math.max(-maxDrag, Math.min(maxDrag, event.clientX - dragStart.x));
-    const nextY = Math.max(-48, Math.min(48, event.clientY - dragStart.y));
+    const nextY = Math.max(-maxUpwardDrag, Math.min(48, event.clientY - dragStart.y));
 
     if (Math.abs(nextX) > 4) {
       event.preventDefault();
     }
 
+    velocitySamples.current = [
+      ...velocitySamples.current.slice(-5),
+      { x: event.clientX, t: event.timeStamp },
+    ];
     setDrag({ x: nextX, y: nextY });
+  }
+
+  function flickVelocity() {
+    const samples = velocitySamples.current;
+    const last = samples.at(-1);
+    if (!last) {
+      return 0;
+    }
+
+    const reference = samples.find((sample) => last.t - sample.t <= 120) ?? samples[0];
+    const elapsed = last.t - reference.t;
+    return elapsed > 0 ? (last.x - reference.x) / elapsed : 0;
   }
 
   function onPointerUp() {
@@ -171,19 +293,30 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
     const threshold = window.matchMedia("(max-width: 639px)").matches
       ? mobileDragThreshold
       : dragThreshold;
+    const velocity = flickVelocity();
+    const flicked =
+      Math.abs(velocity) > flickVelocityThreshold &&
+      Math.sign(velocity) === Math.sign(drag.x) &&
+      Math.abs(drag.x) > 24;
 
-    if (drag.x > threshold) {
+    if (drag.x > threshold || (flicked && drag.x > 0)) {
       advance("save");
       return;
     }
 
-    if (drag.x < -threshold) {
+    if (drag.x < -threshold || (flicked && drag.x < 0)) {
       advance("skip");
+      return;
+    }
+
+    if (drag.y < -detailsDragThreshold && Math.abs(drag.x) < 64 && currentPaper) {
+      openDetails(currentPaper);
       return;
     }
 
     setDrag({ x: 0, y: 0 });
     setDragStart(null);
+    velocitySamples.current = [];
   }
 
   useEffect(() => {
@@ -195,6 +328,12 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
         return;
       }
 
+      if (event.key === "Escape" && detailsPaper) {
+        event.preventDefault();
+        setDetailsPaper(null);
+        return;
+      }
+
       if (event.key === "ArrowRight" || event.key.toLowerCase() === "s") {
         event.preventDefault();
         advance("save");
@@ -203,6 +342,13 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
       if (event.key === "ArrowLeft" || event.key.toLowerCase() === "x") {
         event.preventDefault();
         advance("skip");
+      }
+
+      if (event.key === "ArrowUp" || event.key.toLowerCase() === "i") {
+        event.preventDefault();
+        if (currentPaper) {
+          setDetailsPaper(currentPaper);
+        }
       }
 
       if (event.key.toLowerCase() === "u" || event.key === "Backspace") {
@@ -219,14 +365,28 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
     exitAction === "save" ? exitDistance : exitAction === "skip" ? -exitDistance : drag.x;
   const activeY = exitAction ? drag.y - 60 : drag.y;
   const swipeProgress = Math.min(1, Math.abs(activeX) / dragThreshold);
-  const dragDirection = activeX > 28 ? "save" : activeX < -28 ? "skip" : null;
-  const cardTransform = `translate3d(${activeX}px, ${activeY}px, 0) rotate(${activeX / 20}deg)`;
+  const detailsProgress = Math.min(1, Math.max(0, -drag.y) / detailsDragThreshold);
+  const dragDirection: SwipeDirection =
+    activeX > 28
+      ? "save"
+      : activeX < -28
+        ? "skip"
+        : drag.y < -40 && !exitAction
+          ? "details"
+          : null;
+  const cardTransform = `translate3d(${activeX}px, ${activeY}px, 0) rotate(${
+    (activeX / 22) * rotateSign
+  }deg)`;
   const nextCardTransform = `translateY(${10 - swipeProgress * 8}px) scale(${
     0.965 + swipeProgress * 0.025
   })`;
 
   return (
     <div>
+      <div aria-live="polite" role="status" className="sr-only">
+        {announcement}
+      </div>
+
       <header className="border-b border-[color:var(--border)] px-4 py-2.5 sm:px-6 sm:py-5">
         <div className="flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
@@ -238,13 +398,13 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
             </h1>
             <p className="mt-1.5 max-w-3xl text-[12.5px] leading-5 text-[color:var(--fg-muted)] sm:mt-3 sm:text-[13px] sm:leading-6">
               Browse recent economics papers one card at a time. Save the ones worth returning to;
-              skip the rest.
+              skip the rest. Your progress sticks around between visits.
             </p>
           </div>
 
           <div className="hidden grid-cols-3 overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--border)] font-mono shadow-[var(--shadow-sm)] sm:grid lg:min-w-[300px]">
             <Metric value={queue.length.toString()} label="remaining" />
-            <Metric value={reviewedIds.length.toString()} label="seen" />
+            <Metric value={fieldSeen.toString()} label="seen" />
             <Metric value={savedIds.length.toString()} label="saved" />
           </div>
         </div>
@@ -255,7 +415,7 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
               Field filter
             </span>
             <span className="font-mono text-[10.5px] text-[color:var(--fg-faint)] sm:hidden">
-              {queue.length} left
+              {queue.length} left · {savedIds.length} saved
             </span>
             <button
               type="button"
@@ -282,20 +442,24 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
               </button>
             ))}
           </div>
+          <SwipeProgressBar done={fieldDone} total={fieldTotal} />
         </div>
       </header>
 
       <section className="px-0 py-0 sm:px-6 sm:py-5">
         <div className="mx-auto grid max-w-[1040px] gap-2 lg:grid-cols-[minmax(0,540px)_minmax(280px,1fr)] lg:items-start lg:gap-5">
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-1.5 text-[11.5px] text-[color:var(--fg-faint)] sm:hidden">
-            <span>Left: skip</span>
+            <span>Left: skip · Up: details</span>
             <span className="h-1 w-10 rounded-full bg-[color:var(--border-strong)]" />
             <span className="text-right">Right: save</span>
           </div>
 
           <div className="grid gap-2 sm:gap-3 lg:gap-4">
             <div className="relative mx-3 h-[calc(100dvh-360px)] min-h-[360px] overflow-hidden rounded-[20px] sm:mx-0 sm:h-[540px] sm:min-h-0 sm:overflow-visible sm:rounded-none lg:h-[440px]">
-              <SwipeGlow action={dragDirection} progress={swipeProgress} />
+              <SwipeGlow
+                action={dragDirection === "details" ? null : dragDirection}
+                progress={swipeProgress}
+              />
               {nextPaper ? (
                 <PaperGameCard paper={nextPaper} ghost style={{ transform: nextCardTransform }} />
               ) : null}
@@ -309,32 +473,32 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
                   className="absolute inset-0 cursor-grab select-none overflow-hidden rounded-[20px] border border-[color:var(--border)] bg-[color:var(--bg-elevated)] p-4 shadow-[var(--shadow-pop)] will-change-transform active:cursor-grabbing sm:rounded-lg sm:p-5"
                   style={{
                     transform: cardTransform,
-                    transition:
-                      dragStart === null || exitAction
+                    transition: restoring
+                      ? "none"
+                      : dragStart === null || exitAction
                         ? `transform ${exitAction ? exitDuration : 180}ms cubic-bezier(.2,.85,.25,1)`
                         : "none",
                     touchAction: "none",
                     overscrollBehavior: "contain",
                   }}
                 >
-                  <SwipeDecisionOverlay action={dragDirection} progress={swipeProgress} />
-                  <SwipeStamp action={dragDirection} progress={swipeProgress} />
+                  <SwipeDecisionOverlay
+                    action={dragDirection === "details" ? null : dragDirection}
+                    progress={swipeProgress}
+                  />
+                  <SwipeStamp
+                    action={dragDirection === "details" ? null : dragDirection}
+                    progress={swipeProgress}
+                  />
+                  <DetailsPullHint active={dragDirection === "details"} progress={detailsProgress} />
                   <PaperGameCard paper={currentPaper} onOpenDetails={() => setDetailsPaper(currentPaper)} />
                 </article>
               ) : (
-                <div className="grid h-full place-items-center rounded-[20px] border border-[color:var(--border)] bg-[color:var(--bg-soft)] px-6 text-center sm:rounded-lg">
-                  <div className="max-w-sm">
-                    <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
-                      Queue cleared
-                    </div>
-                    <h2 className="mt-2 text-[20px] font-semibold text-[color:var(--fg)]">
-                      No more papers in this field.
-                    </h2>
-                    <p className="mt-2 text-[13px] leading-6 text-[color:var(--fg-muted)]">
-                      Reset the queue or choose a different field to keep reviewing.
-                    </p>
-                  </div>
-                </div>
+                <QueueClearedCard
+                  saves={sessionSaves}
+                  skips={sessionSkips}
+                  onReset={resetQueue}
+                />
               )}
             </div>
 
@@ -359,6 +523,69 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
       </section>
 
       <MobileDetailsSheet paper={detailsPaper} onClose={() => setDetailsPaper(null)} />
+    </div>
+  );
+}
+
+function SwipeProgressBar({ done, total }: { done: number; total: number }) {
+  const ratio = total > 0 ? Math.min(1, done / total) : 0;
+
+  return (
+    <div className="flex items-center gap-2 border-t border-[color:var(--border)] px-3 py-1.5">
+      <div className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-[color:var(--border)]">
+        <div
+          className="h-full rounded-full bg-[color:var(--fg)] transition-[width] duration-300"
+          style={{ width: `${ratio * 100}%` }}
+        />
+      </div>
+      <span className="shrink-0 font-mono text-[10px] tabular-nums text-[color:var(--fg-faint)]">
+        {done}/{total}
+      </span>
+    </div>
+  );
+}
+
+function QueueClearedCard({
+  saves,
+  skips,
+  onReset,
+}: {
+  saves: number;
+  skips: number;
+  onReset: () => void;
+}) {
+  return (
+    <div className="grid h-full place-items-center rounded-[20px] border border-[color:var(--border)] bg-[color:var(--bg-soft)] px-6 text-center sm:rounded-lg">
+      <div className="max-w-sm">
+        <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+          Queue cleared
+        </div>
+        <h2 className="mt-2 text-[20px] font-semibold text-[color:var(--fg)]">
+          No more papers in this field.
+        </h2>
+        <p className="mt-2 text-[13px] leading-6 text-[color:var(--fg-muted)]">
+          {saves + skips > 0
+            ? `This session: ${saves} saved, ${skips} skipped.`
+            : "Reset the queue or choose a different field to keep reviewing."}
+        </p>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={onReset}
+            className="inline-flex h-9 items-center gap-2 rounded-md border border-[color:var(--border)] px-3 text-[12.5px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            Reset queue
+          </button>
+          <Link
+            href="/saved"
+            className="inline-flex h-9 items-center gap-2 rounded-md bg-[color:var(--fg)] px-3 text-[12.5px] font-semibold text-[color:var(--fg-on-fill)] transition hover:opacity-90"
+          >
+            View saved papers
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }
@@ -580,6 +807,7 @@ function DesktopContextPanel({ paper, canUndo }: { paper: Paper | null; canUndo:
         <div className="mt-2 grid gap-1.5 text-[12px] leading-5 text-[color:var(--fg-muted)]">
           <KeyboardHint keys="→ or S" label="Save paper" />
           <KeyboardHint keys="← or X" label="Skip paper" />
+          <KeyboardHint keys="↑ or I" label="Open details" />
           <KeyboardHint keys="U" label={canUndo ? "Undo last action" : "Undo when available"} />
         </div>
       </section>
@@ -814,6 +1042,30 @@ function SwipeStamp({ action, progress }: { action: Action | null; progress: num
     >
       {action === "save" ? <Check className="h-3.5 w-3.5" /> : <X className="h-3.5 w-3.5" />}
       {action === "save" ? "Save" : "Skip"}
+    </div>
+  );
+}
+
+function DetailsPullHint({ active, progress }: { active: boolean; progress: number }) {
+  if (!active) {
+    return null;
+  }
+
+  return (
+    <div
+      className="pointer-events-none absolute inset-x-0 top-4 z-20 flex justify-center"
+      style={{ opacity: Math.min(1, Math.max(0.35, progress)) }}
+    >
+      <div
+        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] shadow-[var(--shadow-sm)] ${
+          progress >= 1
+            ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--fg-on-fill)]"
+            : "border-[color:var(--border-strong)] bg-[color:var(--bg)] text-[color:var(--fg-muted)]"
+        }`}
+      >
+        <ArrowUp className="h-3.5 w-3.5" />
+        {progress >= 1 ? "Release for details" : "Pull up for details"}
+      </div>
     </div>
   );
 }
