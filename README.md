@@ -44,6 +44,8 @@ npm run ingest:full
 npm run summary
 ```
 
+See `.env.example` for the full list of environment variables and their defaults.
+
 CEPR uses the official Discussion Papers RSS feed at `https://cepr.org/rss/discussion-paper`.
 The older local CEPR fixtures remain only as an error fallback if the RSS feed is unavailable during generation.
 
