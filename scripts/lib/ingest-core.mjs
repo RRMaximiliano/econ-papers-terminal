@@ -341,7 +341,7 @@ export function canonicalizePapers(papers) {
 
   for (const paper of papers) {
     const keys = matchKeysForPaper(paper);
-    const groupIndexes = unique(keys.map((key) => keyToGroupIndex.get(key)))
+    const groupIndexes = Array.from(new Set(keys.map((key) => keyToGroupIndex.get(key))))
       .filter((index) => index !== undefined)
       .sort((a, b) => a - b);
 
