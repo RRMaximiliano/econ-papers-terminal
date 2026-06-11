@@ -15,10 +15,6 @@ function pass(msg) {
   console.log(`  PASS  ${msg}`);
 }
 
-function warn(msg) {
-  console.log(`  WARN  ${msg}`);
-}
-
 function fail(msg) {
   console.error(`  FAIL  ${msg}`);
   process.exit(1);
