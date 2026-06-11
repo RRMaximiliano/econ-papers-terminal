@@ -85,6 +85,33 @@ function clearSeenIds() {
   writeSeenIds([]);
 }
 
+const mobileMediaQuery = "(max-width: 639px)";
+
+function subscribeMobileViewport(callback: () => void) {
+  if (typeof window === "undefined") {
+    return () => undefined;
+  }
+
+  const query = window.matchMedia(mobileMediaQuery);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+
+function readMobileViewport() {
+  return typeof window !== "undefined" && window.matchMedia(mobileMediaQuery).matches;
+}
+
+function computeFlickVelocity(samples: VelocitySample[]) {
+  const last = samples.at(-1);
+  if (!last) {
+    return 0;
+  }
+
+  const reference = samples.find((sample) => last.t - sample.t <= 120) ?? samples[0];
+  const elapsed = last.t - reference.t;
+  return elapsed > 0 ? (last.x - reference.x) / elapsed : 0;
+}
+
 function vibrate(pattern: number | number[]) {
   if (typeof navigator !== "undefined" && "vibrate" in navigator) {
     navigator.vibrate(pattern);
@@ -92,10 +119,14 @@ function vibrate(pattern: number | number[]) {
 }
 
 function isInteractiveSwipeTarget(target: EventTarget | null) {
-  return (
-    target instanceof Element &&
-    Boolean(target.closest("a,button,input,select,textarea,[data-swipe-ignore]"))
-  );
+  if (!(target instanceof Element)) {
+    return false;
+  }
+
+  const interactive = target.closest("a,button,input,select,textarea,[data-swipe-ignore]");
+  // Elements marked data-swipe-allow opt back into the swipe gesture (e.g. the
+  // tappable abstract on feed cards).
+  return Boolean(interactive) && !interactive?.hasAttribute("data-swipe-allow");
 }
 
 export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
@@ -113,8 +144,13 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
   const [announcement, setAnnouncement] = useState("");
   const [restoreAction, setRestoreAction] = useState<Action | null>(null);
   const [rotateSign, setRotateSign] = useState(1);
+  const isMobile = useSyncExternalStore(subscribeMobileViewport, readMobileViewport, () => false);
+  const [feedVisibleCount, setFeedVisibleCount] = useState(12);
+  const [feedExit, setFeedExit] = useState<{ id: string; action: Action } | null>(null);
+  const [scrollTarget, setScrollTarget] = useState<{ id: string } | null>(null);
 
   const velocitySamples = useRef<VelocitySample[]>([]);
+  const feedRef = useRef<HTMLDivElement | null>(null);
 
   const fieldPapers = useMemo(() => {
     if (field === "All") {
@@ -151,12 +187,35 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
     velocitySamples.current = [];
   }
 
+  function resetFeedView() {
+    setFeedVisibleCount(12);
+    setFeedExit(null);
+    setScrollTarget(null);
+    feedRef.current?.scrollTo({ top: 0 });
+  }
+
   function selectField(nextField: SwipeField) {
     setField(nextField);
     setPaperOrder(shufflePapers(initialPapers));
     setDetailsPaper(null);
     setRestoreAction(null);
     clearDragState();
+    resetFeedView();
+  }
+
+  function decide(paper: Paper, action: Action) {
+    if (reviewedSet.has(paper.id)) {
+      return;
+    }
+
+    if (action === "save") {
+      savePaperId(paper.id);
+    }
+
+    setAnnouncement(`${action === "save" ? "Saved" : "Skipped"}: ${paper.title}`);
+    setLastAction(action);
+    setReviewHistory((history) => [...history, { paperId: paper.id, action }]);
+    addSeenId(paper.id);
   }
 
   function advance(action: Action) {
@@ -165,15 +224,7 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
     }
 
     const advancedPaper = currentPaper;
-
-    if (action === "save") {
-      savePaperId(advancedPaper.id);
-    }
-
     vibrate(action === "save" ? 14 : 8);
-    setAnnouncement(`${action === "save" ? "Saved" : "Skipped"}: ${advancedPaper.title}`);
-    setLastAction(action);
-    setReviewHistory((history) => [...history, { paperId: advancedPaper.id, action }]);
     setExitAction(action);
     setRestoreAction(null);
     setDragStart(null);
@@ -181,11 +232,70 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
     velocitySamples.current = [];
 
     window.setTimeout(() => {
-      addSeenId(advancedPaper.id);
+      decide(advancedPaper, action);
       setDrag({ x: 0, y: 0 });
       setExitAction(null);
     }, exitDuration);
   }
+
+  const feedQueue = queue.slice(
+    0,
+    scrollTarget
+      ? Math.max(feedVisibleCount, queue.findIndex((paper) => paper.id === scrollTarget.id) + 3)
+      : feedVisibleCount,
+  );
+  // The snapped-in-view card is derived from scroll position at action time
+  // rather than tracked in state, so it can never go stale.
+  function getFeedActivePaper() {
+    const el = feedRef.current;
+    if (!el || queue.length === 0) {
+      return queue[0] ?? null;
+    }
+
+    const index = Math.round(el.scrollTop / Math.max(1, el.clientHeight));
+    return queue[Math.min(Math.max(0, index), queue.length - 1)] ?? null;
+  }
+
+  function feedAdvance(action: Action) {
+    const paper = getFeedActivePaper();
+    if (!paper || feedExit) {
+      return;
+    }
+    vibrate(action === "save" ? 14 : 8);
+    setDetailsPaper(null);
+    setFeedExit({ id: paper.id, action });
+    window.setTimeout(() => {
+      decide(paper, action);
+      setFeedExit(null);
+    }, exitDuration);
+  }
+
+  function act(action: Action) {
+    if (isMobile) {
+      feedAdvance(action);
+    } else {
+      advance(action);
+    }
+  }
+
+  function onFeedScroll(event: React.UIEvent<HTMLDivElement>) {
+    const el = event.currentTarget;
+    if (el.scrollTop + el.clientHeight * 3 > el.scrollHeight) {
+      setFeedVisibleCount((count) =>
+        count < queue.length ? Math.min(count + 12, queue.length) : count,
+      );
+    }
+  }
+
+  useEffect(() => {
+    if (!scrollTarget || !feedRef.current) {
+      return;
+    }
+
+    feedRef.current
+      .querySelector(`[data-paper-id="${CSS.escape(scrollTarget.id)}"]`)
+      ?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [scrollTarget]);
 
   function resetQueue() {
     setPaperOrder(shufflePapers(initialPapers));
@@ -195,6 +305,7 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
     setDetailsPaper(null);
     setAnnouncement("Queue reset");
     clearDragState();
+    resetFeedView();
   }
 
   function undoLastAction() {
@@ -216,8 +327,12 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
     setExitAction(null);
     velocitySamples.current = [];
 
-    // The restored card flies back in from the side it exited toward.
+    // The restored card flies back in from the side it exited toward; in the
+    // mobile feed it instead scrolls back into view.
     setRestoreAction(lastReview.action);
+    if (isMobile) {
+      setScrollTarget({ id: lastReview.paperId });
+    }
   }
 
   function openDetails(paper: Paper) {
@@ -272,18 +387,6 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
     setDrag({ x: nextX, y: nextY });
   }
 
-  function flickVelocity() {
-    const samples = velocitySamples.current;
-    const last = samples.at(-1);
-    if (!last) {
-      return 0;
-    }
-
-    const reference = samples.find((sample) => last.t - sample.t <= 120) ?? samples[0];
-    const elapsed = last.t - reference.t;
-    return elapsed > 0 ? (last.x - reference.x) / elapsed : 0;
-  }
-
   function onPointerUp() {
     if (exitAction) {
       return;
@@ -292,7 +395,7 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
     const threshold = window.matchMedia("(max-width: 639px)").matches
       ? mobileDragThreshold
       : dragThreshold;
-    const velocity = flickVelocity();
+    const velocity = computeFlickVelocity(velocitySamples.current);
     const flicked =
       Math.abs(velocity) > flickVelocityThreshold &&
       Math.sign(velocity) === Math.sign(drag.x) &&
@@ -335,20 +438,21 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
 
       if (event.key === "ArrowRight" || event.key.toLowerCase() === "s") {
         event.preventDefault();
-        advance("save");
+        act("save");
       }
 
       if (event.key === "ArrowLeft" || event.key.toLowerCase() === "x") {
         event.preventDefault();
-        advance("skip");
+        act("skip");
       }
 
       if (event.key === "ArrowUp" || event.key.toLowerCase() === "i") {
         event.preventDefault();
+        const focusPaper = isMobile ? getFeedActivePaper() : currentPaper;
         if (detailsPaper) {
           setDetailsPaper(null);
-        } else if (currentPaper) {
-          setDetailsPaper(currentPaper);
+        } else if (focusPaper) {
+          setDetailsPaper(focusPaper);
         }
       }
 
@@ -459,12 +563,36 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
       <section className="px-0 py-0 sm:px-6 sm:py-5">
         <div className="mx-auto grid max-w-[1040px] gap-2 lg:grid-cols-[minmax(0,540px)_minmax(280px,1fr)] lg:items-start lg:gap-5">
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-1.5 text-[11.5px] text-[color:var(--fg-faint)] sm:hidden">
-            <span>Left: skip · Up: details</span>
+            <span>← skip · save →</span>
             <span className="h-1 w-10 rounded-full bg-[color:var(--border-strong)]" />
-            <span className="text-right">Right: save</span>
+            <span className="text-right">Scroll ↓ for next</span>
           </div>
 
           <div className="grid gap-2 sm:gap-3 lg:gap-4">
+            {isMobile ? (
+              <div
+                ref={feedRef}
+                onScroll={onFeedScroll}
+                className="swipe-feed mx-3 h-[calc(100dvh-340px)] min-h-[400px] snap-y snap-mandatory overflow-y-auto overscroll-contain"
+              >
+                {feedQueue.map((paper, index) => (
+                  <FeedCard
+                    key={paper.id}
+                    paper={paper}
+                    position={index + 1}
+                    total={queue.length}
+                    forcedExit={feedExit?.id === paper.id ? feedExit.action : null}
+                    onDecide={decide}
+                    onOpenDetails={(target) => setDetailsPaper(target)}
+                  />
+                ))}
+                {queue.length === 0 ? (
+                  <div className="h-full snap-start py-1.5">
+                    <QueueClearedCard saves={sessionSaves} skips={sessionSkips} onReset={resetQueue} />
+                  </div>
+                ) : null}
+              </div>
+            ) : (
             <div className="relative mx-3 h-[calc(100dvh-360px)] min-h-[360px] overflow-hidden rounded-[20px] sm:mx-0 sm:h-[540px] sm:min-h-0 sm:overflow-visible sm:rounded-none lg:h-[440px]">
               <SwipeGlow
                 action={dragDirection === "details" ? null : dragDirection}
@@ -520,12 +648,13 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
                 />
               )}
             </div>
+            )}
 
             <ActionBar
-              currentPaper={currentPaper}
+              currentPaper={isMobile ? queue[0] ?? null : currentPaper}
               canUndo={Boolean(lastReview)}
-              onSkip={() => advance("skip")}
-              onSave={() => advance("save")}
+              onSkip={() => act("skip")}
+              onSave={() => act("save")}
               onUndo={undoLastAction}
               onReset={resetQueue}
             />
@@ -1085,6 +1214,211 @@ function PaperGameCard({
           </div>
         </>
       )}
+    </div>
+  );
+}
+
+function FeedCard({
+  paper,
+  position,
+  total,
+  forcedExit,
+  onDecide,
+  onOpenDetails,
+}: {
+  paper: Paper;
+  position: number;
+  total: number;
+  forcedExit: Action | null;
+  onDecide: (paper: Paper, action: Action) => void;
+  onOpenDetails: (paper: Paper) => void;
+}) {
+  const [dragX, setDragX] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [internalExit, setInternalExit] = useState<Action | null>(null);
+  const startRef = useRef<DragStart | null>(null);
+  const lockRef = useRef<"horizontal" | "vertical" | null>(null);
+  const samplesRef = useRef<VelocitySample[]>([]);
+  const swallowClickRef = useRef(false);
+
+  const exit = internalExit ?? forcedExit;
+  const primaryVersion = paper.versions[0];
+  const body = paperAbstractDisplay(paper);
+
+  function startExit(action: Action) {
+    if (internalExit || forcedExit) {
+      return;
+    }
+
+    vibrate(action === "save" ? 14 : 8);
+    setInternalExit(action);
+    window.setTimeout(() => onDecide(paper, action), exitDuration);
+  }
+
+  function resetDrag() {
+    startRef.current = null;
+    lockRef.current = null;
+    samplesRef.current = [];
+    setDragX(0);
+    setDragging(false);
+  }
+
+  function onPointerDown(event: React.PointerEvent<HTMLElement>) {
+    if (exit || isInteractiveSwipeTarget(event.target)) {
+      return;
+    }
+
+    startRef.current = { x: event.clientX, y: event.clientY };
+    lockRef.current = null;
+    samplesRef.current = [{ x: event.clientX, t: event.timeStamp }];
+  }
+
+  function onPointerMove(event: React.PointerEvent<HTMLElement>) {
+    if (!startRef.current || exit) {
+      return;
+    }
+
+    const dx = event.clientX - startRef.current.x;
+    const dy = event.clientY - startRef.current.y;
+
+    if (!lockRef.current) {
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+        lockRef.current = "horizontal";
+        try {
+          event.currentTarget.setPointerCapture(event.pointerId);
+        } catch {
+          // Pointer capture is an enhancement; the gesture still works without it.
+        }
+      } else if (Math.abs(dy) > 8) {
+        // Vertical intent: let the feed scroll natively.
+        lockRef.current = "vertical";
+      }
+    }
+
+    if (lockRef.current !== "horizontal") {
+      return;
+    }
+
+    event.preventDefault();
+    samplesRef.current = [
+      ...samplesRef.current.slice(-5),
+      { x: event.clientX, t: event.timeStamp },
+    ];
+    setDragX(Math.max(-maxDrag, Math.min(maxDrag, dx)));
+    setDragging(true);
+  }
+
+  function onPointerUp() {
+    if (exit) {
+      return;
+    }
+
+    if (lockRef.current === "horizontal") {
+      swallowClickRef.current = true;
+      const velocity = computeFlickVelocity(samplesRef.current);
+      const flicked =
+        Math.abs(velocity) > flickVelocityThreshold &&
+        Math.sign(velocity) === Math.sign(dragX) &&
+        Math.abs(dragX) > 24;
+
+      if (dragX > mobileDragThreshold || (flicked && dragX > 0)) {
+        startRef.current = null;
+        setDragging(false);
+        startExit("save");
+        return;
+      }
+
+      if (dragX < -mobileDragThreshold || (flicked && dragX < 0)) {
+        startRef.current = null;
+        setDragging(false);
+        startExit("skip");
+        return;
+      }
+    }
+
+    resetDrag();
+  }
+
+  function openDetailsFromTap() {
+    if (swallowClickRef.current) {
+      swallowClickRef.current = false;
+      return;
+    }
+    onOpenDetails(paper);
+  }
+
+  const activeX = exit === "save" ? exitDistance : exit === "skip" ? -exitDistance : dragX;
+  const progress = Math.min(1, Math.abs(activeX) / mobileDragThreshold);
+  const direction: Action | null = activeX > 28 ? "save" : activeX < -28 ? "skip" : null;
+
+  return (
+    <div className="h-full snap-start py-1.5" data-paper-id={paper.id}>
+      <article
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={resetDrag}
+        className="swipe-card-enter relative grid h-full grid-rows-[auto_auto_minmax(0,1fr)_auto] gap-3 overflow-hidden rounded-[20px] border border-[color:var(--border)] bg-[color:var(--bg-elevated)] p-4 shadow-[var(--shadow-pop)] will-change-transform"
+        style={{
+          transform: `translate3d(${activeX}px, 0, 0) rotate(${activeX / 26}deg)`,
+          opacity: exit ? 0 : 1,
+          transition: dragging
+            ? "none"
+            : exit
+              ? `transform ${exitDuration}ms cubic-bezier(.3,0,.7,.4), opacity ${exitDuration}ms ease-in`
+              : "transform 340ms cubic-bezier(.18,.89,.32,1.2)",
+          touchAction: "pan-y",
+        }}
+      >
+        <SwipeDecisionOverlay action={direction} progress={progress} />
+        <SwipeStamp action={direction} progress={progress} />
+
+        <div className="flex min-w-0 items-center gap-1.5">
+          <SourceChip source={primaryVersion.source} />
+          <span className="font-mono text-[11px] text-[color:var(--fg-faint)]">{paper.date}</span>
+          <span className="ml-auto shrink-0 font-mono text-[10.5px] tabular-nums text-[color:var(--fg-faint)]">
+            {position} / {total}
+          </span>
+        </div>
+
+        <div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+            Worth saving?
+          </div>
+          <h2 className="mt-2 line-clamp-4 text-[23px] font-semibold leading-tight tracking-tight text-[color:var(--fg)]">
+            {paper.title}
+          </h2>
+          <p className="mt-2 line-clamp-2 text-[12.5px] leading-5 text-[color:var(--fg-muted)]">
+            {paper.authors.join(", ")}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={openDetailsFromTap}
+          className="relative min-h-0 overflow-hidden rounded-[14px] border border-[color:var(--border)] bg-[color:var(--bg-soft)] text-left"
+          aria-label="Open paper details"
+          data-swipe-allow="true"
+        >
+          <div className="border-b border-[color:var(--border)] px-3 py-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+            {body.label}
+          </div>
+          <p className="max-h-full overflow-hidden px-3 py-3 text-[13.5px] leading-7 text-[color:var(--fg)]">
+            {body.text}
+          </p>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-14 items-end justify-center bg-gradient-to-t from-[var(--bg-soft)] to-transparent pb-2">
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+              Tap for details
+            </span>
+          </div>
+        </button>
+
+        <div className="flex min-w-0 flex-wrap gap-1.5 border-t border-[color:var(--divider)] pt-2.5">
+          {paper.reasonChips.slice(0, 3).map((chip) => (
+            <ReasonChip key={chip}>{chip}</ReasonChip>
+          ))}
+        </div>
+      </article>
     </div>
   );
 }

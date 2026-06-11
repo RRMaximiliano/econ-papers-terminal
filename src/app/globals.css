@@ -306,3 +306,11 @@ html[data-theme="dark"] {
     animation: none;
   }
 }
+
+.swipe-feed {
+  scrollbar-width: none;
+}
+
+.swipe-feed::-webkit-scrollbar {
+  display: none;
+}
