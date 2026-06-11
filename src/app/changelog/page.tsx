@@ -10,6 +10,47 @@ type ChangelogEntry = {
 
 const entries: ChangelogEntry[] = [
   {
+    date: "June 11, 2026",
+    items: [
+      {
+        kind: "Improved",
+        text: "Paper Swipe now loads a slim cacheable catalog, cutting the game page payload from about 3MB to under 50KB.",
+      },
+      {
+        kind: "Improved",
+        text: "The sidebar shell now persists across page navigation with a subtle route transition, so moving between Feed, Papers, Sources, and About no longer rebuilds the frame.",
+      },
+      {
+        kind: "Improved",
+        text: "Watchlist lenses redesigned to match the terminal idiom, with per-lens paper counts.",
+      },
+      {
+        kind: "Added",
+        text: "Brand favicon matching the sidebar mark.",
+      },
+      {
+        kind: "Added",
+        text: "Paper Swipe judgments now persist between visits, with a session history export.",
+      },
+      {
+        kind: "Added",
+        text: "Saved papers can be exported and imported as JSON for backup or moving between browsers.",
+      },
+      {
+        kind: "Added",
+        text: "The daily catalog refresh now auto-merges behind machine-checked invariant gates.",
+      },
+      {
+        kind: "Fixed",
+        text: "A deduplication bug that prevented the first canonical paper group from ever merging duplicate records.",
+      },
+      {
+        kind: "Fixed",
+        text: "External source links are now protocol-validated during ingestion.",
+      },
+    ],
+  },
+  {
     date: "June 3, 2026",
     items: [
       {
