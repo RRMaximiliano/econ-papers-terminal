@@ -23,7 +23,7 @@ const maxDrag = 220;
 const maxUpwardDrag = 160;
 const mobileEdgeGuard = 24;
 const exitDistance = 720;
-const exitDuration = 180;
+const exitDuration = 240;
 const seenStorageKey = "econ-papers-terminal:swipe-seen";
 const seenStorageLimit = 800;
 
@@ -111,7 +111,7 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
   const [reviewHistory, setReviewHistory] = useState<ReviewRecord[]>([]);
   const [detailsPaper, setDetailsPaper] = useState<Paper | null>(null);
   const [announcement, setAnnouncement] = useState("");
-  const [restoring, setRestoring] = useState(false);
+  const [restoreAction, setRestoreAction] = useState<Action | null>(null);
   const [rotateSign, setRotateSign] = useState(1);
 
   const velocitySamples = useRef<VelocitySample[]>([]);
@@ -128,6 +128,7 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
   const queue = fieldPapers.filter((paper) => !reviewedSet.has(paper.id) && !savedSet.has(paper.id));
   const currentPaper = queue[0] ?? null;
   const nextPaper = queue[1] ?? null;
+  const thirdPaper = queue[2] ?? null;
   const lastReview = reviewHistory.at(-1) ?? null;
   const selectedDetailsPaper = detailsPaper ?? currentPaper;
 
@@ -151,6 +152,7 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
     setField(nextField);
     setPaperOrder(shufflePapers(initialPapers));
     setDetailsPaper(null);
+    setRestoreAction(null);
     clearDragState();
   }
 
@@ -170,6 +172,7 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
     setLastAction(action);
     setReviewHistory((history) => [...history, { paperId: advancedPaper.id, action }]);
     setExitAction(action);
+    setRestoreAction(null);
     setDragStart(null);
     setDetailsPaper(null);
     velocitySamples.current = [];
@@ -205,20 +208,13 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
     setLastAction(reviewHistory.at(-2)?.action ?? null);
     setAnnouncement("Undid last action");
     setDetailsPaper(null);
+    setDrag({ x: 0, y: 0 });
     setDragStart(null);
     setExitAction(null);
     velocitySamples.current = [];
 
-    // Restored card flies back in from the side it exited toward.
-    const restoreX = lastReview.action === "save" ? exitDistance : -exitDistance;
-    setRestoring(true);
-    setDrag({ x: restoreX, y: -60 });
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        setRestoring(false);
-        setDrag({ x: 0, y: 0 });
-      });
-    });
+    // The restored card flies back in from the side it exited toward.
+    setRestoreAction(lastReview.action);
   }
 
   function openDetails(paper: Paper) {
@@ -346,7 +342,9 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
 
       if (event.key === "ArrowUp" || event.key.toLowerCase() === "i") {
         event.preventDefault();
-        if (currentPaper) {
+        if (detailsPaper) {
+          setDetailsPaper(null);
+        } else if (currentPaper) {
           setDetailsPaper(currentPaper);
         }
       }
@@ -380,6 +378,15 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
   const nextCardTransform = `translateY(${10 - swipeProgress * 8}px) scale(${
     0.965 + swipeProgress * 0.025
   })`;
+  const thirdCardTransform = `translateY(${20 - swipeProgress * 10}px) scale(${
+    0.93 + swipeProgress * 0.03
+  })`;
+  const cardEnterClass =
+    restoreAction === "save"
+      ? "swipe-restore-right"
+      : restoreAction === "skip"
+        ? "swipe-restore-left"
+        : "swipe-card-enter";
 
   return (
     <div>
@@ -460,23 +467,32 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
                 action={dragDirection === "details" ? null : dragDirection}
                 progress={swipeProgress}
               />
+              {thirdPaper ? (
+                <PaperGameCard
+                  paper={thirdPaper}
+                  ghost
+                  style={{ transform: thirdCardTransform, opacity: 0.45 }}
+                />
+              ) : null}
               {nextPaper ? (
                 <PaperGameCard paper={nextPaper} ghost style={{ transform: nextCardTransform }} />
               ) : null}
 
               {currentPaper ? (
                 <article
+                  key={currentPaper.id}
                   onPointerDown={onPointerDown}
                   onPointerMove={onPointerMove}
                   onPointerUp={onPointerUp}
                   onPointerCancel={onPointerUp}
-                  className="absolute inset-0 cursor-grab select-none overflow-hidden rounded-[20px] border border-[color:var(--border)] bg-[color:var(--bg-elevated)] p-4 shadow-[var(--shadow-pop)] will-change-transform active:cursor-grabbing sm:rounded-lg sm:p-5"
+                  className={`absolute inset-0 cursor-grab select-none overflow-hidden rounded-[20px] border border-[color:var(--border)] bg-[color:var(--bg-elevated)] p-4 shadow-[var(--shadow-pop)] will-change-transform active:cursor-grabbing sm:rounded-lg sm:p-5 ${cardEnterClass}`}
                   style={{
                     transform: cardTransform,
-                    transition: restoring
-                      ? "none"
-                      : dragStart === null || exitAction
-                        ? `transform ${exitAction ? exitDuration : 180}ms cubic-bezier(.2,.85,.25,1)`
+                    opacity: exitAction ? 0 : 1,
+                    transition: exitAction
+                      ? `transform ${exitDuration}ms cubic-bezier(.3,0,.7,.4), opacity ${exitDuration}ms ease-in`
+                      : dragStart === null
+                        ? "transform 340ms cubic-bezier(.18,.89,.32,1.2)"
                         : "none",
                     touchAction: "none",
                     overscrollBehavior: "contain",
@@ -522,7 +538,7 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
         </div>
       </section>
 
-      <MobileDetailsSheet paper={detailsPaper} onClose={() => setDetailsPaper(null)} />
+      <DetailsSheet paper={detailsPaper} onClose={() => setDetailsPaper(null)} />
     </div>
   );
 }
@@ -623,7 +639,7 @@ function ActionBar({
         onClick={onSkip}
         disabled={!currentPaper}
         title="Skip"
-        className="inline-flex h-12 items-center justify-center gap-2 rounded-[14px] border border-[color:var(--border)] bg-[color:var(--bg)] text-[13px] font-semibold text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] disabled:cursor-not-allowed disabled:opacity-45 sm:h-11 sm:rounded-md sm:border-0 sm:bg-transparent"
+        className="inline-flex h-12 items-center justify-center gap-2 rounded-[14px] border border-[color:var(--border)] bg-[color:var(--bg)] text-[13px] font-semibold text-[color:var(--fg-muted)] transition active:scale-[0.96] hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] disabled:cursor-not-allowed disabled:opacity-45 sm:h-11 sm:rounded-md sm:border-0 sm:bg-transparent"
       >
         <X className="h-5 w-5 sm:h-4 sm:w-4" />
         Skip
@@ -632,7 +648,7 @@ function ActionBar({
         type="button"
         onClick={canUndo ? onUndo : onReset}
         disabled={!canUndo && !currentPaper}
-        className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[color:var(--border)] bg-[color:var(--bg)] text-[color:var(--fg-muted)] shadow-[var(--shadow-sm)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] disabled:cursor-not-allowed disabled:opacity-45"
+        className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[color:var(--border)] bg-[color:var(--bg)] text-[color:var(--fg-muted)] shadow-[var(--shadow-sm)] transition active:scale-[0.92] hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] disabled:cursor-not-allowed disabled:opacity-45"
         aria-label={canUndo ? "Undo last paper swipe" : "Reset paper swipe queue"}
         title={canUndo ? "Undo last action" : "Reset"}
       >
@@ -643,7 +659,7 @@ function ActionBar({
         onClick={onSave}
         disabled={!currentPaper}
         title="Save"
-        className="inline-flex h-12 items-center justify-center gap-2 rounded-[14px] bg-[color:var(--fg)] text-[13px] font-semibold text-[color:var(--fg-on-fill)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45 sm:h-11 sm:rounded-md"
+        className="inline-flex h-12 items-center justify-center gap-2 rounded-[14px] bg-[color:var(--fg)] text-[13px] font-semibold text-[color:var(--fg-on-fill)] transition active:scale-[0.96] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45 sm:h-11 sm:rounded-md"
       >
         <Check className="h-5 w-5 sm:h-4 sm:w-4" />
         Save
@@ -807,7 +823,8 @@ function DesktopContextPanel({ paper, canUndo }: { paper: Paper | null; canUndo:
         <div className="mt-2 grid gap-1.5 text-[12px] leading-5 text-[color:var(--fg-muted)]">
           <KeyboardHint keys="→ or S" label="Save paper" />
           <KeyboardHint keys="← or X" label="Skip paper" />
-          <KeyboardHint keys="↑ or I" label="Open details" />
+          <KeyboardHint keys="↑ or I" label="Toggle details" />
+          <KeyboardHint keys="Esc" label="Close details" />
           <KeyboardHint keys="U" label={canUndo ? "Undo last action" : "Undo when available"} />
         </div>
       </section>
@@ -845,38 +862,88 @@ function DetailGroup({ label, values }: { label: string; values: string[] }) {
   );
 }
 
-function MobileDetailsSheet({
+function DetailsSheet({
   paper,
   onClose,
 }: {
   paper: Paper | null;
   onClose: () => void;
 }) {
+  const [sheetDragY, setSheetDragY] = useState(0);
+  const [sheetDragging, setSheetDragging] = useState(false);
+  const sheetDragStart = useRef<number | null>(null);
+
   if (!paper) {
     return null;
   }
 
+  function onHandlePointerDown(event: React.PointerEvent<HTMLElement>) {
+    sheetDragStart.current = event.clientY;
+    setSheetDragging(true);
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Pointer capture is an enhancement; the gesture still works without it.
+    }
+  }
+
+  function onHandlePointerMove(event: React.PointerEvent<HTMLElement>) {
+    if (sheetDragStart.current === null) {
+      return;
+    }
+    setSheetDragY(Math.max(0, event.clientY - sheetDragStart.current));
+  }
+
+  function onHandlePointerUp() {
+    if (sheetDragStart.current === null) {
+      return;
+    }
+    const shouldClose = sheetDragY > 90;
+    sheetDragStart.current = null;
+    setSheetDragging(false);
+    setSheetDragY(0);
+    if (shouldClose) {
+      onClose();
+    }
+  }
+
   return (
-    <div className="fixed inset-0 z-50 lg:hidden">
+    <div className="fixed inset-0 z-50">
       <button
         type="button"
-        className="absolute inset-0 cursor-default bg-black/20 backdrop-blur-[1px]"
+        className="swipe-backdrop-in absolute inset-0 cursor-default bg-black/25 backdrop-blur-[1px]"
         aria-label="Close paper details"
         onClick={onClose}
       />
-      <div className="absolute inset-x-0 bottom-0 max-h-[92dvh] overflow-hidden rounded-t-[22px] border border-[color:var(--border)] bg-[color:var(--bg)] shadow-[var(--shadow-pop)]">
-        <div className="flex items-center justify-between border-b border-[color:var(--border)] px-4 py-3">
-          <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
-            Paper details
+      <div
+        className="swipe-sheet-in absolute inset-x-0 bottom-0 mx-auto max-h-[92dvh] w-full max-w-[680px] overflow-hidden rounded-t-[22px] border border-[color:var(--border)] bg-[color:var(--bg)] shadow-[var(--shadow-pop)]"
+        style={{
+          transform: `translateY(${sheetDragY}px)`,
+          transition: sheetDragging ? "none" : "transform 220ms cubic-bezier(.2,.85,.25,1)",
+        }}
+      >
+        <div
+          className="border-b border-[color:var(--border)] px-4 pb-3 pt-2"
+          onPointerDown={onHandlePointerDown}
+          onPointerMove={onHandlePointerMove}
+          onPointerUp={onHandlePointerUp}
+          onPointerCancel={onHandlePointerUp}
+          style={{ touchAction: "none" }}
+        >
+          <div className="mx-auto h-1 w-10 cursor-grab rounded-full bg-[color:var(--border-strong)]" />
+          <div className="mt-2 flex items-center justify-between">
+            <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+              Paper details
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="grid h-8 w-8 place-items-center rounded-md text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+              aria-label="Close paper details"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="grid h-8 w-8 place-items-center rounded-md text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
-            aria-label="Close paper details"
-          >
-            <X className="h-4 w-4" />
-          </button>
         </div>
         <div className="max-h-[calc(92dvh-57px)] overflow-y-auto px-4 py-4">
           <PaperDetailsPanel
@@ -1033,12 +1100,18 @@ function SwipeStamp({ action, progress }: { action: Action | null; progress: num
 
   return (
     <div
-      className={`pointer-events-none absolute top-4 z-20 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] shadow-[var(--shadow-sm)] transition-opacity sm:rounded-md sm:px-2 sm:py-1 ${
+      className={`swipe-stamp-pop pointer-events-none absolute top-4 z-20 inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] shadow-[var(--shadow-sm)] transition-opacity sm:rounded-md sm:px-2 sm:py-1 ${
         action === "save"
           ? "right-4 border-[color:var(--chip-green-fg)] bg-[color:var(--chip-green-bg)] text-[color:var(--chip-green-fg)]"
           : "left-4 border-[color:var(--chip-red-fg)] bg-[color:var(--chip-red-bg)] text-[color:var(--chip-red-fg)]"
       }`}
-      style={{ opacity: Math.min(1, Math.max(0.28, progress)) }}
+      style={
+        {
+          opacity: Math.min(1, Math.max(0.28, progress)),
+          transform: `rotate(${action === "save" ? 8 : -8}deg)`,
+          "--stamp-tilt": action === "save" ? "8deg" : "-8deg",
+        } as React.CSSProperties
+      }
     >
       {action === "save" ? <Check className="h-3.5 w-3.5" /> : <X className="h-3.5 w-3.5" />}
       {action === "save" ? "Save" : "Skip"}

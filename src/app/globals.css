@@ -208,3 +208,101 @@ html[data-theme="dark"] {
   --accent: #3291ff;
   --accent-soft: #3291ff24;
 }
+
+/* Paper Swipe animations */
+@keyframes swipe-card-enter {
+  from {
+    transform: translate3d(0, 14px, 0) scale(0.965);
+    opacity: 0.65;
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes swipe-restore-right {
+  from {
+    transform: translate3d(560px, -48px, 0) rotate(20deg);
+    opacity: 0.4;
+  }
+  to {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes swipe-restore-left {
+  from {
+    transform: translate3d(-560px, -48px, 0) rotate(-20deg);
+    opacity: 0.4;
+  }
+  to {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes swipe-stamp-pop {
+  from {
+    transform: scale(0.5) rotate(var(--stamp-tilt, 0deg));
+  }
+  to {
+    transform: scale(1) rotate(var(--stamp-tilt, 0deg));
+  }
+}
+
+@keyframes swipe-sheet-in {
+  from {
+    transform: translateY(36px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes swipe-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.swipe-card-enter {
+  animation: swipe-card-enter 240ms cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+.swipe-restore-right {
+  animation: swipe-restore-right 320ms cubic-bezier(0.18, 0.89, 0.32, 1.18);
+}
+
+.swipe-restore-left {
+  animation: swipe-restore-left 320ms cubic-bezier(0.18, 0.89, 0.32, 1.18);
+}
+
+.swipe-stamp-pop {
+  animation: swipe-stamp-pop 180ms cubic-bezier(0.18, 0.89, 0.32, 1.5);
+}
+
+.swipe-sheet-in {
+  animation: swipe-sheet-in 280ms cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+.swipe-backdrop-in {
+  animation: swipe-backdrop-in 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe-card-enter,
+  .swipe-restore-right,
+  .swipe-restore-left,
+  .swipe-stamp-pop,
+  .swipe-sheet-in,
+  .swipe-backdrop-in {
+    animation: none;
+  }
+}
