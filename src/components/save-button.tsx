@@ -44,6 +44,22 @@ export function removeSavedPaperId(paperId: string) {
   window.dispatchEvent(new Event("saved-papers-change"));
 }
 
+export function getSavedPaperIds() {
+  return Array.from(readSaved());
+}
+
+export function importSavedPaperIds(ids: string[]) {
+  const next = readSaved();
+  for (const id of ids) {
+    if (typeof id === "string" && id.trim()) {
+      next.add(id.trim());
+    }
+  }
+  window.localStorage.setItem(savedPapersStorageKey, JSON.stringify(Array.from(next)));
+  window.dispatchEvent(new Event("saved-papers-change"));
+  return next.size;
+}
+
 function getSavedSnapshot() {
   if (typeof window === "undefined") {
     return "[]";
