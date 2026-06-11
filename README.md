@@ -51,6 +51,22 @@ The older local CEPR fixtures remain only as an error fallback if the RSS feed i
 
 V1 commits generated JSON artifacts and deploys statically. See [docs/ingestion-strategy.md](docs/ingestion-strategy.md).
 
+### Tagging rules
+
+Relevance tags (fields, methods, datasets, outcomes, geography) are deterministic regex matches loaded at ingest time from `data/tagging-rules.json`. Each entry has a `tag` string and a `pattern` string (case-insensitive regex source, applied with the `i` flag only). To add or change a pattern, edit `data/tagging-rules.json` and re-run `npm run ingest`.
+
+**Adding a new tag — which categories require extra steps:**
+
+| Category | Type in TypeScript | Adding a new value requires |
+|----------|-------------------|-----------------------------|
+| `fields` | `PaperField` union (`src/lib/catalog.ts` line ~24) | Edit JSON **and** add to the `PaperField` union **and** the `fields` array in `src/lib/catalog.ts` (UI filter chips derive from it), then re-run ingest |
+| `methods` | `PaperMethod` union (`src/lib/catalog.ts` line ~26) | Edit JSON **and** add to the `PaperMethod` union and the `methods` array in `src/lib/catalog.ts`, then re-run ingest |
+| `datasets` | `string[]` (open) | Edit JSON only, then re-run ingest |
+| `outcomes` | `string[]` (open) | Edit JSON only, then re-run ingest |
+| `geography` | `string[]` (open) | Edit JSON only, then re-run ingest |
+
+A missing or corrupt `data/tagging-rules.json` is a hard failure — the ingest script exits immediately rather than producing a catalog with zero tags.
+
 ## Validation
 
 ```bash
