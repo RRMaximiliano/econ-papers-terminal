@@ -85,6 +85,56 @@ function clearSeenIds() {
   writeSeenIds([]);
 }
 
+const historyStorageKey = "econ-papers-terminal:swipe-history";
+const historyStorageLimit = 2000;
+
+type StoredReview = { paperId: string; action: Action; at: string };
+
+function parseStoredHistory(value: string): StoredReview[] {
+  try {
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed)
+      ? parsed.filter(
+          (entry): entry is StoredReview =>
+            typeof entry?.paperId === "string" &&
+            (entry.action === "save" || entry.action === "skip") &&
+            typeof entry.at === "string",
+        )
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function readHistorySnapshot() {
+  if (typeof window === "undefined") {
+    return "[]";
+  }
+
+  return window.localStorage.getItem(historyStorageKey) ?? "[]";
+}
+
+function writeStoredHistory(entries: StoredReview[]) {
+  window.localStorage.setItem(
+    historyStorageKey,
+    JSON.stringify(entries.slice(-historyStorageLimit)),
+  );
+  window.dispatchEvent(new Event("swipe-history-change"));
+}
+
+function appendStoredReview(paperId: string, action: Action) {
+  writeStoredHistory([
+    ...parseStoredHistory(readHistorySnapshot()),
+    { paperId, action, at: new Date().toISOString() },
+  ]);
+}
+
+function removeLastStoredReview(paperId: string) {
+  const entries = parseStoredHistory(readHistorySnapshot());
+  const last = entries.at(-1);
+  writeStoredHistory(last && last.paperId === paperId ? entries.slice(0, -1) : entries);
+}
+
 const mobileMediaQuery = "(max-width: 639px)";
 
 function subscribeMobileViewport(callback: () => void) {
