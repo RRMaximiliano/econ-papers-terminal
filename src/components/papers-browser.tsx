@@ -13,6 +13,7 @@ import type {
 import { fields, methods, sources } from "@/lib/catalog";
 import { PaperCard } from "./paper-card";
 import { useSavedPapers } from "./save-button";
+import { useListCatalog } from "./use-list-catalog";
 
 type Filters = {
   query: string;
@@ -74,8 +75,7 @@ export function PapersBrowser({
 }) {
   const pathname = usePathname();
   const savedIds = useSavedPapers();
-  const [papers, setPapers] = useState<PaperListItem[]>([]);
-  const [loadingPapers, setLoadingPapers] = useState(true);
+  const { papers, loading: loadingPapers } = useListCatalog();
   const incomingFilters: Filters = {
     ...initialFilters,
     source: initialSource,
@@ -103,32 +103,6 @@ export function PapersBrowser({
   }
 
   const { filters, visibleLimit } = browserState;
-
-  useEffect(() => {
-    let ignore = false;
-
-    async function loadPapers() {
-      const response = await fetch("/generated/list-catalog.json");
-      if (!response.ok) {
-        if (!ignore) {
-          setLoadingPapers(false);
-        }
-        return;
-      }
-
-      const nextPapers = (await response.json()) as PaperListItem[];
-      if (!ignore) {
-        setPapers(nextPapers);
-        setLoadingPapers(false);
-      }
-    }
-
-    void loadPapers();
-
-    return () => {
-      ignore = true;
-    };
-  }, []);
 
   const visiblePapers = useMemo(() => {
     const filteredPapers = papers.filter((paper) => {

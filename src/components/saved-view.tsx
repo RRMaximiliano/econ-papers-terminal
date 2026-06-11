@@ -2,42 +2,15 @@
 
 import { BookMarked, Check, Clipboard, FileText, Search } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import type { PaperListItem } from "@/lib/catalog";
+import { useMemo, useState } from "react";
 import { PaperCard } from "./paper-card";
 import { useSavedPapers } from "./save-button";
+import { useListCatalog } from "./use-list-catalog";
 
 export function SavedView() {
   const savedIds = useSavedPapers();
   const [copyState, setCopyState] = useState<"idle" | "copied" | "blocked">("idle");
-  const [papers, setPapers] = useState<PaperListItem[]>([]);
-  const [loadingPapers, setLoadingPapers] = useState(true);
-
-  useEffect(() => {
-    let ignore = false;
-
-    async function loadPapers() {
-      const response = await fetch("/generated/list-catalog.json");
-      if (!response.ok) {
-        if (!ignore) {
-          setLoadingPapers(false);
-        }
-        return;
-      }
-
-      const nextPapers = (await response.json()) as PaperListItem[];
-      if (!ignore) {
-        setPapers(nextPapers);
-        setLoadingPapers(false);
-      }
-    }
-
-    void loadPapers();
-
-    return () => {
-      ignore = true;
-    };
-  }, []);
+  const { papers, loading: loadingPapers } = useListCatalog();
 
   const savedPapers = useMemo(
     () => papers.filter((paper) => savedIds.includes(paper.id)),

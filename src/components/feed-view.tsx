@@ -1,22 +1,21 @@
 "use client";
 
 import { Search, SlidersHorizontal } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type {
   CatalogSummary,
   PaperField,
-  PaperListItem,
   PaperMethod,
   PaperSource,
 } from "@/lib/catalog";
 import { fields, methods, sources } from "@/lib/catalog";
 import { PaperCard } from "./paper-card";
+import { useListCatalog } from "./use-list-catalog";
 
 const FEED_PAGE_SIZE = 80;
 
 export function FeedView({ summary }: { summary: CatalogSummary }) {
-  const [papers, setPapers] = useState<PaperListItem[]>([]);
-  const [loadingPapers, setLoadingPapers] = useState(true);
+  const { papers, loading: loadingPapers } = useListCatalog();
   const [query, setQuery] = useState("");
   const [watchedFields, setWatchedFields] = useState<PaperField[]>([]);
   const [watchedMethods, setWatchedMethods] = useState<PaperMethod[]>([]);
@@ -24,32 +23,6 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
   const [visibleLimit, setVisibleLimit] = useState(FEED_PAGE_SIZE);
   const activeWatchlistCount =
     watchedFields.length + watchedMethods.length + watchedSources.length;
-
-  useEffect(() => {
-    let ignore = false;
-
-    async function loadPapers() {
-      const response = await fetch("/generated/list-catalog.json");
-      if (!response.ok) {
-        if (!ignore) {
-          setLoadingPapers(false);
-        }
-        return;
-      }
-
-      const nextPapers = (await response.json()) as PaperListItem[];
-      if (!ignore) {
-        setPapers(nextPapers);
-        setLoadingPapers(false);
-      }
-    }
-
-    void loadPapers();
-
-    return () => {
-      ignore = true;
-    };
-  }, []);
 
   const visiblePapers = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
