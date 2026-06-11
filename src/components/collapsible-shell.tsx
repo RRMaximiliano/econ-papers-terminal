@@ -18,7 +18,9 @@ export function CollapsibleShell({
   nav: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(
+    () => typeof document !== "undefined" && document.documentElement.hasAttribute("data-sidebar-collapsed"),
+  );
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   function setSidebarCollapsed(nextCollapsed: boolean) {
