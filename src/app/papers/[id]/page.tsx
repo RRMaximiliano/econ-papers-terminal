@@ -261,6 +261,10 @@ function ExternalAction({
   icon: React.ComponentType<{ className?: string }>;
   label: string;
 }) {
+  if (!href) {
+    return null;
+  }
+
   return (
     <a
       href={href}
