@@ -1,5 +1,4 @@
 import { PapersBrowser } from "@/components/papers-browser";
-import { AppShell } from "@/components/shell";
 import {
   allDatasets,
   allJelCodes,
@@ -28,8 +27,7 @@ export default async function PapersPage({ searchParams }: PageProps) {
   const sort = valueIn(params?.sort, ["Latest", "Title A-Z", "Source", "Year"] as const) ?? "Latest";
 
   return (
-    <AppShell>
-      <PapersBrowser
+    <PapersBrowser
         summary={catalogSummary()}
         datasets={datasets}
         jelCodes={jelCodes}
@@ -42,7 +40,6 @@ export default async function PapersPage({ searchParams }: PageProps) {
         initialQuery={query}
         initialSort={sort}
       />
-    </AppShell>
   );
 }
 

@@ -1,5 +1,4 @@
 import catalog from "@/generated/catalog.json";
-import { AppShell } from "@/components/shell";
 import { fieldJournalSources, sources, topFiveSources } from "@/lib/catalog";
 
 const workingPaperSources = ["NBER", "CEPR", "WPS"];
@@ -7,8 +6,7 @@ const fieldScopes = ["Labor", "Public Finance", "Education"];
 
 export default function ProjectPage() {
   return (
-    <AppShell>
-      <div>
+    <div>
         <header className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
             <span>Project</span>
@@ -74,8 +72,7 @@ export default function ProjectPage() {
             </p>
           </ProjectSection>
         </section>
-      </div>
-    </AppShell>
+    </div>
   );
 }
 

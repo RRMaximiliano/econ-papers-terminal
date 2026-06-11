@@ -1,7 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import catalog from "@/generated/catalog.json";
 import { SourceChip } from "@/components/chips";
-import { AppShell } from "@/components/shell";
 import type { PaperSource } from "@/lib/catalog";
 import { fieldJournalSources, papers, topFiveSources } from "@/lib/catalog";
 
@@ -79,9 +78,8 @@ export default function SourcesPage() {
   ];
 
   return (
-    <AppShell>
-      <div>
-        <header className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
+    <div>
+      <header className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
           <div className="text-[12px] font-medium text-[color:var(--fg-faint)]">
             Source monitor
           </div>
@@ -153,8 +151,7 @@ export default function SourcesPage() {
             </article>
           ))}
         </section>
-      </div>
-    </AppShell>
+    </div>
   );
 }
 

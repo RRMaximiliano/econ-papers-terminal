@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
+import { AppShell } from "@/components/shell";
 import { ThemeBootstrap } from "@/components/theme-bootstrap";
 import "./globals.css";
 
@@ -50,7 +51,7 @@ export default function RootLayout({
     >
       <body className="h-full overflow-hidden bg-[color:var(--bg)] text-[color:var(--fg)]">
         <ThemeBootstrap />
-        {children}
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

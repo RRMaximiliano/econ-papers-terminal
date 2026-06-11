@@ -1,5 +1,3 @@
-import { AppShell } from "@/components/shell";
-
 type ChangelogKind = "Added" | "Fixed" | "Improved" | "Removed";
 
 type ChangelogEntry = {
@@ -89,9 +87,8 @@ const kindClass: Record<ChangelogKind, string> = {
 
 export default function ChangelogPage() {
   return (
-    <AppShell>
-      <div>
-        <header className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
+    <div>
+      <header className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
             <span>Project</span>
             <span className="hidden h-px w-6 bg-[color:var(--border-strong)] sm:block" />
@@ -133,6 +130,5 @@ export default function ChangelogPage() {
           ))}
         </section>
       </div>
-    </AppShell>
   );
 }

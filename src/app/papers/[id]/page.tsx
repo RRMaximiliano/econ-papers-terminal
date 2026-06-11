@@ -13,7 +13,6 @@ import { notFound } from "next/navigation";
 import { PaperCard } from "@/components/paper-card";
 import { ReasonChip, SourceChip } from "@/components/chips";
 import { SaveButton } from "@/components/save-button";
-import { AppShell } from "@/components/shell";
 import type { Paper } from "@/lib/catalog";
 import { getPaper, paperAbstractDisplay, papers } from "@/lib/catalog";
 
@@ -39,8 +38,7 @@ export default async function PaperPage({ params }: PageProps) {
   const abstractDisplay = paperAbstractDisplay(paper);
 
   return (
-    <AppShell>
-      <article>
+    <article>
         <header className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
           <Link
             href="/papers"
@@ -222,7 +220,6 @@ export default async function PaperPage({ params }: PageProps) {
           </aside>
         </div>
       </article>
-    </AppShell>
   );
 }
 
