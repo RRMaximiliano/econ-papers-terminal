@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Search } from "lucide-react";
 import { useDeferredValue, useMemo, useState } from "react";
 import type {
   CatalogSummary,
@@ -24,6 +24,28 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
   const [visibleLimit, setVisibleLimit] = useState(FEED_PAGE_SIZE);
   const activeWatchlistCount =
     watchedFields.length + watchedMethods.length + watchedSources.length;
+
+  const lensCounts = useMemo(() => {
+    const fieldCounts: Record<string, number> = {};
+    const methodCounts: Record<string, number> = {};
+    const sourceCounts: Record<string, number> = {};
+    for (const paper of papers) {
+      for (const f of paper.fields) {
+        fieldCounts[f] = (fieldCounts[f] ?? 0) + 1;
+      }
+      for (const m of paper.methods) {
+        methodCounts[m] = (methodCounts[m] ?? 0) + 1;
+      }
+      const seen = new Set<string>();
+      for (const v of paper.versions) {
+        if (!seen.has(v.source)) {
+          seen.add(v.source);
+          sourceCounts[v.source] = (sourceCounts[v.source] ?? 0) + 1;
+        }
+      }
+    }
+    return { fieldCounts, methodCounts, sourceCounts };
+  }, [papers]);
 
   const visiblePapers = useMemo(() => {
     const normalizedQuery = deferredQuery.trim().toLowerCase();
@@ -129,21 +151,20 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
           </div>
         </div>
 
-        <div className="mt-4 overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] shadow-[var(--shadow-sm)]">
+        <div className="mt-4 border-t border-[color:var(--border)]">
           <div className="flex min-h-10 flex-wrap items-center justify-between gap-2 border-b border-[color:var(--border)] px-3 py-2">
-            <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
-              <SlidersHorizontal className="h-3.5 w-3.5" />
-              <span>Watchlist lenses</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[11px] tabular-nums text-[color:var(--fg-faint)]">
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
+              Watchlist lenses
+            </span>
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[10.5px] tabular-nums uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
                 {activeWatchlistCount} active
               </span>
               {activeWatchlistCount > 0 && (
                 <button
                   type="button"
                   onClick={clearWatchlistFilters}
-                  className="h-6 rounded-md border border-[color:var(--border)] bg-[color:var(--bg)] px-2 text-[11.5px] font-medium text-[color:var(--fg-muted)] transition hover:border-[color:var(--border-strong)] hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+                  className="cursor-pointer font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)] transition hover:text-[color:var(--fg)]"
                 >
                   Clear
                 </button>
@@ -157,6 +178,7 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
                 <ToggleChip
                   key={field}
                   active={watchedFields.includes(field)}
+                  count={loadingPapers ? undefined : lensCounts.fieldCounts[field]}
                   onClick={() => {
                     setWatchedFields(toggle(watchedFields, field));
                     setVisibleLimit(FEED_PAGE_SIZE);
@@ -171,6 +193,7 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
                 <ToggleChip
                   key={method}
                   active={watchedMethods.includes(method)}
+                  count={loadingPapers ? undefined : lensCounts.methodCounts[method]}
                   onClick={() => {
                     setWatchedMethods(toggle(watchedMethods, method));
                     setVisibleLimit(FEED_PAGE_SIZE);
@@ -185,6 +208,7 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
                 <ToggleChip
                   key={source}
                   active={watchedSources.includes(source)}
+                  count={loadingPapers ? undefined : lensCounts.sourceCounts[source]}
                   onClick={() => {
                     setWatchedSources(toggle(watchedSources, source));
                     setVisibleLimit(FEED_PAGE_SIZE);
@@ -271,10 +295,12 @@ function toggle<T>(values: T[], value: T) {
 function ToggleChip({
   active,
   children,
+  count,
   onClick,
 }: {
   active: boolean;
   children: React.ReactNode;
+  count?: number;
   onClick: () => void;
 }) {
   return (
@@ -284,11 +310,16 @@ function ToggleChip({
       aria-pressed={active}
       className={`h-6 cursor-pointer rounded-md border px-2 text-[12px] font-medium transition ${
         active
-          ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--fg-on-fill)] shadow-[var(--shadow-sm)]"
-          : "border-[color:var(--border)] bg-[color:var(--chip-default-bg)] text-[color:var(--chip-default-fg)] hover:border-[color:var(--border-strong)] hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+          ? "border-[color:var(--border-strong)] bg-[color:var(--bg-soft)] text-[color:var(--fg)]"
+          : "border-transparent bg-transparent text-[color:var(--fg-muted)] hover:border-[color:var(--border)] hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
       }`}
     >
       {children}
+      {count !== undefined && (
+        <span className="ml-1 font-mono text-[10.5px] tabular-nums text-[color:var(--fg-faint)]">
+          {count}
+        </span>
+      )}
     </button>
   );
 }
