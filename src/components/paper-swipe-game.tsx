@@ -1250,14 +1250,36 @@ function FeedCard({
   const [dragX, setDragX] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [internalExit, setInternalExit] = useState<Action | null>(null);
+  const articleRef = useRef<HTMLElement | null>(null);
   const startRef = useRef<DragStart | null>(null);
   const lockRef = useRef<"horizontal" | "vertical" | null>(null);
+  const dragXRef = useRef(0);
   const samplesRef = useRef<VelocitySample[]>([]);
   const swallowClickRef = useRef(false);
 
   const exit = internalExit ?? forcedExit;
   const primaryVersion = paper.versions[0];
   const body = paperAbstractDisplay(paper);
+
+  // touch-action: pan-y lets the browser claim vertical scrolls, but once the
+  // gesture is locked horizontal we must block scrolling ourselves or mobile
+  // browsers cancel the drag mid-swipe. Only a non-passive native touchmove
+  // listener can preventDefault here; React's synthetic handlers are passive.
+  useEffect(() => {
+    const el = articleRef.current;
+    if (!el) {
+      return;
+    }
+
+    function blockScrollWhileSwiping(event: TouchEvent) {
+      if (lockRef.current === "horizontal") {
+        event.preventDefault();
+      }
+    }
+
+    el.addEventListener("touchmove", blockScrollWhileSwiping, { passive: false });
+    return () => el.removeEventListener("touchmove", blockScrollWhileSwiping);
+  }, []);
 
   function startExit(action: Action) {
     if (internalExit || forcedExit) {
@@ -1272,9 +1294,19 @@ function FeedCard({
   function resetDrag() {
     startRef.current = null;
     lockRef.current = null;
+    dragXRef.current = 0;
     samplesRef.current = [];
     setDragX(0);
     setDragging(false);
+  }
+
+  function lockHorizontal(event: React.PointerEvent<HTMLElement>) {
+    lockRef.current = "horizontal";
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Pointer capture is an enhancement; the gesture still works without it.
+    }
   }
 
   function onPointerDown(event: React.PointerEvent<HTMLElement>) {
@@ -1284,6 +1316,8 @@ function FeedCard({
 
     startRef.current = { x: event.clientX, y: event.clientY };
     lockRef.current = null;
+    dragXRef.current = 0;
+    swallowClickRef.current = false;
     samplesRef.current = [{ x: event.clientX, t: event.timeStamp }];
   }
 
@@ -1295,30 +1329,38 @@ function FeedCard({
     const dx = event.clientX - startRef.current.x;
     const dy = event.clientY - startRef.current.y;
 
+    if (Math.abs(dx) + Math.abs(dy) > 10) {
+      swallowClickRef.current = true;
+    }
+
     if (!lockRef.current) {
-      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
-        lockRef.current = "horizontal";
-        try {
-          event.currentTarget.setPointerCapture(event.pointerId);
-        } catch {
-          // Pointer capture is an enhancement; the gesture still works without it.
-        }
-      } else if (Math.abs(dy) > 8) {
-        // Vertical intent: let the feed scroll natively.
+      // Real thumb swipes start a few ambiguous pixels; favor horizontal and
+      // only concede to the scroller on a clearly vertical pull.
+      if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
+        lockHorizontal(event);
+      } else if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx) * 1.5) {
         lockRef.current = "vertical";
       }
+    } else if (
+      lockRef.current === "vertical" &&
+      Math.abs(dx) > 28 &&
+      Math.abs(dx) > Math.abs(dy) * 1.2
+    ) {
+      // The browser never claimed the gesture (no pointercancel), and the
+      // movement turned clearly horizontal — let the swipe win after all.
+      lockHorizontal(event);
     }
 
     if (lockRef.current !== "horizontal") {
       return;
     }
 
-    event.preventDefault();
     samplesRef.current = [
       ...samplesRef.current.slice(-5),
       { x: event.clientX, t: event.timeStamp },
     ];
-    setDragX(Math.max(-maxDrag, Math.min(maxDrag, dx)));
+    dragXRef.current = Math.max(-maxDrag, Math.min(maxDrag, dx));
+    setDragX(dragXRef.current);
     setDragging(true);
   }
 
@@ -1329,20 +1371,21 @@ function FeedCard({
 
     if (lockRef.current === "horizontal") {
       swallowClickRef.current = true;
+      const releaseX = dragXRef.current;
       const velocity = computeFlickVelocity(samplesRef.current);
       const flicked =
         Math.abs(velocity) > flickVelocityThreshold &&
-        Math.sign(velocity) === Math.sign(dragX) &&
-        Math.abs(dragX) > 24;
+        Math.sign(velocity) === Math.sign(releaseX) &&
+        Math.abs(releaseX) > 24;
 
-      if (dragX > mobileDragThreshold || (flicked && dragX > 0)) {
+      if (releaseX > mobileDragThreshold || (flicked && releaseX > 0)) {
         startRef.current = null;
         setDragging(false);
         startExit("save");
         return;
       }
 
-      if (dragX < -mobileDragThreshold || (flicked && dragX < 0)) {
+      if (releaseX < -mobileDragThreshold || (flicked && releaseX < 0)) {
         startRef.current = null;
         setDragging(false);
         startExit("skip");
@@ -1368,11 +1411,12 @@ function FeedCard({
   return (
     <div className="h-full snap-start py-1.5" data-paper-id={paper.id}>
       <article
+        ref={articleRef}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={resetDrag}
-        className="swipe-card-enter relative grid h-full grid-rows-[auto_auto_minmax(0,1fr)_auto] gap-3 overflow-hidden rounded-[20px] border border-[color:var(--border)] bg-[color:var(--bg-elevated)] p-4 shadow-[var(--shadow-pop)] will-change-transform"
+        className="swipe-card-enter relative grid h-full select-none grid-rows-[auto_auto_minmax(0,1fr)_auto] gap-3 overflow-hidden rounded-[20px] border border-[color:var(--border)] bg-[color:var(--bg-elevated)] p-4 shadow-[var(--shadow-pop)] will-change-transform"
         style={{
           transform: `translate3d(${activeX}px, 0, 0) rotate(${activeX / 26}deg)`,
           opacity: exit ? 0 : 1,
