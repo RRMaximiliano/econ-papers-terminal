@@ -908,7 +908,7 @@ function DetailsSheet({
   }
 
   return (
-    <div className="fixed inset-0 z-50">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-end lg:justify-center lg:px-6">
       <button
         type="button"
         className="swipe-backdrop-in absolute inset-0 cursor-default bg-black/25 backdrop-blur-[1px]"
@@ -916,7 +916,7 @@ function DetailsSheet({
         onClick={onClose}
       />
       <div
-        className="swipe-sheet-in absolute inset-x-0 bottom-0 mx-auto max-h-[92dvh] w-full max-w-[680px] overflow-hidden rounded-t-[22px] border border-[color:var(--border)] bg-[color:var(--bg)] shadow-[var(--shadow-pop)]"
+        className="swipe-sheet-in relative flex max-h-[92dvh] w-full max-w-[680px] flex-col overflow-hidden rounded-t-[22px] border border-[color:var(--border)] bg-[color:var(--bg)] shadow-[var(--shadow-pop)] lg:max-h-[82vh] lg:rounded-2xl"
         style={{
           transform: `translateY(${sheetDragY}px)`,
           transition: sheetDragging ? "none" : "transform 220ms cubic-bezier(.2,.85,.25,1)",
@@ -945,7 +945,7 @@ function DetailsSheet({
             </button>
           </div>
         </div>
-        <div className="max-h-[calc(92dvh-57px)] overflow-y-auto px-4 py-4">
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
           <PaperDetailsPanel
             paper={paper}
             className="static max-h-none overflow-visible border-0 p-0 shadow-none"
