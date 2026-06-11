@@ -1,0 +1,168 @@
+{
+  "fields": [
+    {
+      "tag": "Education",
+      "pattern": "\\b(education|educational|school|schools|schooling|student|students|teacher|teachers|college|university|tuition|degree|degrees|enrollment|classroom|curriculum|test scores?|learning outcomes?|human capital training)\\b"
+    },
+    {
+      "tag": "Labor",
+      "pattern": "\\b(labo[u]?r|employment|employed|unemployment|wage|wages|earnings|income|worker|workers|hours worked|work hours|job|jobs|human capital|occupation|occupations|labor supply|labour supply|youth employment|child penalty|monopsony|firm-worker|workforce)\\b"
+    },
+    {
+      "tag": "Public Finance",
+      "pattern": "\\b(public finance|tax|taxes|taxation|income tax|corporate tax|fiscal|public debt|government debt|government spending|public spending|budget deficits?|municipal|public services?|public sector|subsidy|subsidies|transfer payments?|cash transfers?|social insurance|social security|medicare|medicaid|unemployment insurance|welfare programs?|pensions?|healthcare markets?|public procurement)\\b"
+    }
+  ],
+  "methods": [
+    {
+      "tag": "DiD",
+      "pattern": "\\b(difference[- ]in[- ]differences|diff[- ]in[- ]diff|staggered adoption|staggered design|treated and control|treatment and control|policy rollout|rollout|expanded from|eligibility threshold|pre[- ]post)\\b"
+    },
+    {
+      "tag": "IV",
+      "pattern": "\\b(instrumental variable|instrument|instruments|2sls|two-stage least squares)\\b"
+    },
+    {
+      "tag": "RD",
+      "pattern": "\\b(regression discontinuity|discontinuity|cutoff|threshold)\\b"
+    },
+    {
+      "tag": "RCT",
+      "pattern": "\\b(randomized design|randomized controlled|randomized trial|randomised controlled|randomised trial|random assignment|randomly assigned|field experiment|online experiment|incentivized experiment|experimental evaluation|trial)\\b"
+    },
+    {
+      "tag": "Event Study",
+      "pattern": "\\b(event study|dynamic treatment|pre[- ]trend|pretrend)\\b"
+    },
+    {
+      "tag": "Structural",
+      "pattern": "\\b(structural|quantitative model|dynamic model|new keynesian|production function|estimate a model|calibrate|calibrated)\\b"
+    },
+    {
+      "tag": "Theory",
+      "pattern": "\\b(theory|theoretical model|model predicts|mechanism design|equilibrium|welfare theorem)\\b"
+    }
+  ],
+  "datasets": [
+    {
+      "tag": "CPS",
+      "pattern": "\\b(current population survey|cps)\\b"
+    },
+    {
+      "tag": "ACS",
+      "pattern": "\\b(american community survey|acs)\\b"
+    },
+    {
+      "tag": "IRS",
+      "pattern": "\\b(irs|tax records?|tax return)\\b"
+    },
+    {
+      "tag": "LEHD",
+      "pattern": "\\b(lehd|longitudinal employer-household dynamics)\\b"
+    },
+    {
+      "tag": "PSID",
+      "pattern": "\\b(psid|panel study of income dynamics)\\b"
+    },
+    {
+      "tag": "NLSY",
+      "pattern": "\\b(nlsy|national longitudinal survey)\\b"
+    },
+    {
+      "tag": "Survey",
+      "pattern": "\\b(survey data|surveys|questionnaire|respondents?)\\b"
+    },
+    {
+      "tag": "Experiment",
+      "pattern": "\\b(field experiment|online experiment|randomized|randomised|trial|experimental evaluation)\\b"
+    },
+    {
+      "tag": "Administrative data",
+      "pattern": "\\b(administrative|records?|registry|registries|panel of|holdings data)\\b"
+    }
+  ],
+  "outcomes": [
+    {
+      "tag": "Employment",
+      "pattern": "\\b(employment|employed|unemployment|jobs?)\\b"
+    },
+    {
+      "tag": "Wages",
+      "pattern": "\\b(wage|wages|earnings|income|salary)\\b"
+    },
+    {
+      "tag": "Hours worked",
+      "pattern": "\\b(hours worked|work hours|labor supply)\\b"
+    },
+    {
+      "tag": "College enrollment",
+      "pattern": "\\b(college enrollment|enrollment)\\b"
+    },
+    {
+      "tag": "Degrees",
+      "pattern": "\\b(degree|degrees|attainment|completion)\\b"
+    },
+    {
+      "tag": "Taxes",
+      "pattern": "\\b(tax|taxes|taxation)\\b"
+    },
+    {
+      "tag": "Government debt",
+      "pattern": "\\b(debt|borrowing costs?|bond spreads?)\\b"
+    },
+    {
+      "tag": "Inflation measurement",
+      "pattern": "\\b(inflation|cpi|price index)\\b"
+    },
+    {
+      "tag": "Regulation",
+      "pattern": "\\b(regulation|regulating|regulated|regulatory)\\b"
+    },
+    {
+      "tag": "Fertility",
+      "pattern": "\\b(fertility|births?)\\b"
+    }
+  ],
+  "geography": [
+    {
+      "tag": "United States",
+      "pattern": "\\b(united states|u\\.s\\.|us |americans?|american)\\b"
+    },
+    {
+      "tag": "Tennessee",
+      "pattern": "\\btennessee\\b"
+    },
+    {
+      "tag": "Chile",
+      "pattern": "\\bchile\\b"
+    },
+    {
+      "tag": "Tanzania",
+      "pattern": "\\btanzania|tanzanian\\b"
+    },
+    {
+      "tag": "Ukraine",
+      "pattern": "\\bukraine|ukrainian\\b"
+    },
+    {
+      "tag": "Brazil",
+      "pattern": "\\bbrazil|brazilian\\b"
+    },
+    {
+      "tag": "Africa",
+      "pattern": "\\bafrica|african|sub-saharan africa\\b"
+    },
+    {
+      "tag": "East Asia and Pacific",
+      "pattern": "\\beast asia|pacific\\b"
+    },
+    {
+      "tag": "South Asia",
+      "pattern": "\\bsouth asia\\b"
+    },
+    {
+      "tag": "Cross-country",
+      "pattern": "\\b(cross-country|countries|around the world|global)\\b"
+    }
+  ]
+}

@@ -242,6 +242,26 @@ export const jelRules = [
   { code: "K40", pattern: /\b(judicial|law|regulation)\b/i },
 ];
 
+export function compileTaggingRules(raw) {
+  const required = ["fields", "methods", "datasets", "outcomes", "geography"];
+  for (const key of required) {
+    if (!Array.isArray(raw?.[key]) || raw[key].length === 0) {
+      throw new Error(`tagging-rules.json: missing or empty "${key}"`);
+    }
+  }
+  return Object.fromEntries(
+    required.map((key) => [
+      key,
+      raw[key].map(({ tag, pattern }) => {
+        if (typeof tag !== "string" || typeof pattern !== "string") {
+          throw new Error(`tagging-rules.json: bad entry in "${key}"`);
+        }
+        return { tag, pattern: new RegExp(pattern, "i") };
+      }),
+    ]),
+  );
+}
+
 export function tagWithRules(text, ruleSet) {
   return ruleSet.filter((rule) => rule.pattern.test(text)).map((rule) => rule.tag);
 }

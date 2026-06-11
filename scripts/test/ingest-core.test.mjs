@@ -2,6 +2,7 @@ import { test, mock } from "node:test";
 import assert from "node:assert/strict";
 import {
   canonicalizePapers,
+  compileTaggingRules,
   decodeHtml,
   extractXml,
   normalizeComparableText,
@@ -532,4 +533,79 @@ test("characterization: sub-Saharan Africa fertility → Africa geography; Ferti
   const text = "We study sub-Saharan Africa health outcomes and fertility rates";
   assert.deepEqual(tagWithRules(text, _inlineGeography), ["Africa"]);
   assert.deepEqual(tagWithRules(text, _inlineOutcomes), ["Fertility"]);
+});
+
+// ---------------------------------------------------------------------------
+// 10. compileTaggingRules loader tests
+// ---------------------------------------------------------------------------
+
+test("compileTaggingRules: valid input compiles all five groups", () => {
+  const raw = {
+    fields: [{ tag: "Education", pattern: "\\beducation\\b" }],
+    methods: [{ tag: "DiD", pattern: "\\bdid\\b" }],
+    datasets: [{ tag: "CPS", pattern: "\\bcps\\b" }],
+    outcomes: [{ tag: "Employment", pattern: "\\bemployment\\b" }],
+    geography: [{ tag: "United States", pattern: "\\bunited states\\b" }],
+  };
+  const compiled = compileTaggingRules(raw);
+  assert.ok(compiled.fields[0].pattern instanceof RegExp, "field pattern is a RegExp");
+  assert.ok(compiled.methods[0].pattern instanceof RegExp, "method pattern is a RegExp");
+  assert.ok(compiled.datasets[0].pattern instanceof RegExp, "dataset pattern is a RegExp");
+  assert.ok(compiled.outcomes[0].pattern instanceof RegExp, "outcome pattern is a RegExp");
+  assert.ok(compiled.geography[0].pattern instanceof RegExp, "geography pattern is a RegExp");
+});
+
+test("compileTaggingRules: missing group throws with descriptive error", () => {
+  const raw = {
+    fields: [{ tag: "Education", pattern: "\\beducation\\b" }],
+    methods: [{ tag: "DiD", pattern: "\\bdid\\b" }],
+    datasets: [{ tag: "CPS", pattern: "\\bcps\\b" }],
+    outcomes: [{ tag: "Employment", pattern: "\\bemployment\\b" }],
+    // geography missing
+  };
+  assert.throws(
+    () => compileTaggingRules(raw),
+    (err) => err.message.includes('"geography"'),
+  );
+});
+
+test("compileTaggingRules: empty group array throws with descriptive error", () => {
+  const raw = {
+    fields: [],
+    methods: [{ tag: "DiD", pattern: "\\bdid\\b" }],
+    datasets: [{ tag: "CPS", pattern: "\\bcps\\b" }],
+    outcomes: [{ tag: "Employment", pattern: "\\bemployment\\b" }],
+    geography: [{ tag: "United States", pattern: "\\bunited states\\b" }],
+  };
+  assert.throws(
+    () => compileTaggingRules(raw),
+    (err) => err.message.includes('"fields"'),
+  );
+});
+
+test("compileTaggingRules: non-string pattern throws with descriptive error", () => {
+  const raw = {
+    fields: [{ tag: "Education", pattern: 42 }],
+    methods: [{ tag: "DiD", pattern: "\\bdid\\b" }],
+    datasets: [{ tag: "CPS", pattern: "\\bcps\\b" }],
+    outcomes: [{ tag: "Employment", pattern: "\\bemployment\\b" }],
+    geography: [{ tag: "United States", pattern: "\\bunited states\\b" }],
+  };
+  assert.throws(
+    () => compileTaggingRules(raw),
+    (err) => err.message.includes('"fields"'),
+  );
+});
+
+test("compileTaggingRules: compiled pattern matches expected text", () => {
+  const raw = {
+    fields: [{ tag: "Education", pattern: "\\b(education|school)\\b" }],
+    methods: [{ tag: "DiD", pattern: "\\bdifference-in-differences\\b" }],
+    datasets: [{ tag: "CPS", pattern: "\\bcps\\b" }],
+    outcomes: [{ tag: "Employment", pattern: "\\bemployment\\b" }],
+    geography: [{ tag: "United States", pattern: "\\bunited states\\b" }],
+  };
+  const compiled = compileTaggingRules(raw);
+  assert.ok(compiled.fields[0].pattern.test("education policy"), "compiled fields pattern matches");
+  assert.ok(!compiled.fields[0].pattern.test("fiscal policy"), "compiled fields pattern does not false-positive");
 });
