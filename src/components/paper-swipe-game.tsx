@@ -501,7 +501,7 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
         {announcement}
       </div>
 
-      <header className="border-b border-[color:var(--border)] px-4 py-2.5 sm:px-6 sm:py-5">
+      <header className="hidden border-b border-[color:var(--border)] px-4 py-2.5 sm:block sm:px-6 sm:py-5">
         <div className="flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
             <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)] sm:text-[11px]">
@@ -562,10 +562,24 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
 
       <section className="px-0 py-0 sm:px-6 sm:py-5">
         <div className="mx-auto grid max-w-[1040px] gap-2 lg:grid-cols-[minmax(0,540px)_minmax(280px,1fr)] lg:items-start lg:gap-5">
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-1.5 text-[11.5px] text-[color:var(--fg-faint)] sm:hidden">
-            <span>← skip · save →</span>
-            <span className="h-1 w-10 rounded-full bg-[color:var(--border-strong)]" />
-            <span className="text-right">Scroll ↓ for next</span>
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto px-3 pb-1.5 pt-2 sm:hidden">
+            {(["All", ...fields] as SwipeField[]).map((option) => (
+              <button
+                key={option}
+                type="button"
+                onClick={() => selectField(option)}
+                className={`h-7 shrink-0 rounded-full border px-3 text-[12px] font-medium transition ${
+                  field === option
+                    ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--fg-on-fill)]"
+                    : "border-[color:var(--border)] bg-[color:var(--chip-default-bg)] text-[color:var(--chip-default-fg)]"
+                }`}
+              >
+                {option}
+              </button>
+            ))}
+            <span className="ml-auto shrink-0 pl-2 font-mono text-[10.5px] tabular-nums text-[color:var(--fg-faint)]">
+              {queue.length} left
+            </span>
           </div>
 
           <div className="grid gap-2 sm:gap-3 lg:gap-4">
@@ -573,7 +587,7 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
               <div
                 ref={feedRef}
                 onScroll={onFeedScroll}
-                className="swipe-feed mx-3 h-[calc(100dvh-340px)] min-h-[400px] snap-y snap-mandatory overflow-y-auto overscroll-contain"
+                className="swipe-feed mx-3 h-[calc(100dvh-178px)] min-h-[420px] snap-y snap-mandatory overflow-y-auto overscroll-contain"
               >
                 {feedQueue.map((paper, index) => (
                   <FeedCard
