@@ -125,12 +125,15 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
 
   const reviewedSet = useMemo(() => new Set(reviewedIds), [reviewedIds]);
   const savedSet = useMemo(() => new Set(savedIds), [savedIds]);
+  const papersById = useMemo(
+    () => new Map(initialPapers.map((paper) => [paper.id, paper])),
+    [initialPapers],
+  );
   const queue = fieldPapers.filter((paper) => !reviewedSet.has(paper.id) && !savedSet.has(paper.id));
   const currentPaper = queue[0] ?? null;
   const nextPaper = queue[1] ?? null;
   const thirdPaper = queue[2] ?? null;
   const lastReview = reviewHistory.at(-1) ?? null;
-  const selectedDetailsPaper = detailsPaper ?? currentPaper;
 
   const fieldTotal = fieldPapers.length;
   const fieldDone = fieldTotal - queue.length;
@@ -528,13 +531,20 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
             />
 
             {lastAction ? (
-              <div className="hidden text-center font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)] sm:block">
+              <div className="hidden text-center font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)] sm:block lg:hidden">
                 Last action: {lastAction === "save" ? "saved" : "skipped"}
               </div>
             ) : null}
           </div>
 
-          <DesktopContextPanel paper={selectedDetailsPaper} canUndo={Boolean(lastReview)} />
+          <SessionPanel
+            history={reviewHistory}
+            papersById={papersById}
+            saves={sessionSaves}
+            skips={sessionSkips}
+            onUndo={undoLastAction}
+            onOpenDetails={(paper) => setDetailsPaper(paper)}
+          />
         </div>
       </section>
 
@@ -747,21 +757,28 @@ function PaperDetailsPanel({ paper, className = "" }: { paper: Paper | null; cla
   );
 }
 
-function DesktopContextPanel({ paper, canUndo }: { paper: Paper | null; canUndo: boolean }) {
-  if (!paper) {
-    return (
-      <aside className="hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--bg-soft)] p-4 lg:block">
-        <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
-          Review context
-        </div>
-        <p className="mt-3 text-[13px] leading-6 text-[color:var(--fg-muted)]">
-          Reset the queue or choose another field to continue.
-        </p>
-      </aside>
-    );
-  }
-
-  const primaryVersion = paper.versions[0];
+function SessionPanel({
+  history,
+  papersById,
+  saves,
+  skips,
+  onUndo,
+  onOpenDetails,
+}: {
+  history: ReviewRecord[];
+  papersById: Map<string, Paper>;
+  saves: number;
+  skips: number;
+  onUndo: () => void;
+  onOpenDetails: (paper: Paper) => void;
+}) {
+  const recent = history
+    .slice(-6)
+    .reverse()
+    .flatMap((record) => {
+      const paper = papersById.get(record.paperId);
+      return paper ? [{ record, paper }] : [];
+    });
 
   return (
     <aside
@@ -769,51 +786,75 @@ function DesktopContextPanel({ paper, canUndo }: { paper: Paper | null; canUndo:
       data-swipe-ignore="true"
     >
       <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
-        Review context
+        This session
       </div>
 
-      <section className="mt-3 rounded-md border border-[color:var(--border)] bg-[color:var(--bg-soft)] p-3">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <SourceChip source={primaryVersion.source} />
-          <span className="font-mono text-[11px] text-[color:var(--fg-faint)]">{paper.date}</span>
+      <div className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-[color:var(--border)] bg-[color:var(--border)]">
+        <div className="bg-[color:var(--bg)] px-3 py-2.5">
+          <div className="text-[18px] font-semibold leading-none tabular-nums text-[color:var(--chip-green-fg)]">
+            {saves}
+          </div>
+          <div className="mt-1 text-[10.5px] text-[color:var(--fg-faint)]">saved</div>
         </div>
-        <div className="mt-2 truncate font-mono text-[11px] text-[color:var(--fg-faint)]">
-          {primaryVersion.label}
+        <div className="bg-[color:var(--bg)] px-3 py-2.5">
+          <div className="text-[18px] font-semibold leading-none tabular-nums text-[color:var(--fg-muted)]">
+            {skips}
+          </div>
+          <div className="mt-1 text-[10.5px] text-[color:var(--fg-faint)]">skipped</div>
         </div>
-      </section>
-
-      <div className="mt-4 grid gap-3">
-        <DetailGroup label="Fields" values={paper.fields} />
-        <DetailGroup label="Methods" values={paper.methods} />
-        <DetailGroup label="Datasets" values={paper.datasets} />
-        <DetailGroup label="JEL" values={paper.jelCodes} />
       </div>
 
       <section className="mt-4">
         <div className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
-          Source links
+          Recent decisions
         </div>
-        <div className="mt-2 grid gap-2">
-          {paper.versions.map((version) => (
-            <a
-              key={`${version.source}-${version.url}`}
-              href={version.url}
-              target="_blank"
-              rel="noreferrer"
-              className="flex min-w-0 items-center justify-between gap-2 rounded-md border border-[color:var(--border)] px-3 py-2 text-[12px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
-            >
-              <span className="min-w-0 truncate">{version.label}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-            </a>
-          ))}
-          <Link
-            href={`/papers/${encodeURIComponent(paper.id)}`}
-            className="flex items-center justify-between gap-2 rounded-md border border-[color:var(--border)] px-3 py-2 text-[12px] font-semibold text-[color:var(--fg)] transition hover:bg-[color:var(--bg-hover)]"
-          >
-            Full paper page
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
+        {recent.length === 0 ? (
+          <p className="mt-2 text-[12.5px] leading-5 text-[color:var(--fg-muted)]">
+            Swipe your first card — your decisions show up here so you can undo with confidence.
+          </p>
+        ) : (
+          <div className="-mx-1.5 mt-2 grid gap-0.5">
+            {recent.map(({ record, paper }, index) => (
+              <div
+                key={record.paperId}
+                className="group flex items-center gap-2 rounded-md px-1.5 py-1.5 transition hover:bg-[color:var(--bg-hover)]"
+              >
+                <span
+                  className={`grid h-5 w-5 shrink-0 place-items-center rounded-full ${
+                    record.action === "save"
+                      ? "bg-[color:var(--chip-green-bg)] text-[color:var(--chip-green-fg)]"
+                      : "bg-[color:var(--chip-red-bg)] text-[color:var(--chip-red-fg)]"
+                  }`}
+                >
+                  {record.action === "save" ? (
+                    <Check className="h-3 w-3" />
+                  ) : (
+                    <X className="h-3 w-3" />
+                  )}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onOpenDetails(paper)}
+                  title={paper.title}
+                  className="min-w-0 flex-1 truncate text-left text-[12px] leading-5 text-[color:var(--fg-muted)] transition hover:text-[color:var(--fg)]"
+                >
+                  {paper.title}
+                </button>
+                {index === 0 ? (
+                  <button
+                    type="button"
+                    onClick={onUndo}
+                    aria-label="Undo this decision"
+                    title="Undo (U)"
+                    className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-[color:var(--fg-faint)] opacity-0 transition hover:bg-[color:var(--bg-active)] hover:text-[color:var(--fg)] group-hover:opacity-100"
+                  >
+                    <Undo2 className="h-3.5 w-3.5" />
+                  </button>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="mt-4 rounded-md border border-[color:var(--border)] bg-[color:var(--bg-soft)] p-3">
@@ -825,7 +866,7 @@ function DesktopContextPanel({ paper, canUndo }: { paper: Paper | null; canUndo:
           <KeyboardHint keys="← or X" label="Skip paper" />
           <KeyboardHint keys="↑ or I" label="Toggle details" />
           <KeyboardHint keys="Esc" label="Close details" />
-          <KeyboardHint keys="U" label={canUndo ? "Undo last action" : "Undo when available"} />
+          <KeyboardHint keys="U" label="Undo last action" />
         </div>
       </section>
     </aside>
