@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test, mock } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -355,104 +356,19 @@ test("parseDate: garbage inputs return today's date AND emit a console.warn", ()
 
 // ---------------------------------------------------------------------------
 // 9. Characterization tests for tagging rules
-//    TEMPORARY: inline rule copies mirror the rules object in ingest-nber-cepr.mjs.
-//    Replaced in Step 3 by loading data/tagging-rules.json via compileTaggingRules.
-//    Do NOT edit the expected values — divergence here = transcription bug in Step 3.
+//    Loaded from data/tagging-rules.json via compileTaggingRules.
+//    Do NOT edit the expected values — divergence here = transcription bug.
 // ---------------------------------------------------------------------------
 
-// Inline rule copies (Step 1 temporary — replaced in Step 3)
-const _inlineFields = [
-  {
-    tag: "Education",
-    pattern:
-      /\b(education|educational|school|schools|schooling|student|students|teacher|teachers|college|university|tuition|degree|degrees|enrollment|classroom|curriculum|test scores?|learning outcomes?|human capital training)\b/i,
-  },
-  {
-    tag: "Labor",
-    pattern:
-      /\b(labo[u]?r|employment|employed|unemployment|wage|wages|earnings|income|worker|workers|hours worked|work hours|job|jobs|human capital|occupation|occupations|labor supply|labour supply|youth employment|child penalty|monopsony|firm-worker|workforce)\b/i,
-  },
-  {
-    tag: "Public Finance",
-    pattern:
-      /\b(public finance|tax|taxes|taxation|income tax|corporate tax|fiscal|public debt|government debt|government spending|public spending|budget deficits?|municipal|public services?|public sector|subsidy|subsidies|transfer payments?|cash transfers?|social insurance|social security|medicare|medicaid|unemployment insurance|welfare programs?|pensions?|healthcare markets?|public procurement)\b/i,
-  },
-];
-
-const _inlineMethods = [
-  {
-    tag: "DiD",
-    pattern:
-      /\b(difference[- ]in[- ]differences|diff[- ]in[- ]diff|staggered adoption|staggered design|treated and control|treatment and control|policy rollout|rollout|expanded from|eligibility threshold|pre[- ]post)\b/i,
-  },
-  {
-    tag: "IV",
-    pattern: /\b(instrumental variable|instrument|instruments|2sls|two-stage least squares)\b/i,
-  },
-  {
-    tag: "RD",
-    pattern: /\b(regression discontinuity|discontinuity|cutoff|threshold)\b/i,
-  },
-  {
-    tag: "RCT",
-    pattern:
-      /\b(randomized design|randomized controlled|randomized trial|randomised controlled|randomised trial|random assignment|randomly assigned|field experiment|online experiment|incentivized experiment|experimental evaluation|trial)\b/i,
-  },
-  {
-    tag: "Event Study",
-    pattern: /\b(event study|dynamic treatment|pre[- ]trend|pretrend)\b/i,
-  },
-  {
-    tag: "Structural",
-    pattern:
-      /\b(structural|quantitative model|dynamic model|new keynesian|production function|estimate a model|calibrate|calibrated)\b/i,
-  },
-  {
-    tag: "Theory",
-    pattern: /\b(theory|theoretical model|model predicts|mechanism design|equilibrium|welfare theorem)\b/i,
-  },
-];
-
-const _inlineDatasets = [
-  { tag: "CPS", pattern: /\b(current population survey|cps)\b/i },
-  { tag: "ACS", pattern: /\b(american community survey|acs)\b/i },
-  { tag: "IRS", pattern: /\b(irs|tax records?|tax return)\b/i },
-  { tag: "LEHD", pattern: /\b(lehd|longitudinal employer-household dynamics)\b/i },
-  { tag: "PSID", pattern: /\b(psid|panel study of income dynamics)\b/i },
-  { tag: "NLSY", pattern: /\b(nlsy|national longitudinal survey)\b/i },
-  { tag: "Survey", pattern: /\b(survey data|surveys|questionnaire|respondents?)\b/i },
-  {
-    tag: "Experiment",
-    pattern: /\b(field experiment|online experiment|randomized|randomised|trial|experimental evaluation)\b/i,
-  },
-  { tag: "Administrative data", pattern: /\b(administrative|records?|registry|registries|panel of|holdings data)\b/i },
-];
-
-const _inlineOutcomes = [
-  { tag: "Employment", pattern: /\b(employment|employed|unemployment|jobs?)\b/i },
-  { tag: "Wages", pattern: /\b(wage|wages|earnings|income|salary)\b/i },
-  { tag: "Hours worked", pattern: /\b(hours worked|work hours|labor supply)\b/i },
-  { tag: "College enrollment", pattern: /\b(college enrollment|enrollment)\b/i },
-  { tag: "Degrees", pattern: /\b(degree|degrees|attainment|completion)\b/i },
-  { tag: "Taxes", pattern: /\b(tax|taxes|taxation)\b/i },
-  { tag: "Government debt", pattern: /\b(debt|borrowing costs?|bond spreads?)\b/i },
-  { tag: "Inflation measurement", pattern: /\b(inflation|cpi|price index)\b/i },
-  { tag: "Regulation", pattern: /\b(regulation|regulating|regulated|regulatory)\b/i },
-  { tag: "Fertility", pattern: /\b(fertility|births?)\b/i },
-];
-
-const _inlineGeography = [
-  { tag: "United States", pattern: /\b(united states|u\.s\.|us |americans?|american)\b/i },
-  { tag: "Tennessee", pattern: /\btennessee\b/i },
-  { tag: "Chile", pattern: /\bchile\b/i },
-  { tag: "Tanzania", pattern: /\btanzania|tanzanian\b/i },
-  { tag: "Ukraine", pattern: /\bukraine|ukrainian\b/i },
-  { tag: "Brazil", pattern: /\bbrazil|brazilian\b/i },
-  { tag: "Africa", pattern: /\bafrica|african|sub-saharan africa\b/i },
-  { tag: "East Asia and Pacific", pattern: /\beast asia|pacific\b/i },
-  { tag: "South Asia", pattern: /\bsouth asia\b/i },
-  { tag: "Cross-country", pattern: /\b(cross-country|countries|around the world|global)\b/i },
-];
+// Load compiled rules from the real JSON file (Step 3 — replaces inline copies)
+const _compiledRules = compileTaggingRules(
+  JSON.parse(readFileSync(new URL("../../data/tagging-rules.json", import.meta.url), "utf8")),
+);
+const _inlineFields = _compiledRules.fields;
+const _inlineMethods = _compiledRules.methods;
+const _inlineDatasets = _compiledRules.datasets;
+const _inlineOutcomes = _compiledRules.outcomes;
+const _inlineGeography = _compiledRules.geography;
 
 // Fixture 1: tuition subsidies on college enrollment
 test("characterization: tuition subsidies → Education+PublicFinance fields; College enrollment outcome", () => {
