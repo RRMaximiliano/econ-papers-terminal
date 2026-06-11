@@ -38,7 +38,11 @@ jobs:
       - name: Validate app
         run: npm run validate
 
+      - name: Enforce catalog invariants
+        run: node scripts/validate-catalog.mjs --require-fresh
+
       - name: Open or update refresh PR
+        id: refresh-pr
         uses: peter-evans/create-pull-request@v7
         with:
           branch: automation/refresh-catalog
@@ -51,5 +55,14 @@ jobs:
             - `npm run ingest:deep`
             - `npm run summary`
             - `npm run validate`
+            - `node scripts/validate-catalog.mjs --require-fresh`
 
-            Review generated catalog and source snapshot diffs before merging.
+            This PR auto-merges when all invariant gates pass. It is left open for human review when any gate fails.
+
+      - name: Merge refresh PR
+        if: steps.refresh-pr.outputs.pull-request-operation == 'created' || steps.refresh-pr.outputs.pull-request-operation == 'updated'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr merge "${{ steps.refresh-pr.outputs.pull-request-number }}" \
+            --squash --delete-branch
