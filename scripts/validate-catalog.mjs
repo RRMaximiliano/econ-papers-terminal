@@ -125,6 +125,21 @@ if (!generatedAt || Number.isNaN(Date.parse(generatedAt))) {
 pass(`Check 6: generatedAt="${generatedAt}" is a valid date`);
 
 // ---------------------------------------------------------------------------
+// Check 7 (--require-fresh only): generatedAt must be today's UTC date
+// ---------------------------------------------------------------------------
+
+if (process.argv.includes("--require-fresh")) {
+  const todayUtc = new Date().toISOString().slice(0, 10);
+  const generatedDay = generatedAt.slice(0, 10);
+  if (generatedDay !== todayUtc) {
+    fail(
+      `Check 7: generatedAt ${generatedDay} is not today (${todayUtc}) — ingest may have reused a stale catalog`,
+    );
+  }
+  pass(`Check 7: generatedAt ${generatedDay} matches today (${todayUtc})`);
+}
+
+// ---------------------------------------------------------------------------
 // Done
 // ---------------------------------------------------------------------------
 
