@@ -1,7 +1,7 @@
 "use client";
 
 import { Search, SlidersHorizontal } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import type {
   CatalogSummary,
   PaperField,
@@ -17,6 +17,7 @@ const FEED_PAGE_SIZE = 80;
 export function FeedView({ summary }: { summary: CatalogSummary }) {
   const { papers, loading: loadingPapers } = useListCatalog();
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
   const [watchedFields, setWatchedFields] = useState<PaperField[]>([]);
   const [watchedMethods, setWatchedMethods] = useState<PaperMethod[]>([]);
   const [watchedSources, setWatchedSources] = useState<PaperSource[]>([]);
@@ -25,7 +26,7 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
     watchedFields.length + watchedMethods.length + watchedSources.length;
 
   const visiblePapers = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
+    const normalizedQuery = deferredQuery.trim().toLowerCase();
     return papers.filter((paper) => {
       if (
         watchedSources.length > 0 &&
@@ -68,7 +69,7 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
     });
   }, [
     papers,
-    query,
+    deferredQuery,
     watchedFields,
     watchedMethods,
     watchedSources,

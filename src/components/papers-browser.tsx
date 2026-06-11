@@ -2,7 +2,7 @@
 
 import { Check, ChevronDown, Filter, Search, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type {
   CatalogSummary,
   PaperField,
@@ -103,6 +103,7 @@ export function PapersBrowser({
   }
 
   const { filters, visibleLimit } = browserState;
+  const deferredQuery = useDeferredValue(filters.query);
 
   const visiblePapers = useMemo(() => {
     const filteredPapers = papers.filter((paper) => {
@@ -133,7 +134,7 @@ export function PapersBrowser({
         return false;
       }
 
-      const query = filters.query.trim().toLowerCase();
+      const query = deferredQuery.trim().toLowerCase();
       if (!query) {
         return true;
       }
@@ -153,7 +154,7 @@ export function PapersBrowser({
     });
 
     return [...filteredPapers].sort((left, right) => comparePapers(left, right, filters.sort));
-  }, [filters, papers, savedIds]);
+  }, [filters, deferredQuery, papers, savedIds]);
   const view = getCatalogView(filters);
   const renderedPapers = visiblePapers.slice(0, visibleLimit);
   const remainingPapers = visiblePapers.length - renderedPapers.length;
