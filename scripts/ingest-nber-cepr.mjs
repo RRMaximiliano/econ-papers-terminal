@@ -14,6 +14,7 @@ import {
   parseCrossrefDate,
   parseRssDate,
   parseWorldBankDate,
+  sanitizeExternalUrl,
   stripHtml,
   tagWithRules,
   titleKey,
@@ -1120,7 +1121,7 @@ async function ingestNber() {
     const authors = extractAllMeta(detailHtml, "citation_author");
     const publicationDate = extractMeta(detailHtml, "citation_publication_date");
     const doi = extractMeta(detailHtml, "citation_doi");
-    const pdfUrl = extractMeta(detailHtml, "citation_pdf_url");
+    const pdfUrl = sanitizeExternalUrl(extractMeta(detailHtml, "citation_pdf_url"));
     const abstract = extractNberAbstract(detailHtml, item.abstract);
     const date = parseDate(publicationDate, item.displaydate);
     const text = `${title} ${abstract}`;
@@ -1139,7 +1140,7 @@ async function ingestNber() {
       date,
       displayDate: item.displaydate,
       abstract,
-      url: listingUrl,
+      url: sanitizeExternalUrl(listingUrl),
       sourceId,
       doi,
       pdfUrl,
@@ -1185,7 +1186,7 @@ async function ingestNber() {
           source: "NBER",
           label: `Working Paper ${sourceId}`,
           date,
-          url: listingUrl,
+          url: sanitizeExternalUrl(listingUrl),
           pdfUrl: pdfUrl || undefined,
           sourceId,
         },
@@ -1228,8 +1229,8 @@ async function ingestWps() {
       authors,
       date,
       abstract,
-      url: item.url,
-      pdfUrl: item.pdfurl,
+      url: sanitizeExternalUrl(item.url),
+      pdfUrl: sanitizeExternalUrl(item.pdfurl),
       sourceId,
       doi: item.dois,
       topics: item.topicv3_name,
@@ -1273,8 +1274,8 @@ async function ingestWps() {
           source: "WPS",
           label: `Policy Research Working Paper ${sourceId}`,
           date,
-          url: item.url,
-          pdfUrl: item.pdfurl || undefined,
+          url: sanitizeExternalUrl(item.url),
+          pdfUrl: sanitizeExternalUrl(item.pdfurl) || undefined,
           sourceId,
         },
       ],
@@ -1297,7 +1298,7 @@ async function ingestCepr() {
     const abstract = extractXml(item, "description");
     const authors = parseCeprAuthors(extractXml(item, "dc:creator"));
     const date = parseRssDate(extractXml(item, "pubDate"));
-    const url = extractXml(item, "link");
+    const url = sanitizeExternalUrl(extractXml(item, "link"));
     const programmeAreas = extractXml(item, "cepr:programme_areas");
     const text = `${title} ${abstract} ${programmeAreas}`;
     const fields = tagWithRules(text, rules.fields);
@@ -1394,7 +1395,7 @@ async function ingestTopJournal({ source, title: journalTitle, issn }) {
       authors,
       date,
       abstract,
-      url: item.URL,
+      url: sanitizeExternalUrl(item.URL),
       doi,
       journalTitle,
       volume: item.volume,
@@ -1443,7 +1444,7 @@ async function ingestTopJournal({ source, title: journalTitle, issn }) {
           source,
           label: crossrefLabel(item, journalTitle),
           date,
-          url: item.URL,
+          url: sanitizeExternalUrl(item.URL),
           sourceId: doi,
         },
       ],
