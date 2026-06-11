@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, ChevronDown, Filter, Search, X } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type {
   CatalogSummary,
@@ -52,40 +52,25 @@ export function PapersBrowser({
   summary,
   datasets,
   jelCodes,
-  initialSavedOnly = false,
-  initialSource = "All",
-  initialField = "All",
-  initialMethod = "All",
-  initialDataset = "All",
-  initialJel = "All",
-  initialQuery = "",
-  initialSort = "Latest",
 }: {
   summary: CatalogSummary;
   datasets: string[];
   jelCodes: string[];
-  initialSavedOnly?: boolean;
-  initialSource?: PaperSource | "All";
-  initialField?: PaperField | "All";
-  initialMethod?: PaperMethod | "All";
-  initialDataset?: string;
-  initialJel?: string;
-  initialQuery?: string;
-  initialSort?: SortKey;
 }) {
   const pathname = usePathname();
+  const rawParams = useSearchParams();
   const savedIds = useSavedPapers();
   const { papers, loading: loadingPapers } = useListCatalog();
   const incomingFilters: Filters = {
     ...initialFilters,
-    source: initialSource,
-    field: initialField,
-    method: initialMethod,
-    dataset: initialDataset,
-    jel: initialJel,
-    query: initialQuery,
-    savedOnly: initialSavedOnly,
-    sort: initialSort,
+    source: valueIn(rawParams.get("source"), sources) ?? "All",
+    field: valueIn(rawParams.get("field"), fields) ?? "All",
+    method: valueIn(rawParams.get("method"), methods) ?? "All",
+    dataset: valueIn(rawParams.get("dataset"), datasets) ?? "All",
+    jel: valueIn(rawParams.get("jel"), jelCodes) ?? "All",
+    query: stringValue(rawParams.get("q")) ?? "",
+    savedOnly: rawParams.get("saved") === "1",
+    sort: valueIn(rawParams.get("sort"), sortOptions) ?? "Latest",
   };
   const incomingUrlKey = filtersToSearch(incomingFilters);
   const [browserState, setBrowserState] = useState<BrowserState>({
@@ -500,6 +485,15 @@ function getCatalogView(filters: Filters) {
     description:
       "Search and filter canonical papers by source, field, method, dataset, year, and JEL-like tags. Saved papers are local to this browser.",
   };
+}
+
+function valueIn<T extends string>(value: string | null, allowed: readonly T[]): T | undefined {
+  const candidate = value ?? undefined;
+  return allowed.find((allowedValue) => allowedValue === candidate);
+}
+
+function stringValue(value: string | null): string | undefined {
+  return value ?? undefined;
 }
 
 function Select({
