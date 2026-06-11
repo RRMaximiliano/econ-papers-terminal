@@ -1,15 +1,17 @@
 "use client";
 
-import { BookMarked, Check, Clipboard, FileText, Search } from "lucide-react";
+import { BookMarked, Check, Clipboard, Download, FileText, Search, Upload } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { PaperCard } from "./paper-card";
-import { useSavedPapers } from "./save-button";
+import { importSavedPaperIds, useSavedPapers } from "./save-button";
 import { useListCatalog } from "./use-list-catalog";
 
 export function SavedView() {
   const savedIds = useSavedPapers();
   const [copyState, setCopyState] = useState<"idle" | "copied" | "blocked">("idle");
+  const [importState, setImportState] = useState<"idle" | "imported" | "invalid">("idle");
+  const importInputRef = useRef<HTMLInputElement>(null);
   const { papers, loading: loadingPapers } = useListCatalog();
 
   const savedPapers = useMemo(
@@ -38,6 +40,55 @@ export function SavedView() {
     }
 
     window.setTimeout(() => setCopyState("idle"), 1600);
+  }
+
+  function exportSaved() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      source: "econ-papers-terminal",
+      papers: savedPapers.map((paper) => ({
+        id: paper.id,
+        title: paper.title,
+        authors: paper.authors,
+        url: paper.versions[0]?.url ?? null,
+      })),
+      // IDs whose papers dropped out of the current catalog still travel:
+      ids: savedIds,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const href = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = href;
+    anchor.download = "saved-papers.json";
+    anchor.click();
+    URL.revokeObjectURL(href);
+  }
+
+  async function onImportFile(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const ids = Array.isArray(parsed)
+        ? parsed // bare array of id strings
+        : [
+            ...(Array.isArray(parsed?.ids) ? parsed.ids : []),
+            ...(Array.isArray(parsed?.papers)
+              ? parsed.papers.map((p: { id?: unknown }) => p?.id)
+              : []),
+          ];
+      const valid = ids.filter((id: unknown): id is string => typeof id === "string" && id.trim() !== "");
+      if (valid.length === 0) {
+        setImportState("invalid");
+      } else {
+        importSavedPaperIds(valid);
+        setImportState("imported");
+      }
+    } catch {
+      setImportState("invalid");
+    }
+    window.setTimeout(() => setImportState("idle"), 1600);
   }
 
   return (
@@ -80,6 +131,34 @@ export function SavedView() {
                 : copyState === "blocked"
                   ? "Copy blocked"
                   : "Copy links"}
+            </button>
+            <button
+              type="button"
+              onClick={exportSaved}
+              disabled={savedPapers.length === 0}
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[color:var(--border)] px-2.5 text-[12px] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Export
+            </button>
+            <input
+              ref={importInputRef}
+              type="file"
+              accept="application/json,.json"
+              className="hidden"
+              onChange={onImportFile}
+            />
+            <button
+              type="button"
+              onClick={() => importInputRef.current?.click()}
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[color:var(--border)] px-2.5 text-[12px] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <Upload className="h-3.5 w-3.5" />
+              {importState === "imported"
+                ? "Imported"
+                : importState === "invalid"
+                  ? "Invalid file"
+                  : "Import"}
             </button>
           </div>
         </div>
