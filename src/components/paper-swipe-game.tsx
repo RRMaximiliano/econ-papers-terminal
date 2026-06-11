@@ -289,6 +289,7 @@ export function PaperSwipeGame() {
     setLastAction(action);
     setReviewHistory((history) => [...history, { paperId: paper.id, action }]);
     addSeenId(paper.id);
+    appendStoredReview(paper.id, action);
   }
 
   function advance(action: Action) {
@@ -371,6 +372,7 @@ export function PaperSwipeGame() {
   }, [scrollTarget]);
 
   function resetQueue() {
+    // Persisted swipe history is an append-only archive; resetting the queue does not erase it.
     setPaperOrder(shufflePapers(initialPapers));
     clearSeenIds();
     setReviewHistory([]);
@@ -391,6 +393,7 @@ export function PaperSwipeGame() {
     }
 
     removeSeenId(lastReview.paperId);
+    removeLastStoredReview(lastReview.paperId);
     setReviewHistory((history) => history.slice(0, -1));
     setLastAction(reviewHistory.at(-2)?.action ?? null);
     setAnnouncement("Undid last action");
