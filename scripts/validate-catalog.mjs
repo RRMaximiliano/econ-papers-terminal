@@ -2,7 +2,6 @@
  * Catalog invariant checker.
  * Reads src/generated/catalog.json and asserts structural invariants.
  * Exits 1 with a clear message on the first fatal violation.
- * URL check is a WARNING (non-fatal) — see TODO below.
  */
 
 import { readFile } from "node:fs/promises";
@@ -82,8 +81,7 @@ if (noVersions.length > 0) {
 pass(`Check 3: all papers have at least one version`);
 
 // ---------------------------------------------------------------------------
-// Check 4: Every version.url matches /^https?:\/\//i — WARNING only
-// TODO(plan-003): make fatal
+// Check 4: Every version.url matches /^https?:\/\//i — FATAL
 // ---------------------------------------------------------------------------
 
 const badUrlRecords = [];
@@ -95,12 +93,12 @@ for (const paper of papers) {
   }
 }
 if (badUrlRecords.length > 0) {
-  warn(
-    `Check 4: ${badUrlRecords.length} version URL(s) do not start with http(s):// (non-fatal — plan-003 will make this fatal):`,
-  );
   for (const record of badUrlRecords.slice(0, 10)) {
-    warn(`  paperId="${record.paperId}"  url="${record.url}"`);
+    console.error(`  FAIL    paperId="${record.paperId}"  url="${record.url}"`);
   }
+  fail(
+    `Check 4: ${badUrlRecords.length} version URL(s) do not start with http(s)://`,
+  );
 } else {
   pass(`Check 4: all version URLs start with http(s)://`);
 }
