@@ -71,6 +71,30 @@ export default function ProjectPage() {
               downloaded PDFs.
             </p>
           </ProjectSection>
+
+          <ProjectSection eyebrow="Credits" title="Author and inspiration">
+            <p>
+              Built and maintained by{" "}
+              <a
+                href="https://github.com/RRMaximiliano"
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-2 decoration-[color:var(--border-strong)] transition hover:decoration-[color:var(--fg-muted)] hover:text-[color:var(--fg)]"
+              >
+                Rony Rodrigo Maximiliano Rodriguez Ramirez
+              </a>
+              . The terminal&apos;s interface direction is inspired by the AI-research terminal at{" "}
+              <a
+                href="https://sophon.at/"
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-2 decoration-[color:var(--border-strong)] transition hover:decoration-[color:var(--fg-muted)] hover:text-[color:var(--fg)]"
+              >
+                sophon.at
+              </a>
+              .
+            </p>
+          </ProjectSection>
         </section>
     </div>
   );
