@@ -86,6 +86,8 @@ export type PaperListItem = Pick<
   | "versions"
 >;
 
+export type PaperGameItem = PaperListItem & Pick<Paper, "abstract">;
+
 export type PaperCommandItem = Pick<
   Paper,
   "id" | "title" | "authors" | "fields" | "methods" | "datasets" | "jelCodes" | "versions"
