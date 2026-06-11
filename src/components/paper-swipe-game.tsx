@@ -3,7 +3,7 @@
 import { ArrowUp, ArrowUpRight, Check, RotateCcw, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import type { Paper, PaperField } from "@/lib/catalog";
+import type { PaperGameItem as Paper, PaperField } from "@/lib/catalog";
 import { fields, paperAbstractDisplay } from "@/lib/catalog";
 import { ReasonChip, SourceChip } from "./chips";
 import { removeSavedPaperId, savePaperId, useSavedPapers } from "./save-button";
@@ -129,11 +129,13 @@ function isInteractiveSwipeTarget(target: EventTarget | null) {
   return Boolean(interactive) && !interactive?.hasAttribute("data-swipe-allow");
 }
 
-export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
+export function PaperSwipeGame() {
   const savedIds = useSavedPapers();
   const seenSnapshot = useSyncExternalStore(subscribeSeen, readSeenSnapshot, () => "[]");
   const reviewedIds = useMemo(() => parseSeen(seenSnapshot), [seenSnapshot]);
-  const [paperOrder, setPaperOrder] = useState(initialPapers);
+  const [initialPapers, setInitialPapers] = useState<Paper[]>([]);
+  const [loadingPapers, setLoadingPapers] = useState(true);
+  const [paperOrder, setPaperOrder] = useState<Paper[]>([]);
   const [field, setField] = useState<SwipeField>("All");
   const [dragStart, setDragStart] = useState<DragStart | null>(null);
   const [drag, setDrag] = useState({ x: 0, y: 0 });
@@ -148,6 +150,27 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
   const [feedVisibleCount, setFeedVisibleCount] = useState(12);
   const [feedExit, setFeedExit] = useState<{ id: string; action: Action } | null>(null);
   const [scrollTarget, setScrollTarget] = useState<{ id: string } | null>(null);
+
+  useEffect(() => {
+    let ignore = false;
+    async function loadPapers() {
+      const response = await fetch("/generated/game-catalog.json");
+      if (!response.ok) {
+        if (!ignore) setLoadingPapers(false);
+        return;
+      }
+      const nextPapers = (await response.json()) as Paper[];
+      if (!ignore) {
+        setInitialPapers(nextPapers);
+        setPaperOrder(shufflePapers(nextPapers));
+        setLoadingPapers(false);
+      }
+    }
+    void loadPapers();
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   const velocitySamples = useRef<VelocitySample[]>([]);
   const feedRef = useRef<HTMLDivElement | null>(null);
@@ -494,6 +517,21 @@ export function PaperSwipeGame({ initialPapers }: { initialPapers: Paper[] }) {
       : restoreAction === "skip"
         ? "swipe-restore-left"
         : "swipe-card-enter";
+
+  if (loadingPapers) {
+    return (
+      <div className="px-4 py-6 sm:px-6 sm:py-8">
+        <div className="mx-auto max-w-[540px] overflow-hidden rounded-[20px] border border-[color:var(--border)] bg-[color:var(--bg-elevated)] p-5 shadow-[var(--shadow-pop)] sm:rounded-lg">
+          <div className="h-3 w-16 animate-pulse rounded bg-[color:var(--chip-default-bg)]" />
+          <div className="mt-3 h-5 w-3/4 animate-pulse rounded bg-[color:var(--chip-default-bg)]" />
+          <div className="mt-2 h-3 w-1/2 animate-pulse rounded bg-[color:var(--chip-default-bg)]" />
+          <div className="mt-4 h-3 w-full animate-pulse rounded bg-[color:var(--chip-default-bg)]" />
+          <div className="mt-2 h-3 w-5/6 animate-pulse rounded bg-[color:var(--chip-default-bg)]" />
+          <div className="mt-2 h-3 w-4/6 animate-pulse rounded bg-[color:var(--chip-default-bg)]" />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>
