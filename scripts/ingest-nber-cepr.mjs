@@ -1,9 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import {
-  allMatches,
   canonicalizePapers,
-  choosePrimaryPaper,
-  decodeHtml,
   extractAllMeta,
   extractMeta,
   extractRssItems,
@@ -11,21 +8,16 @@ import {
   firstAuthorKey,
   firstMatch,
   inferJelCodes,
-  matchKeysForPaper,
-  mergePaperGroup,
-  normalizeAscii,
   normalizeComparableText,
   normalizeDoi,
   parseDate,
   parseCrossrefDate,
   parseRssDate,
   parseWorldBankDate,
-  slugify,
   stripHtml,
   tagWithRules,
   titleKey,
   unique,
-  uniqueBy,
 } from "./lib/ingest-core.mjs";
 
 const NBER_PER_PAGE = Number(process.env.NBER_PER_PAGE ?? 20);
