@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-22T15:12:56.200Z",
+  "generatedAt": "2026-06-22T16:00:27.082Z",
   "papers": [
     {
       "id": "nber-w35370",
@@ -1168,7 +1168,7 @@
     },
     {
       "id": "cepr-dp21647",
-      "title": "Morals and the political economy of corrective taxes",
+      "title": "Morals and the Political Economy of Corrective Taxes",
       "authors": [
         "Felix Bierbrauer",
         "Mattias Polborn",
@@ -8012,56 +8012,52 @@
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103733."
     },
     {
-      "id": "jde-10-1016-j-jdeveco-2026-103809",
-      "title": "Trafficking as choice? Evidence from Nigeria",
+      "id": "jde-10-1016-j-jdeveco-2026-103822",
+      "title": "The effect of reminders for self-set goals on productivity",
       "authors": [
-        "Tamara Bogatzki",
-        "Daniel Meierrieks"
+        "Martin Abel",
+        "Tomoko Harigaya",
+        "Michael Kremer",
+        "Jessica Zhu"
       ],
       "year": 2026,
       "date": "2026-06-01",
-      "abstract": "The discourse on human trafficking often depicts migrants as deceived victims, while alternative accounts view trafficking as a constrained migration strategy. We contribute to this debate using original survey data from two cross-sectional waves (2021 and 2023) covering more than 2700 respondents in Edo State, Nigeria. A substantial share of respondents reports a willingness to migrate via traffickers despite awareness of the risks of forced labor. A list experiment provides suggestive evidence of underreporting of trafficking approval, particularly among women, likely reflecting stigma surrounding sex work. We examine the determinants of trafficking approval through an aspirations–capabilities framework. Willingness to migrate via traffickers is highest among individuals with strong migration aspirations but limited capabilities. In contrast, exposure to anti-trafficking campaigns has little effect. Respondents are generally well-informed about the potential risks and returns associated with trafficking and do not exhibit cognitive biases such as motivated reasoning. Overall, our findings suggest that trafficking is not primarily driven by ignorance, but instead reflects a constrained choice shaped by limited legal migration options and structural barriers. • 1 in 4 would consider trafficking for migration despite forced labor risks in a representative survey in Edo State, Nigeria. • List experiment reveals gendered underreporting. • High aspirations and low capabilities predict trafficking approval. • Prospective migrants who would resort to trafficking hold reasonable risk and income expectations, with no evidence of motivated reasoning or selective recall. • Awareness campaigns show limited impact; structural reform is needed.",
-      "tldr": "The discourse on human trafficking often depicts migrants as deceived victims, while alternative accounts view trafficking as a constrained migration strategy.",
+      "abstract": "We examine how reminders for self-set goals influence productivity by analyzing data from 10,187 volunteer agricultural extension workers in Rwanda. We elicited workers’ goals and experimentally varied their salience through text reminders. Due to unforeseen logistical delays, approximately half of the treatment group received reminders after completing their tasks. We find that goal reminders received during the regular working period increased a productivity index by 0.08 standard deviations, while reminders sent late had no effect. Further analysis of heterogeneity by goal ambition quartiles reveals an inverted U-shaped relationship: reminders are effective for goals in the second and third quartiles, but ineffective for low or excessively high goals. These results suggest that workers who set ambitious yet realistic goals are more likely to respond to reminders and increase productivity, consistent with prior evidence on externally set goals.",
+      "tldr": "We examine how reminders for self-set goals influence productivity by analyzing data from 10,187 volunteer agricultural extension workers in Rwanda.",
       "fields": [
         "Labor"
       ],
       "methods": [
-        "Structural"
+        "Descriptive"
       ],
-      "datasets": [
-        "Survey"
-      ],
-      "outcomes": [
-        "Wages"
-      ],
+      "datasets": [],
+      "outcomes": [],
       "geography": [],
       "jelCodes": [
-        "J31"
+        "J21"
       ],
       "reasonChips": [
         "JDE",
-        "Labor",
-        "Structural",
-        "Survey"
+        "Labor"
       ],
       "identifiers": {
-        "doi": "10.1016/j.jdeveco.2026.103809",
-        "titleKey": "trafficking as choice evidence nigeria",
-        "firstAuthorKey": "bogatzki",
+        "doi": "10.1016/j.jdeveco.2026.103822",
+        "titleKey": "effect reminders self set goals productivity",
+        "firstAuthorKey": "abel",
         "sourceIds": [
-          "10.1016/j.jdeveco.2026.103809"
+          "10.1016/j.jdeveco.2026.103822"
         ]
       },
       "versions": [
         {
           "source": "JDE",
-          "label": "Journal of Development Economics 182:103809",
+          "label": "Journal of Development Economics 182:103822",
           "date": "2026-06-01",
-          "url": "https://doi.org/10.1016/j.jdeveco.2026.103809",
-          "sourceId": "10.1016/j.jdeveco.2026.103809"
+          "url": "https://doi.org/10.1016/j.jdeveco.2026.103822",
+          "sourceId": "10.1016/j.jdeveco.2026.103822"
         }
       ],
-      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103809."
+      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103822."
     },
     {
       "id": "jde-10-1016-j-jdeveco-2026-103763",
@@ -8119,52 +8115,56 @@
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103763."
     },
     {
-      "id": "jde-10-1016-j-jdeveco-2026-103822",
-      "title": "The effect of reminders for self-set goals on productivity",
+      "id": "jde-10-1016-j-jdeveco-2026-103809",
+      "title": "Trafficking as choice? Evidence from Nigeria",
       "authors": [
-        "Martin Abel",
-        "Tomoko Harigaya",
-        "Michael Kremer",
-        "Jessica Zhu"
+        "Tamara Bogatzki",
+        "Daniel Meierrieks"
       ],
       "year": 2026,
       "date": "2026-06-01",
-      "abstract": "We examine how reminders for self-set goals influence productivity by analyzing data from 10,187 volunteer agricultural extension workers in Rwanda. We elicited workers’ goals and experimentally varied their salience through text reminders. Due to unforeseen logistical delays, approximately half of the treatment group received reminders after completing their tasks. We find that goal reminders received during the regular working period increased a productivity index by 0.08 standard deviations, while reminders sent late had no effect. Further analysis of heterogeneity by goal ambition quartiles reveals an inverted U-shaped relationship: reminders are effective for goals in the second and third quartiles, but ineffective for low or excessively high goals. These results suggest that workers who set ambitious yet realistic goals are more likely to respond to reminders and increase productivity, consistent with prior evidence on externally set goals.",
-      "tldr": "We examine how reminders for self-set goals influence productivity by analyzing data from 10,187 volunteer agricultural extension workers in Rwanda.",
+      "abstract": "The discourse on human trafficking often depicts migrants as deceived victims, while alternative accounts view trafficking as a constrained migration strategy. We contribute to this debate using original survey data from two cross-sectional waves (2021 and 2023) covering more than 2700 respondents in Edo State, Nigeria. A substantial share of respondents reports a willingness to migrate via traffickers despite awareness of the risks of forced labor. A list experiment provides suggestive evidence of underreporting of trafficking approval, particularly among women, likely reflecting stigma surrounding sex work. We examine the determinants of trafficking approval through an aspirations–capabilities framework. Willingness to migrate via traffickers is highest among individuals with strong migration aspirations but limited capabilities. In contrast, exposure to anti-trafficking campaigns has little effect. Respondents are generally well-informed about the potential risks and returns associated with trafficking and do not exhibit cognitive biases such as motivated reasoning. Overall, our findings suggest that trafficking is not primarily driven by ignorance, but instead reflects a constrained choice shaped by limited legal migration options and structural barriers. • 1 in 4 would consider trafficking for migration despite forced labor risks in a representative survey in Edo State, Nigeria. • List experiment reveals gendered underreporting. • High aspirations and low capabilities predict trafficking approval. • Prospective migrants who would resort to trafficking hold reasonable risk and income expectations, with no evidence of motivated reasoning or selective recall. • Awareness campaigns show limited impact; structural reform is needed.",
+      "tldr": "The discourse on human trafficking often depicts migrants as deceived victims, while alternative accounts view trafficking as a constrained migration strategy.",
       "fields": [
         "Labor"
       ],
       "methods": [
-        "Descriptive"
+        "Structural"
       ],
-      "datasets": [],
-      "outcomes": [],
+      "datasets": [
+        "Survey"
+      ],
+      "outcomes": [
+        "Wages"
+      ],
       "geography": [],
       "jelCodes": [
-        "J21"
+        "J31"
       ],
       "reasonChips": [
         "JDE",
-        "Labor"
+        "Labor",
+        "Structural",
+        "Survey"
       ],
       "identifiers": {
-        "doi": "10.1016/j.jdeveco.2026.103822",
-        "titleKey": "effect reminders self set goals productivity",
-        "firstAuthorKey": "abel",
+        "doi": "10.1016/j.jdeveco.2026.103809",
+        "titleKey": "trafficking as choice evidence nigeria",
+        "firstAuthorKey": "bogatzki",
         "sourceIds": [
-          "10.1016/j.jdeveco.2026.103822"
+          "10.1016/j.jdeveco.2026.103809"
         ]
       },
       "versions": [
         {
           "source": "JDE",
-          "label": "Journal of Development Economics 182:103822",
+          "label": "Journal of Development Economics 182:103809",
           "date": "2026-06-01",
-          "url": "https://doi.org/10.1016/j.jdeveco.2026.103822",
-          "sourceId": "10.1016/j.jdeveco.2026.103822"
+          "url": "https://doi.org/10.1016/j.jdeveco.2026.103809",
+          "sourceId": "10.1016/j.jdeveco.2026.103809"
         }
       ],
-      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103822."
+      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103809."
     },
     {
       "id": "jde-10-1016-j-jdeveco-2026-103803",
@@ -8423,6 +8423,104 @@
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103802."
     },
     {
+      "id": "jde-10-1016-j-jdeveco-2026-103800",
+      "title": "Winning hearts after tying hands: The political impact of land titling reform in China",
+      "authors": [
+        "Zhi-An Hu",
+        "Zhuo Nie",
+        "Jiaqi Zhao"
+      ],
+      "year": 2026,
+      "date": "2026-06-01",
+      "abstract": "This study examines whether land reform can constrain predatory behavior by local state agents and, in turn, enhance regime support and policy compliance among the general population. We offer empirical evidence from China's land titling reform that provided rural households with legal land certificates. Exploiting the staggered rollout of the reform across counties beginning in 2011, we find that land titling significantly increased political trust toward the government. Although the reform did not generate significant economic returns, it empowered rural residents to pursue legal protection against land expropriation, thereby limiting the discretionary authority of local officials. Additional analyses suggest that the reform led to greater participation in government-initiated social security programs and a decline in engagement with local elections.",
+      "tldr": "This study examines whether land reform can constrain predatory behavior by local state agents and, in turn, enhance regime support and policy compliance among the general population.",
+      "fields": [
+        "Public Finance"
+      ],
+      "methods": [
+        "DiD"
+      ],
+      "datasets": [],
+      "outcomes": [],
+      "geography": [],
+      "jelCodes": [
+        "D72"
+      ],
+      "reasonChips": [
+        "JDE",
+        "Public Finance",
+        "DiD"
+      ],
+      "identifiers": {
+        "doi": "10.1016/j.jdeveco.2026.103800",
+        "titleKey": "winning hearts after tying hands political impact land titling reform china",
+        "firstAuthorKey": "hu",
+        "sourceIds": [
+          "10.1016/j.jdeveco.2026.103800"
+        ]
+      },
+      "versions": [
+        {
+          "source": "JDE",
+          "label": "Journal of Development Economics 182:103800",
+          "date": "2026-06-01",
+          "url": "https://doi.org/10.1016/j.jdeveco.2026.103800",
+          "sourceId": "10.1016/j.jdeveco.2026.103800"
+        }
+      ],
+      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103800."
+    },
+    {
+      "id": "jde-10-1016-j-jdeveco-2026-103779",
+      "title": "Corrigendum to ‘Place-based affirmative action in college admission and educational attainment’ [J. Develop. Econ. 179, February 2026, 103624]",
+      "authors": [
+        "Liqiu Zhao",
+        "Yongming Luo",
+        "Li Li"
+      ],
+      "year": 2026,
+      "date": "2026-06-01",
+      "abstract": "This Journal of Development Economics record is a corrigendum to 'Place-based affirmative action in college admission and educational attainment.' It is a correction notice rather than a standalone research article, and the available metadata does not provide a separate abstract for the corrigendum. The catalog therefore identifies it as a correction record instead of showing a missing-abstract placeholder.",
+      "tldr": "This Journal of Development Economics record is a corrigendum to 'Place-based affirmative action in college admission and educational attainment.' It is a correction notice rather than a standalone research article, a...",
+      "fields": [
+        "Education"
+      ],
+      "methods": [
+        "Descriptive"
+      ],
+      "datasets": [],
+      "outcomes": [
+        "Degrees"
+      ],
+      "geography": [],
+      "jelCodes": [
+        "I22",
+        "I23"
+      ],
+      "reasonChips": [
+        "JDE",
+        "Education"
+      ],
+      "identifiers": {
+        "doi": "10.1016/j.jdeveco.2026.103779",
+        "titleKey": "corrigendum place based affirmative action college admission educational attainment j develop econ 179 february 2026 103624",
+        "firstAuthorKey": "zhao",
+        "sourceIds": [
+          "10.1016/j.jdeveco.2026.103779"
+        ]
+      },
+      "versions": [
+        {
+          "source": "JDE",
+          "label": "Journal of Development Economics 182:103779",
+          "date": "2026-06-01",
+          "url": "https://doi.org/10.1016/j.jdeveco.2026.103779",
+          "sourceId": "10.1016/j.jdeveco.2026.103779"
+        }
+      ],
+      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103779. Abstract filled from item type fallback. Source: https://doi.org/10.1016/j.jdeveco.2026.103779."
+    },
+    {
       "id": "jde-10-1016-j-jdeveco-2026-103838",
       "title": "Digital skills for better jobs: Experimental evidence from a bootcamp training program in Peru",
       "authors": [
@@ -8479,104 +8577,6 @@
         }
       ],
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103838."
-    },
-    {
-      "id": "jde-10-1016-j-jdeveco-2026-103779",
-      "title": "Corrigendum to ‘Place-based affirmative action in college admission and educational attainment’ [J. Develop. Econ. 179, February 2026, 103624]",
-      "authors": [
-        "Liqiu Zhao",
-        "Yongming Luo",
-        "Li Li"
-      ],
-      "year": 2026,
-      "date": "2026-06-01",
-      "abstract": "This Journal of Development Economics record is a corrigendum to 'Place-based affirmative action in college admission and educational attainment.' It is a correction notice rather than a standalone research article, and the available metadata does not provide a separate abstract for the corrigendum. The catalog therefore identifies it as a correction record instead of showing a missing-abstract placeholder.",
-      "tldr": "This Journal of Development Economics record is a corrigendum to 'Place-based affirmative action in college admission and educational attainment.' It is a correction notice rather than a standalone research article, a...",
-      "fields": [
-        "Education"
-      ],
-      "methods": [
-        "Descriptive"
-      ],
-      "datasets": [],
-      "outcomes": [
-        "Degrees"
-      ],
-      "geography": [],
-      "jelCodes": [
-        "I22",
-        "I23"
-      ],
-      "reasonChips": [
-        "JDE",
-        "Education"
-      ],
-      "identifiers": {
-        "doi": "10.1016/j.jdeveco.2026.103779",
-        "titleKey": "corrigendum place based affirmative action college admission educational attainment j develop econ 179 february 2026 103624",
-        "firstAuthorKey": "zhao",
-        "sourceIds": [
-          "10.1016/j.jdeveco.2026.103779"
-        ]
-      },
-      "versions": [
-        {
-          "source": "JDE",
-          "label": "Journal of Development Economics 182:103779",
-          "date": "2026-06-01",
-          "url": "https://doi.org/10.1016/j.jdeveco.2026.103779",
-          "sourceId": "10.1016/j.jdeveco.2026.103779"
-        }
-      ],
-      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103779. Abstract filled from item type fallback. Source: https://doi.org/10.1016/j.jdeveco.2026.103779."
-    },
-    {
-      "id": "jde-10-1016-j-jdeveco-2026-103800",
-      "title": "Winning hearts after tying hands: The political impact of land titling reform in China",
-      "authors": [
-        "Zhi-An Hu",
-        "Zhuo Nie",
-        "Jiaqi Zhao"
-      ],
-      "year": 2026,
-      "date": "2026-06-01",
-      "abstract": "This study examines whether land reform can constrain predatory behavior by local state agents and, in turn, enhance regime support and policy compliance among the general population. We offer empirical evidence from China's land titling reform that provided rural households with legal land certificates. Exploiting the staggered rollout of the reform across counties beginning in 2011, we find that land titling significantly increased political trust toward the government. Although the reform did not generate significant economic returns, it empowered rural residents to pursue legal protection against land expropriation, thereby limiting the discretionary authority of local officials. Additional analyses suggest that the reform led to greater participation in government-initiated social security programs and a decline in engagement with local elections.",
-      "tldr": "This study examines whether land reform can constrain predatory behavior by local state agents and, in turn, enhance regime support and policy compliance among the general population.",
-      "fields": [
-        "Public Finance"
-      ],
-      "methods": [
-        "DiD"
-      ],
-      "datasets": [],
-      "outcomes": [],
-      "geography": [],
-      "jelCodes": [
-        "D72"
-      ],
-      "reasonChips": [
-        "JDE",
-        "Public Finance",
-        "DiD"
-      ],
-      "identifiers": {
-        "doi": "10.1016/j.jdeveco.2026.103800",
-        "titleKey": "winning hearts after tying hands political impact land titling reform china",
-        "firstAuthorKey": "hu",
-        "sourceIds": [
-          "10.1016/j.jdeveco.2026.103800"
-        ]
-      },
-      "versions": [
-        {
-          "source": "JDE",
-          "label": "Journal of Development Economics 182:103800",
-          "date": "2026-06-01",
-          "url": "https://doi.org/10.1016/j.jdeveco.2026.103800",
-          "sourceId": "10.1016/j.jdeveco.2026.103800"
-        }
-      ],
-      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103800."
     },
     {
       "id": "jde-10-1016-j-jdeveco-2026-103799",
@@ -9247,57 +9247,6 @@
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103798. Abstract filled from SSRN working-paper abstract. Source: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5294938."
     },
     {
-      "id": "jde-10-1016-j-jdeveco-2026-103780",
-      "title": "The impact of public-private partnership health plans on private insurance",
-      "authors": [
-        "Hui Ding",
-        "Xintong Wang",
-        "Xian Xu"
-      ],
-      "year": 2026,
-      "date": "2026-06-01",
-      "abstract": "Public-private partnership (PPP) health insurance plans have been viewed as a promising tool to expand coverage while maintaining fiscal sustainability. However, in settings like China, with universal basic public insurance but still-emerging private insurance markets, little is known about their impact, particularly whether they increase overall coverage or displace existing private insurance. To examine this, we leverage the staggered introduction of China's City-Customized Supplemental Medical Insurance (CCSMI) across cities and a novel transaction-level dataset of private health insurance. Results reveal significant spillover effects on both the extensive and intensive margins: CCSMI substantially crowds out private insurance purchases and reduces average coverage amounts. Average premiums paid also decline, with two-thirds of the reduction driven by consumers opting for narrower coverage and the remainder likely due to insurers' pricing adjustments. A back-of-the-envelope calculation suggests that the decline in private insurance purchases offsets at least 25% of CCSMI enrollment gains. These findings provide important insights for comprehensively evaluating PPP insurance programs. (JEL I13, H42, G22, G41)",
-      "tldr": "Public-private partnership (PPP) health insurance plans have been viewed as a promising tool to expand coverage while maintaining fiscal sustainability.",
-      "fields": [
-        "Education",
-        "Public Finance"
-      ],
-      "methods": [
-        "Descriptive"
-      ],
-      "datasets": [],
-      "outcomes": [
-        "College enrollment"
-      ],
-      "geography": [],
-      "jelCodes": [
-        "I22"
-      ],
-      "reasonChips": [
-        "JDE",
-        "Education",
-        "Public Finance"
-      ],
-      "identifiers": {
-        "doi": "10.1016/j.jdeveco.2026.103780",
-        "titleKey": "impact public private partnership health plans private insurance",
-        "firstAuthorKey": "ding",
-        "sourceIds": [
-          "10.1016/j.jdeveco.2026.103780"
-        ]
-      },
-      "versions": [
-        {
-          "source": "JDE",
-          "label": "Journal of Development Economics 182:103780",
-          "date": "2026-06-01",
-          "url": "https://doi.org/10.1016/j.jdeveco.2026.103780",
-          "sourceId": "10.1016/j.jdeveco.2026.103780"
-        }
-      ],
-      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103780."
-    },
-    {
       "id": "jde-10-1016-j-jdeveco-2026-103790",
       "title": "Does restricting access to credit affect learning outcomes? Evidence from a regulatory shock to microfinance in India",
       "authors": [
@@ -9352,6 +9301,57 @@
         }
       ],
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103790. Abstract filled from IDEAS/RePEc abstract. Source: https://ideas.repec.org/p/iza/izadps/dp17404.html."
+    },
+    {
+      "id": "jde-10-1016-j-jdeveco-2026-103780",
+      "title": "The impact of public-private partnership health plans on private insurance",
+      "authors": [
+        "Hui Ding",
+        "Xintong Wang",
+        "Xian Xu"
+      ],
+      "year": 2026,
+      "date": "2026-06-01",
+      "abstract": "Public-private partnership (PPP) health insurance plans have been viewed as a promising tool to expand coverage while maintaining fiscal sustainability. However, in settings like China, with universal basic public insurance but still-emerging private insurance markets, little is known about their impact, particularly whether they increase overall coverage or displace existing private insurance. To examine this, we leverage the staggered introduction of China's City-Customized Supplemental Medical Insurance (CCSMI) across cities and a novel transaction-level dataset of private health insurance. Results reveal significant spillover effects on both the extensive and intensive margins: CCSMI substantially crowds out private insurance purchases and reduces average coverage amounts. Average premiums paid also decline, with two-thirds of the reduction driven by consumers opting for narrower coverage and the remainder likely due to insurers' pricing adjustments. A back-of-the-envelope calculation suggests that the decline in private insurance purchases offsets at least 25% of CCSMI enrollment gains. These findings provide important insights for comprehensively evaluating PPP insurance programs. (JEL I13, H42, G22, G41)",
+      "tldr": "Public-private partnership (PPP) health insurance plans have been viewed as a promising tool to expand coverage while maintaining fiscal sustainability.",
+      "fields": [
+        "Education",
+        "Public Finance"
+      ],
+      "methods": [
+        "Descriptive"
+      ],
+      "datasets": [],
+      "outcomes": [
+        "College enrollment"
+      ],
+      "geography": [],
+      "jelCodes": [
+        "I22"
+      ],
+      "reasonChips": [
+        "JDE",
+        "Education",
+        "Public Finance"
+      ],
+      "identifiers": {
+        "doi": "10.1016/j.jdeveco.2026.103780",
+        "titleKey": "impact public private partnership health plans private insurance",
+        "firstAuthorKey": "ding",
+        "sourceIds": [
+          "10.1016/j.jdeveco.2026.103780"
+        ]
+      },
+      "versions": [
+        {
+          "source": "JDE",
+          "label": "Journal of Development Economics 182:103780",
+          "date": "2026-06-01",
+          "url": "https://doi.org/10.1016/j.jdeveco.2026.103780",
+          "sourceId": "10.1016/j.jdeveco.2026.103780"
+        }
+      ],
+      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103780."
     },
     {
       "id": "jde-10-1016-j-jdeveco-2026-103826",
@@ -9462,62 +9462,6 @@
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103830."
     },
     {
-      "id": "jde-10-1016-j-jdeveco-2026-103792",
-      "title": "Minimum wages, low-wage workers, and compliance under imperfect enforcement",
-      "authors": [
-        "Nicolás González-Pampillón",
-        "Javier Vázquez-Grenno"
-      ],
-      "year": 2026,
-      "date": "2026-06-01",
-      "abstract": "This paper examines the impact of a substantial minimum wage increase in Uruguay, a middle-income developing economy, on labor market outcomes. Using administrative data and a difference-in-differences approach, we study the effects of a 2005 reform that raised the real minimum wage by 80 percent within a year. We find large and persistent wage gains for low-paid workers, with no statistically significant effects on employment or hours worked. Beyond labor market outcomes, we document a temporary decline in compliance with the statutory wage floor, particularly among smaller firms, followed by a gradual strengthening of enforcement. Overall, our results highlight how enforcement capacity and institutional features shape the effects of minimum wage reforms in developing economies.",
-      "tldr": "This paper examines the impact of a substantial minimum wage increase in Uruguay, a middle-income developing economy, on labor market outcomes.",
-      "fields": [
-        "Labor"
-      ],
-      "methods": [
-        "DiD"
-      ],
-      "datasets": [
-        "Administrative data"
-      ],
-      "outcomes": [
-        "Employment",
-        "Wages",
-        "Hours worked"
-      ],
-      "geography": [],
-      "jelCodes": [
-        "J21",
-        "J22",
-        "J31"
-      ],
-      "reasonChips": [
-        "JDE",
-        "Labor",
-        "DiD",
-        "Administrative data"
-      ],
-      "identifiers": {
-        "doi": "10.1016/j.jdeveco.2026.103792",
-        "titleKey": "minimum wages low wage workers compliance under imperfect enforcement",
-        "firstAuthorKey": "gonzalez-pampillon",
-        "sourceIds": [
-          "10.1016/j.jdeveco.2026.103792"
-        ]
-      },
-      "versions": [
-        {
-          "source": "JDE",
-          "label": "Journal of Development Economics 182:103792",
-          "date": "2026-06-01",
-          "url": "https://doi.org/10.1016/j.jdeveco.2026.103792",
-          "sourceId": "10.1016/j.jdeveco.2026.103792"
-        }
-      ],
-      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103792. Abstract filled from ScienceDirect abstract page. Source: https://www.sciencedirect.com/science/article/pii/S0304387826000751."
-    },
-    {
       "id": "jde-10-1016-j-jdeveco-2026-103797",
       "title": "Estimating how much children work: Questionnaires versus time use diaries",
       "authors": [
@@ -9574,6 +9518,62 @@
         }
       ],
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103797."
+    },
+    {
+      "id": "jde-10-1016-j-jdeveco-2026-103792",
+      "title": "Minimum wages, low-wage workers, and compliance under imperfect enforcement",
+      "authors": [
+        "Nicolás González-Pampillón",
+        "Javier Vázquez-Grenno"
+      ],
+      "year": 2026,
+      "date": "2026-06-01",
+      "abstract": "This paper examines the impact of a substantial minimum wage increase in Uruguay, a middle-income developing economy, on labor market outcomes. Using administrative data and a difference-in-differences approach, we study the effects of a 2005 reform that raised the real minimum wage by 80 percent within a year. We find large and persistent wage gains for low-paid workers, with no statistically significant effects on employment or hours worked. Beyond labor market outcomes, we document a temporary decline in compliance with the statutory wage floor, particularly among smaller firms, followed by a gradual strengthening of enforcement. Overall, our results highlight how enforcement capacity and institutional features shape the effects of minimum wage reforms in developing economies.",
+      "tldr": "This paper examines the impact of a substantial minimum wage increase in Uruguay, a middle-income developing economy, on labor market outcomes.",
+      "fields": [
+        "Labor"
+      ],
+      "methods": [
+        "DiD"
+      ],
+      "datasets": [
+        "Administrative data"
+      ],
+      "outcomes": [
+        "Employment",
+        "Wages",
+        "Hours worked"
+      ],
+      "geography": [],
+      "jelCodes": [
+        "J21",
+        "J22",
+        "J31"
+      ],
+      "reasonChips": [
+        "JDE",
+        "Labor",
+        "DiD",
+        "Administrative data"
+      ],
+      "identifiers": {
+        "doi": "10.1016/j.jdeveco.2026.103792",
+        "titleKey": "minimum wages low wage workers compliance under imperfect enforcement",
+        "firstAuthorKey": "gonzalez-pampillon",
+        "sourceIds": [
+          "10.1016/j.jdeveco.2026.103792"
+        ]
+      },
+      "versions": [
+        {
+          "source": "JDE",
+          "label": "Journal of Development Economics 182:103792",
+          "date": "2026-06-01",
+          "url": "https://doi.org/10.1016/j.jdeveco.2026.103792",
+          "sourceId": "10.1016/j.jdeveco.2026.103792"
+        }
+      ],
+      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103792. Abstract filled from ScienceDirect abstract page. Source: https://www.sciencedirect.com/science/article/pii/S0304387826000751."
     },
     {
       "id": "ej-10-1093-ej-ueag075",
@@ -13979,6 +13979,55 @@
       "sourceNote": "Generated from Crossref metadata for Journal of Public Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jpubeco.2026.105615."
     },
     {
+      "id": "jpube-10-1016-j-jpubeco-2026-105618",
+      "title": "What happens when women suddenly stop receiving cash transfers?",
+      "authors": [
+        "Nasir Iqbal",
+        "Amen Jalal",
+        "Mahreen Mahmud",
+        "Kate Vyborny"
+      ],
+      "year": 2026,
+      "date": "2026-05-01",
+      "abstract": "Female-targeted cash transfers are widely used as a policy tool to enhance women’s empowerment. However, little is known about what happens when payments stop – whether due to budget cuts, program changes, or recipient graduation. We study how women are affected by unanticipated program exit, and whether they experience backlash when they stop bringing cash home. Using a regression discontinuity-in-differences design around a revised eligibility threshold, we follow 2333 women exiting Pakistan’s largest cash transfer program, surveying them before program exit and one year after it. Drawing on comprehensive measures of empowerment, intimate partner violence, and well-being, we find no evidence of negative impacts a year after exit. These results suggest that the gains experienced by women during the program are not undone by adverse reactions upon exit.",
+      "tldr": "Female-targeted cash transfers are widely used as a policy tool to enhance women’s empowerment.",
+      "fields": [
+        "Public Finance"
+      ],
+      "methods": [
+        "DiD",
+        "RD"
+      ],
+      "datasets": [],
+      "outcomes": [],
+      "geography": [],
+      "jelCodes": [],
+      "reasonChips": [
+        "JPubE",
+        "Public Finance",
+        "DiD",
+        "RD"
+      ],
+      "identifiers": {
+        "doi": "10.1016/j.jpubeco.2026.105618",
+        "titleKey": "what happens when women suddenly stop receiving cash transfers",
+        "firstAuthorKey": "iqbal",
+        "sourceIds": [
+          "10.1016/j.jpubeco.2026.105618"
+        ]
+      },
+      "versions": [
+        {
+          "source": "JPubE",
+          "label": "Journal of Public Economics 257:105618",
+          "date": "2026-05-01",
+          "url": "https://doi.org/10.1016/j.jpubeco.2026.105618",
+          "sourceId": "10.1016/j.jpubeco.2026.105618"
+        }
+      ],
+      "sourceNote": "Generated from Crossref metadata for Journal of Public Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jpubeco.2026.105618."
+    },
+    {
       "id": "jpube-10-1016-j-jpubeco-2026-105631",
       "title": "The disenrollment and labor market effects of SNAP work requirements on parents",
       "authors": [
@@ -14031,55 +14080,6 @@
         }
       ],
       "sourceNote": "Generated from Crossref metadata for Journal of Public Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jpubeco.2026.105631."
-    },
-    {
-      "id": "jpube-10-1016-j-jpubeco-2026-105618",
-      "title": "What happens when women suddenly stop receiving cash transfers?",
-      "authors": [
-        "Nasir Iqbal",
-        "Amen Jalal",
-        "Mahreen Mahmud",
-        "Kate Vyborny"
-      ],
-      "year": 2026,
-      "date": "2026-05-01",
-      "abstract": "Female-targeted cash transfers are widely used as a policy tool to enhance women’s empowerment. However, little is known about what happens when payments stop – whether due to budget cuts, program changes, or recipient graduation. We study how women are affected by unanticipated program exit, and whether they experience backlash when they stop bringing cash home. Using a regression discontinuity-in-differences design around a revised eligibility threshold, we follow 2333 women exiting Pakistan’s largest cash transfer program, surveying them before program exit and one year after it. Drawing on comprehensive measures of empowerment, intimate partner violence, and well-being, we find no evidence of negative impacts a year after exit. These results suggest that the gains experienced by women during the program are not undone by adverse reactions upon exit.",
-      "tldr": "Female-targeted cash transfers are widely used as a policy tool to enhance women’s empowerment.",
-      "fields": [
-        "Public Finance"
-      ],
-      "methods": [
-        "DiD",
-        "RD"
-      ],
-      "datasets": [],
-      "outcomes": [],
-      "geography": [],
-      "jelCodes": [],
-      "reasonChips": [
-        "JPubE",
-        "Public Finance",
-        "DiD",
-        "RD"
-      ],
-      "identifiers": {
-        "doi": "10.1016/j.jpubeco.2026.105618",
-        "titleKey": "what happens when women suddenly stop receiving cash transfers",
-        "firstAuthorKey": "iqbal",
-        "sourceIds": [
-          "10.1016/j.jpubeco.2026.105618"
-        ]
-      },
-      "versions": [
-        {
-          "source": "JPubE",
-          "label": "Journal of Public Economics 257:105618",
-          "date": "2026-05-01",
-          "url": "https://doi.org/10.1016/j.jpubeco.2026.105618",
-          "sourceId": "10.1016/j.jpubeco.2026.105618"
-        }
-      ],
-      "sourceNote": "Generated from Crossref metadata for Journal of Public Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jpubeco.2026.105618."
     },
     {
       "id": "jpube-10-1016-j-jpubeco-2026-105634",
@@ -18578,6 +18578,53 @@
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103720."
     },
     {
+      "id": "jde-10-1016-j-jdeveco-2026-103719",
+      "title": "NAFTA and drug-related violence in Mexico",
+      "authors": [
+        "Eduardo Hidalgo",
+        "Erik Hornung",
+        "Pablo Selaya"
+      ],
+      "year": 2026,
+      "date": "2026-04-01",
+      "abstract": "We study how NAFTA changed the geography of violence in Mexico. We propose that this open border policy increased trafficking profits of Mexican cartels, resulting in violent competition among them. We test this hypothesis by comparing changes in drug-related homicides after NAFTA’s introduction in 1994 across municipalities with and without drug-trafficking routes. Routes are predicted least cost paths connecting municipalities with a recent history of detected drug trafficking with U.S. land ports of entry. On these routes, homicides increase by 2.1 per 100,000 inhabitants, which is equivalent to 26% of the pre-NAFTA mean. These results cannot be explained by changes in worker’s opportunity costs of using violence resulting from the trade shock. • NAFTA increases drug-related homicides along trafficking routes in Mexico. • Trade liberalization raises cartel profits, fueling violent competition over routes. • Violence rises most on routes to high-volume U.S. trade ports after NAFTA. • Violence concentrates near routes, while it declines in more remote locations. • Labor market shocks do not explain the violence increase along trafficking routes.",
+      "tldr": "We study how NAFTA changed the geography of violence in Mexico.",
+      "fields": [
+        "Labor"
+      ],
+      "methods": [
+        "Descriptive"
+      ],
+      "datasets": [],
+      "outcomes": [],
+      "geography": [],
+      "jelCodes": [
+        "J21"
+      ],
+      "reasonChips": [
+        "JDE",
+        "Labor"
+      ],
+      "identifiers": {
+        "doi": "10.1016/j.jdeveco.2026.103719",
+        "titleKey": "nafta drug related violence mexico",
+        "firstAuthorKey": "hidalgo",
+        "sourceIds": [
+          "10.1016/j.jdeveco.2026.103719"
+        ]
+      },
+      "versions": [
+        {
+          "source": "JDE",
+          "label": "Journal of Development Economics 181:103719",
+          "date": "2026-04-01",
+          "url": "https://doi.org/10.1016/j.jdeveco.2026.103719",
+          "sourceId": "10.1016/j.jdeveco.2026.103719"
+        }
+      ],
+      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103719."
+    },
+    {
       "id": "jde-10-1016-j-jdeveco-2026-103758",
       "title": "Raising grievances to the state: The political economic effects of anti-corruption crackdowns on labor activism in China",
       "authors": [
@@ -18624,53 +18671,6 @@
         }
       ],
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103758."
-    },
-    {
-      "id": "jde-10-1016-j-jdeveco-2026-103719",
-      "title": "NAFTA and drug-related violence in Mexico",
-      "authors": [
-        "Eduardo Hidalgo",
-        "Erik Hornung",
-        "Pablo Selaya"
-      ],
-      "year": 2026,
-      "date": "2026-04-01",
-      "abstract": "We study how NAFTA changed the geography of violence in Mexico. We propose that this open border policy increased trafficking profits of Mexican cartels, resulting in violent competition among them. We test this hypothesis by comparing changes in drug-related homicides after NAFTA’s introduction in 1994 across municipalities with and without drug-trafficking routes. Routes are predicted least cost paths connecting municipalities with a recent history of detected drug trafficking with U.S. land ports of entry. On these routes, homicides increase by 2.1 per 100,000 inhabitants, which is equivalent to 26% of the pre-NAFTA mean. These results cannot be explained by changes in worker’s opportunity costs of using violence resulting from the trade shock. • NAFTA increases drug-related homicides along trafficking routes in Mexico. • Trade liberalization raises cartel profits, fueling violent competition over routes. • Violence rises most on routes to high-volume U.S. trade ports after NAFTA. • Violence concentrates near routes, while it declines in more remote locations. • Labor market shocks do not explain the violence increase along trafficking routes.",
-      "tldr": "We study how NAFTA changed the geography of violence in Mexico.",
-      "fields": [
-        "Labor"
-      ],
-      "methods": [
-        "Descriptive"
-      ],
-      "datasets": [],
-      "outcomes": [],
-      "geography": [],
-      "jelCodes": [
-        "J21"
-      ],
-      "reasonChips": [
-        "JDE",
-        "Labor"
-      ],
-      "identifiers": {
-        "doi": "10.1016/j.jdeveco.2026.103719",
-        "titleKey": "nafta drug related violence mexico",
-        "firstAuthorKey": "hidalgo",
-        "sourceIds": [
-          "10.1016/j.jdeveco.2026.103719"
-        ]
-      },
-      "versions": [
-        {
-          "source": "JDE",
-          "label": "Journal of Development Economics 181:103719",
-          "date": "2026-04-01",
-          "url": "https://doi.org/10.1016/j.jdeveco.2026.103719",
-          "sourceId": "10.1016/j.jdeveco.2026.103719"
-        }
-      ],
-      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103719."
     },
     {
       "id": "jde-10-1016-j-jdeveco-2026-103750",
@@ -18785,53 +18785,6 @@
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103756."
     },
     {
-      "id": "jde-10-1016-j-jdeveco-2026-103735",
-      "title": "Corrigendum to “Energy policies and pollution in two developing country cities: A quantitative model” [J. Dev. Econ. Vol. 171 (2024), 103348]",
-      "authors": [
-        "Rainald Borck",
-        "Peter Mulder"
-      ],
-      "year": 2026,
-      "date": "2026-04-01",
-      "abstract": "We study the effect of energy and transport policies on pollution in two developing country cities. We use a quantitative equilibrium model with choice of housing, energy use, residential location, transport mode, and energy technology. Pollution comes from commuting and residential energy use. The model parameters are calibrated to replicate key variables for two developing country cities, Maputo, Mozambique, and Yogyakarta, Indonesia. In the counterfactual simulations, we study how various transport and energy policies affect equilibrium pollution. Policies may induce rebound effects from increasing residential energy use or switching to high emission modes or locations. In general, these rebound effects tend to be largest for subsidies to public transport or modern residential energy technology. (This abstract was borrowed from another version of this item.)",
-      "tldr": "We study the effect of energy and transport policies on pollution in two developing country cities.",
-      "fields": [
-        "Public Finance"
-      ],
-      "methods": [
-        "Structural",
-        "Theory"
-      ],
-      "datasets": [],
-      "outcomes": [],
-      "geography": [],
-      "jelCodes": [],
-      "reasonChips": [
-        "JDE",
-        "Public Finance",
-        "Structural",
-        "Theory"
-      ],
-      "identifiers": {
-        "doi": "10.1016/j.jdeveco.2026.103735",
-        "titleKey": "corrigendum energy policies pollution two developing country cities quantitative model j dev econ vol 171 2024 103348",
-        "firstAuthorKey": "borck",
-        "sourceIds": [
-          "10.1016/j.jdeveco.2026.103735"
-        ]
-      },
-      "versions": [
-        {
-          "source": "JDE",
-          "label": "Journal of Development Economics 181:103735",
-          "date": "2026-04-01",
-          "url": "https://doi.org/10.1016/j.jdeveco.2026.103735",
-          "sourceId": "10.1016/j.jdeveco.2026.103735"
-        }
-      ],
-      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103735."
-    },
-    {
       "id": "jde-10-1016-j-jdeveco-2026-103749",
       "title": "The distribution game: Evidence from 200,000 campaign donors",
       "authors": [
@@ -18888,6 +18841,53 @@
         }
       ],
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103749."
+    },
+    {
+      "id": "jde-10-1016-j-jdeveco-2026-103735",
+      "title": "Corrigendum to “Energy policies and pollution in two developing country cities: A quantitative model” [J. Dev. Econ. Vol. 171 (2024), 103348]",
+      "authors": [
+        "Rainald Borck",
+        "Peter Mulder"
+      ],
+      "year": 2026,
+      "date": "2026-04-01",
+      "abstract": "We study the effect of energy and transport policies on pollution in two developing country cities. We use a quantitative equilibrium model with choice of housing, energy use, residential location, transport mode, and energy technology. Pollution comes from commuting and residential energy use. The model parameters are calibrated to replicate key variables for two developing country cities, Maputo, Mozambique, and Yogyakarta, Indonesia. In the counterfactual simulations, we study how various transport and energy policies affect equilibrium pollution. Policies may induce rebound effects from increasing residential energy use or switching to high emission modes or locations. In general, these rebound effects tend to be largest for subsidies to public transport or modern residential energy technology. (This abstract was borrowed from another version of this item.)",
+      "tldr": "We study the effect of energy and transport policies on pollution in two developing country cities.",
+      "fields": [
+        "Public Finance"
+      ],
+      "methods": [
+        "Structural",
+        "Theory"
+      ],
+      "datasets": [],
+      "outcomes": [],
+      "geography": [],
+      "jelCodes": [],
+      "reasonChips": [
+        "JDE",
+        "Public Finance",
+        "Structural",
+        "Theory"
+      ],
+      "identifiers": {
+        "doi": "10.1016/j.jdeveco.2026.103735",
+        "titleKey": "corrigendum energy policies pollution two developing country cities quantitative model j dev econ vol 171 2024 103348",
+        "firstAuthorKey": "borck",
+        "sourceIds": [
+          "10.1016/j.jdeveco.2026.103735"
+        ]
+      },
+      "versions": [
+        {
+          "source": "JDE",
+          "label": "Journal of Development Economics 181:103735",
+          "date": "2026-04-01",
+          "url": "https://doi.org/10.1016/j.jdeveco.2026.103735",
+          "sourceId": "10.1016/j.jdeveco.2026.103735"
+        }
+      ],
+      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103735."
     },
     {
       "id": "jde-10-1016-j-jdeveco-2026-103724",
@@ -19203,61 +19203,58 @@
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103759."
     },
     {
-      "id": "jde-10-1016-j-jdeveco-2026-103734",
-      "title": "Psychological barriers to participation in the labor market: Evidence from rural Ghana",
+      "id": "jde-10-1016-j-jdeveco-2026-103760",
+      "title": "Walking the Talk? Bank climate commitments and green lending in emerging markets",
       "authors": [
-        "Leandro Carvalho",
-        "Damien de Walque",
-        "Crick Lund",
-        "Heather Schofield",
-        "Vincent Somville",
-        "Jingyao Wei"
+        "Mariana Bernad",
+        "Ralph De Haas",
+        "Juan Pablo Rud"
       ],
       "year": 2026,
       "date": "2026-04-01",
-      "abstract": "Mental health conditions are strongly associated with reduced labor market participation, but the underlying channels through which such conditions impact labor supply remain unclear. We conduct a two-phase study decomposing this relationship by examining (i) job take-up decisions and (ii) labor supply, output, and earning conditional on job take-up, and (iii) quit rates. In Phase 1, women in rural Ghana are asked whether they would be willing to take-up a cash-for-work job during the lean season when alternative work is scarce. We find that individuals with depression and anxiety, which are common in this population, are much more likely to decline work offers outside the home but equally likely to accept work-from-home positions. In Phase 2, we randomly offer jobs at home to those who were willing to work from home, avoiding selection effects. Neither depression nor anxiety predict work completion, income, or quit rates when working from home. These findings suggest that poor mental health may harm labor market outcomes in traditional jobs outside of the home via reduced take-up, above and beyond the established negative impacts of mental health on productivity in work outside of the home. But, the results also suggest an alternative approach to improving labor market outcomes for those in poor mental health: work-from-home opportunities, which are not associated with lower take-up or lower productivity on the job for those in poor mental health.",
-      "tldr": "Mental health conditions are strongly associated with reduced labor market participation, but the underlying channels through which such conditions impact labor supply remain unclear.",
+      "abstract": "We document how banks’ voluntary climate commitments relate to both their green lending practices and their borrowers’ environmental investments. Using structured surveys of 648 bank CEOs and heads of credit across 33 low- and middle-income countries, we develop indices of banks’ green management and lending practices. These unique organizational data reveal that banks signing international climate initiatives (‘talk’) indeed exhibit stronger green practices (‘walk’) than non-signatories. We then merge our bank data with detailed surveys of 4,719 firms and show that firms borrowing from climate-committed banks are more likely to undertake green investments. Exploiting geocoded bank branch and firm locations, we further find evidence of spatial matching: environmentally-oriented firms preferentially borrow from climate-committed banks in their vicinity. These patterns are consistent with voluntary climate commitments reflecting genuine environmental orientation rather than greenwashing.",
+      "tldr": "We document how banks’ voluntary climate commitments relate to both their green lending practices and their borrowers’ environmental investments.",
       "fields": [
         "Labor"
       ],
       "methods": [
         "Descriptive"
       ],
-      "datasets": [],
-      "outcomes": [
-        "Employment",
-        "Wages",
-        "Hours worked",
-        "Degrees"
+      "datasets": [
+        "Survey"
       ],
-      "geography": [],
+      "outcomes": [
+        "Wages"
+      ],
+      "geography": [
+        "Cross-country"
+      ],
       "jelCodes": [
-        "J21",
-        "J22",
         "J31"
       ],
       "reasonChips": [
         "JDE",
-        "Labor"
+        "Labor",
+        "Survey"
       ],
       "identifiers": {
-        "doi": "10.1016/j.jdeveco.2026.103734",
-        "titleKey": "psychological barriers participation labor market evidence rural ghana",
-        "firstAuthorKey": "carvalho",
+        "doi": "10.1016/j.jdeveco.2026.103760",
+        "titleKey": "walking talk bank climate commitments green lending emerging markets",
+        "firstAuthorKey": "bernad",
         "sourceIds": [
-          "10.1016/j.jdeveco.2026.103734"
+          "10.1016/j.jdeveco.2026.103760"
         ]
       },
       "versions": [
         {
           "source": "JDE",
-          "label": "Journal of Development Economics 181:103734",
+          "label": "Journal of Development Economics 181:103760",
           "date": "2026-04-01",
-          "url": "https://doi.org/10.1016/j.jdeveco.2026.103734",
-          "sourceId": "10.1016/j.jdeveco.2026.103734"
+          "url": "https://doi.org/10.1016/j.jdeveco.2026.103760",
+          "sourceId": "10.1016/j.jdeveco.2026.103760"
         }
       ],
-      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103734."
+      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103760."
     },
     {
       "id": "jde-10-1016-j-jdeveco-2026-103721",
@@ -19313,58 +19310,61 @@
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103721."
     },
     {
-      "id": "jde-10-1016-j-jdeveco-2026-103760",
-      "title": "Walking the Talk? Bank climate commitments and green lending in emerging markets",
+      "id": "jde-10-1016-j-jdeveco-2026-103734",
+      "title": "Psychological barriers to participation in the labor market: Evidence from rural Ghana",
       "authors": [
-        "Mariana Bernad",
-        "Ralph De Haas",
-        "Juan Pablo Rud"
+        "Leandro Carvalho",
+        "Damien de Walque",
+        "Crick Lund",
+        "Heather Schofield",
+        "Vincent Somville",
+        "Jingyao Wei"
       ],
       "year": 2026,
       "date": "2026-04-01",
-      "abstract": "We document how banks’ voluntary climate commitments relate to both their green lending practices and their borrowers’ environmental investments. Using structured surveys of 648 bank CEOs and heads of credit across 33 low- and middle-income countries, we develop indices of banks’ green management and lending practices. These unique organizational data reveal that banks signing international climate initiatives (‘talk’) indeed exhibit stronger green practices (‘walk’) than non-signatories. We then merge our bank data with detailed surveys of 4,719 firms and show that firms borrowing from climate-committed banks are more likely to undertake green investments. Exploiting geocoded bank branch and firm locations, we further find evidence of spatial matching: environmentally-oriented firms preferentially borrow from climate-committed banks in their vicinity. These patterns are consistent with voluntary climate commitments reflecting genuine environmental orientation rather than greenwashing.",
-      "tldr": "We document how banks’ voluntary climate commitments relate to both their green lending practices and their borrowers’ environmental investments.",
+      "abstract": "Mental health conditions are strongly associated with reduced labor market participation, but the underlying channels through which such conditions impact labor supply remain unclear. We conduct a two-phase study decomposing this relationship by examining (i) job take-up decisions and (ii) labor supply, output, and earning conditional on job take-up, and (iii) quit rates. In Phase 1, women in rural Ghana are asked whether they would be willing to take-up a cash-for-work job during the lean season when alternative work is scarce. We find that individuals with depression and anxiety, which are common in this population, are much more likely to decline work offers outside the home but equally likely to accept work-from-home positions. In Phase 2, we randomly offer jobs at home to those who were willing to work from home, avoiding selection effects. Neither depression nor anxiety predict work completion, income, or quit rates when working from home. These findings suggest that poor mental health may harm labor market outcomes in traditional jobs outside of the home via reduced take-up, above and beyond the established negative impacts of mental health on productivity in work outside of the home. But, the results also suggest an alternative approach to improving labor market outcomes for those in poor mental health: work-from-home opportunities, which are not associated with lower take-up or lower productivity on the job for those in poor mental health.",
+      "tldr": "Mental health conditions are strongly associated with reduced labor market participation, but the underlying channels through which such conditions impact labor supply remain unclear.",
       "fields": [
         "Labor"
       ],
       "methods": [
         "Descriptive"
       ],
-      "datasets": [
-        "Survey"
-      ],
+      "datasets": [],
       "outcomes": [
-        "Wages"
+        "Employment",
+        "Wages",
+        "Hours worked",
+        "Degrees"
       ],
-      "geography": [
-        "Cross-country"
-      ],
+      "geography": [],
       "jelCodes": [
+        "J21",
+        "J22",
         "J31"
       ],
       "reasonChips": [
         "JDE",
-        "Labor",
-        "Survey"
+        "Labor"
       ],
       "identifiers": {
-        "doi": "10.1016/j.jdeveco.2026.103760",
-        "titleKey": "walking talk bank climate commitments green lending emerging markets",
-        "firstAuthorKey": "bernad",
+        "doi": "10.1016/j.jdeveco.2026.103734",
+        "titleKey": "psychological barriers participation labor market evidence rural ghana",
+        "firstAuthorKey": "carvalho",
         "sourceIds": [
-          "10.1016/j.jdeveco.2026.103760"
+          "10.1016/j.jdeveco.2026.103734"
         ]
       },
       "versions": [
         {
           "source": "JDE",
-          "label": "Journal of Development Economics 181:103760",
+          "label": "Journal of Development Economics 181:103734",
           "date": "2026-04-01",
-          "url": "https://doi.org/10.1016/j.jdeveco.2026.103760",
-          "sourceId": "10.1016/j.jdeveco.2026.103760"
+          "url": "https://doi.org/10.1016/j.jdeveco.2026.103734",
+          "sourceId": "10.1016/j.jdeveco.2026.103734"
         }
       ],
-      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103760."
+      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103734."
     },
     {
       "id": "jde-10-1016-j-jdeveco-2026-103747",
@@ -51183,50 +51183,6 @@
       "sourceNote": "Generated from Crossref metadata for American Economic Journal Economic Policy. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1257/pol.20230356."
     },
     {
-      "id": "aej policy-10-1257-pol-20220555",
-      "title": "Physician Group Influences on Treatment Intensity and Health: Evidence from Physician Switchers",
-      "authors": [
-        "Joseph J. Doyle",
-        "Becky Staiger"
-      ],
-      "year": 2025,
-      "date": "2025-05-01",
-      "abstract": "Treatment intensity varies remarkably across physicians, and physicians are increasingly working in groups. This paper tests whether group affiliation impacts physicians’ treatment intensity and patient health. Using Medicare inpatient claims data, we focus on internists who switch groups within the same hospital. Event studies show that internists who join more-intensive groups immediately increase their own intensity, with an elasticity of 0.27. This change is reflected in higher Medicare spending due to higher-priced services. We do not detect a change in health outcomes, suggesting that treatment intensity induced by group affiliation may not be productive.(JEL H51, I11, I13, I18, J44)",
-      "tldr": "Treatment intensity varies remarkably across physicians, and physicians are increasingly working in groups.",
-      "fields": [
-        "Public Finance"
-      ],
-      "methods": [
-        "Descriptive"
-      ],
-      "datasets": [],
-      "outcomes": [],
-      "geography": [],
-      "jelCodes": [],
-      "reasonChips": [
-        "AEJ Policy",
-        "Public Finance"
-      ],
-      "identifiers": {
-        "doi": "10.1257/pol.20220555",
-        "titleKey": "physician group influences treatment intensity health evidence physician switchers",
-        "firstAuthorKey": "doyle",
-        "sourceIds": [
-          "10.1257/pol.20220555"
-        ]
-      },
-      "versions": [
-        {
-          "source": "AEJ Policy",
-          "label": "American Economic Journal Economic Policy 17(2):471-505",
-          "date": "2025-05-01",
-          "url": "https://doi.org/10.1257/pol.20220555",
-          "sourceId": "10.1257/pol.20220555"
-        }
-      ],
-      "sourceNote": "Generated from Crossref metadata for American Economic Journal Economic Policy. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1257/pol.20220555."
-    },
-    {
       "id": "aej policy-10-1257-pol-20210485",
       "title": "The Effects of a Multifaceted Poverty Alleviation Program on Rural Income and Household Behavior in China",
       "authors": [
@@ -51277,6 +51233,50 @@
         }
       ],
       "sourceNote": "Generated from Crossref metadata for American Economic Journal Economic Policy. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1257/pol.20210485."
+    },
+    {
+      "id": "aej policy-10-1257-pol-20220555",
+      "title": "Physician Group Influences on Treatment Intensity and Health: Evidence from Physician Switchers",
+      "authors": [
+        "Joseph J. Doyle",
+        "Becky Staiger"
+      ],
+      "year": 2025,
+      "date": "2025-05-01",
+      "abstract": "Treatment intensity varies remarkably across physicians, and physicians are increasingly working in groups. This paper tests whether group affiliation impacts physicians’ treatment intensity and patient health. Using Medicare inpatient claims data, we focus on internists who switch groups within the same hospital. Event studies show that internists who join more-intensive groups immediately increase their own intensity, with an elasticity of 0.27. This change is reflected in higher Medicare spending due to higher-priced services. We do not detect a change in health outcomes, suggesting that treatment intensity induced by group affiliation may not be productive.(JEL H51, I11, I13, I18, J44)",
+      "tldr": "Treatment intensity varies remarkably across physicians, and physicians are increasingly working in groups.",
+      "fields": [
+        "Public Finance"
+      ],
+      "methods": [
+        "Descriptive"
+      ],
+      "datasets": [],
+      "outcomes": [],
+      "geography": [],
+      "jelCodes": [],
+      "reasonChips": [
+        "AEJ Policy",
+        "Public Finance"
+      ],
+      "identifiers": {
+        "doi": "10.1257/pol.20220555",
+        "titleKey": "physician group influences treatment intensity health evidence physician switchers",
+        "firstAuthorKey": "doyle",
+        "sourceIds": [
+          "10.1257/pol.20220555"
+        ]
+      },
+      "versions": [
+        {
+          "source": "AEJ Policy",
+          "label": "American Economic Journal Economic Policy 17(2):471-505",
+          "date": "2025-05-01",
+          "url": "https://doi.org/10.1257/pol.20220555",
+          "sourceId": "10.1257/pol.20220555"
+        }
+      ],
+      "sourceNote": "Generated from Crossref metadata for American Economic Journal Economic Policy. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1257/pol.20220555."
     },
     {
       "id": "aej policy-10-1257-pol-20220352",
@@ -56685,6 +56685,57 @@
       "sourceNote": "Generated from Crossref metadata for Econometrica. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.3982/ecta19699."
     },
     {
+      "id": "econometrica-10-3982-ecta20203",
+      "title": "Choices and Outcomes in Assignment Mechanisms: The Allocation of Deceased Donor Kidneys",
+      "authors": [
+        "Nikhil Agarwal",
+        "Charles Hodgson",
+        "Paulo Somaini"
+      ],
+      "year": 2025,
+      "date": "2025-01-01",
+      "abstract": "While the mechanism design paradigm emphasizes notions of efficiency based on agent preferences, policymakers often focus on alternative objectives. School districts emphasize educational achievement, and transplantation communities focus on patient survival. It is unclear whether choice‐based mechanisms perform well when assessed based on these outcomes. This paper evaluates the assignment mechanism for allocating deceased donor kidneys on the basis of patient life‐years from transplantation (LYFT). We examine the role of choice in increasing LYFT and compare realized assignments to benchmarks that remove choice. Our model combines choices and outcomes in order to study how selection affects LYFT. We show how to identify and estimate the model using instruments derived from the mechanism. The estimates suggest that the design in use selects patients with better post‐transplant survival prospects and matches them well, resulting in an average LYFT of 9.29, which is 1.75 years more than a random assignment. However, the maximum aggregate LYFT is 14.08. Realizing the majority of the gains requires transplanting relatively healthy patients, who would have longer life expectancies even without a transplant. Therefore, a policymaker faces a dilemma between transplanting patients who are sicker and those for whom life will be extended the longest.",
+      "tldr": "While the mechanism design paradigm emphasizes notions of efficiency based on agent preferences, policymakers often focus on alternative objectives.",
+      "fields": [
+        "Education"
+      ],
+      "methods": [
+        "IV",
+        "RCT",
+        "Theory"
+      ],
+      "datasets": [],
+      "outcomes": [],
+      "geography": [],
+      "jelCodes": [
+        "I21"
+      ],
+      "reasonChips": [
+        "Econometrica",
+        "Education",
+        "IV",
+        "RCT"
+      ],
+      "identifiers": {
+        "doi": "10.3982/ecta20203",
+        "titleKey": "choices outcomes assignment mechanisms allocation deceased donor kidneys",
+        "firstAuthorKey": "agarwal",
+        "sourceIds": [
+          "10.3982/ecta20203"
+        ]
+      },
+      "versions": [
+        {
+          "source": "Econometrica",
+          "label": "Econometrica 93(2):395-438",
+          "date": "2025-01-01",
+          "url": "https://doi.org/10.3982/ecta20203",
+          "sourceId": "10.3982/ecta20203"
+        }
+      ],
+      "sourceNote": "Generated from Crossref metadata for Econometrica. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.3982/ecta20203."
+    },
+    {
       "id": "econometrica-10-3982-ecta21394",
       "title": "Location Sorting and Endogenous Amenities: Evidence From Amsterdam",
       "authors": [
@@ -56735,57 +56786,6 @@
         }
       ],
       "sourceNote": "Generated from Crossref metadata for Econometrica. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.3982/ecta21394."
-    },
-    {
-      "id": "econometrica-10-3982-ecta20203",
-      "title": "Choices and Outcomes in Assignment Mechanisms: The Allocation of Deceased Donor Kidneys",
-      "authors": [
-        "Nikhil Agarwal",
-        "Charles Hodgson",
-        "Paulo Somaini"
-      ],
-      "year": 2025,
-      "date": "2025-01-01",
-      "abstract": "While the mechanism design paradigm emphasizes notions of efficiency based on agent preferences, policymakers often focus on alternative objectives. School districts emphasize educational achievement, and transplantation communities focus on patient survival. It is unclear whether choice‐based mechanisms perform well when assessed based on these outcomes. This paper evaluates the assignment mechanism for allocating deceased donor kidneys on the basis of patient life‐years from transplantation (LYFT). We examine the role of choice in increasing LYFT and compare realized assignments to benchmarks that remove choice. Our model combines choices and outcomes in order to study how selection affects LYFT. We show how to identify and estimate the model using instruments derived from the mechanism. The estimates suggest that the design in use selects patients with better post‐transplant survival prospects and matches them well, resulting in an average LYFT of 9.29, which is 1.75 years more than a random assignment. However, the maximum aggregate LYFT is 14.08. Realizing the majority of the gains requires transplanting relatively healthy patients, who would have longer life expectancies even without a transplant. Therefore, a policymaker faces a dilemma between transplanting patients who are sicker and those for whom life will be extended the longest.",
-      "tldr": "While the mechanism design paradigm emphasizes notions of efficiency based on agent preferences, policymakers often focus on alternative objectives.",
-      "fields": [
-        "Education"
-      ],
-      "methods": [
-        "IV",
-        "RCT",
-        "Theory"
-      ],
-      "datasets": [],
-      "outcomes": [],
-      "geography": [],
-      "jelCodes": [
-        "I21"
-      ],
-      "reasonChips": [
-        "Econometrica",
-        "Education",
-        "IV",
-        "RCT"
-      ],
-      "identifiers": {
-        "doi": "10.3982/ecta20203",
-        "titleKey": "choices outcomes assignment mechanisms allocation deceased donor kidneys",
-        "firstAuthorKey": "agarwal",
-        "sourceIds": [
-          "10.3982/ecta20203"
-        ]
-      },
-      "versions": [
-        {
-          "source": "Econometrica",
-          "label": "Econometrica 93(2):395-438",
-          "date": "2025-01-01",
-          "url": "https://doi.org/10.3982/ecta20203",
-          "sourceId": "10.3982/ecta20203"
-        }
-      ],
-      "sourceNote": "Generated from Crossref metadata for Econometrica. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.3982/ecta20203."
     },
     {
       "id": "econometrica-10-3982-ecta18385",
@@ -76465,18 +76465,6 @@
           },
           {
             "source": "JPE",
-            "title": "Recent Referees",
-            "authors": [],
-            "date": "2026-02-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1086/741031",
-            "doi": "10.1086/741031",
-            "journalTitle": "Journal of Political Economy",
-            "volume": "134",
-            "issue": "2"
-          },
-          {
-            "source": "JPE",
             "title": "When Is the Use of Gaussian-Inverse Wishart-Haar Priors Appropriate?",
             "authors": [
               "Atsushi Inoue",
@@ -76490,6 +76478,18 @@
             "volume": "134",
             "issue": "2",
             "page": "773-794"
+          },
+          {
+            "source": "JPE",
+            "title": "Recent Referees",
+            "authors": [],
+            "date": "2026-02-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1086/741031",
+            "doi": "10.1086/741031",
+            "journalTitle": "Journal of Political Economy",
+            "volume": "134",
+            "issue": "2"
           },
           {
             "source": "JPE",
@@ -78011,19 +78011,6 @@
           },
           {
             "source": "Econometrica",
-            "title": "Submission of Manuscripts to the Econometric Society Monograph Series",
-            "authors": [],
-            "date": "2026-01-01",
-            "abstract": "",
-            "url": "https://doi.org/10.3982/ecta941sum",
-            "doi": "10.3982/ecta941sum",
-            "journalTitle": "Econometrica",
-            "volume": "94",
-            "issue": "1",
-            "page": "303-303"
-          },
-          {
-            "source": "Econometrica",
             "title": "Holding up Green Energy: Counterparty Risk in the Indian Solar Power Market",
             "authors": [
               "Nicholas Ryan"
@@ -78036,6 +78023,19 @@
             "volume": "94",
             "issue": "3",
             "page": "767-810"
+          },
+          {
+            "source": "Econometrica",
+            "title": "Submission of Manuscripts to the Econometric Society Monograph Series",
+            "authors": [],
+            "date": "2026-01-01",
+            "abstract": "",
+            "url": "https://doi.org/10.3982/ecta941sum",
+            "doi": "10.3982/ecta941sum",
+            "journalTitle": "Econometrica",
+            "volume": "94",
+            "issue": "1",
+            "page": "303-303"
           },
           {
             "source": "Econometrica",
@@ -78176,18 +78176,19 @@
           },
           {
             "source": "Econometrica",
-            "title": "Dynamic Incentives in Incompletely Specified Environments",
+            "title": "The Complexity of Multidimensional Learning in Agriculture",
             "authors": [
-              "Gabriel Carroll"
+              "Rachid Laajaj",
+              "Karen Macours"
             ],
             "date": "2026-01-01",
-            "abstract": "Consider a repeated interaction where it is unknown which of various stage games will be played each period. This framework separates the basic logic of intertemporal incentives from the requirement that any given strategy profile yields a well‐defined payoff vector. A natural solution concept is ex post perfect equilibrium: strategies must form a subgame‐perfect equilibrium for any realization of the sequence of stage games. When there is one long‐run player and others are short‐run, and public randomization is available, we can adapt the standard recursive approach to determine the maximum feasible gap between reward and punishment for the long‐run player. This allows us to identify which actions can be played in equilibrium and, assuming perfect monitoring, to fully characterize what outcome paths can arise. With multiple long‐run players or no public randomization, the approach fails; a diagnostic of this failure is that optimal penal codes may no longer exist.",
-            "url": "https://doi.org/10.3982/ecta23373",
-            "doi": "10.3982/ecta23373",
+            "abstract": "Studies on agricultural technology adoption often focus on one input, practice, or package, which is analytically useful, but may overlook the complexities involved with multidimensional learning needed for a lot of agricultural decisions. In Kenya, we study farmers' dynamic learning (from oneself and others) and adoption decisions over six seasons after randomly inviting them to participate in agronomic research trials, comparing different combinations of inputs during three consecutive seasons. As a response to the trials, adoption increases steadily despite the absence of positive profits multiple seasons after exposure to the trials. Know‐how increases rapidly and faster for high skill farmers who experiment the most, at the cost of making new mistakes. The findings are consistent with a theoretical model with multidimensionality of input and practice decisions and differential learning from one's own experience by skills, where complementarities imply that adoption of an input requires finding how to re‐optimize other dimensions, which adds to the cost of adoption.",
+            "url": "https://doi.org/10.3982/ecta22974",
+            "doi": "10.3982/ecta22974",
             "journalTitle": "Econometrica",
             "volume": "94",
             "issue": "2",
-            "page": "375-406"
+            "page": "465-503"
           },
           {
             "source": "Econometrica",
@@ -78208,19 +78209,18 @@
           },
           {
             "source": "Econometrica",
-            "title": "The Complexity of Multidimensional Learning in Agriculture",
+            "title": "Dynamic Incentives in Incompletely Specified Environments",
             "authors": [
-              "Rachid Laajaj",
-              "Karen Macours"
+              "Gabriel Carroll"
             ],
             "date": "2026-01-01",
-            "abstract": "Studies on agricultural technology adoption often focus on one input, practice, or package, which is analytically useful, but may overlook the complexities involved with multidimensional learning needed for a lot of agricultural decisions. In Kenya, we study farmers' dynamic learning (from oneself and others) and adoption decisions over six seasons after randomly inviting them to participate in agronomic research trials, comparing different combinations of inputs during three consecutive seasons. As a response to the trials, adoption increases steadily despite the absence of positive profits multiple seasons after exposure to the trials. Know‐how increases rapidly and faster for high skill farmers who experiment the most, at the cost of making new mistakes. The findings are consistent with a theoretical model with multidimensionality of input and practice decisions and differential learning from one's own experience by skills, where complementarities imply that adoption of an input requires finding how to re‐optimize other dimensions, which adds to the cost of adoption.",
-            "url": "https://doi.org/10.3982/ecta22974",
-            "doi": "10.3982/ecta22974",
+            "abstract": "Consider a repeated interaction where it is unknown which of various stage games will be played each period. This framework separates the basic logic of intertemporal incentives from the requirement that any given strategy profile yields a well‐defined payoff vector. A natural solution concept is ex post perfect equilibrium: strategies must form a subgame‐perfect equilibrium for any realization of the sequence of stage games. When there is one long‐run player and others are short‐run, and public randomization is available, we can adapt the standard recursive approach to determine the maximum feasible gap between reward and punishment for the long‐run player. This allows us to identify which actions can be played in equilibrium and, assuming perfect monitoring, to fully characterize what outcome paths can arise. With multiple long‐run players or no public randomization, the approach fails; a diagnostic of this failure is that optimal penal codes may no longer exist.",
+            "url": "https://doi.org/10.3982/ecta23373",
+            "doi": "10.3982/ecta23373",
             "journalTitle": "Econometrica",
             "volume": "94",
             "issue": "2",
-            "page": "465-503"
+            "page": "375-406"
           },
           {
             "source": "Econometrica",
@@ -79278,23 +79278,6 @@
           },
           {
             "source": "Econometrica",
-            "title": "Adaptive Maximization of Social Welfare",
-            "authors": [
-              "Nicolò Cesa-Bianchi",
-              "Roberto Colomboni",
-              "Maximilian Kasy"
-            ],
-            "date": "2025-01-01",
-            "abstract": "We consider the problem of repeatedly choosing policies to maximize social welfare. Welfare is a weighted sum of private utility and public revenue. Earlier outcomes inform later policies. Utility is not observed, but indirectly inferred. Response functions are learned through experimentation. We derive a lower bound on regret, and a matching adversarial upper bound for a variant of the Exp3 algorithm. Cumulative regret grows at a rate of T 2/3 . This implies that (i) welfare maximization is harder than the multiarmed bandit problem (with a rate of T 1/2 for finite policy sets), and (ii) our algorithm achieves the optimal rate. For the stochastic setting, if social welfare is concave, we can achieve a rate of T 1/2 (for continuous policy sets), using a dyadic search algorithm. We analyze an extension to nonlinear income taxation, and sketch an extension to commodity taxation. We compare our setting to monopoly pricing (which is easier), and price setting for bilateral trade (which is harder).",
-            "url": "https://doi.org/10.3982/ecta22351",
-            "doi": "10.3982/ecta22351",
-            "journalTitle": "Econometrica",
-            "volume": "93",
-            "issue": "3",
-            "page": "1073-1104"
-          },
-          {
-            "source": "Econometrica",
             "title": "How Well Does Bargaining Work in Consumer Markets? A Robust Bounds Approach",
             "authors": [
               "Joachim Freyberger",
@@ -79311,31 +79294,20 @@
           },
           {
             "source": "Econometrica",
-            "title": "Frontmatter of Econometrica Vol. 93 Iss. 5",
-            "authors": [],
-            "date": "2025-01-01",
-            "abstract": "",
-            "url": "https://doi.org/10.3982/ecta935fm",
-            "doi": "10.3982/ecta935fm",
-            "journalTitle": "Econometrica",
-            "volume": "93",
-            "issue": "5",
-            "page": "i-ii"
-          },
-          {
-            "source": "Econometrica",
-            "title": "A Comment on: “Presidential Address: Identity Politics” by Nicola Gennaioli and Guido Tabellini",
+            "title": "Adaptive Maximization of Social Welfare",
             "authors": [
-              "Francesco Trebbi"
+              "Nicolò Cesa-Bianchi",
+              "Roberto Colomboni",
+              "Maximilian Kasy"
             ],
             "date": "2025-01-01",
-            "abstract": "",
-            "url": "https://doi.org/10.3982/ecta24038",
-            "doi": "10.3982/ecta24038",
+            "abstract": "We consider the problem of repeatedly choosing policies to maximize social welfare. Welfare is a weighted sum of private utility and public revenue. Earlier outcomes inform later policies. Utility is not observed, but indirectly inferred. Response functions are learned through experimentation. We derive a lower bound on regret, and a matching adversarial upper bound for a variant of the Exp3 algorithm. Cumulative regret grows at a rate of T 2/3 . This implies that (i) welfare maximization is harder than the multiarmed bandit problem (with a rate of T 1/2 for finite policy sets), and (ii) our algorithm achieves the optimal rate. For the stochastic setting, if social welfare is concave, we can achieve a rate of T 1/2 (for continuous policy sets), using a dyadic search algorithm. We analyze an extension to nonlinear income taxation, and sketch an extension to commodity taxation. We compare our setting to monopoly pricing (which is easier), and price setting for bilateral trade (which is harder).",
+            "url": "https://doi.org/10.3982/ecta22351",
+            "doi": "10.3982/ecta22351",
             "journalTitle": "Econometrica",
             "volume": "93",
-            "issue": "6",
-            "page": "1969-1971"
+            "issue": "3",
+            "page": "1073-1104"
           },
           {
             "source": "Econometrica",
@@ -79356,19 +79328,31 @@
           },
           {
             "source": "Econometrica",
-            "title": "A Comment on: “Fisher–Schultz Lecture: Generic Machine Learning Inference on Heterogeneous Treatment Effects in Randomized Experiments, With an Application to Immunization in India” by Victor Chernozhukov, Mert Demirer, Esther Duflo, and Iván Fernández‐Val",
+            "title": "A Comment on: “Presidential Address: Identity Politics” by Nicola Gennaioli and Guido Tabellini",
             "authors": [
-              "Kosuke Imai",
-              "Michael Lingzhi Li"
+              "Francesco Trebbi"
             ],
             "date": "2025-01-01",
-            "abstract": "We examine the split‐sample robust inference (SSRI) methodology introduced by Chernozhukov, Demirer, Duflo, and Fernandez‐Val for quantifying uncertainty in heterogeneous treatment effect estimates produced by machine learning (ML) models. Although SSRI properly accounts for the additional variability due to sample splitting, its computational cost becomes prohibitive with complex ML models. We propose an alternative approach based on randomization inference (RI) that preserves the broad applicability of SSRI while eliminating the need for repeated sample splitting. Leveraging cross‐fitting and design‐based inference, the RI procedure yields valid confidence intervals with substantially reduced computational burden. Simulation studies demonstrate that the RI method preserves the statistical efficiency of SSRI while scaling to much larger applications and more complex settings.",
-            "url": "https://doi.org/10.3982/ecta22261",
-            "doi": "10.3982/ecta22261",
+            "abstract": "",
+            "url": "https://doi.org/10.3982/ecta24038",
+            "doi": "10.3982/ecta24038",
             "journalTitle": "Econometrica",
             "volume": "93",
-            "issue": "4",
-            "page": "1165-1170"
+            "issue": "6",
+            "page": "1969-1971"
+          },
+          {
+            "source": "Econometrica",
+            "title": "Frontmatter of Econometrica Vol. 93 Iss. 5",
+            "authors": [],
+            "date": "2025-01-01",
+            "abstract": "",
+            "url": "https://doi.org/10.3982/ecta935fm",
+            "doi": "10.3982/ecta935fm",
+            "journalTitle": "Econometrica",
+            "volume": "93",
+            "issue": "5",
+            "page": "i-ii"
           },
           {
             "source": "Econometrica",
@@ -79386,6 +79370,22 @@
             "volume": "93",
             "issue": "3",
             "page": "779-819"
+          },
+          {
+            "source": "Econometrica",
+            "title": "A Comment on: “Fisher–Schultz Lecture: Generic Machine Learning Inference on Heterogeneous Treatment Effects in Randomized Experiments, With an Application to Immunization in India” by Victor Chernozhukov, Mert Demirer, Esther Duflo, and Iván Fernández‐Val",
+            "authors": [
+              "Kosuke Imai",
+              "Michael Lingzhi Li"
+            ],
+            "date": "2025-01-01",
+            "abstract": "We examine the split‐sample robust inference (SSRI) methodology introduced by Chernozhukov, Demirer, Duflo, and Fernandez‐Val for quantifying uncertainty in heterogeneous treatment effect estimates produced by machine learning (ML) models. Although SSRI properly accounts for the additional variability due to sample splitting, its computational cost becomes prohibitive with complex ML models. We propose an alternative approach based on randomization inference (RI) that preserves the broad applicability of SSRI while eliminating the need for repeated sample splitting. Leveraging cross‐fitting and design‐based inference, the RI procedure yields valid confidence intervals with substantially reduced computational burden. Simulation studies demonstrate that the RI method preserves the statistical efficiency of SSRI while scaling to much larger applications and more complex settings.",
+            "url": "https://doi.org/10.3982/ecta22261",
+            "doi": "10.3982/ecta22261",
+            "journalTitle": "Econometrica",
+            "volume": "93",
+            "issue": "4",
+            "page": "1165-1170"
           },
           {
             "source": "Econometrica",
@@ -79890,22 +79890,6 @@
           },
           {
             "source": "Econometrica",
-            "title": "Location Sorting and Endogenous Amenities: Evidence From Amsterdam",
-            "authors": [
-              "Milena Almagro",
-              "Tomás Domínguez-Iino"
-            ],
-            "date": "2025-01-01",
-            "abstract": "This paper shows the endogeneity of amenities plays a crucial role in determining the welfare distribution of a city's residents. We quantify this mechanism by building a dynamic model of residential choice with heterogeneous households, where consumption amenities are the equilibrium outcome of a market for non‐tradables. We estimate our model using Dutch microdata and leveraging variation in Amsterdam's spatial distribution of tourists as a demand shifter, finding significant heterogeneity in residents' preferences over amenities and in the supply responses of amenities to changes in demand composition. This two‐way heterogeneity dictates the degree of horizontal differentiation across neighborhoods, residential sorting, and inequality. Finally, we show the distributional effects of mass tourism depend on this heterogeneity: following rent increases due to growing tourist demand for housing, younger residents—whose amenity preferences are closest to tourists—are compensated by amenities tilting in their favor, while the losses of older residents are amplified.",
-            "url": "https://doi.org/10.3982/ecta21394",
-            "doi": "10.3982/ecta21394",
-            "journalTitle": "Econometrica",
-            "volume": "93",
-            "issue": "3",
-            "page": "1031-1071"
-          },
-          {
-            "source": "Econometrica",
             "title": "Choices and Outcomes in Assignment Mechanisms: The Allocation of Deceased Donor Kidneys",
             "authors": [
               "Nikhil Agarwal",
@@ -79920,6 +79904,22 @@
             "volume": "93",
             "issue": "2",
             "page": "395-438"
+          },
+          {
+            "source": "Econometrica",
+            "title": "Location Sorting and Endogenous Amenities: Evidence From Amsterdam",
+            "authors": [
+              "Milena Almagro",
+              "Tomás Domínguez-Iino"
+            ],
+            "date": "2025-01-01",
+            "abstract": "This paper shows the endogeneity of amenities plays a crucial role in determining the welfare distribution of a city's residents. We quantify this mechanism by building a dynamic model of residential choice with heterogeneous households, where consumption amenities are the equilibrium outcome of a market for non‐tradables. We estimate our model using Dutch microdata and leveraging variation in Amsterdam's spatial distribution of tourists as a demand shifter, finding significant heterogeneity in residents' preferences over amenities and in the supply responses of amenities to changes in demand composition. This two‐way heterogeneity dictates the degree of horizontal differentiation across neighborhoods, residential sorting, and inequality. Finally, we show the distributional effects of mass tourism depend on this heterogeneity: following rent increases due to growing tourist demand for housing, younger residents—whose amenity preferences are closest to tourists—are compensated by amenities tilting in their favor, while the losses of older residents are amplified.",
+            "url": "https://doi.org/10.3982/ecta21394",
+            "doi": "10.3982/ecta21394",
+            "journalTitle": "Econometrica",
+            "volume": "93",
+            "issue": "3",
+            "page": "1031-1071"
           },
           {
             "source": "Econometrica",
@@ -82489,23 +82489,6 @@
           },
           {
             "source": "AEJ Applied",
-            "title": "The Impact of Dating Apps on Young Adults: Evidence from Tinder",
-            "authors": [
-              "Berkeren Büyükeren",
-              "Alexey Makarin",
-              "Heyu Xiong"
-            ],
-            "date": "2026-04-01",
-            "abstract": "Online dating apps have transformed the dating market, yet their broader effects remain unclear. We study Tinder's impact on college students using its initial marketing focus on Greek organizations for identification. We show that the full-scale launch of Tinder led to a sharp, persistent increase in sexual activity, but with little corresponding impact on the formation of long-term relationships or relationship quality. Dating outcome inequality, especially among men, rose, alongside rates of sexual assault and STDs. However, despite these changes, Tinder's introduction did not worsen students' mental health on average and may have even led to improvements for female students. (JEL I12, I23, J13, J16, L86)",
-            "url": "https://doi.org/10.1257/app.20240455",
-            "doi": "10.1257/app.20240455",
-            "journalTitle": "American Economic Journal Applied Economics",
-            "volume": "18",
-            "issue": "2",
-            "page": "61-106"
-          },
-          {
-            "source": "AEJ Applied",
             "title": "Ethnic Diversity, Historical Economic Exchange, and Development: Evidence from Andean Peru",
             "authors": [
               "Miriam Artiles"
@@ -82536,6 +82519,23 @@
             "volume": "18",
             "issue": "2",
             "page": "210-228"
+          },
+          {
+            "source": "AEJ Applied",
+            "title": "The Impact of Dating Apps on Young Adults: Evidence from Tinder",
+            "authors": [
+              "Berkeren Büyükeren",
+              "Alexey Makarin",
+              "Heyu Xiong"
+            ],
+            "date": "2026-04-01",
+            "abstract": "Online dating apps have transformed the dating market, yet their broader effects remain unclear. We study Tinder's impact on college students using its initial marketing focus on Greek organizations for identification. We show that the full-scale launch of Tinder led to a sharp, persistent increase in sexual activity, but with little corresponding impact on the formation of long-term relationships or relationship quality. Dating outcome inequality, especially among men, rose, alongside rates of sexual assault and STDs. However, despite these changes, Tinder's introduction did not worsen students' mental health on average and may have even led to improvements for female students. (JEL I12, I23, J13, J16, L86)",
+            "url": "https://doi.org/10.1257/app.20240455",
+            "doi": "10.1257/app.20240455",
+            "journalTitle": "American Economic Journal Applied Economics",
+            "volume": "18",
+            "issue": "2",
+            "page": "61-106"
           },
           {
             "source": "AEJ Applied",
@@ -85742,22 +85742,6 @@
           },
           {
             "source": "AEJ Policy",
-            "title": "Increasing Organ Donor Registration as a Means to Increase Transplantation: An Experiment with Actual Organ Donor Registrations",
-            "authors": [
-              "Judd B. Kessler",
-              "Alvin E. Roth"
-            ],
-            "date": "2025-05-01",
-            "abstract": "The United States has a severe shortage of organs for transplant. Recently—inspired by research based on hypothetical choices— jurisdictions have tried to increase organ donor registrations by changing how the registration question is asked. We evaluate these changes with a novel “field-in-the-lab” experiment, in which subjects change their real organ donor status, and with new donor registration data collected from US states. A “yes/no” frame is not more effective than an “ opt-in” frame, contradicting conclusions based on hypothetical choices, but other question wording can matter, and asking individuals to reconsider their donor status increases registrations. (JEL C91, D12, D91, I11, I18)",
-            "url": "https://doi.org/10.1257/pol.20220760",
-            "doi": "10.1257/pol.20220760",
-            "journalTitle": "American Economic Journal Economic Policy",
-            "volume": "17",
-            "issue": "2",
-            "page": "60-83"
-          },
-          {
-            "source": "AEJ Policy",
             "title": "Pay Transparency and Gender Equality",
             "authors": [
               "Jack Blundell",
@@ -85773,6 +85757,22 @@
             "volume": "17",
             "issue": "2",
             "page": "418-445"
+          },
+          {
+            "source": "AEJ Policy",
+            "title": "Increasing Organ Donor Registration as a Means to Increase Transplantation: An Experiment with Actual Organ Donor Registrations",
+            "authors": [
+              "Judd B. Kessler",
+              "Alvin E. Roth"
+            ],
+            "date": "2025-05-01",
+            "abstract": "The United States has a severe shortage of organs for transplant. Recently—inspired by research based on hypothetical choices— jurisdictions have tried to increase organ donor registrations by changing how the registration question is asked. We evaluate these changes with a novel “field-in-the-lab” experiment, in which subjects change their real organ donor status, and with new donor registration data collected from US states. A “yes/no” frame is not more effective than an “ opt-in” frame, contradicting conclusions based on hypothetical choices, but other question wording can matter, and asking individuals to reconsider their donor status increases registrations. (JEL C91, D12, D91, I11, I18)",
+            "url": "https://doi.org/10.1257/pol.20220760",
+            "doi": "10.1257/pol.20220760",
+            "journalTitle": "American Economic Journal Economic Policy",
+            "volume": "17",
+            "issue": "2",
+            "page": "60-83"
           },
           {
             "source": "AEJ Policy",
@@ -85912,22 +85912,6 @@
           },
           {
             "source": "AEJ Policy",
-            "title": "Physician Group Influences on Treatment Intensity and Health: Evidence from Physician Switchers",
-            "authors": [
-              "Joseph J. Doyle",
-              "Becky Staiger"
-            ],
-            "date": "2025-05-01",
-            "abstract": "Treatment intensity varies remarkably across physicians, and physicians are increasingly working in groups. This paper tests whether group affiliation impacts physicians’ treatment intensity and patient health. Using Medicare inpatient claims data, we focus on internists who switch groups within the same hospital. Event studies show that internists who join more-intensive groups immediately increase their own intensity, with an elasticity of 0.27. This change is reflected in higher Medicare spending due to higher-priced services. We do not detect a change in health outcomes, suggesting that treatment intensity induced by group affiliation may not be productive.(JEL H51, I11, I13, I18, J44)",
-            "url": "https://doi.org/10.1257/pol.20220555",
-            "doi": "10.1257/pol.20220555",
-            "journalTitle": "American Economic Journal Economic Policy",
-            "volume": "17",
-            "issue": "2",
-            "page": "471-505"
-          },
-          {
-            "source": "AEJ Policy",
             "title": "The Effects of a Multifaceted Poverty Alleviation Program on Rural Income and Household Behavior in China",
             "authors": [
               "Rui Li",
@@ -85943,6 +85927,22 @@
             "volume": "17",
             "issue": "2",
             "page": "319-357"
+          },
+          {
+            "source": "AEJ Policy",
+            "title": "Physician Group Influences on Treatment Intensity and Health: Evidence from Physician Switchers",
+            "authors": [
+              "Joseph J. Doyle",
+              "Becky Staiger"
+            ],
+            "date": "2025-05-01",
+            "abstract": "Treatment intensity varies remarkably across physicians, and physicians are increasingly working in groups. This paper tests whether group affiliation impacts physicians’ treatment intensity and patient health. Using Medicare inpatient claims data, we focus on internists who switch groups within the same hospital. Event studies show that internists who join more-intensive groups immediately increase their own intensity, with an elasticity of 0.27. This change is reflected in higher Medicare spending due to higher-priced services. We do not detect a change in health outcomes, suggesting that treatment intensity induced by group affiliation may not be productive.(JEL H51, I11, I13, I18, J44)",
+            "url": "https://doi.org/10.1257/pol.20220555",
+            "doi": "10.1257/pol.20220555",
+            "journalTitle": "American Economic Journal Economic Policy",
+            "volume": "17",
+            "issue": "2",
+            "page": "471-505"
           },
           {
             "source": "AEJ Policy",
@@ -87017,21 +87017,6 @@
           },
           {
             "source": "AEJ Policy",
-            "title": "Saving Lives with Indexed Disaster Funds: Evidence from Mexico",
-            "authors": [
-              "Alejandro del Valle"
-            ],
-            "date": "2024-05-01",
-            "abstract": "Developing economies are not disproportionately exposed to natural disasters, but they experience significantly more deaths. Exploiting a discontinuity in the eligibility rules for Mexico’s indexed disaster fund (Fonden), I show that the accelerated reconstruction of public infrastructure can significantly mitigate the mortality impacts of disasters. Fonden’s impact is concentrated in areas with medical infrastructure and among conditions responsive to basic and freely available medical care. These findings suggest that Fonden operates by restoring access to health services. I also show that Fonden is cost-effective relative to other interventions and that its benefit–cost ratio is at least 3.2. (JEL D61, H12, H54, H84, I18, O13, Q54)",
-            "url": "https://doi.org/10.1257/pol.20220066",
-            "doi": "10.1257/pol.20220066",
-            "journalTitle": "American Economic Journal Economic Policy",
-            "volume": "16",
-            "issue": "2",
-            "page": "442-479"
-          },
-          {
-            "source": "AEJ Policy",
             "title": "Opposing Firm-Level Responses to the China Shock: Output Competition versus Input Supply",
             "authors": [
               "Philippe Aghion",
@@ -87048,6 +87033,21 @@
             "volume": "16",
             "issue": "2",
             "page": "249-269"
+          },
+          {
+            "source": "AEJ Policy",
+            "title": "Saving Lives with Indexed Disaster Funds: Evidence from Mexico",
+            "authors": [
+              "Alejandro del Valle"
+            ],
+            "date": "2024-05-01",
+            "abstract": "Developing economies are not disproportionately exposed to natural disasters, but they experience significantly more deaths. Exploiting a discontinuity in the eligibility rules for Mexico’s indexed disaster fund (Fonden), I show that the accelerated reconstruction of public infrastructure can significantly mitigate the mortality impacts of disasters. Fonden’s impact is concentrated in areas with medical infrastructure and among conditions responsive to basic and freely available medical care. These findings suggest that Fonden operates by restoring access to health services. I also show that Fonden is cost-effective relative to other interventions and that its benefit–cost ratio is at least 3.2. (JEL D61, H12, H54, H84, I18, O13, Q54)",
+            "url": "https://doi.org/10.1257/pol.20220066",
+            "doi": "10.1257/pol.20220066",
+            "journalTitle": "American Economic Journal Economic Policy",
+            "volume": "16",
+            "issue": "2",
+            "page": "442-479"
           },
           {
             "source": "AEJ Policy",
@@ -87435,22 +87435,6 @@
           },
           {
             "source": "AEJ Macro",
-            "title": "Banking Networks and Economic Growth: From Idiosyncratic Shocks to Aggregate Fluctuations",
-            "authors": [
-              "Shohini Kundu",
-              "Nishant Vats"
-            ],
-            "date": "2026-04-01",
-            "abstract": "This paper investigates the role of banking networks in the transmission of shocks across borders. Combining banking deregulation in the United States with state-level idiosyncratic demand shocks, we show that geographically diversified banks reallocate funds from economies experiencing negative shocks to unaffected regions. Our findings indicate that in the presence of idiosyncratic shocks, financial integration reduces business cycle comovement and synchronizes consumption patterns. Our findings contribute to explaining the Great Moderation and provide empirical support for theories that predict that banking integration facilitates the insurance of region-specific risk and the efficient allocation of resources as markets become more complete. (JEL E32, F65, G21, G28, J24, L14, R11)",
-            "url": "https://doi.org/10.1257/mac.20220153",
-            "doi": "10.1257/mac.20220153",
-            "journalTitle": "American Economic Journal Macroeconomics",
-            "volume": "18",
-            "issue": "2",
-            "page": "332-377"
-          },
-          {
-            "source": "AEJ Macro",
             "title": "You're the One That I Want! Understanding the Overrepresentation of Women in the Public Sector",
             "authors": [
               "Pedro Gomes",
@@ -87464,6 +87448,22 @@
             "volume": "18",
             "issue": "2",
             "page": "227-259"
+          },
+          {
+            "source": "AEJ Macro",
+            "title": "Banking Networks and Economic Growth: From Idiosyncratic Shocks to Aggregate Fluctuations",
+            "authors": [
+              "Shohini Kundu",
+              "Nishant Vats"
+            ],
+            "date": "2026-04-01",
+            "abstract": "This paper investigates the role of banking networks in the transmission of shocks across borders. Combining banking deregulation in the United States with state-level idiosyncratic demand shocks, we show that geographically diversified banks reallocate funds from economies experiencing negative shocks to unaffected regions. Our findings indicate that in the presence of idiosyncratic shocks, financial integration reduces business cycle comovement and synchronizes consumption patterns. Our findings contribute to explaining the Great Moderation and provide empirical support for theories that predict that banking integration facilitates the insurance of region-specific risk and the efficient allocation of resources as markets become more complete. (JEL E32, F65, G21, G28, J24, L14, R11)",
+            "url": "https://doi.org/10.1257/mac.20220153",
+            "doi": "10.1257/mac.20220153",
+            "journalTitle": "American Economic Journal Macroeconomics",
+            "volume": "18",
+            "issue": "2",
+            "page": "332-377"
           },
           {
             "source": "AEJ Macro",
@@ -93064,6 +93064,20 @@
           },
           {
             "source": "JPubE",
+            "title": "Intertemporal substitution in response to non-linear health insurance contracts",
+            "authors": [
+              "Katlyn Hettinger"
+            ],
+            "date": "2026-06-01",
+            "abstract": "I explore how non-linear health insurance contracts allow consumers to substitute healthcare in one period for healthcare in another period by increasing consumption in the year the annual deductible was met and decreasing future consumption. I exploit variation in the timing of an injury that generates significant healthcare expenses to identify the causal effect of meeting the deductible on healthcare consumption in the following year. Estimates indicate that there is intertemporal substitution across years in healthcare consumption and that consumers are able to strategically respond to non-linear pricing schemes to undermine the potential savings from deductible plans.",
+            "url": "https://doi.org/10.1016/j.jpubeco.2026.105642",
+            "doi": "10.1016/j.jpubeco.2026.105642",
+            "journalTitle": "Journal of Public Economics",
+            "volume": "258",
+            "page": "105642"
+          },
+          {
+            "source": "JPubE",
             "title": "Can early public childcare reduce child penalties? Evidence from Germany",
             "authors": [
               "Lisa-Marie Duletzki",
@@ -93076,20 +93090,6 @@
             "journalTitle": "Journal of Public Economics",
             "volume": "258",
             "page": "105651"
-          },
-          {
-            "source": "JPubE",
-            "title": "Intertemporal substitution in response to non-linear health insurance contracts",
-            "authors": [
-              "Katlyn Hettinger"
-            ],
-            "date": "2026-06-01",
-            "abstract": "I explore how non-linear health insurance contracts allow consumers to substitute healthcare in one period for healthcare in another period by increasing consumption in the year the annual deductible was met and decreasing future consumption. I exploit variation in the timing of an injury that generates significant healthcare expenses to identify the causal effect of meeting the deductible on healthcare consumption in the following year. Estimates indicate that there is intertemporal substitution across years in healthcare consumption and that consumers are able to strategically respond to non-linear pricing schemes to undermine the potential savings from deductible plans.",
-            "url": "https://doi.org/10.1016/j.jpubeco.2026.105642",
-            "doi": "10.1016/j.jpubeco.2026.105642",
-            "journalTitle": "Journal of Public Economics",
-            "volume": "258",
-            "page": "105642"
           },
           {
             "source": "JPubE",
@@ -93188,21 +93188,6 @@
           },
           {
             "source": "JPubE",
-            "title": "The disenrollment and labor market effects of SNAP work requirements on parents",
-            "authors": [
-              "Jason Cook",
-              "Chloe N. East"
-            ],
-            "date": "2026-05-01",
-            "abstract": "We provide the first, modern, causal estimates of the Supplemental Nutrition Assistance Program’s (SNAP) General Work Requirement and Employment and Training (E&T) Program on parents. To do so, we use linked administrative panel data on program receipt and earnings. Parents do not increase their work, and are much less likely to receive SNAP after the requirements are imposed. The disenrollment effect is driven by the E&T Program and those who have weaker labor market attachment.",
-            "url": "https://doi.org/10.1016/j.jpubeco.2026.105631",
-            "doi": "10.1016/j.jpubeco.2026.105631",
-            "journalTitle": "Journal of Public Economics",
-            "volume": "257",
-            "page": "105631"
-          },
-          {
-            "source": "JPubE",
             "title": "What happens when women suddenly stop receiving cash transfers?",
             "authors": [
               "Nasir Iqbal",
@@ -93217,6 +93202,21 @@
             "journalTitle": "Journal of Public Economics",
             "volume": "257",
             "page": "105618"
+          },
+          {
+            "source": "JPubE",
+            "title": "The disenrollment and labor market effects of SNAP work requirements on parents",
+            "authors": [
+              "Jason Cook",
+              "Chloe N. East"
+            ],
+            "date": "2026-05-01",
+            "abstract": "We provide the first, modern, causal estimates of the Supplemental Nutrition Assistance Program’s (SNAP) General Work Requirement and Employment and Training (E&T) Program on parents. To do so, we use linked administrative panel data on program receipt and earnings. Parents do not increase their work, and are much less likely to receive SNAP after the requirements are imposed. The disenrollment effect is driven by the E&T Program and those who have weaker labor market attachment.",
+            "url": "https://doi.org/10.1016/j.jpubeco.2026.105631",
+            "doi": "10.1016/j.jpubeco.2026.105631",
+            "journalTitle": "Journal of Public Economics",
+            "volume": "257",
+            "page": "105631"
           },
           {
             "source": "JPubE",
@@ -98544,6 +98544,18 @@
           },
           {
             "source": "EER",
+            "title": "Editorial Board",
+            "authors": [],
+            "date": "2025-12-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1016/s0272-7757(25)00123-2",
+            "doi": "10.1016/s0272-7757(25)00123-2",
+            "journalTitle": "Economics of Education Review",
+            "volume": "109",
+            "page": "102743"
+          },
+          {
+            "source": "EER",
             "title": "Costly withdrawals reduce future college-going for low-income students: Evidence from Return of Title IV funds",
             "authors": [
               "Ari Anisfeld",
@@ -98558,18 +98570,6 @@
             "journalTitle": "Economics of Education Review",
             "volume": "109",
             "page": "102723"
-          },
-          {
-            "source": "EER",
-            "title": "Editorial Board",
-            "authors": [],
-            "date": "2025-12-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1016/s0272-7757(25)00123-2",
-            "doi": "10.1016/s0272-7757(25)00123-2",
-            "journalTitle": "Economics of Education Review",
-            "volume": "109",
-            "page": "102743"
           },
           {
             "source": "EER",
@@ -99983,20 +99983,6 @@
           },
           {
             "source": "JDE",
-            "title": "It will rain: The effect of information on flood preparedness in urban Mozambique",
-            "authors": [
-              "Stefan Leeffers"
-            ],
-            "date": "2026-06-01",
-            "abstract": "Floods are among the costliest and most recurring natural hazards. Many governments provide disaster preparedness information, but there is limited evidence of its effectiveness. Using a randomized experiment across 300 urban communities in Mozambique, I show that providing information on flood risk increased the implementation of suggested mitigation strategies, measured objectively (using a machine learning-based algorithm to detect solid waste, a major flood hazard, in over 25,000 photos) and through self-reported behaviors. Sending flood preparedness text messages proved to be at least as effective as more resource-intensive interventions that involved household visits and video screenings. Risk perception increased, particularly in lower-risk areas, suggesting that information and past experiences contribute to community preparedness by shaping perceived flood risk. These findings highlight the importance of communication in mobilizing communities for disaster risk management, even in contexts where flood risks are presumably already well-known, and underscore the potential of low-cost, scalable communication tools.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103787",
-            "doi": "10.1016/j.jdeveco.2026.103787",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "182",
-            "page": "103787"
-          },
-          {
-            "source": "JDE",
             "title": "C'est la vie!: Mixed impacts of an edutainment television series in West Africa",
             "authors": [
               "Malick Dione",
@@ -100013,6 +99999,20 @@
             "journalTitle": "Journal of Development Economics",
             "volume": "182",
             "page": "103748"
+          },
+          {
+            "source": "JDE",
+            "title": "It will rain: The effect of information on flood preparedness in urban Mozambique",
+            "authors": [
+              "Stefan Leeffers"
+            ],
+            "date": "2026-06-01",
+            "abstract": "Floods are among the costliest and most recurring natural hazards. Many governments provide disaster preparedness information, but there is limited evidence of its effectiveness. Using a randomized experiment across 300 urban communities in Mozambique, I show that providing information on flood risk increased the implementation of suggested mitigation strategies, measured objectively (using a machine learning-based algorithm to detect solid waste, a major flood hazard, in over 25,000 photos) and through self-reported behaviors. Sending flood preparedness text messages proved to be at least as effective as more resource-intensive interventions that involved household visits and video screenings. Risk perception increased, particularly in lower-risk areas, suggesting that information and past experiences contribute to community preparedness by shaping perceived flood risk. These findings highlight the importance of communication in mobilizing communities for disaster risk management, even in contexts where flood risks are presumably already well-known, and underscore the potential of low-cost, scalable communication tools.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103787",
+            "doi": "10.1016/j.jdeveco.2026.103787",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "182",
+            "page": "103787"
           },
           {
             "source": "JDE",
@@ -100139,18 +100139,35 @@
           },
           {
             "source": "JDE",
-            "title": "Trafficking as choice? Evidence from Nigeria",
+            "title": "Retraction notice to “Natural disasters, intra-national FDI spillovers, and economic divergence: Evidence from India” [J. Dev. Econ. 157 (2022) 102872]",
             "authors": [
-              "Tamara Bogatzki",
-              "Daniel Meierrieks"
+              "Felix L. Friedt",
+              "Aidan Toner-Rodgers"
             ],
             "date": "2026-06-01",
-            "abstract": "The discourse on human trafficking often depicts migrants as deceived victims, while alternative accounts view trafficking as a constrained migration strategy. We contribute to this debate using original survey data from two cross-sectional waves (2021 and 2023) covering more than 2700 respondents in Edo State, Nigeria. A substantial share of respondents reports a willingness to migrate via traffickers despite awareness of the risks of forced labor. A list experiment provides suggestive evidence of underreporting of trafficking approval, particularly among women, likely reflecting stigma surrounding sex work. We examine the determinants of trafficking approval through an aspirations–capabilities framework. Willingness to migrate via traffickers is highest among individuals with strong migration aspirations but limited capabilities. In contrast, exposure to anti-trafficking campaigns has little effect. Respondents are generally well-informed about the potential risks and returns associated with trafficking and do not exhibit cognitive biases such as motivated reasoning. Overall, our findings suggest that trafficking is not primarily driven by ignorance, but instead reflects a constrained choice shaped by limited legal migration options and structural barriers. • 1 in 4 would consider trafficking for migration despite forced labor risks in a representative survey in Edo State, Nigeria. • List experiment reveals gendered underreporting. • High aspirations and low capabilities predict trafficking approval. • Prospective migrants who would resort to trafficking hold reasonable risk and income expectations, with no evidence of motivated reasoning or selective recall. • Awareness campaigns show limited impact; structural reform is needed.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103809",
-            "doi": "10.1016/j.jdeveco.2026.103809",
+            "abstract": "",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103788",
+            "doi": "10.1016/j.jdeveco.2026.103788",
             "journalTitle": "Journal of Development Economics",
             "volume": "182",
-            "page": "103809"
+            "page": "103788"
+          },
+          {
+            "source": "JDE",
+            "title": "The effect of reminders for self-set goals on productivity",
+            "authors": [
+              "Martin Abel",
+              "Tomoko Harigaya",
+              "Michael Kremer",
+              "Jessica Zhu"
+            ],
+            "date": "2026-06-01",
+            "abstract": "We examine how reminders for self-set goals influence productivity by analyzing data from 10,187 volunteer agricultural extension workers in Rwanda. We elicited workers’ goals and experimentally varied their salience through text reminders. Due to unforeseen logistical delays, approximately half of the treatment group received reminders after completing their tasks. We find that goal reminders received during the regular working period increased a productivity index by 0.08 standard deviations, while reminders sent late had no effect. Further analysis of heterogeneity by goal ambition quartiles reveals an inverted U-shaped relationship: reminders are effective for goals in the second and third quartiles, but ineffective for low or excessively high goals. These results suggest that workers who set ambitious yet realistic goals are more likely to respond to reminders and increase productivity, consistent with prior evidence on externally set goals.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103822",
+            "doi": "10.1016/j.jdeveco.2026.103822",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "182",
+            "page": "103822"
           },
           {
             "source": "JDE",
@@ -100185,35 +100202,18 @@
           },
           {
             "source": "JDE",
-            "title": "The effect of reminders for self-set goals on productivity",
+            "title": "Trafficking as choice? Evidence from Nigeria",
             "authors": [
-              "Martin Abel",
-              "Tomoko Harigaya",
-              "Michael Kremer",
-              "Jessica Zhu"
+              "Tamara Bogatzki",
+              "Daniel Meierrieks"
             ],
             "date": "2026-06-01",
-            "abstract": "We examine how reminders for self-set goals influence productivity by analyzing data from 10,187 volunteer agricultural extension workers in Rwanda. We elicited workers’ goals and experimentally varied their salience through text reminders. Due to unforeseen logistical delays, approximately half of the treatment group received reminders after completing their tasks. We find that goal reminders received during the regular working period increased a productivity index by 0.08 standard deviations, while reminders sent late had no effect. Further analysis of heterogeneity by goal ambition quartiles reveals an inverted U-shaped relationship: reminders are effective for goals in the second and third quartiles, but ineffective for low or excessively high goals. These results suggest that workers who set ambitious yet realistic goals are more likely to respond to reminders and increase productivity, consistent with prior evidence on externally set goals.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103822",
-            "doi": "10.1016/j.jdeveco.2026.103822",
+            "abstract": "The discourse on human trafficking often depicts migrants as deceived victims, while alternative accounts view trafficking as a constrained migration strategy. We contribute to this debate using original survey data from two cross-sectional waves (2021 and 2023) covering more than 2700 respondents in Edo State, Nigeria. A substantial share of respondents reports a willingness to migrate via traffickers despite awareness of the risks of forced labor. A list experiment provides suggestive evidence of underreporting of trafficking approval, particularly among women, likely reflecting stigma surrounding sex work. We examine the determinants of trafficking approval through an aspirations–capabilities framework. Willingness to migrate via traffickers is highest among individuals with strong migration aspirations but limited capabilities. In contrast, exposure to anti-trafficking campaigns has little effect. Respondents are generally well-informed about the potential risks and returns associated with trafficking and do not exhibit cognitive biases such as motivated reasoning. Overall, our findings suggest that trafficking is not primarily driven by ignorance, but instead reflects a constrained choice shaped by limited legal migration options and structural barriers. • 1 in 4 would consider trafficking for migration despite forced labor risks in a representative survey in Edo State, Nigeria. • List experiment reveals gendered underreporting. • High aspirations and low capabilities predict trafficking approval. • Prospective migrants who would resort to trafficking hold reasonable risk and income expectations, with no evidence of motivated reasoning or selective recall. • Awareness campaigns show limited impact; structural reform is needed.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103809",
+            "doi": "10.1016/j.jdeveco.2026.103809",
             "journalTitle": "Journal of Development Economics",
             "volume": "182",
-            "page": "103822"
-          },
-          {
-            "source": "JDE",
-            "title": "Retraction notice to “Natural disasters, intra-national FDI spillovers, and economic divergence: Evidence from India” [J. Dev. Econ. 157 (2022) 102872]",
-            "authors": [
-              "Felix L. Friedt",
-              "Aidan Toner-Rodgers"
-            ],
-            "date": "2026-06-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103788",
-            "doi": "10.1016/j.jdeveco.2026.103788",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "182",
-            "page": "103788"
+            "page": "103809"
           },
           {
             "source": "JDE",
@@ -100261,21 +100261,6 @@
           },
           {
             "source": "JDE",
-            "title": "Moving up the ranks: Conscription and intergenerational mobility",
-            "authors": [
-              "Diego Ramos-Toro",
-              "Juan Pedro Ronconi"
-            ],
-            "date": "2026-06-01",
-            "abstract": "This paper examines whether military service can promote intergenerational mobility in developing countries. We use survey data from 3037 men exposed to conscription to compare respondents’ socioeconomic and educational outcomes with those of their parents. Exploiting the random assignment of conscription by lottery, we show that serving increases upward mobility for individuals from low-SES backgrounds, with no effects for those from more privileged ones. The positive effects of military service on mobility disappear under non-democratic regimes or wartime, underscoring the importance of stable institutional contexts for the military to enhance mobility.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103764",
-            "doi": "10.1016/j.jdeveco.2026.103764",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "182",
-            "page": "103764"
-          },
-          {
-            "source": "JDE",
             "title": "The limits of local laws in global supply chains: Cutting ties or “edutrading” procurement partners?",
             "authors": [
               "Hendrik Keilbach",
@@ -100290,6 +100275,21 @@
             "journalTitle": "Journal of Development Economics",
             "volume": "182",
             "page": "103804"
+          },
+          {
+            "source": "JDE",
+            "title": "Moving up the ranks: Conscription and intergenerational mobility",
+            "authors": [
+              "Diego Ramos-Toro",
+              "Juan Pedro Ronconi"
+            ],
+            "date": "2026-06-01",
+            "abstract": "This paper examines whether military service can promote intergenerational mobility in developing countries. We use survey data from 3037 men exposed to conscription to compare respondents’ socioeconomic and educational outcomes with those of their parents. Exploiting the random assignment of conscription by lottery, we show that serving increases upward mobility for individuals from low-SES backgrounds, with no effects for those from more privileged ones. The positive effects of military service on mobility disappear under non-democratic regimes or wartime, underscoring the importance of stable institutional contexts for the military to enhance mobility.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103764",
+            "doi": "10.1016/j.jdeveco.2026.103764",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "182",
+            "page": "103764"
           },
           {
             "source": "JDE",
@@ -100355,38 +100355,6 @@
           },
           {
             "source": "JDE",
-            "title": "Digital skills for better jobs: Experimental evidence from a bootcamp training program in Peru",
-            "authors": [
-              "Rafael Novella",
-              "Richard Freund",
-              "David Rosas-Shady"
-            ],
-            "date": "2026-06-01",
-            "abstract": "We evaluate the impacts of an online digital skills bootcamp for youth in Peru. Using a randomized experiment and combining administrative records on formal employment with survey data, we find that the program significantly increases the probability of working in entry-level technology jobs two years post-training. While some bootcamp courses yield positive impacts on formal employment and income, others show no significant effects — resulting in null average impacts overall. Evidence suggests that these differences may be driven by selection into training tracks and limited local labor demand for certain digital skills. Men seem to experience larger formal gains, while women appear more likely to transition into informal flexible jobs. A cost-benefit analysis suggests that selected tracks yield positive net returns.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103838",
-            "doi": "10.1016/j.jdeveco.2026.103838",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "182",
-            "page": "103838"
-          },
-          {
-            "source": "JDE",
-            "title": "Corrigendum to ‘Place-based affirmative action in college admission and educational attainment’ [J. Develop. Econ. 179, February 2026, 103624]",
-            "authors": [
-              "Liqiu Zhao",
-              "Yongming Luo",
-              "Li Li"
-            ],
-            "date": "2026-06-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103779",
-            "doi": "10.1016/j.jdeveco.2026.103779",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "182",
-            "page": "103779"
-          },
-          {
-            "source": "JDE",
             "title": "Landmine clearance and economic development: Evidence from multispectral satellite imagery, nighttime lights, and conflict events in Afghanistan",
             "authors": [
               "Ariel BenYishay",
@@ -100418,6 +100386,38 @@
             "journalTitle": "Journal of Development Economics",
             "volume": "182",
             "page": "103800"
+          },
+          {
+            "source": "JDE",
+            "title": "Corrigendum to ‘Place-based affirmative action in college admission and educational attainment’ [J. Develop. Econ. 179, February 2026, 103624]",
+            "authors": [
+              "Liqiu Zhao",
+              "Yongming Luo",
+              "Li Li"
+            ],
+            "date": "2026-06-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103779",
+            "doi": "10.1016/j.jdeveco.2026.103779",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "182",
+            "page": "103779"
+          },
+          {
+            "source": "JDE",
+            "title": "Digital skills for better jobs: Experimental evidence from a bootcamp training program in Peru",
+            "authors": [
+              "Rafael Novella",
+              "Richard Freund",
+              "David Rosas-Shady"
+            ],
+            "date": "2026-06-01",
+            "abstract": "We evaluate the impacts of an online digital skills bootcamp for youth in Peru. Using a randomized experiment and combining administrative records on formal employment with survey data, we find that the program significantly increases the probability of working in entry-level technology jobs two years post-training. While some bootcamp courses yield positive impacts on formal employment and income, others show no significant effects — resulting in null average impacts overall. Evidence suggests that these differences may be driven by selection into training tracks and limited local labor demand for certain digital skills. Men seem to experience larger formal gains, while women appear more likely to transition into informal flexible jobs. A cost-benefit analysis suggests that selected tracks yield positive net returns.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103838",
+            "doi": "10.1016/j.jdeveco.2026.103838",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "182",
+            "page": "103838"
           },
           {
             "source": "JDE",
@@ -100746,6 +100746,21 @@
           },
           {
             "source": "JDE",
+            "title": "Does restricting access to credit affect learning outcomes? Evidence from a regulatory shock to microfinance in India",
+            "authors": [
+              "Muneer Kalliyil",
+              "Soham Sahoo"
+            ],
+            "date": "2026-06-01",
+            "abstract": "We analyze the impact of a liquidity shock in the rural economy on children’s learning outcomes, leveraging a unique natural experiment that halted all microfinance operations in Andhra Pradesh (AP), India, in 2010. We utilize quasi-random variation in district-level exposure to the shock in states excluding AP, as the regulation affected lenders’ liquidity nationwide. Using difference-in-differences and event study designs, we find a significant and persistent decline in children’s learning outcomes. As plausible mechanisms, we find sustained negative effects on educational expenditure, private schooling, food expenditure, and livelihoods including mothers’ employment, though the magnitude and precision of these effects diminish over time. Younger children in their formative years show larger learning losses, whereas older children face substantial declines in education spending and years of education as costs rise at higher grades. Also, the adverse effects are more prominent for girls. This study contributes by documenting the long-term negative educational effects of a policy-induced financial contraction.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103790",
+            "doi": "10.1016/j.jdeveco.2026.103790",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "182",
+            "page": "103790"
+          },
+          {
+            "source": "JDE",
             "title": "The impact of public-private partnership health plans on private insurance",
             "authors": [
               "Hui Ding",
@@ -100759,21 +100774,6 @@
             "journalTitle": "Journal of Development Economics",
             "volume": "182",
             "page": "103780"
-          },
-          {
-            "source": "JDE",
-            "title": "Does restricting access to credit affect learning outcomes? Evidence from a regulatory shock to microfinance in India",
-            "authors": [
-              "Muneer Kalliyil",
-              "Soham Sahoo"
-            ],
-            "date": "2026-06-01",
-            "abstract": "We analyze the impact of a liquidity shock in the rural economy on children’s learning outcomes, leveraging a unique natural experiment that halted all microfinance operations in Andhra Pradesh (AP), India, in 2010. We utilize quasi-random variation in district-level exposure to the shock in states excluding AP, as the regulation affected lenders’ liquidity nationwide. Using difference-in-differences and event study designs, we find a significant and persistent decline in children’s learning outcomes. As plausible mechanisms, we find sustained negative effects on educational expenditure, private schooling, food expenditure, and livelihoods including mothers’ employment, though the magnitude and precision of these effects diminish over time. Younger children in their formative years show larger learning losses, whereas older children face substantial declines in education spending and years of education as costs rise at higher grades. Also, the adverse effects are more prominent for girls. This study contributes by documenting the long-term negative educational effects of a policy-induced financial contraction.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103790",
-            "doi": "10.1016/j.jdeveco.2026.103790",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "182",
-            "page": "103790"
           },
           {
             "source": "JDE",
@@ -100867,6 +100867,20 @@
           },
           {
             "source": "JDE",
+            "title": "Trade, storage, and climate extremes: Theory and evidence from Sub-Saharan Africa",
+            "authors": [
+              "Charlotte Janssens"
+            ],
+            "date": "2026-06-01",
+            "abstract": "Climate extremes increasingly threaten food security in developing countries. This paper develops a dynamic stochastic model integrating consumption smoothing, storage, and trade to examine how agricultural markets buffer climate-induced food shortages. The theoretical framework provides new insights on the role of household market transaction costs, borrowing constraints, and spatiotemporal climate patterns. Building on the theory, the paper conducts a large-scale empirical analysis of food insecurity, climate extremes, and travel times at quarterly and subnational level across 12 Sub-Saharan African countries. The empirical results show that local dry conditions exacerbate food insecurity more severely in regions with longer travel times to cities, while country-level dry conditions have stronger effects in regions farther from ports. Countries’ import capacity and stocks buffer the food insecurity impact of country-level climate extremes. Some empirical results diverge from the theoretical predictions, pointing to the need for further research on the functioning of market-based consumption smoothing.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103761",
+            "doi": "10.1016/j.jdeveco.2026.103761",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "182",
+            "page": "103761"
+          },
+          {
+            "source": "JDE",
             "title": "Desired fertility, realized fertility and the effects of China's Universal Two-Child Policy∗",
             "authors": [
               "Hanming Fang",
@@ -100879,20 +100893,6 @@
             "journalTitle": "Journal of Development Economics",
             "volume": "182",
             "page": "103796"
-          },
-          {
-            "source": "JDE",
-            "title": "Trade, storage, and climate extremes: Theory and evidence from Sub-Saharan Africa",
-            "authors": [
-              "Charlotte Janssens"
-            ],
-            "date": "2026-06-01",
-            "abstract": "Climate extremes increasingly threaten food security in developing countries. This paper develops a dynamic stochastic model integrating consumption smoothing, storage, and trade to examine how agricultural markets buffer climate-induced food shortages. The theoretical framework provides new insights on the role of household market transaction costs, borrowing constraints, and spatiotemporal climate patterns. Building on the theory, the paper conducts a large-scale empirical analysis of food insecurity, climate extremes, and travel times at quarterly and subnational level across 12 Sub-Saharan African countries. The empirical results show that local dry conditions exacerbate food insecurity more severely in regions with longer travel times to cities, while country-level dry conditions have stronger effects in regions farther from ports. Countries’ import capacity and stocks buffer the food insecurity impact of country-level climate extremes. Some empirical results diverge from the theoretical predictions, pointing to the need for further research on the functioning of market-based consumption smoothing.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103761",
-            "doi": "10.1016/j.jdeveco.2026.103761",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "182",
-            "page": "103761"
           },
           {
             "source": "JDE",
@@ -100909,6 +100909,24 @@
             "journalTitle": "Journal of Development Economics",
             "volume": "182",
             "page": "103781"
+          },
+          {
+            "source": "JDE",
+            "title": "Estimating how much children work: Questionnaires versus time use diaries",
+            "authors": [
+              "Juana Lamote de Grignon Pérez",
+              "Wenbin Wang",
+              "Tanay Kasyap",
+              "Matthew Henglong Luo",
+              "Jialu Tang"
+            ],
+            "date": "2026-06-01",
+            "abstract": "Current estimates of child labour often rely on questions such as, “How many hours did you work last week?” While biases in adult self-reports are well documented in high-income countries, there is limited evidence on the accuracy of children’s responses in low- and middle-income countries (LMICs). Using data from nine LMICs, including China and India, this paper shows that time diaries report considerably more work hours than standard questionnaires. The gap is particularly large among younger children, with ratios of diary to questionnaire estimates exceeding five at ages 5–11 and remaining above two even among adolescents aged 15–17. This suggests that current estimates may substantially understate child labour. Moreover, certain forms of work—such as collecting water or firewood—appear to contribute to these measurement gaps.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103797",
+            "doi": "10.1016/j.jdeveco.2026.103797",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "182",
+            "page": "103797"
           },
           {
             "source": "JDE",
@@ -100939,24 +100957,6 @@
             "journalTitle": "Journal of Development Economics",
             "volume": "182",
             "page": "103767"
-          },
-          {
-            "source": "JDE",
-            "title": "Estimating how much children work: Questionnaires versus time use diaries",
-            "authors": [
-              "Juana Lamote de Grignon Pérez",
-              "Wenbin Wang",
-              "Tanay Kasyap",
-              "Matthew Henglong Luo",
-              "Jialu Tang"
-            ],
-            "date": "2026-06-01",
-            "abstract": "Current estimates of child labour often rely on questions such as, “How many hours did you work last week?” While biases in adult self-reports are well documented in high-income countries, there is limited evidence on the accuracy of children’s responses in low- and middle-income countries (LMICs). Using data from nine LMICs, including China and India, this paper shows that time diaries report considerably more work hours than standard questionnaires. The gap is particularly large among younger children, with ratios of diary to questionnaire estimates exceeding five at ages 5–11 and remaining above two even among adolescents aged 15–17. This suggests that current estimates may substantially understate child labour. Moreover, certain forms of work—such as collecting water or firewood—appear to contribute to these measurement gaps.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103797",
-            "doi": "10.1016/j.jdeveco.2026.103797",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "182",
-            "page": "103797"
           },
           {
             "source": "JDE",
@@ -101089,20 +101089,6 @@
           },
           {
             "source": "JDE",
-            "title": "Raising grievances to the state: The political economic effects of anti-corruption crackdowns on labor activism in China",
-            "authors": [
-              "Huiyi Chen"
-            ],
-            "date": "2026-04-01",
-            "abstract": "This paper studies how government actions shape workers’ expected returns to striking by exploiting China’s anti-corruption campaign as a natural experiment. Using a city-level dataset linking corruption inspections to strikes from 2011 to 2020, I show that strike incidents rise sharply after a city’s first high-profile inspection, driven largely by wage arrears from private firms and concentrated in the construction and manufacturing sectors. Strikes also spread through network channels, with later-treated and neighboring cities responding to inspections elsewhere. Evidence indicates that inspections weakened firm–government ties and shifted government attention, raising workers’ expected returns and revealing pre-existing grievances among workers.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103758",
-            "doi": "10.1016/j.jdeveco.2026.103758",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "181",
-            "page": "103758"
-          },
-          {
-            "source": "JDE",
             "title": "NAFTA and drug-related violence in Mexico",
             "authors": [
               "Eduardo Hidalgo",
@@ -101116,6 +101102,20 @@
             "journalTitle": "Journal of Development Economics",
             "volume": "181",
             "page": "103719"
+          },
+          {
+            "source": "JDE",
+            "title": "Raising grievances to the state: The political economic effects of anti-corruption crackdowns on labor activism in China",
+            "authors": [
+              "Huiyi Chen"
+            ],
+            "date": "2026-04-01",
+            "abstract": "This paper studies how government actions shape workers’ expected returns to striking by exploiting China’s anti-corruption campaign as a natural experiment. Using a city-level dataset linking corruption inspections to strikes from 2011 to 2020, I show that strike incidents rise sharply after a city’s first high-profile inspection, driven largely by wage arrears from private firms and concentrated in the construction and manufacturing sectors. Strikes also spread through network channels, with later-treated and neighboring cities responding to inspections elsewhere. Evidence indicates that inspections weakened firm–government ties and shifted government attention, raising workers’ expected returns and revealing pre-existing grievances among workers.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103758",
+            "doi": "10.1016/j.jdeveco.2026.103758",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "181",
+            "page": "103758"
           },
           {
             "source": "JDE",
@@ -101208,6 +101208,20 @@
           },
           {
             "source": "JDE",
+            "title": "The distribution game: Evidence from 200,000 campaign donors",
+            "authors": [
+              "Caíque Melo"
+            ],
+            "date": "2026-04-01",
+            "abstract": "This paper examines how reduced individual influence leads politicians to use public-sector employment as a compensatory instrument. Identification exploits a Brazilian reform imposing population-based ceilings on municipal council size, generating quasi-experimental variation in political leverage. I combine electoral records for city councilors, campaign donation data on roughly 200,000 individuals, and matched administrative labor-market records. Reduced influence raises the likelihood that campaign supporters obtain public-sector jobs by about 26%. These gains concentrate in managerial and supervisory positions, include upward reallocation of already employed insiders, and are associated with lower education and greater skill and pay mismatch. The results show that public employment operates as a personnel-based distributive instrument, through which politicians offset diminished influence, with consequences for bureaucratic quality and governance. • Reduced legislative influence increases public-sector hiring of political supporters. • Politicians substitute fiscal tools with public jobs when budget expansion is constrained. • Employment gains concentrate in discretionary, high-leverage administrative positions. • Ideologically aligned supporters benefit more from public-sector appointments. • Effects persist beyond elections and alter bureaucratic composition.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103749",
+            "doi": "10.1016/j.jdeveco.2026.103749",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "181",
+            "page": "103749"
+          },
+          {
+            "source": "JDE",
             "title": "Corrigendum to “Energy policies and pollution in two developing country cities: A quantitative model” [J. Dev. Econ. Vol. 171 (2024), 103348]",
             "authors": [
               "Rainald Borck",
@@ -101220,20 +101234,6 @@
             "journalTitle": "Journal of Development Economics",
             "volume": "181",
             "page": "103735"
-          },
-          {
-            "source": "JDE",
-            "title": "The distribution game: Evidence from 200,000 campaign donors",
-            "authors": [
-              "Caíque Melo"
-            ],
-            "date": "2026-04-01",
-            "abstract": "This paper examines how reduced individual influence leads politicians to use public-sector employment as a compensatory instrument. Identification exploits a Brazilian reform imposing population-based ceilings on municipal council size, generating quasi-experimental variation in political leverage. I combine electoral records for city councilors, campaign donation data on roughly 200,000 individuals, and matched administrative labor-market records. Reduced influence raises the likelihood that campaign supporters obtain public-sector jobs by about 26%. These gains concentrate in managerial and supervisory positions, include upward reallocation of already employed insiders, and are associated with lower education and greater skill and pay mismatch. The results show that public employment operates as a personnel-based distributive instrument, through which politicians offset diminished influence, with consequences for bureaucratic quality and governance. • Reduced legislative influence increases public-sector hiring of political supporters. • Politicians substitute fiscal tools with public jobs when budget expansion is constrained. • Employment gains concentrate in discretionary, high-leverage administrative positions. • Ideologically aligned supporters benefit more from public-sector appointments. • Effects persist beyond elections and alter bureaucratic composition.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103749",
-            "doi": "10.1016/j.jdeveco.2026.103749",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "181",
-            "page": "103749"
           },
           {
             "source": "JDE",
@@ -101365,22 +101365,19 @@
           },
           {
             "source": "JDE",
-            "title": "Psychological barriers to participation in the labor market: Evidence from rural Ghana",
+            "title": "Walking the Talk? Bank climate commitments and green lending in emerging markets",
             "authors": [
-              "Leandro Carvalho",
-              "Damien de Walque",
-              "Crick Lund",
-              "Heather Schofield",
-              "Vincent Somville",
-              "Jingyao Wei"
+              "Mariana Bernad",
+              "Ralph De Haas",
+              "Juan Pablo Rud"
             ],
             "date": "2026-04-01",
-            "abstract": "Mental health conditions are strongly associated with reduced labor market participation, but the underlying channels through which such conditions impact labor supply remain unclear. We conduct a two-phase study decomposing this relationship by examining (i) job take-up decisions and (ii) labor supply, output, and earning conditional on job take-up, and (iii) quit rates. In Phase 1, women in rural Ghana are asked whether they would be willing to take-up a cash-for-work job during the lean season when alternative work is scarce. We find that individuals with depression and anxiety, which are common in this population, are much more likely to decline work offers outside the home but equally likely to accept work-from-home positions. In Phase 2, we randomly offer jobs at home to those who were willing to work from home, avoiding selection effects. Neither depression nor anxiety predict work completion, income, or quit rates when working from home. These findings suggest that poor mental health may harm labor market outcomes in traditional jobs outside of the home via reduced take-up, above and beyond the established negative impacts of mental health on productivity in work outside of the home. But, the results also suggest an alternative approach to improving labor market outcomes for those in poor mental health: work-from-home opportunities, which are not associated with lower take-up or lower productivity on the job for those in poor mental health.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103734",
-            "doi": "10.1016/j.jdeveco.2026.103734",
+            "abstract": "We document how banks’ voluntary climate commitments relate to both their green lending practices and their borrowers’ environmental investments. Using structured surveys of 648 bank CEOs and heads of credit across 33 low- and middle-income countries, we develop indices of banks’ green management and lending practices. These unique organizational data reveal that banks signing international climate initiatives (‘talk’) indeed exhibit stronger green practices (‘walk’) than non-signatories. We then merge our bank data with detailed surveys of 4,719 firms and show that firms borrowing from climate-committed banks are more likely to undertake green investments. Exploiting geocoded bank branch and firm locations, we further find evidence of spatial matching: environmentally-oriented firms preferentially borrow from climate-committed banks in their vicinity. These patterns are consistent with voluntary climate commitments reflecting genuine environmental orientation rather than greenwashing.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103760",
+            "doi": "10.1016/j.jdeveco.2026.103760",
             "journalTitle": "Journal of Development Economics",
             "volume": "181",
-            "page": "103734"
+            "page": "103760"
           },
           {
             "source": "JDE",
@@ -101398,19 +101395,22 @@
           },
           {
             "source": "JDE",
-            "title": "Walking the Talk? Bank climate commitments and green lending in emerging markets",
+            "title": "Psychological barriers to participation in the labor market: Evidence from rural Ghana",
             "authors": [
-              "Mariana Bernad",
-              "Ralph De Haas",
-              "Juan Pablo Rud"
+              "Leandro Carvalho",
+              "Damien de Walque",
+              "Crick Lund",
+              "Heather Schofield",
+              "Vincent Somville",
+              "Jingyao Wei"
             ],
             "date": "2026-04-01",
-            "abstract": "We document how banks’ voluntary climate commitments relate to both their green lending practices and their borrowers’ environmental investments. Using structured surveys of 648 bank CEOs and heads of credit across 33 low- and middle-income countries, we develop indices of banks’ green management and lending practices. These unique organizational data reveal that banks signing international climate initiatives (‘talk’) indeed exhibit stronger green practices (‘walk’) than non-signatories. We then merge our bank data with detailed surveys of 4,719 firms and show that firms borrowing from climate-committed banks are more likely to undertake green investments. Exploiting geocoded bank branch and firm locations, we further find evidence of spatial matching: environmentally-oriented firms preferentially borrow from climate-committed banks in their vicinity. These patterns are consistent with voluntary climate commitments reflecting genuine environmental orientation rather than greenwashing.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103760",
-            "doi": "10.1016/j.jdeveco.2026.103760",
+            "abstract": "Mental health conditions are strongly associated with reduced labor market participation, but the underlying channels through which such conditions impact labor supply remain unclear. We conduct a two-phase study decomposing this relationship by examining (i) job take-up decisions and (ii) labor supply, output, and earning conditional on job take-up, and (iii) quit rates. In Phase 1, women in rural Ghana are asked whether they would be willing to take-up a cash-for-work job during the lean season when alternative work is scarce. We find that individuals with depression and anxiety, which are common in this population, are much more likely to decline work offers outside the home but equally likely to accept work-from-home positions. In Phase 2, we randomly offer jobs at home to those who were willing to work from home, avoiding selection effects. Neither depression nor anxiety predict work completion, income, or quit rates when working from home. These findings suggest that poor mental health may harm labor market outcomes in traditional jobs outside of the home via reduced take-up, above and beyond the established negative impacts of mental health on productivity in work outside of the home. But, the results also suggest an alternative approach to improving labor market outcomes for those in poor mental health: work-from-home opportunities, which are not associated with lower take-up or lower productivity on the job for those in poor mental health.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103734",
+            "doi": "10.1016/j.jdeveco.2026.103734",
             "journalTitle": "Journal of Development Economics",
             "volume": "181",
-            "page": "103760"
+            "page": "103734"
           },
           {
             "source": "JDE",
@@ -106418,22 +106418,6 @@
           },
           {
             "source": "ReStat",
-            "title": "Poor Substitutes? Counterfactual Methods in Industrial Organization and Trade Compared",
-            "authors": [
-              "Keith Head",
-              "Thierry Mayer"
-            ],
-            "date": "2026-01-01",
-            "abstract": "Constant elasticity of substitution (CES) demand for monopolistically competitive firm varieties is a standard tool for models in international trade and macroeconomics. Intervariety substitution in this model follows a simple share proportionality rule. In contrast, the standard tool kit in industrial organization (IO) estimates a system in which cross-elasticities depend on similarity in observable attributes. The gain in realism from the IO approach comes at the expense of requiring richer data and greater computational challenges. This paper uses the data generating process of Berry et al. (1995), BLP, who established the modern IO method, to simulate counterfactual trade policy experiments. We use the CES model as an approximation of the more complex underlying demand system and market structure. Although the CES model omits key elements of the data generating process, the errors are offsetting, allowing it to fit BLP-based predictions closely. For aggregate outcomes, it turns out that incorporating non-unitary pass-through matters more than fixing over-simplified substitution patterns.",
-            "url": "https://doi.org/10.1162/rest_a_01369",
-            "doi": "10.1162/rest_a_01369",
-            "journalTitle": "The Review of Economics and Statistics",
-            "volume": "108",
-            "issue": "1",
-            "page": "241-256"
-          },
-          {
-            "source": "ReStat",
             "title": "Demand Shocks, Procurement Policies, and the Nature of Medical Innovation: Evidence from Wartime Prosthetic Device Patents",
             "authors": [
               "Jeffrey Clemens",
@@ -106447,6 +106431,22 @@
             "volume": "108",
             "issue": "1",
             "page": "75-89"
+          },
+          {
+            "source": "ReStat",
+            "title": "Poor Substitutes? Counterfactual Methods in Industrial Organization and Trade Compared",
+            "authors": [
+              "Keith Head",
+              "Thierry Mayer"
+            ],
+            "date": "2026-01-01",
+            "abstract": "Constant elasticity of substitution (CES) demand for monopolistically competitive firm varieties is a standard tool for models in international trade and macroeconomics. Intervariety substitution in this model follows a simple share proportionality rule. In contrast, the standard tool kit in industrial organization (IO) estimates a system in which cross-elasticities depend on similarity in observable attributes. The gain in realism from the IO approach comes at the expense of requiring richer data and greater computational challenges. This paper uses the data generating process of Berry et al. (1995), BLP, who established the modern IO method, to simulate counterfactual trade policy experiments. We use the CES model as an approximation of the more complex underlying demand system and market structure. Although the CES model omits key elements of the data generating process, the errors are offsetting, allowing it to fit BLP-based predictions closely. For aggregate outcomes, it turns out that incorporating non-unitary pass-through matters more than fixing over-simplified substitution patterns.",
+            "url": "https://doi.org/10.1162/rest_a_01369",
+            "doi": "10.1162/rest_a_01369",
+            "journalTitle": "The Review of Economics and Statistics",
+            "volume": "108",
+            "issue": "1",
+            "page": "241-256"
           },
           {
             "source": "ReStat",
@@ -106891,7 +106891,7 @@
         },
         {
           "source": "CEPR",
-          "title": "Morals and the political economy of corrective taxes",
+          "title": "Morals and the Political Economy of Corrective Taxes",
           "authors": [
             "Felix Bierbrauer",
             "Mattias Polborn",
