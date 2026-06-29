@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Geist_Mono, Inter } from "next/font/google";
 import { AppShell } from "@/components/shell";
 import { ThemeBootstrap } from "@/components/theme-bootstrap";
@@ -52,6 +53,7 @@ export default function RootLayout({
       <body className="h-full overflow-hidden bg-[color:var(--bg)] text-[color:var(--fg)]">
         <ThemeBootstrap />
         <AppShell>{children}</AppShell>
+        <Analytics />
       </body>
     </html>
   );
