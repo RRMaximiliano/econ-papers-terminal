@@ -1,6 +1,59 @@
 {
-  "generatedAt": "2026-07-11T12:04:48.260Z",
+  "generatedAt": "2026-07-12T12:07:30.167Z",
   "papers": [
+    {
+      "id": "cepr-dp21738",
+      "title": "Household Responses to Phantom Riches",
+      "authors": [
+        "Petra Vokata",
+        "Samuli Knüpfer",
+        "Erkki Vihriälä"
+      ],
+      "year": 2026,
+      "date": "2026-07-11",
+      "abstract": "We study the consequences of investment fraud victimization using unique administrative data on Ponzi scheme investors. A matched control event-study design shows that the victims experience a six percent annual labor income loss. Income first declines when an investor joins the scheme, consistent with distorted beliefs lowering labor supply. The scheme’s collapse triggers a further decrease, which we attribute to financial stress. Investors also face higher indebtedness and tilt their portfolios away from delegated investments. The income loss persists in the long run, equals twice the direct investment loss, and substantially adds to the social cost of fraud.",
+      "tldr": "We study the consequences of investment fraud victimization using unique administrative data on Ponzi scheme investors.",
+      "fields": [
+        "Labor"
+      ],
+      "methods": [
+        "Descriptive"
+      ],
+      "datasets": [
+        "Administrative data"
+      ],
+      "outcomes": [
+        "Wages",
+        "Hours worked"
+      ],
+      "geography": [],
+      "jelCodes": [
+        "J22",
+        "J31"
+      ],
+      "reasonChips": [
+        "CEPR",
+        "Labor",
+        "Administrative data"
+      ],
+      "identifiers": {
+        "titleKey": "household responses phantom riches",
+        "firstAuthorKey": "vokata",
+        "sourceIds": [
+          "DP21738"
+        ]
+      },
+      "versions": [
+        {
+          "source": "CEPR",
+          "label": "Discussion Paper DP21738",
+          "date": "2026-07-11",
+          "url": "https://cepr.org/publications/dp21738",
+          "sourceId": "DP21738"
+        }
+      ],
+      "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: Asset Pricing."
+    },
     {
       "id": "cepr-dp21736",
       "title": "Artisanal and Small-Scale Mines in Africa: Where, When and Why",
@@ -97,56 +150,6 @@
       "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: Monetary Economics and Fluctuations, Asset Pricing."
     },
     {
-      "id": "cepr-dp21731",
-      "title": "Globalisation, Income, and Welfare: Imported Goods Variety and Quality",
-      "authors": [
-        "Céline Azémar",
-        "Markus Eberhardt",
-        "Rodolphe Desbordes"
-      ],
-      "year": 2026,
-      "date": "2026-07-09",
-      "abstract": "Did globalisation benefit consumers in poor countries? Using data on trade in goods for 138 countries, we measure the welfare gains from wider variety and higher quality of imported goods over the past quarter-century. The variety gains are large, a median 19 percent fall in the cost of living, and strongly pro-poor: poorer countries gained twice as much as richer ones. Because they derive from falling trade costs, variety gains made poor countries richer in real consumption even in the absence of income growth. Quality, by contrast, tracks income, and because income barely converged, neither did quality.",
-      "tldr": "Did globalisation benefit consumers in poor countries?",
-      "fields": [
-        "Labor"
-      ],
-      "methods": [
-        "Descriptive"
-      ],
-      "datasets": [],
-      "outcomes": [
-        "Wages"
-      ],
-      "geography": [
-        "Cross-country"
-      ],
-      "jelCodes": [
-        "J31"
-      ],
-      "reasonChips": [
-        "CEPR",
-        "Labor"
-      ],
-      "identifiers": {
-        "titleKey": "globalisation income welfare imported goods variety quality",
-        "firstAuthorKey": "azemar",
-        "sourceIds": [
-          "DP21731"
-        ]
-      },
-      "versions": [
-        {
-          "source": "CEPR",
-          "label": "Discussion Paper DP21731",
-          "date": "2026-07-09",
-          "url": "https://cepr.org/publications/dp21731",
-          "sourceId": "DP21731"
-        }
-      ],
-      "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: International Trade and Regional Economics."
-    },
-    {
       "id": "cepr-dp21726",
       "title": "Retrieval Failures and Consumption Smoothing: A Field Experiment on Seasonal Poverty",
       "authors": [
@@ -201,6 +204,56 @@
         }
       ],
       "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: Development Economics."
+    },
+    {
+      "id": "cepr-dp21731",
+      "title": "Globalisation, Income, and Welfare: Imported Goods Variety and Quality",
+      "authors": [
+        "Céline Azémar",
+        "Markus Eberhardt",
+        "Rodolphe Desbordes"
+      ],
+      "year": 2026,
+      "date": "2026-07-09",
+      "abstract": "Did globalisation benefit consumers in poor countries? Using data on trade in goods for 138 countries, we measure the welfare gains from wider variety and higher quality of imported goods over the past quarter-century. The variety gains are large, a median 19 percent fall in the cost of living, and strongly pro-poor: poorer countries gained twice as much as richer ones. Because they derive from falling trade costs, variety gains made poor countries richer in real consumption even in the absence of income growth. Quality, by contrast, tracks income, and because income barely converged, neither did quality.",
+      "tldr": "Did globalisation benefit consumers in poor countries?",
+      "fields": [
+        "Labor"
+      ],
+      "methods": [
+        "Descriptive"
+      ],
+      "datasets": [],
+      "outcomes": [
+        "Wages"
+      ],
+      "geography": [
+        "Cross-country"
+      ],
+      "jelCodes": [
+        "J31"
+      ],
+      "reasonChips": [
+        "CEPR",
+        "Labor"
+      ],
+      "identifiers": {
+        "titleKey": "globalisation income welfare imported goods variety quality",
+        "firstAuthorKey": "azemar",
+        "sourceIds": [
+          "DP21731"
+        ]
+      },
+      "versions": [
+        {
+          "source": "CEPR",
+          "label": "Discussion Paper DP21731",
+          "date": "2026-07-09",
+          "url": "https://cepr.org/publications/dp21731",
+          "sourceId": "DP21731"
+        }
+      ],
+      "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: International Trade and Regional Economics."
     },
     {
       "id": "ej-10-1093-ej-ueag088",
@@ -1634,6 +1687,104 @@
       "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: Labour Economics, Organizational Economics, Banking and Corporate Finance."
     },
     {
+      "id": "cepr-dp21709",
+      "title": "Addressing the EU’s Fiscal Dilemma: From ex-post Transfers to ex-ante Resilience",
+      "authors": [
+        "Georg Kirchsteiger",
+        "Martin Larch"
+      ],
+      "year": 2026,
+      "date": "2026-07-05",
+      "abstract": "The EU’s fiscal governance framework was built to contribute to overall macroeconomic stability through compliance with fiscal rules and the commitment not to bail-out countries in trouble. Yet successive crises have revealed vulnerabilities under systemic stress: countries with a propensity to run deficits push frugal ones into ex-post bail-out arrangements to avert collapse, thus undermining the ex-ante credibility of the framework. The absence of a permanent, preventive instrument forces the Union to oscillate between leniency and emergency intervention. A permanent RRF-like mechanism - linking EU funds to reform and investment projects - offers an incentive compatible solution and a possible bridge to a larger EU budget.",
+      "tldr": "The EU’s fiscal governance framework was built to contribute to overall macroeconomic stability through compliance with fiscal rules and the commitment not to bail-out countries in trouble.",
+      "fields": [
+        "Public Finance"
+      ],
+      "methods": [
+        "IV"
+      ],
+      "datasets": [],
+      "outcomes": [],
+      "geography": [
+        "Cross-country"
+      ],
+      "jelCodes": [],
+      "reasonChips": [
+        "CEPR",
+        "Public Finance",
+        "IV"
+      ],
+      "identifiers": {
+        "titleKey": "addressing eu s fiscal dilemma ex post transfers ex ante resilience",
+        "firstAuthorKey": "kirchsteiger",
+        "sourceIds": [
+          "DP21709"
+        ]
+      },
+      "versions": [
+        {
+          "source": "CEPR",
+          "label": "Discussion Paper DP21709",
+          "date": "2026-07-05",
+          "url": "https://cepr.org/publications/dp21709",
+          "sourceId": "DP21709"
+        }
+      ],
+      "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: Public Economics."
+    },
+    {
+      "id": "cepr-dp21706",
+      "title": "Making Teenagers Read Newspapers. A Nationwide Experiment in French High Schools",
+      "authors": [
+        "Simon Briole",
+        "Julia Cage",
+        "Andrea Prat"
+      ],
+      "year": 2026,
+      "date": "2026-07-05",
+      "abstract": "Despite unprecedented access to information in the digital age, young citizens face growing challenges related to news consumption and misinformation. This large-scale randomized controlled trial examines the impact of two complementary interventions designed to foster media literacy and the consumption of high-quality news among high-school students, implemented in France over the 2024-25 academic year. The study involves 243 high schools (for a total number of 9,628 students), randomly assigned to a control group or to receive one or both of the following interventions: (i) a one-year free digital subscription to the leading national newspaper, and (ii) media education modules implemented by teachers. Exploiting unique data on students' actual online news consumption, we document a very large uptake of the free subscription, which translates into persistent and large increases in news consumption (+0.49 to 0.60 sd) and demand for future news, including an 8pp increase in paid subscriptions nearly a year after the intervention. We also observe a 0.20 to 0.31 sd increase in news knowledge for students enrolled in deprived schools, reducing baseline information inequality by 45-70%. Finally, we show that both free news access and media education improve media literacy skills (+0.08 to 0.26 sd), with larger effects among students taught by teachers with prior experience in media education.",
+      "tldr": "Despite unprecedented access to information in the digital age, young citizens face growing challenges related to news consumption and misinformation.",
+      "fields": [
+        "Education"
+      ],
+      "methods": [
+        "RCT"
+      ],
+      "datasets": [
+        "Experiment"
+      ],
+      "outcomes": [],
+      "geography": [],
+      "jelCodes": [
+        "I21",
+        "J24",
+        "D72"
+      ],
+      "reasonChips": [
+        "CEPR",
+        "Education",
+        "RCT",
+        "Experiment"
+      ],
+      "identifiers": {
+        "titleKey": "making teenagers read newspapers nationwide experiment french high schools",
+        "firstAuthorKey": "briole",
+        "sourceIds": [
+          "DP21706"
+        ]
+      },
+      "versions": [
+        {
+          "source": "CEPR",
+          "label": "Discussion Paper DP21706",
+          "date": "2026-07-05",
+          "url": "https://cepr.org/publications/dp21706",
+          "sourceId": "DP21706"
+        }
+      ],
+      "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: Political Economy, Public Economics."
+    },
+    {
       "id": "cepr-dp21711",
       "title": "Enforcement Spillovers and the Efficiency Costs of Means-Tested Transfers: Evidence from Workplace Networks",
       "authors": [
@@ -1741,6 +1892,56 @@
       "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: Macroeconomics and Growth."
     },
     {
+      "id": "cepr-dp21705",
+      "title": "Location Effects or Sorting? Evidence from Firm Relocation",
+      "authors": [
+        "Pauline Carry",
+        "Benny Kleinman",
+        "Elio Nimier-David"
+      ],
+      "year": 2026,
+      "date": "2026-07-05",
+      "abstract": "What role do firms play in geographic wage disparities? This paper exploits establishment mobility as a novel source of identification to separate firm sorting from location treatment effects, i.e., the local wage premium for a given worker at a given firm (due to, e.g., geography, infrastructure, amenities). Using data from France and the U.S., we first document key facts about establishment relocation: 4% of establishments move each year, retaining their activity and structure while adjusting their workforce and wages. Combining establishment and worker mobility in France, we estimate a model that decomposes wage variation due to workers, firms, and locations. Spatial wage differences are primarily driven by sorting: worker composition accounts for 30%, firm composition for 17%, and their co-location for 34%. Residual location effects explain only 2–4%. Establishment sorting also accounts for most of the urban wage premium and the higher wage growth in larger cities.",
+      "tldr": "What role do firms play in geographic wage disparities?",
+      "fields": [
+        "Labor"
+      ],
+      "methods": [
+        "Structural"
+      ],
+      "datasets": [],
+      "outcomes": [
+        "Wages"
+      ],
+      "geography": [],
+      "jelCodes": [
+        "J21",
+        "J31"
+      ],
+      "reasonChips": [
+        "CEPR",
+        "Labor",
+        "Structural"
+      ],
+      "identifiers": {
+        "titleKey": "location effects or sorting evidence firm relocation",
+        "firstAuthorKey": "carry",
+        "sourceIds": [
+          "DP21705"
+        ]
+      },
+      "versions": [
+        {
+          "source": "CEPR",
+          "label": "Discussion Paper DP21705",
+          "date": "2026-07-05",
+          "url": "https://cepr.org/publications/dp21705",
+          "sourceId": "DP21705"
+        }
+      ],
+      "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: International Trade and Regional Economics, Labour Economics, Macroeconomics and Growth, Public Economics."
+    },
+    {
       "id": "cepr-dp21708",
       "title": "Causal Inference for Social Network Formation",
       "authors": [
@@ -1795,201 +1996,6 @@
       "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: Development Economics, Labour Economics, Organizational Economics, Public Economics."
     },
     {
-      "id": "cepr-dp21706",
-      "title": "Making Teenagers Read Newspapers. A Nationwide Experiment in French High Schools",
-      "authors": [
-        "Simon Briole",
-        "Julia Cage",
-        "Andrea Prat"
-      ],
-      "year": 2026,
-      "date": "2026-07-05",
-      "abstract": "Despite unprecedented access to information in the digital age, young citizens face growing challenges related to news consumption and misinformation. This large-scale randomized controlled trial examines the impact of two complementary interventions designed to foster media literacy and the consumption of high-quality news among high-school students, implemented in France over the 2024-25 academic year. The study involves 243 high schools (for a total number of 9,628 students), randomly assigned to a control group or to receive one or both of the following interventions: (i) a one-year free digital subscription to the leading national newspaper, and (ii) media education modules implemented by teachers. Exploiting unique data on students' actual online news consumption, we document a very large uptake of the free subscription, which translates into persistent and large increases in news consumption (+0.49 to 0.60 sd) and demand for future news, including an 8pp increase in paid subscriptions nearly a year after the intervention. We also observe a 0.20 to 0.31 sd increase in news knowledge for students enrolled in deprived schools, reducing baseline information inequality by 45-70%. Finally, we show that both free news access and media education improve media literacy skills (+0.08 to 0.26 sd), with larger effects among students taught by teachers with prior experience in media education.",
-      "tldr": "Despite unprecedented access to information in the digital age, young citizens face growing challenges related to news consumption and misinformation.",
-      "fields": [
-        "Education"
-      ],
-      "methods": [
-        "RCT"
-      ],
-      "datasets": [
-        "Experiment"
-      ],
-      "outcomes": [],
-      "geography": [],
-      "jelCodes": [
-        "I21",
-        "J24",
-        "D72"
-      ],
-      "reasonChips": [
-        "CEPR",
-        "Education",
-        "RCT",
-        "Experiment"
-      ],
-      "identifiers": {
-        "titleKey": "making teenagers read newspapers nationwide experiment french high schools",
-        "firstAuthorKey": "briole",
-        "sourceIds": [
-          "DP21706"
-        ]
-      },
-      "versions": [
-        {
-          "source": "CEPR",
-          "label": "Discussion Paper DP21706",
-          "date": "2026-07-05",
-          "url": "https://cepr.org/publications/dp21706",
-          "sourceId": "DP21706"
-        }
-      ],
-      "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: Political Economy, Public Economics."
-    },
-    {
-      "id": "cepr-dp21705",
-      "title": "Location Effects or Sorting? Evidence from Firm Relocation",
-      "authors": [
-        "Pauline Carry",
-        "Benny Kleinman",
-        "Elio Nimier-David"
-      ],
-      "year": 2026,
-      "date": "2026-07-05",
-      "abstract": "What role do firms play in geographic wage disparities? This paper exploits establishment mobility as a novel source of identification to separate firm sorting from location treatment effects, i.e., the local wage premium for a given worker at a given firm (due to, e.g., geography, infrastructure, amenities). Using data from France and the U.S., we first document key facts about establishment relocation: 4% of establishments move each year, retaining their activity and structure while adjusting their workforce and wages. Combining establishment and worker mobility in France, we estimate a model that decomposes wage variation due to workers, firms, and locations. Spatial wage differences are primarily driven by sorting: worker composition accounts for 30%, firm composition for 17%, and their co-location for 34%. Residual location effects explain only 2–4%. Establishment sorting also accounts for most of the urban wage premium and the higher wage growth in larger cities.",
-      "tldr": "What role do firms play in geographic wage disparities?",
-      "fields": [
-        "Labor"
-      ],
-      "methods": [
-        "Structural"
-      ],
-      "datasets": [],
-      "outcomes": [
-        "Wages"
-      ],
-      "geography": [],
-      "jelCodes": [
-        "J21",
-        "J31"
-      ],
-      "reasonChips": [
-        "CEPR",
-        "Labor",
-        "Structural"
-      ],
-      "identifiers": {
-        "titleKey": "location effects or sorting evidence firm relocation",
-        "firstAuthorKey": "carry",
-        "sourceIds": [
-          "DP21705"
-        ]
-      },
-      "versions": [
-        {
-          "source": "CEPR",
-          "label": "Discussion Paper DP21705",
-          "date": "2026-07-05",
-          "url": "https://cepr.org/publications/dp21705",
-          "sourceId": "DP21705"
-        }
-      ],
-      "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: International Trade and Regional Economics, Labour Economics, Macroeconomics and Growth, Public Economics."
-    },
-    {
-      "id": "cepr-dp21709",
-      "title": "Addressing the EU’s Fiscal Dilemma: From ex-post Transfers to ex-ante Resilience",
-      "authors": [
-        "Georg Kirchsteiger",
-        "Martin Larch"
-      ],
-      "year": 2026,
-      "date": "2026-07-05",
-      "abstract": "The EU’s fiscal governance framework was built to contribute to overall macroeconomic stability through compliance with fiscal rules and the commitment not to bail-out countries in trouble. Yet successive crises have revealed vulnerabilities under systemic stress: countries with a propensity to run deficits push frugal ones into ex-post bail-out arrangements to avert collapse, thus undermining the ex-ante credibility of the framework. The absence of a permanent, preventive instrument forces the Union to oscillate between leniency and emergency intervention. A permanent RRF-like mechanism - linking EU funds to reform and investment projects - offers an incentive compatible solution and a possible bridge to a larger EU budget.",
-      "tldr": "The EU’s fiscal governance framework was built to contribute to overall macroeconomic stability through compliance with fiscal rules and the commitment not to bail-out countries in trouble.",
-      "fields": [
-        "Public Finance"
-      ],
-      "methods": [
-        "IV"
-      ],
-      "datasets": [],
-      "outcomes": [],
-      "geography": [
-        "Cross-country"
-      ],
-      "jelCodes": [],
-      "reasonChips": [
-        "CEPR",
-        "Public Finance",
-        "IV"
-      ],
-      "identifiers": {
-        "titleKey": "addressing eu s fiscal dilemma ex post transfers ex ante resilience",
-        "firstAuthorKey": "kirchsteiger",
-        "sourceIds": [
-          "DP21709"
-        ]
-      },
-      "versions": [
-        {
-          "source": "CEPR",
-          "label": "Discussion Paper DP21709",
-          "date": "2026-07-05",
-          "url": "https://cepr.org/publications/dp21709",
-          "sourceId": "DP21709"
-        }
-      ],
-      "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: Public Economics."
-    },
-    {
-      "id": "cepr-dp21704",
-      "title": "Measuring the Value of Disability Insurance from Take-Up Decisions",
-      "authors": [
-        "Andreas Haller",
-        "Stefan Staubli"
-      ],
-      "year": 2026,
-      "date": "2026-07-05",
-      "abstract": "The central trade-off for designing Disability Insurance (DI) is between providing insurance to those in need while maintaining incentives to work. This paper develops a novel revealed-preference approach to identify the insurance value of DI benefits. We show that comparing the DI take-up response to a change in benefits versus a change in wages identifies the insurance value. Implementing our framework in Canada, we estimate that increasing DI benefits by $1 creates an additional disincentive cost of $0.60 but creates an insurance value of $2.20. Thus, our approach suggests that DI benefits are not overly generous in the Canadian context.",
-      "tldr": "The central trade-off for designing Disability Insurance (DI) is between providing insurance to those in need while maintaining incentives to work.",
-      "fields": [
-        "Labor"
-      ],
-      "methods": [
-        "Descriptive"
-      ],
-      "datasets": [],
-      "outcomes": [
-        "Wages"
-      ],
-      "geography": [],
-      "jelCodes": [
-        "J31"
-      ],
-      "reasonChips": [
-        "CEPR",
-        "Labor"
-      ],
-      "identifiers": {
-        "titleKey": "measuring value disability insurance take up decisions",
-        "firstAuthorKey": "haller",
-        "sourceIds": [
-          "DP21704"
-        ]
-      },
-      "versions": [
-        {
-          "source": "CEPR",
-          "label": "Discussion Paper DP21704",
-          "date": "2026-07-05",
-          "url": "https://cepr.org/publications/dp21704",
-          "sourceId": "DP21704"
-        }
-      ],
-      "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: Public Economics."
-    },
-    {
       "id": "cepr-dp21710",
       "title": "Expanding Opportunities: New Facts about the Placement of PhD Economists",
       "authors": [
@@ -2039,6 +2045,53 @@
         }
       ],
       "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: Labour Economics, Public Economics."
+    },
+    {
+      "id": "cepr-dp21704",
+      "title": "Measuring the Value of Disability Insurance from Take-Up Decisions",
+      "authors": [
+        "Andreas Haller",
+        "Stefan Staubli"
+      ],
+      "year": 2026,
+      "date": "2026-07-05",
+      "abstract": "The central trade-off for designing Disability Insurance (DI) is between providing insurance to those in need while maintaining incentives to work. This paper develops a novel revealed-preference approach to identify the insurance value of DI benefits. We show that comparing the DI take-up response to a change in benefits versus a change in wages identifies the insurance value. Implementing our framework in Canada, we estimate that increasing DI benefits by $1 creates an additional disincentive cost of $0.60 but creates an insurance value of $2.20. Thus, our approach suggests that DI benefits are not overly generous in the Canadian context.",
+      "tldr": "The central trade-off for designing Disability Insurance (DI) is between providing insurance to those in need while maintaining incentives to work.",
+      "fields": [
+        "Labor"
+      ],
+      "methods": [
+        "Descriptive"
+      ],
+      "datasets": [],
+      "outcomes": [
+        "Wages"
+      ],
+      "geography": [],
+      "jelCodes": [
+        "J31"
+      ],
+      "reasonChips": [
+        "CEPR",
+        "Labor"
+      ],
+      "identifiers": {
+        "titleKey": "measuring value disability insurance take up decisions",
+        "firstAuthorKey": "haller",
+        "sourceIds": [
+          "DP21704"
+        ]
+      },
+      "versions": [
+        {
+          "source": "CEPR",
+          "label": "Discussion Paper DP21704",
+          "date": "2026-07-05",
+          "url": "https://cepr.org/publications/dp21704",
+          "sourceId": "DP21704"
+        }
+      ],
+      "sourceNote": "Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. CEPR programme areas: Public Economics."
     },
     {
       "id": "ej-10-1093-ej-ueag089",
@@ -5399,64 +5452,6 @@
       "sourceNote": "Generated from Crossref metadata for The Economic Journal. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1093/ej/ueag084."
     },
     {
-      "id": "nber-w35391",
-      "title": "Government Funding Costs Under Financial Repression",
-      "authors": [
-        "Roberto Gómez-Cram",
-        "Howard Kung",
-        "Hanno Lustig",
-        "David Zeke"
-      ],
-      "year": 2026,
-      "date": "2026-06-29",
-      "abstract": "We study the equilibrium effects of financial repression on government funding costs in an endowment economy with limited asset market participation. We show how a broad set of repression policies operates through a wedge in the Euler equation responsive to government size or by affecting fiscal redistribution between agents. Repression intensity is captured by a policy feedback rule that depends positively on net government spending. When fiscal policy is profligate and monetary policy accommodates, we show that such a repression policy raises bond values, reduces the inflationary cost of unfunded fiscal expansions, and lowers bond risk premia. Repression is not a free lunch for bondholders---they pay a lower inflation tax but also earn lower future real returns. When monetary policy does not accommodate fiscal policy, repression can provide stopgap funding for deficits, allowing the central bank to retain control over inflation while making government debt a hedge for fiscal inflation.",
-      "tldr": "We study the equilibrium effects of financial repression on government funding costs in an endowment economy with limited asset market participation.",
-      "fields": [
-        "Public Finance"
-      ],
-      "methods": [
-        "Theory"
-      ],
-      "datasets": [],
-      "outcomes": [
-        "Taxes",
-        "Government debt",
-        "Inflation measurement"
-      ],
-      "geography": [],
-      "jelCodes": [
-        "H52",
-        "H63",
-        "E31",
-        "E62"
-      ],
-      "reasonChips": [
-        "NBER",
-        "Public Finance",
-        "Theory",
-        "PDF link"
-      ],
-      "identifiers": {
-        "doi": "10.3386/w35391",
-        "titleKey": "government funding costs under financial repression",
-        "firstAuthorKey": "gomez-cram",
-        "sourceIds": [
-          "w35391"
-        ]
-      },
-      "versions": [
-        {
-          "source": "NBER",
-          "label": "Working Paper w35391",
-          "date": "2026-06-29",
-          "url": "https://www.nber.org/papers/w35391",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35391/w35391.pdf",
-          "sourceId": "w35391"
-        }
-      ],
-      "sourceNote": "Generated from NBER listing and detail-page metadata. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. DOI: 10.3386/w35391."
-    },
-    {
       "id": "nber-w35375",
       "title": "Compensation vs. Reinforcement: Experimental Identification of Parental Aversion to Inequality in Offspring",
       "authors": [
@@ -5931,6 +5926,64 @@
         }
       ],
       "sourceNote": "Generated from NBER listing and detail-page metadata. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. DOI: 10.3386/w35394."
+    },
+    {
+      "id": "nber-w35391",
+      "title": "Government Funding Costs Under Financial Repression",
+      "authors": [
+        "Roberto Gómez-Cram",
+        "Howard Kung",
+        "Hanno Lustig",
+        "David Zeke"
+      ],
+      "year": 2026,
+      "date": "2026-06-29",
+      "abstract": "We study the equilibrium effects of financial repression on government funding costs in an endowment economy with limited asset market participation. We show how a broad set of repression policies operates through a wedge in the Euler equation responsive to government size or by affecting fiscal redistribution between agents. Repression intensity is captured by a policy feedback rule that depends positively on net government spending. When fiscal policy is profligate and monetary policy accommodates, we show that such a repression policy raises bond values, reduces the inflationary cost of unfunded fiscal expansions, and lowers bond risk premia. Repression is not a free lunch for bondholders---they pay a lower inflation tax but also earn lower future real returns. When monetary policy does not accommodate fiscal policy, repression can provide stopgap funding for deficits, allowing the central bank to retain control over inflation while making government debt a hedge for fiscal inflation.",
+      "tldr": "We study the equilibrium effects of financial repression on government funding costs in an endowment economy with limited asset market participation.",
+      "fields": [
+        "Public Finance"
+      ],
+      "methods": [
+        "Theory"
+      ],
+      "datasets": [],
+      "outcomes": [
+        "Taxes",
+        "Government debt",
+        "Inflation measurement"
+      ],
+      "geography": [],
+      "jelCodes": [
+        "H52",
+        "H63",
+        "E31",
+        "E62"
+      ],
+      "reasonChips": [
+        "NBER",
+        "Public Finance",
+        "Theory",
+        "PDF link"
+      ],
+      "identifiers": {
+        "doi": "10.3386/w35391",
+        "titleKey": "government funding costs under financial repression",
+        "firstAuthorKey": "gomez-cram",
+        "sourceIds": [
+          "w35391"
+        ]
+      },
+      "versions": [
+        {
+          "source": "NBER",
+          "label": "Working Paper w35391",
+          "date": "2026-06-29",
+          "url": "https://www.nber.org/papers/w35391",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35391/w35391.pdf",
+          "sourceId": "w35391"
+        }
+      ],
+      "sourceNote": "Generated from NBER listing and detail-page metadata. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications. DOI: 10.3386/w35391."
     },
     {
       "id": "nber-w35390",
@@ -22289,59 +22342,6 @@
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103759."
     },
     {
-      "id": "jde-10-1016-j-jdeveco-2026-103721",
-      "title": "Higher education expansion and the rural–urban gap in secondary schooling and labor outcomes: Evidence from China’s 1999 reform",
-      "authors": [
-        "Ruoming Zhang"
-      ],
-      "year": 2026,
-      "date": "2026-04-01",
-      "abstract": "This study examines how China’s 1999 expansion of university admissions reshaped rural and urban students’ academic high-school choices and, in turn, rural–urban gaps in schooling and employment. Treating the nationwide expansion of tertiary capacity as an exogenous shock, we use microdata from the 2015 1% Population Sample Survey of China to estimate difference-in-differences models with county and cohort fixed effects. Relative to comparable urban cohorts, rural students exposed to the reform were 2.9 percentage points more likely to complete the academic high school track and accumulated an additional 0.26 years of schooling. The expansion also reallocated rural workers away from low-skill employment by 5.1 percentage points. These findings indicate a strong indirect channel operating through upper-secondary choices, while underscoring the need for complementary investments in rural upper-secondary schools and local non-farm labor markets. The evidence is consistent with changes in expectations and application behavior at the upper-secondary transition: national tertiary expansion increased the perceived attainability of the academic track for rural cohorts, inducing adjustments in continuation decisions.",
-      "tldr": "This study examines how China’s 1999 expansion of university admissions reshaped rural and urban students’ academic high-school choices and, in turn, rural–urban gaps in schooling and employment.",
-      "fields": [
-        "Education",
-        "Labor"
-      ],
-      "methods": [
-        "DiD"
-      ],
-      "datasets": [],
-      "outcomes": [
-        "Employment"
-      ],
-      "geography": [],
-      "jelCodes": [
-        "I21",
-        "I23",
-        "J21",
-        "J24"
-      ],
-      "reasonChips": [
-        "JDE",
-        "Education",
-        "Labor",
-        "DiD"
-      ],
-      "identifiers": {
-        "doi": "10.1016/j.jdeveco.2026.103721",
-        "titleKey": "higher education expansion rural urban gap secondary schooling labor outcomes evidence china s 1999 reform",
-        "firstAuthorKey": "zhang",
-        "sourceIds": [
-          "10.1016/j.jdeveco.2026.103721"
-        ]
-      },
-      "versions": [
-        {
-          "source": "JDE",
-          "label": "Journal of Development Economics 181:103721",
-          "date": "2026-04-01",
-          "url": "https://doi.org/10.1016/j.jdeveco.2026.103721",
-          "sourceId": "10.1016/j.jdeveco.2026.103721"
-        }
-      ],
-      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103721."
-    },
-    {
       "id": "jde-10-1016-j-jdeveco-2026-103734",
       "title": "Psychological barriers to participation in the labor market: Evidence from rural Ghana",
       "authors": [
@@ -22397,6 +22397,59 @@
         }
       ],
       "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103734."
+    },
+    {
+      "id": "jde-10-1016-j-jdeveco-2026-103721",
+      "title": "Higher education expansion and the rural–urban gap in secondary schooling and labor outcomes: Evidence from China’s 1999 reform",
+      "authors": [
+        "Ruoming Zhang"
+      ],
+      "year": 2026,
+      "date": "2026-04-01",
+      "abstract": "This study examines how China’s 1999 expansion of university admissions reshaped rural and urban students’ academic high-school choices and, in turn, rural–urban gaps in schooling and employment. Treating the nationwide expansion of tertiary capacity as an exogenous shock, we use microdata from the 2015 1% Population Sample Survey of China to estimate difference-in-differences models with county and cohort fixed effects. Relative to comparable urban cohorts, rural students exposed to the reform were 2.9 percentage points more likely to complete the academic high school track and accumulated an additional 0.26 years of schooling. The expansion also reallocated rural workers away from low-skill employment by 5.1 percentage points. These findings indicate a strong indirect channel operating through upper-secondary choices, while underscoring the need for complementary investments in rural upper-secondary schools and local non-farm labor markets. The evidence is consistent with changes in expectations and application behavior at the upper-secondary transition: national tertiary expansion increased the perceived attainability of the academic track for rural cohorts, inducing adjustments in continuation decisions.",
+      "tldr": "This study examines how China’s 1999 expansion of university admissions reshaped rural and urban students’ academic high-school choices and, in turn, rural–urban gaps in schooling and employment.",
+      "fields": [
+        "Education",
+        "Labor"
+      ],
+      "methods": [
+        "DiD"
+      ],
+      "datasets": [],
+      "outcomes": [
+        "Employment"
+      ],
+      "geography": [],
+      "jelCodes": [
+        "I21",
+        "I23",
+        "J21",
+        "J24"
+      ],
+      "reasonChips": [
+        "JDE",
+        "Education",
+        "Labor",
+        "DiD"
+      ],
+      "identifiers": {
+        "doi": "10.1016/j.jdeveco.2026.103721",
+        "titleKey": "higher education expansion rural urban gap secondary schooling labor outcomes evidence china s 1999 reform",
+        "firstAuthorKey": "zhang",
+        "sourceIds": [
+          "10.1016/j.jdeveco.2026.103721"
+        ]
+      },
+      "versions": [
+        {
+          "source": "JDE",
+          "label": "Journal of Development Economics 181:103721",
+          "date": "2026-04-01",
+          "url": "https://doi.org/10.1016/j.jdeveco.2026.103721",
+          "sourceId": "10.1016/j.jdeveco.2026.103721"
+        }
+      ],
+      "sourceNote": "Generated from Crossref metadata for Journal of Development Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1016/j.jdeveco.2026.103721."
     },
     {
       "id": "jde-10-1016-j-jdeveco-2026-103760",
@@ -68292,6 +68345,55 @@
       "sourceNote": "Generated from Crossref metadata for American Economic Journal Applied Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1257/app.20220279."
     },
     {
+      "id": "aej applied-10-1257-app-20210683",
+      "title": "Is It Who You Are or What You Get? Comparing the Impacts of Loans and Grants for Microenterprise Development",
+      "authors": [
+        "Bruno Crépon",
+        "Mohamed El Komi",
+        "Adam Osman"
+      ],
+      "year": 2024,
+      "date": "2024-01-01",
+      "abstract": "Is the type of financial support provided to businesses more important than which businesses receive it? Loans and grants can lead to differences in optimal investments and in scope for moral hazard. We randomize 3,293 business loan applicants into receiving a loan, cash grant, in-kind grant, or nothing. All treatments equally increase income, yet there are large differences within a treatment group with impacts concentrated at the top of the distribution. Those who succeed with loans are observationally equivalent to those who succeed with grants, showcasing that owner heterogeneity is more important than the type of support received in microenterprise development. (JEL D22, D82, G32, H81, J16, M13, O16)",
+      "tldr": "Is the type of financial support provided to businesses more important than which businesses receive it?",
+      "fields": [
+        "Labor"
+      ],
+      "methods": [
+        "Descriptive"
+      ],
+      "datasets": [],
+      "outcomes": [
+        "Wages"
+      ],
+      "geography": [],
+      "jelCodes": [
+        "J31"
+      ],
+      "reasonChips": [
+        "AEJ Applied",
+        "Labor"
+      ],
+      "identifiers": {
+        "doi": "10.1257/app.20210683",
+        "titleKey": "is it who you are or what you get comparing impacts loans grants microenterprise development",
+        "firstAuthorKey": "crepon",
+        "sourceIds": [
+          "10.1257/app.20210683"
+        ]
+      },
+      "versions": [
+        {
+          "source": "AEJ Applied",
+          "label": "American Economic Journal Applied Economics 16(1):286-313",
+          "date": "2024-01-01",
+          "url": "https://doi.org/10.1257/app.20210683",
+          "sourceId": "10.1257/app.20210683"
+        }
+      ],
+      "sourceNote": "Generated from Crossref metadata for American Economic Journal Applied Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1257/app.20210683."
+    },
+    {
       "id": "aej applied-10-1257-app-20220184",
       "title": "The Value of Leisure Synchronization",
       "authors": [
@@ -68341,55 +68443,6 @@
         }
       ],
       "sourceNote": "Generated from Crossref metadata for American Economic Journal Applied Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1257/app.20220184."
-    },
-    {
-      "id": "aej applied-10-1257-app-20210683",
-      "title": "Is It Who You Are or What You Get? Comparing the Impacts of Loans and Grants for Microenterprise Development",
-      "authors": [
-        "Bruno Crépon",
-        "Mohamed El Komi",
-        "Adam Osman"
-      ],
-      "year": 2024,
-      "date": "2024-01-01",
-      "abstract": "Is the type of financial support provided to businesses more important than which businesses receive it? Loans and grants can lead to differences in optimal investments and in scope for moral hazard. We randomize 3,293 business loan applicants into receiving a loan, cash grant, in-kind grant, or nothing. All treatments equally increase income, yet there are large differences within a treatment group with impacts concentrated at the top of the distribution. Those who succeed with loans are observationally equivalent to those who succeed with grants, showcasing that owner heterogeneity is more important than the type of support received in microenterprise development. (JEL D22, D82, G32, H81, J16, M13, O16)",
-      "tldr": "Is the type of financial support provided to businesses more important than which businesses receive it?",
-      "fields": [
-        "Labor"
-      ],
-      "methods": [
-        "Descriptive"
-      ],
-      "datasets": [],
-      "outcomes": [
-        "Wages"
-      ],
-      "geography": [],
-      "jelCodes": [
-        "J31"
-      ],
-      "reasonChips": [
-        "AEJ Applied",
-        "Labor"
-      ],
-      "identifiers": {
-        "doi": "10.1257/app.20210683",
-        "titleKey": "is it who you are or what you get comparing impacts loans grants microenterprise development",
-        "firstAuthorKey": "crepon",
-        "sourceIds": [
-          "10.1257/app.20210683"
-        ]
-      },
-      "versions": [
-        {
-          "source": "AEJ Applied",
-          "label": "American Economic Journal Applied Economics 16(1):286-313",
-          "date": "2024-01-01",
-          "url": "https://doi.org/10.1257/app.20210683",
-          "sourceId": "10.1257/app.20210683"
-        }
-      ],
-      "sourceNote": "Generated from Crossref metadata for American Economic Journal Applied Economics. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications. DOI: 10.1257/app.20210683."
     },
     {
       "id": "aej applied-10-1257-app-20210037",
@@ -69772,26 +69825,6 @@
         },
         {
           "source": "NBER",
-          "title": "Government Funding Costs Under Financial Repression",
-          "authors": [
-            "Roberto Gómez-Cram",
-            "Howard Kung",
-            "Hanno Lustig",
-            "David Zeke"
-          ],
-          "date": "2026-06-29",
-          "displayDate": "June 2026",
-          "abstract": "We study the equilibrium effects of financial repression on government funding costs in an endowment economy with limited asset market participation. We show how a broad set of repression policies operates through a wedge in the Euler equation responsive to government size or by affecting fiscal redistribution between agents. Repression intensity is captured by a policy feedback rule that depends positively on net government spending. When fiscal policy is profligate and monetary policy accommodates, we show that such a repression policy raises bond values, reduces the inflationary cost of unfunded fiscal expansions, and lowers bond risk premia. Repression is not a free lunch for bondholders---they pay a lower inflation tax but also earn lower future real returns. When monetary policy does not accommodate fiscal policy, repression can provide stopgap funding for deficits, allowing the central bank to retain control over inflation while making government debt a hedge for fiscal inflation.",
-          "url": "https://www.nber.org/papers/w35391",
-          "sourceId": "w35391",
-          "doi": "10.3386/w35391",
-          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35391/w35391.pdf",
-          "newThisWeek": false,
-          "detailStatus": "ok",
-          "detailError": null
-        },
-        {
-          "source": "NBER",
           "title": "A Practitioner's Guide to Using Large Language Models and Generative AI in Economic History",
           "authors": [
             "Andreas Ferrara"
@@ -70144,6 +70177,26 @@
           "sourceId": "w35389",
           "doi": "10.3386/w35389",
           "pdfUrl": "https://www.nber.org/system/files/working_papers/w35389/w35389.pdf",
+          "newThisWeek": false,
+          "detailStatus": "ok",
+          "detailError": null
+        },
+        {
+          "source": "NBER",
+          "title": "Government Funding Costs Under Financial Repression",
+          "authors": [
+            "Roberto Gómez-Cram",
+            "Howard Kung",
+            "Hanno Lustig",
+            "David Zeke"
+          ],
+          "date": "2026-06-29",
+          "displayDate": "June 2026",
+          "abstract": "We study the equilibrium effects of financial repression on government funding costs in an endowment economy with limited asset market participation. We show how a broad set of repression policies operates through a wedge in the Euler equation responsive to government size or by affecting fiscal redistribution between agents. Repression intensity is captured by a policy feedback rule that depends positively on net government spending. When fiscal policy is profligate and monetary policy accommodates, we show that such a repression policy raises bond values, reduces the inflationary cost of unfunded fiscal expansions, and lowers bond risk premia. Repression is not a free lunch for bondholders---they pay a lower inflation tax but also earn lower future real returns. When monetary policy does not accommodate fiscal policy, repression can provide stopgap funding for deficits, allowing the central bank to retain control over inflation while making government debt a hedge for fiscal inflation.",
+          "url": "https://www.nber.org/papers/w35391",
+          "sourceId": "w35391",
+          "doi": "10.3386/w35391",
+          "pdfUrl": "https://www.nber.org/system/files/working_papers/w35391/w35391.pdf",
           "newThisWeek": false,
           "detailStatus": "ok",
           "detailError": null
@@ -71734,10 +71787,10 @@
       "endpoint": "https://api.crossref.org/journals/{issn}/works",
       "status": "ok",
       "fromDate": "2024-01-01",
-      "untilDate": "2026-07-11",
+      "untilDate": "2026-07-12",
       "journals": {
         "AER": {
-          "endpoint": "https://api.crossref.org/journals/0002-8282/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/0002-8282/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "Top five",
           "title": "American Economic Review",
@@ -71746,7 +71799,7 @@
           "error": null
         },
         "QJE": {
-          "endpoint": "https://api.crossref.org/journals/0033-5533/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/0033-5533/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "Top five",
           "title": "The Quarterly Journal of Economics",
@@ -71755,7 +71808,7 @@
           "error": null
         },
         "JPE": {
-          "endpoint": "https://api.crossref.org/journals/0022-3808/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/0022-3808/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "Top five",
           "title": "Journal of Political Economy",
@@ -71764,7 +71817,7 @@
           "error": null
         },
         "Econometrica": {
-          "endpoint": "https://api.crossref.org/journals/0012-9682/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/0012-9682/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "Top five",
           "title": "Econometrica",
@@ -71773,7 +71826,7 @@
           "error": null
         },
         "ReStud": {
-          "endpoint": "https://api.crossref.org/journals/0034-6527/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/0034-6527/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "Top five",
           "title": "The Review of Economic Studies",
@@ -71782,7 +71835,7 @@
           "error": null
         },
         "AEJ Applied": {
-          "endpoint": "https://api.crossref.org/journals/1945-7782/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/1945-7782/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "AEA field",
           "title": "American Economic Journal Applied Economics",
@@ -71791,7 +71844,7 @@
           "error": null
         },
         "AEJ Policy": {
-          "endpoint": "https://api.crossref.org/journals/1945-7731/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/1945-7731/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "AEA field",
           "title": "American Economic Journal Economic Policy",
@@ -71800,7 +71853,7 @@
           "error": null
         },
         "AEJ Macro": {
-          "endpoint": "https://api.crossref.org/journals/1945-7707/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/1945-7707/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "AEA field",
           "title": "American Economic Journal Macroeconomics",
@@ -71809,7 +71862,7 @@
           "error": null
         },
         "AEJ Micro": {
-          "endpoint": "https://api.crossref.org/journals/1945-7669/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/1945-7669/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "AEA field",
           "title": "American Economic Journal Microeconomics",
@@ -71818,7 +71871,7 @@
           "error": null
         },
         "AER Insights": {
-          "endpoint": "https://api.crossref.org/journals/2640-205X/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/2640-205X/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "AEA field",
           "title": "American Economic Review Insights",
@@ -71827,7 +71880,7 @@
           "error": null
         },
         "JPubE": {
-          "endpoint": "https://api.crossref.org/journals/0047-2727/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/0047-2727/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "Field journal",
           "title": "Journal of Public Economics",
@@ -71836,7 +71889,7 @@
           "error": null
         },
         "JOLE": {
-          "endpoint": "https://api.crossref.org/journals/0734-306X/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/0734-306X/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "Field journal",
           "title": "Journal of Labor Economics",
@@ -71845,7 +71898,7 @@
           "error": null
         },
         "EER": {
-          "endpoint": "https://api.crossref.org/journals/0272-7757/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/0272-7757/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "Field journal",
           "title": "Economics of Education Review",
@@ -71854,7 +71907,7 @@
           "error": null
         },
         "JDE": {
-          "endpoint": "https://api.crossref.org/journals/0304-3878/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/0304-3878/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "Field journal",
           "title": "Journal of Development Economics",
@@ -71863,7 +71916,7 @@
           "error": null
         },
         "EJ": {
-          "endpoint": "https://api.crossref.org/journals/0013-0133/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/0013-0133/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "Field journal",
           "title": "The Economic Journal",
@@ -71872,7 +71925,7 @@
           "error": null
         },
         "ReStat": {
-          "endpoint": "https://api.crossref.org/journals/0034-6535/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-11&sort=published&order=desc&rows=150",
+          "endpoint": "https://api.crossref.org/journals/0034-6535/works?filter=type:journal-article,from-pub-date:2024-01-01,until-pub-date:2026-07-12&sort=published&order=desc&rows=150",
           "status": "ok",
           "group": "Field journal",
           "title": "The Review of Economics and Statistics",
@@ -79285,18 +79338,19 @@
           },
           {
             "source": "Econometrica",
-            "title": "Dynamic Incentives in Incompletely Specified Environments",
+            "title": "The Complexity of Multidimensional Learning in Agriculture",
             "authors": [
-              "Gabriel Carroll"
+              "Rachid Laajaj",
+              "Karen Macours"
             ],
             "date": "2026-01-01",
-            "abstract": "Consider a repeated interaction where it is unknown which of various stage games will be played each period. This framework separates the basic logic of intertemporal incentives from the requirement that any given strategy profile yields a well‐defined payoff vector. A natural solution concept is ex post perfect equilibrium: strategies must form a subgame‐perfect equilibrium for any realization of the sequence of stage games. When there is one long‐run player and others are short‐run, and public randomization is available, we can adapt the standard recursive approach to determine the maximum feasible gap between reward and punishment for the long‐run player. This allows us to identify which actions can be played in equilibrium and, assuming perfect monitoring, to fully characterize what outcome paths can arise. With multiple long‐run players or no public randomization, the approach fails; a diagnostic of this failure is that optimal penal codes may no longer exist.",
-            "url": "https://doi.org/10.3982/ecta23373",
-            "doi": "10.3982/ecta23373",
+            "abstract": "Studies on agricultural technology adoption often focus on one input, practice, or package, which is analytically useful, but may overlook the complexities involved with multidimensional learning needed for a lot of agricultural decisions. In Kenya, we study farmers' dynamic learning (from oneself and others) and adoption decisions over six seasons after randomly inviting them to participate in agronomic research trials, comparing different combinations of inputs during three consecutive seasons. As a response to the trials, adoption increases steadily despite the absence of positive profits multiple seasons after exposure to the trials. Know‐how increases rapidly and faster for high skill farmers who experiment the most, at the cost of making new mistakes. The findings are consistent with a theoretical model with multidimensionality of input and practice decisions and differential learning from one's own experience by skills, where complementarities imply that adoption of an input requires finding how to re‐optimize other dimensions, which adds to the cost of adoption.",
+            "url": "https://doi.org/10.3982/ecta22974",
+            "doi": "10.3982/ecta22974",
             "journalTitle": "Econometrica",
             "volume": "94",
             "issue": "2",
-            "page": "375-406"
+            "page": "465-503"
           },
           {
             "source": "Econometrica",
@@ -79317,19 +79371,18 @@
           },
           {
             "source": "Econometrica",
-            "title": "The Complexity of Multidimensional Learning in Agriculture",
+            "title": "Dynamic Incentives in Incompletely Specified Environments",
             "authors": [
-              "Rachid Laajaj",
-              "Karen Macours"
+              "Gabriel Carroll"
             ],
             "date": "2026-01-01",
-            "abstract": "Studies on agricultural technology adoption often focus on one input, practice, or package, which is analytically useful, but may overlook the complexities involved with multidimensional learning needed for a lot of agricultural decisions. In Kenya, we study farmers' dynamic learning (from oneself and others) and adoption decisions over six seasons after randomly inviting them to participate in agronomic research trials, comparing different combinations of inputs during three consecutive seasons. As a response to the trials, adoption increases steadily despite the absence of positive profits multiple seasons after exposure to the trials. Know‐how increases rapidly and faster for high skill farmers who experiment the most, at the cost of making new mistakes. The findings are consistent with a theoretical model with multidimensionality of input and practice decisions and differential learning from one's own experience by skills, where complementarities imply that adoption of an input requires finding how to re‐optimize other dimensions, which adds to the cost of adoption.",
-            "url": "https://doi.org/10.3982/ecta22974",
-            "doi": "10.3982/ecta22974",
+            "abstract": "Consider a repeated interaction where it is unknown which of various stage games will be played each period. This framework separates the basic logic of intertemporal incentives from the requirement that any given strategy profile yields a well‐defined payoff vector. A natural solution concept is ex post perfect equilibrium: strategies must form a subgame‐perfect equilibrium for any realization of the sequence of stage games. When there is one long‐run player and others are short‐run, and public randomization is available, we can adapt the standard recursive approach to determine the maximum feasible gap between reward and punishment for the long‐run player. This allows us to identify which actions can be played in equilibrium and, assuming perfect monitoring, to fully characterize what outcome paths can arise. With multiple long‐run players or no public randomization, the approach fails; a diagnostic of this failure is that optimal penal codes may no longer exist.",
+            "url": "https://doi.org/10.3982/ecta23373",
+            "doi": "10.3982/ecta23373",
             "journalTitle": "Econometrica",
             "volume": "94",
             "issue": "2",
-            "page": "465-503"
+            "page": "375-406"
           },
           {
             "source": "Econometrica",
@@ -79395,6 +79448,19 @@
           },
           {
             "source": "Econometrica",
+            "title": "Frontmatter of Econometrica 94 Iss. 1",
+            "authors": [],
+            "date": "2026-01-01",
+            "abstract": "",
+            "url": "https://doi.org/10.3982/ecta941fm",
+            "doi": "10.3982/ecta941fm",
+            "journalTitle": "Econometrica",
+            "volume": "94",
+            "issue": "1",
+            "page": "i-ii"
+          },
+          {
+            "source": "Econometrica",
             "title": "Trade and Domestic Distortions: The Case of Informality",
             "authors": [
               "Rafael Dix-Carneiro",
@@ -79410,19 +79476,6 @@
             "volume": "94",
             "issue": "2",
             "page": "573-618"
-          },
-          {
-            "source": "Econometrica",
-            "title": "Frontmatter of Econometrica 94 Iss. 1",
-            "authors": [],
-            "date": "2026-01-01",
-            "abstract": "",
-            "url": "https://doi.org/10.3982/ecta941fm",
-            "doi": "10.3982/ecta941fm",
-            "journalTitle": "Econometrica",
-            "volume": "94",
-            "issue": "1",
-            "page": "i-ii"
           },
           {
             "source": "Econometrica",
@@ -79472,19 +79525,6 @@
           },
           {
             "source": "Econometrica",
-            "title": "The Econometric Society Annual Reports Report of the Editors of the Monograph Series",
-            "authors": [],
-            "date": "2026-01-01",
-            "abstract": "",
-            "url": "https://doi.org/10.3982/ecta941mono",
-            "doi": "10.3982/ecta941mono",
-            "journalTitle": "Econometrica",
-            "volume": "94",
-            "issue": "1",
-            "page": "299-301"
-          },
-          {
-            "source": "Econometrica",
             "title": "Backmatter of Econometrica Vol. 94 Iss. 1",
             "authors": [],
             "date": "2026-01-01",
@@ -79495,6 +79535,19 @@
             "volume": "94",
             "issue": "1",
             "page": "iii-v"
+          },
+          {
+            "source": "Econometrica",
+            "title": "The Econometric Society Annual Reports Report of the Editors of the Monograph Series",
+            "authors": [],
+            "date": "2026-01-01",
+            "abstract": "",
+            "url": "https://doi.org/10.3982/ecta941mono",
+            "doi": "10.3982/ecta941mono",
+            "journalTitle": "Econometrica",
+            "volume": "94",
+            "issue": "1",
+            "page": "299-301"
           },
           {
             "source": "Econometrica",
@@ -79744,23 +79797,6 @@
           },
           {
             "source": "Econometrica",
-            "title": "Feedback Design in Dynamic Moral Hazard",
-            "authors": [
-              "Jeffrey C. Ely",
-              "George Georgiadis",
-              "Luis Rayo"
-            ],
-            "date": "2025-01-01",
-            "abstract": "We study the joint design of dynamic incentives and performance feedback for an environment with a coarse (all‐or‐nothing) measure of performance, and show that hiding information from the agent can be an optimal way to motivate effort. Using a novel approach to incentive compatibility, we derive a two‐phase solution that begins with a “silent phase” where the agent is given no feedback and is asked to work non‐stop, and ends with a “full‐transparency phase” where the agent stops working as soon as a performance threshold is met. Hiding information leads to greater effort, but an ignorant agent is also more expensive to motivate. The two‐phase solution—where the agent's ignorance is fully frontloaded—stems from a “backward compounding effect” that raises the cost of hiding information as time passes.",
-            "url": "https://doi.org/10.3982/ecta21871",
-            "doi": "10.3982/ecta21871",
-            "journalTitle": "Econometrica",
-            "volume": "93",
-            "issue": "2",
-            "page": "597-621"
-          },
-          {
-            "source": "Econometrica",
             "title": "The Political Economy of Zero‐Sum Thinking",
             "authors": [
               "S. Nageeb Ali",
@@ -79775,6 +79811,23 @@
             "volume": "93",
             "issue": "1",
             "page": "41-70"
+          },
+          {
+            "source": "Econometrica",
+            "title": "Feedback Design in Dynamic Moral Hazard",
+            "authors": [
+              "Jeffrey C. Ely",
+              "George Georgiadis",
+              "Luis Rayo"
+            ],
+            "date": "2025-01-01",
+            "abstract": "We study the joint design of dynamic incentives and performance feedback for an environment with a coarse (all‐or‐nothing) measure of performance, and show that hiding information from the agent can be an optimal way to motivate effort. Using a novel approach to incentive compatibility, we derive a two‐phase solution that begins with a “silent phase” where the agent is given no feedback and is asked to work non‐stop, and ends with a “full‐transparency phase” where the agent stops working as soon as a performance threshold is met. Hiding information leads to greater effort, but an ignorant agent is also more expensive to motivate. The two‐phase solution—where the agent's ignorance is fully frontloaded—stems from a “backward compounding effect” that raises the cost of hiding information as time passes.",
+            "url": "https://doi.org/10.3982/ecta21871",
+            "doi": "10.3982/ecta21871",
+            "journalTitle": "Econometrica",
+            "volume": "93",
+            "issue": "2",
+            "page": "597-621"
           },
           {
             "source": "Econometrica",
@@ -80465,22 +80518,6 @@
           },
           {
             "source": "Econometrica",
-            "title": "A Comment on: “Fisher–Schultz Lecture: Generic Machine Learning Inference on Heterogeneous Treatment Effects in Randomized Experiments, With an Application to Immunization in India” by Victor Chernozhukov, Mert Demirer, Esther Duflo, and Iván Fernández‐Val",
-            "authors": [
-              "Kosuke Imai",
-              "Michael Lingzhi Li"
-            ],
-            "date": "2025-01-01",
-            "abstract": "We examine the split‐sample robust inference (SSRI) methodology introduced by Chernozhukov, Demirer, Duflo, and Fernandez‐Val for quantifying uncertainty in heterogeneous treatment effect estimates produced by machine learning (ML) models. Although SSRI properly accounts for the additional variability due to sample splitting, its computational cost becomes prohibitive with complex ML models. We propose an alternative approach based on randomization inference (RI) that preserves the broad applicability of SSRI while eliminating the need for repeated sample splitting. Leveraging cross‐fitting and design‐based inference, the RI procedure yields valid confidence intervals with substantially reduced computational burden. Simulation studies demonstrate that the RI method preserves the statistical efficiency of SSRI while scaling to much larger applications and more complex settings.",
-            "url": "https://doi.org/10.3982/ecta22261",
-            "doi": "10.3982/ecta22261",
-            "journalTitle": "Econometrica",
-            "volume": "93",
-            "issue": "4",
-            "page": "1165-1170"
-          },
-          {
-            "source": "Econometrica",
             "title": "The Cost of Consumer Collateral: Evidence From Bunching",
             "authors": [
               "Benjamin L. Collier",
@@ -80495,6 +80532,22 @@
             "volume": "93",
             "issue": "3",
             "page": "779-819"
+          },
+          {
+            "source": "Econometrica",
+            "title": "A Comment on: “Fisher–Schultz Lecture: Generic Machine Learning Inference on Heterogeneous Treatment Effects in Randomized Experiments, With an Application to Immunization in India” by Victor Chernozhukov, Mert Demirer, Esther Duflo, and Iván Fernández‐Val",
+            "authors": [
+              "Kosuke Imai",
+              "Michael Lingzhi Li"
+            ],
+            "date": "2025-01-01",
+            "abstract": "We examine the split‐sample robust inference (SSRI) methodology introduced by Chernozhukov, Demirer, Duflo, and Fernandez‐Val for quantifying uncertainty in heterogeneous treatment effect estimates produced by machine learning (ML) models. Although SSRI properly accounts for the additional variability due to sample splitting, its computational cost becomes prohibitive with complex ML models. We propose an alternative approach based on randomization inference (RI) that preserves the broad applicability of SSRI while eliminating the need for repeated sample splitting. Leveraging cross‐fitting and design‐based inference, the RI procedure yields valid confidence intervals with substantially reduced computational burden. Simulation studies demonstrate that the RI method preserves the statistical efficiency of SSRI while scaling to much larger applications and more complex settings.",
+            "url": "https://doi.org/10.3982/ecta22261",
+            "doi": "10.3982/ecta22261",
+            "journalTitle": "Econometrica",
+            "volume": "93",
+            "issue": "4",
+            "page": "1165-1170"
           },
           {
             "source": "Econometrica",
@@ -80582,6 +80635,25 @@
           },
           {
             "source": "Econometrica",
+            "title": "Personalized Pricing and the Value of Time: Evidence From Auctioned Cab Rides",
+            "authors": [
+              "Nicholas Buchholz",
+              "Laura Doval",
+              "Jakub Kastl",
+              "Filip Matejka",
+              "Tobias Salz"
+            ],
+            "date": "2025-01-01",
+            "abstract": "We recover valuations of time using detailed data from a large ride‐hail platform, where drivers bid on trips and consumers choose between a set of rides with different prices and wait times. Leveraging a consumer panel, we estimate demand as a function of both prices and wait times and use the resulting estimates to recover heterogeneity in the value of time across consumers. We study the welfare implications of personalized pricing and its effect on the platform, drivers, and consumers. Taking into account drivers' optimal reaction to the platform's pricing policy, personalized pricing lowers consumer surplus by 2.5% and increases overall surplus by 5.2%. Like the platform, drivers benefit from personalized pricing. By conditioning prices on drivers' wait times and not on consumers' data, the platform can capture a significant portion of the profits garnered from personalized pricing, and simultaneously benefit consumers.",
+            "url": "https://doi.org/10.3982/ecta18838",
+            "doi": "10.3982/ecta18838",
+            "journalTitle": "Econometrica",
+            "volume": "93",
+            "issue": "3",
+            "page": "929-958"
+          },
+          {
+            "source": "Econometrica",
             "title": "Tell Me Something I Don't Already Know: Learning in Low‐ and High‐Inflation Settings",
             "authors": [
               "Michael Weber",
@@ -80606,25 +80678,6 @@
             "volume": "93",
             "issue": "1",
             "page": "229-264"
-          },
-          {
-            "source": "Econometrica",
-            "title": "Personalized Pricing and the Value of Time: Evidence From Auctioned Cab Rides",
-            "authors": [
-              "Nicholas Buchholz",
-              "Laura Doval",
-              "Jakub Kastl",
-              "Filip Matejka",
-              "Tobias Salz"
-            ],
-            "date": "2025-01-01",
-            "abstract": "We recover valuations of time using detailed data from a large ride‐hail platform, where drivers bid on trips and consumers choose between a set of rides with different prices and wait times. Leveraging a consumer panel, we estimate demand as a function of both prices and wait times and use the resulting estimates to recover heterogeneity in the value of time across consumers. We study the welfare implications of personalized pricing and its effect on the platform, drivers, and consumers. Taking into account drivers' optimal reaction to the platform's pricing policy, personalized pricing lowers consumer surplus by 2.5% and increases overall surplus by 5.2%. Like the platform, drivers benefit from personalized pricing. By conditioning prices on drivers' wait times and not on consumers' data, the platform can capture a significant portion of the profits garnered from personalized pricing, and simultaneously benefit consumers.",
-            "url": "https://doi.org/10.3982/ecta18838",
-            "doi": "10.3982/ecta18838",
-            "journalTitle": "Econometrica",
-            "volume": "93",
-            "issue": "3",
-            "page": "929-958"
           },
           {
             "source": "Econometrica",
@@ -85909,23 +85962,6 @@
           },
           {
             "source": "AEJ Applied",
-            "title": "The Value of Leisure Synchronization",
-            "authors": [
-              "Simon Georges-Kot",
-              "Dominique Goux",
-              "Eric Maurin"
-            ],
-            "date": "2024-01-01",
-            "abstract": "This paper explores the extent to which workers are willing to trade hours worked for leisure time shared with their spouse. We use the fact that the number and timing of paid vacation days to which French employees are entitled vary in a quasi-random way from year to year along with the dates of public holidays. Self-employed workers do not benefit from public holidays, but we show that a large fraction of them substitute a day of unpaid leisure for a day of paid work whenever their spouse gets an extra day of paid leave. (JEL D12, D91, J22, J23)",
-            "url": "https://doi.org/10.1257/app.20220184",
-            "doi": "10.1257/app.20220184",
-            "journalTitle": "American Economic Journal Applied Economics",
-            "volume": "16",
-            "issue": "1",
-            "page": "351-376"
-          },
-          {
-            "source": "AEJ Applied",
             "title": "Is It Who You Are or What You Get? Comparing the Impacts of Loans and Grants for Microenterprise Development",
             "authors": [
               "Bruno Crépon",
@@ -85940,6 +85976,23 @@
             "volume": "16",
             "issue": "1",
             "page": "286-313"
+          },
+          {
+            "source": "AEJ Applied",
+            "title": "The Value of Leisure Synchronization",
+            "authors": [
+              "Simon Georges-Kot",
+              "Dominique Goux",
+              "Eric Maurin"
+            ],
+            "date": "2024-01-01",
+            "abstract": "This paper explores the extent to which workers are willing to trade hours worked for leisure time shared with their spouse. We use the fact that the number and timing of paid vacation days to which French employees are entitled vary in a quasi-random way from year to year along with the dates of public holidays. Self-employed workers do not benefit from public holidays, but we show that a large fraction of them substitute a day of unpaid leisure for a day of paid work whenever their spouse gets an extra day of paid leave. (JEL D12, D91, J22, J23)",
+            "url": "https://doi.org/10.1257/app.20220184",
+            "doi": "10.1257/app.20220184",
+            "journalTitle": "American Economic Journal Applied Economics",
+            "volume": "16",
+            "issue": "1",
+            "page": "351-376"
           },
           {
             "source": "AEJ Applied",
@@ -86992,6 +87045,23 @@
           },
           {
             "source": "AEJ Policy",
+            "title": "Eliminating Fares to Expand Opportunities: Experimental Evidence on the Impacts of Free Public Transportation on Economic and Social Disparities",
+            "authors": [
+              "Rebecca Brough",
+              "Matthew Freedman",
+              "David C. Phillips"
+            ],
+            "date": "2025-08-01",
+            "abstract": "We conduct a randomized controlled trial to study the employment effects of providing free public transportation to individuals with low incomes. A temporary subsidy that reduces the price of transit to zero has no significant effects on individuals’ paid hours worked or earnings. Using rich administrative data, we also explore a range of other outcomes. We find suggestive evidence that transit subsidies improve measures of financial and physical health. (JEL G51, J22, J31, L92, L98, R48)",
+            "url": "https://doi.org/10.1257/pol.20230460",
+            "doi": "10.1257/pol.20230460",
+            "journalTitle": "American Economic Journal Economic Policy",
+            "volume": "17",
+            "issue": "3",
+            "page": "1-34"
+          },
+          {
+            "source": "AEJ Policy",
             "title": "Closing the Gender Gap in Patenting: Evidence from a Randomized Control Trial at the USPTO",
             "authors": [
               "Nicholas A. Pairolero",
@@ -87008,23 +87078,6 @@
             "volume": "17",
             "issue": "3",
             "page": "281-310"
-          },
-          {
-            "source": "AEJ Policy",
-            "title": "Eliminating Fares to Expand Opportunities: Experimental Evidence on the Impacts of Free Public Transportation on Economic and Social Disparities",
-            "authors": [
-              "Rebecca Brough",
-              "Matthew Freedman",
-              "David C. Phillips"
-            ],
-            "date": "2025-08-01",
-            "abstract": "We conduct a randomized controlled trial to study the employment effects of providing free public transportation to individuals with low incomes. A temporary subsidy that reduces the price of transit to zero has no significant effects on individuals’ paid hours worked or earnings. Using rich administrative data, we also explore a range of other outcomes. We find suggestive evidence that transit subsidies improve measures of financial and physical health. (JEL G51, J22, J31, L92, L98, R48)",
-            "url": "https://doi.org/10.1257/pol.20230460",
-            "doi": "10.1257/pol.20230460",
-            "journalTitle": "American Economic Journal Economic Policy",
-            "volume": "17",
-            "issue": "3",
-            "page": "1-34"
           },
           {
             "source": "AEJ Policy",
@@ -88895,6 +88948,19 @@
           },
           {
             "source": "AEJ Macro",
+            "title": "Front Matter",
+            "authors": [],
+            "date": "2026-04-01",
+            "abstract": "",
+            "url": "https://doi.org/10.1257/mac.18.2.i",
+            "doi": "10.1257/mac.18.2.i",
+            "journalTitle": "American Economic Journal Macroeconomics",
+            "volume": "18",
+            "issue": "2",
+            "page": "i-vi"
+          },
+          {
+            "source": "AEJ Macro",
             "title": "Optimism about Graduation and College Financial Aid",
             "authors": [
               "Emily G. Moschini",
@@ -88909,19 +88975,6 @@
             "volume": "18",
             "issue": "2",
             "page": "148-187"
-          },
-          {
-            "source": "AEJ Macro",
-            "title": "Front Matter",
-            "authors": [],
-            "date": "2026-04-01",
-            "abstract": "",
-            "url": "https://doi.org/10.1257/mac.18.2.i",
-            "doi": "10.1257/mac.18.2.i",
-            "journalTitle": "American Economic Journal Macroeconomics",
-            "volume": "18",
-            "issue": "2",
-            "page": "i-vi"
           },
           {
             "source": "AEJ Macro",
@@ -94950,6 +95003,20 @@
           },
           {
             "source": "JPubE",
+            "title": "Intertemporal substitution in response to non-linear health insurance contracts",
+            "authors": [
+              "Katlyn Hettinger"
+            ],
+            "date": "2026-06-01",
+            "abstract": "I explore how non-linear health insurance contracts allow consumers to substitute healthcare in one period for healthcare in another period by increasing consumption in the year the annual deductible was met and decreasing future consumption. I exploit variation in the timing of an injury that generates significant healthcare expenses to identify the causal effect of meeting the deductible on healthcare consumption in the following year. Estimates indicate that there is intertemporal substitution across years in healthcare consumption and that consumers are able to strategically respond to non-linear pricing schemes to undermine the potential savings from deductible plans.",
+            "url": "https://doi.org/10.1016/j.jpubeco.2026.105642",
+            "doi": "10.1016/j.jpubeco.2026.105642",
+            "journalTitle": "Journal of Public Economics",
+            "volume": "258",
+            "page": "105642"
+          },
+          {
+            "source": "JPubE",
             "title": "Can early public childcare reduce child penalties? Evidence from Germany",
             "authors": [
               "Lisa-Marie Duletzki",
@@ -94962,20 +95029,6 @@
             "journalTitle": "Journal of Public Economics",
             "volume": "258",
             "page": "105651"
-          },
-          {
-            "source": "JPubE",
-            "title": "Intertemporal substitution in response to non-linear health insurance contracts",
-            "authors": [
-              "Katlyn Hettinger"
-            ],
-            "date": "2026-06-01",
-            "abstract": "I explore how non-linear health insurance contracts allow consumers to substitute healthcare in one period for healthcare in another period by increasing consumption in the year the annual deductible was met and decreasing future consumption. I exploit variation in the timing of an injury that generates significant healthcare expenses to identify the causal effect of meeting the deductible on healthcare consumption in the following year. Estimates indicate that there is intertemporal substitution across years in healthcare consumption and that consumers are able to strategically respond to non-linear pricing schemes to undermine the potential savings from deductible plans.",
-            "url": "https://doi.org/10.1016/j.jpubeco.2026.105642",
-            "doi": "10.1016/j.jpubeco.2026.105642",
-            "journalTitle": "Journal of Public Economics",
-            "volume": "258",
-            "page": "105642"
           },
           {
             "source": "JPubE",
@@ -102421,20 +102474,6 @@
           },
           {
             "source": "JDE",
-            "title": "Trade, storage, and climate extremes: Theory and evidence from Sub-Saharan Africa",
-            "authors": [
-              "Charlotte Janssens"
-            ],
-            "date": "2026-06-01",
-            "abstract": "Climate extremes increasingly threaten food security in developing countries. This paper develops a dynamic stochastic model integrating consumption smoothing, storage, and trade to examine how agricultural markets buffer climate-induced food shortages. The theoretical framework provides new insights on the role of household market transaction costs, borrowing constraints, and spatiotemporal climate patterns. Building on the theory, the paper conducts a large-scale empirical analysis of food insecurity, climate extremes, and travel times at quarterly and subnational level across 12 Sub-Saharan African countries. The empirical results show that local dry conditions exacerbate food insecurity more severely in regions with longer travel times to cities, while country-level dry conditions have stronger effects in regions farther from ports. Countries’ import capacity and stocks buffer the food insecurity impact of country-level climate extremes. Some empirical results diverge from the theoretical predictions, pointing to the need for further research on the functioning of market-based consumption smoothing.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103761",
-            "doi": "10.1016/j.jdeveco.2026.103761",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "182",
-            "page": "103761"
-          },
-          {
-            "source": "JDE",
             "title": "Desired fertility, realized fertility and the effects of China's Universal Two-Child Policy∗",
             "authors": [
               "Hanming Fang",
@@ -102447,6 +102486,20 @@
             "journalTitle": "Journal of Development Economics",
             "volume": "182",
             "page": "103796"
+          },
+          {
+            "source": "JDE",
+            "title": "Trade, storage, and climate extremes: Theory and evidence from Sub-Saharan Africa",
+            "authors": [
+              "Charlotte Janssens"
+            ],
+            "date": "2026-06-01",
+            "abstract": "Climate extremes increasingly threaten food security in developing countries. This paper develops a dynamic stochastic model integrating consumption smoothing, storage, and trade to examine how agricultural markets buffer climate-induced food shortages. The theoretical framework provides new insights on the role of household market transaction costs, borrowing constraints, and spatiotemporal climate patterns. Building on the theory, the paper conducts a large-scale empirical analysis of food insecurity, climate extremes, and travel times at quarterly and subnational level across 12 Sub-Saharan African countries. The empirical results show that local dry conditions exacerbate food insecurity more severely in regions with longer travel times to cities, while country-level dry conditions have stronger effects in regions farther from ports. Countries’ import capacity and stocks buffer the food insecurity impact of country-level climate extremes. Some empirical results diverge from the theoretical predictions, pointing to the need for further research on the functioning of market-based consumption smoothing.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103761",
+            "doi": "10.1016/j.jdeveco.2026.103761",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "182",
+            "page": "103761"
           },
           {
             "source": "JDE",
@@ -102934,20 +102987,6 @@
           },
           {
             "source": "JDE",
-            "title": "Higher education expansion and the rural–urban gap in secondary schooling and labor outcomes: Evidence from China’s 1999 reform",
-            "authors": [
-              "Ruoming Zhang"
-            ],
-            "date": "2026-04-01",
-            "abstract": "This study examines how China’s 1999 expansion of university admissions reshaped rural and urban students’ academic high-school choices and, in turn, rural–urban gaps in schooling and employment. Treating the nationwide expansion of tertiary capacity as an exogenous shock, we use microdata from the 2015 1% Population Sample Survey of China to estimate difference-in-differences models with county and cohort fixed effects. Relative to comparable urban cohorts, rural students exposed to the reform were 2.9 percentage points more likely to complete the academic high school track and accumulated an additional 0.26 years of schooling. The expansion also reallocated rural workers away from low-skill employment by 5.1 percentage points. These findings indicate a strong indirect channel operating through upper-secondary choices, while underscoring the need for complementary investments in rural upper-secondary schools and local non-farm labor markets. The evidence is consistent with changes in expectations and application behavior at the upper-secondary transition: national tertiary expansion increased the perceived attainability of the academic track for rural cohorts, inducing adjustments in continuation decisions.",
-            "url": "https://doi.org/10.1016/j.jdeveco.2026.103721",
-            "doi": "10.1016/j.jdeveco.2026.103721",
-            "journalTitle": "Journal of Development Economics",
-            "volume": "181",
-            "page": "103721"
-          },
-          {
-            "source": "JDE",
             "title": "Psychological barriers to participation in the labor market: Evidence from rural Ghana",
             "authors": [
               "Leandro Carvalho",
@@ -102964,6 +103003,20 @@
             "journalTitle": "Journal of Development Economics",
             "volume": "181",
             "page": "103734"
+          },
+          {
+            "source": "JDE",
+            "title": "Higher education expansion and the rural–urban gap in secondary schooling and labor outcomes: Evidence from China’s 1999 reform",
+            "authors": [
+              "Ruoming Zhang"
+            ],
+            "date": "2026-04-01",
+            "abstract": "This study examines how China’s 1999 expansion of university admissions reshaped rural and urban students’ academic high-school choices and, in turn, rural–urban gaps in schooling and employment. Treating the nationwide expansion of tertiary capacity as an exogenous shock, we use microdata from the 2015 1% Population Sample Survey of China to estimate difference-in-differences models with county and cohort fixed effects. Relative to comparable urban cohorts, rural students exposed to the reform were 2.9 percentage points more likely to complete the academic high school track and accumulated an additional 0.26 years of schooling. The expansion also reallocated rural workers away from low-skill employment by 5.1 percentage points. These findings indicate a strong indirect channel operating through upper-secondary choices, while underscoring the need for complementary investments in rural upper-secondary schools and local non-farm labor markets. The evidence is consistent with changes in expectations and application behavior at the upper-secondary transition: national tertiary expansion increased the perceived attainability of the academic track for rural cohorts, inducing adjustments in continuation decisions.",
+            "url": "https://doi.org/10.1016/j.jdeveco.2026.103721",
+            "doi": "10.1016/j.jdeveco.2026.103721",
+            "journalTitle": "Journal of Development Economics",
+            "volume": "181",
+            "page": "103721"
           },
           {
             "source": "JDE",
@@ -108320,6 +108373,49 @@
       "records": [
         {
           "source": "CEPR",
+          "title": "Investment Targets as Reference Points",
+          "authors": [
+            "Petra Vokata",
+            "Aleksi Pitkäjärvi",
+            "Matteo Vacca"
+          ],
+          "date": "2026-07-11",
+          "abstract": "We provide the first evidence of forward-looking reference points in investor behavior. Combining administrative data on option traders with a stacked difference-in-differences design, we show that investors' propensity to sell options spikes precisely when the underlying asset crosses the strike price, which retail investors frequently select to match their target price. The effect is difficult to explain using the standard disposition effect, nominal returns, salience, option Greeks, or complex option trading strategies. Moreover, the effect is present only for options bought out of the money, for which the strike price acts as a natural target, but absent for options bought in the money, for which it does not. The evidence is most consistent with investors evaluating gains and losses relative to a forward-looking target, in sharp contrast with the backward-looking purchase price widely used in the disposition effect literature. Our findings suggest that standard tests of reference dependence in selling decisions are misspecified when investors evaluate outcomes relative to reference points other than the purchase price.",
+          "url": "https://cepr.org/publications/dp21739",
+          "sourceId": "DP21739",
+          "programmeAreas": "Asset Pricing"
+        },
+        {
+          "source": "CEPR",
+          "title": "Household Responses to Phantom Riches",
+          "authors": [
+            "Petra Vokata",
+            "Samuli Knüpfer",
+            "Erkki Vihriälä"
+          ],
+          "date": "2026-07-11",
+          "abstract": "We study the consequences of investment fraud victimization using unique administrative data on Ponzi scheme investors. A matched control event-study design shows that the victims experience a six percent annual labor income loss. Income first declines when an investor joins the scheme, consistent with distorted beliefs lowering labor supply. The scheme’s collapse triggers a further decrease, which we attribute to financial stress. Investors also face higher indebtedness and tilt their portfolios away from delegated investments. The income loss persists in the long run, equals twice the direct investment loss, and substantially adds to the social cost of fraud.",
+          "url": "https://cepr.org/publications/dp21738",
+          "sourceId": "DP21738",
+          "programmeAreas": "Asset Pricing"
+        },
+        {
+          "source": "CEPR",
+          "title": "Partisan Media Ownership, News Content, and Policy Preferences",
+          "authors": [
+            "Mathieu Couttenier",
+            "Sophie Hatte",
+            "Thomas Taylor",
+            "Stephanos Vlachos"
+          ],
+          "date": "2026-07-10",
+          "abstract": "We study how partisan newspaper ownership shapes news content, media demand, and policy preferences. Our setting is the 2010 takeover of the Basler Zeitung, a leading Swiss regional daily, by owners affiliated with the conservative Swiss People's Party (SVP), and its 2018 sale to a nonpartisan media group. We combine over three million articles from six German-language Swiss newspapers with municipality-level circulation data and outcomes from 160 federal referendums over twenty years. Using difference-in-differences designs that compare the Basler Zeitung to control-group newspapers and exploit cross-municipality variation in pre-takeover penetration, we trace the effects of ownership along the full chain from content to readership and voting. Partisan ownership shifts coverage toward the SVP platform, especially before referendum votes and on party-sponsored proposals. Circulation declines by 28.8 percent during partisan ownership. Losses are largest in historically left-aligned municipalities, but exposure to the newspaper remains substantial even there. At mean pre-takeover penetration, partisan ownership increases SVP-aligned vote shares by 0.34 percentage points across all referendums, implying a persuasion rate of 14.6 percent among retained, persuadable readers, with larger effects for referendums closely tied to the party platform. Overall, ownership induces both ideological sorting in media demand and persuasion among voters who remain exposed, with political effects concentrated in local environments where SVP positions are more prevalent or less strongly opposed.",
+          "url": "https://cepr.org/publications/dp21735",
+          "sourceId": "DP21735",
+          "programmeAreas": "Political Economy"
+        },
+        {
+          "source": "CEPR",
           "title": "Tha Alpha Politocal Male",
           "authors": [
             "Marta Reynal-Querol",
@@ -108358,21 +108454,6 @@
         },
         {
           "source": "CEPR",
-          "title": "Partisan Media Ownership, News Content, and Policy Preferences",
-          "authors": [
-            "Mathieu Couttenier",
-            "Sophie Hatte",
-            "Thomas Taylor",
-            "Stephanos Vlachos"
-          ],
-          "date": "2026-07-10",
-          "abstract": "We study how partisan newspaper ownership shapes news content, media demand, and policy preferences. Our setting is the 2010 takeover of the Basler Zeitung, a leading Swiss regional daily, by owners affiliated with the conservative Swiss People's Party (SVP), and its 2018 sale to a nonpartisan media group. We combine over three million articles from six German-language Swiss newspapers with municipality-level circulation data and outcomes from 160 federal referendums over twenty years. Using difference-in-differences designs that compare the Basler Zeitung to control-group newspapers and exploit cross-municipality variation in pre-takeover penetration, we trace the effects of ownership along the full chain from content to readership and voting. Partisan ownership shifts coverage toward the SVP platform, especially before referendum votes and on party-sponsored proposals. Circulation declines by 28.8 percent during partisan ownership. Losses are largest in historically left-aligned municipalities, but exposure to the newspaper remains substantial even there. At mean pre-takeover penetration, partisan ownership increases SVP-aligned vote shares by 0.34 percentage points across all referendums, implying a persuasion rate of 14.6 percent among retained, persuadable readers, with larger effects for referendums closely tied to the party platform. Overall, ownership induces both ideological sorting in media demand and persuasion among voters who remain exposed, with political effects concentrated in local environments where SVP positions are more prevalent or less strongly opposed.",
-          "url": "https://cepr.org/publications/dp21735",
-          "sourceId": "DP21735",
-          "programmeAreas": "Political Economy"
-        },
-        {
-          "source": "CEPR",
           "title": "Artisanal and Small-Scale Mines in Africa: Where, When and Why",
           "authors": [
             "Mathieu Couttenier"
@@ -108382,51 +108463,6 @@
           "url": "https://cepr.org/publications/dp21736",
           "sourceId": "DP21736",
           "programmeAreas": "Development Economics, Political Economy"
-        },
-        {
-          "source": "CEPR",
-          "title": "Digitalization and Credit Markets: Evidence from eInvoicing",
-          "authors": [
-            "David Martinez-Miera",
-            "Alejandro Casado",
-            "Marco Giometti",
-            "Jose Gutierrez",
-            "Alexandra Matyunina",
-            "Tammaro Terracciano"
-          ],
-          "date": "2026-07-09",
-          "abstract": "We document the effects of electronic invoicing (eInvoicing) on credit markets. By making invoices more standardized, verifiable, and harder to falsify, eInvoicing changes lenders’ information sets, facilitating invoice-based financing and credit risk assessment. We exploit a regional eInvoicing mandate and administrative credit data using a difference-in-differences design to provide three main insights. First, credit reallocates toward firms already relying on invoice-based credit (“invoice firms”) and away from non-invoice firms. Second, the cost of (non-)invoice credit falls (rises) for (non-)invoice firms, consistent with a supply-driven mechanism. Third, banks’ information production changes: eInvoicing widens (reduces) the dispersion of rates and banks’ risk assessments and improves (worsens) their predictive accuracy for (non-)invoice firms. Overall, eInvoicing reshapes credit market outcomes, with uneven effects across borrowers.",
-          "url": "https://cepr.org/publications/dp21728",
-          "sourceId": "DP21728",
-          "programmeAreas": "Banking and Corporate Finance"
-        },
-        {
-          "source": "CEPR",
-          "title": "Bank Runs, Lender of Last Resort, and Liquidity Regulation",
-          "authors": [
-            "Toni Ahnert",
-            "Kartik Anand"
-          ],
-          "date": "2026-07-09",
-          "abstract": "We study the liquidity choice of a bank subject to rollover risk and support from a lender of last resort (LLR) and study the consequences for bank stability, funding costs, and liquidity regulation. The liquidity choice balances forgoing profitable yet illiquid investment with fewer panic runs and cheaper debt. A higher LLR penalty rate increases bank liquidity and has a V-shaped effect on ex-ante bank stability. Turning to normative implications, the availability of the LLR reduces welfare for a large social cost of bank failure. The anticipation of ex-post support mitigates panic runs but induces lower bank liquidity ex ante, which increases funding costs and the frequency of bank failure. Liquidity regulation aligns private with social incentives and increases the social value of LLR support.",
-          "url": "https://cepr.org/publications/dp21729",
-          "sourceId": "DP21729",
-          "programmeAreas": "Banking and Corporate Finance"
-        },
-        {
-          "source": "CEPR",
-          "title": "The Political Economy of Imperial Trade Policies",
-          "authors": [
-            "Giovanni Facchini",
-            "Roberto Bonfatti",
-            "Peri A Silva",
-            "Ling Zhou"
-          ],
-          "date": "2026-07-09",
-          "abstract": "During the 19th century, colonial empires expanded substantially, with at their heart flourishing trade relationships between the imperial power and its colonies. Notably, imperial powers adopted distinct commercial strategies: while some pursued an ``open door'' policy, others implemented preferential tariff regimes. This paper introduces the first comprehensive dataset documenting the trade policies of the major colonial empires from 1815 to 1960. We develop a theoretical framework that identifies three central determinants of these policies: inter--imperial competition, the progressive extension of the franchise in the imperial power and variation in imperial institutional structure. We then evaluate the model's predictions using the newly assembled dataset, and find robust empirical support for its key implications.",
-          "url": "https://cepr.org/publications/dp21732",
-          "sourceId": "DP21732",
-          "programmeAreas": "Economic History, International Trade and Regional Economics"
         },
         {
           "source": "CEPR",
@@ -108440,20 +108476,6 @@
           "url": "https://cepr.org/publications/dp21730",
           "sourceId": "DP21730",
           "programmeAreas": "Monetary Economics and Fluctuations, Asset Pricing"
-        },
-        {
-          "source": "CEPR",
-          "title": "Globalisation, Income, and Welfare: Imported Goods Variety and Quality",
-          "authors": [
-            "Céline Azémar",
-            "Markus Eberhardt",
-            "Rodolphe Desbordes"
-          ],
-          "date": "2026-07-09",
-          "abstract": "Did globalisation benefit consumers in poor countries? Using data on trade in goods for 138 countries, we measure the welfare gains from wider variety and higher quality of imported goods over the past quarter-century. The variety gains are large, a median 19 percent fall in the cost of living, and strongly pro-poor: poorer countries gained twice as much as richer ones. Because they derive from falling trade costs, variety gains made poor countries richer in real consumption even in the absence of income growth. Quality, by contrast, tracks income, and because income barely converged, neither did quality.",
-          "url": "https://cepr.org/publications/dp21731",
-          "sourceId": "DP21731",
-          "programmeAreas": "International Trade and Regional Economics"
         },
         {
           "source": "CEPR",
@@ -108483,6 +108505,65 @@
           "url": "https://cepr.org/publications/dp21726",
           "sourceId": "DP21726",
           "programmeAreas": "Development Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Globalisation, Income, and Welfare: Imported Goods Variety and Quality",
+          "authors": [
+            "Céline Azémar",
+            "Markus Eberhardt",
+            "Rodolphe Desbordes"
+          ],
+          "date": "2026-07-09",
+          "abstract": "Did globalisation benefit consumers in poor countries? Using data on trade in goods for 138 countries, we measure the welfare gains from wider variety and higher quality of imported goods over the past quarter-century. The variety gains are large, a median 19 percent fall in the cost of living, and strongly pro-poor: poorer countries gained twice as much as richer ones. Because they derive from falling trade costs, variety gains made poor countries richer in real consumption even in the absence of income growth. Quality, by contrast, tracks income, and because income barely converged, neither did quality.",
+          "url": "https://cepr.org/publications/dp21731",
+          "sourceId": "DP21731",
+          "programmeAreas": "International Trade and Regional Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "The Political Economy of Imperial Trade Policies",
+          "authors": [
+            "Giovanni Facchini",
+            "Roberto Bonfatti",
+            "Peri A Silva",
+            "Ling Zhou"
+          ],
+          "date": "2026-07-09",
+          "abstract": "During the 19th century, colonial empires expanded substantially, with at their heart flourishing trade relationships between the imperial power and its colonies. Notably, imperial powers adopted distinct commercial strategies: while some pursued an ``open door'' policy, others implemented preferential tariff regimes. This paper introduces the first comprehensive dataset documenting the trade policies of the major colonial empires from 1815 to 1960. We develop a theoretical framework that identifies three central determinants of these policies: inter--imperial competition, the progressive extension of the franchise in the imperial power and variation in imperial institutional structure. We then evaluate the model's predictions using the newly assembled dataset, and find robust empirical support for its key implications.",
+          "url": "https://cepr.org/publications/dp21732",
+          "sourceId": "DP21732",
+          "programmeAreas": "Economic History, International Trade and Regional Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Bank Runs, Lender of Last Resort, and Liquidity Regulation",
+          "authors": [
+            "Toni Ahnert",
+            "Kartik Anand"
+          ],
+          "date": "2026-07-09",
+          "abstract": "We study the liquidity choice of a bank subject to rollover risk and support from a lender of last resort (LLR) and study the consequences for bank stability, funding costs, and liquidity regulation. The liquidity choice balances forgoing profitable yet illiquid investment with fewer panic runs and cheaper debt. A higher LLR penalty rate increases bank liquidity and has a V-shaped effect on ex-ante bank stability. Turning to normative implications, the availability of the LLR reduces welfare for a large social cost of bank failure. The anticipation of ex-post support mitigates panic runs but induces lower bank liquidity ex ante, which increases funding costs and the frequency of bank failure. Liquidity regulation aligns private with social incentives and increases the social value of LLR support.",
+          "url": "https://cepr.org/publications/dp21729",
+          "sourceId": "DP21729",
+          "programmeAreas": "Banking and Corporate Finance"
+        },
+        {
+          "source": "CEPR",
+          "title": "Digitalization and Credit Markets: Evidence from eInvoicing",
+          "authors": [
+            "David Martinez-Miera",
+            "Alejandro Casado",
+            "Marco Giometti",
+            "Jose Gutierrez",
+            "Alexandra Matyunina",
+            "Tammaro Terracciano"
+          ],
+          "date": "2026-07-09",
+          "abstract": "We document the effects of electronic invoicing (eInvoicing) on credit markets. By making invoices more standardized, verifiable, and harder to falsify, eInvoicing changes lenders’ information sets, facilitating invoice-based financing and credit risk assessment. We exploit a regional eInvoicing mandate and administrative credit data using a difference-in-differences design to provide three main insights. First, credit reallocates toward firms already relying on invoice-based credit (“invoice firms”) and away from non-invoice firms. Second, the cost of (non-)invoice credit falls (rises) for (non-)invoice firms, consistent with a supply-driven mechanism. Third, banks’ information production changes: eInvoicing widens (reduces) the dispersion of rates and banks’ risk assessments and improves (worsens) their predictive accuracy for (non-)invoice firms. Overall, eInvoicing reshapes credit market outcomes, with uneven effects across borrowers.",
+          "url": "https://cepr.org/publications/dp21728",
+          "sourceId": "DP21728",
+          "programmeAreas": "Banking and Corporate Finance"
         },
         {
           "source": "CEPR",
@@ -108567,32 +108648,6 @@
         },
         {
           "source": "CEPR",
-          "title": "ESG is Dead, They Say. Long Live TERRA",
-          "authors": [
-            "Patrick Bolton",
-            "Alison LaFrance",
-            "Beatrice Weder di Mauro"
-          ],
-          "date": "2026-07-06",
-          "abstract": "Environmental, Social, and Governance (ESG) investment has moved in less than a decade from dominant paradigm to contested terrain. This paper examines the rise and recent retreat of ESG in corporate governance and financial markets. We document a marked decline in ESG engagement across corporate commitments, investor coalitions, and corporate communications. While the backlash is most visible in the United States, similar patterns appear globally, indicating deeper structural weaknesses in the ESG model. ESG relied heavily on voluntary coordination and the promise that firms could “do well by doing good”—claims that proved fragile under political and market pressure. We argue that sustainability efforts should refocus on environmental risk through a narrower framework: Transition, Emissions, and Resource Risk Accountability (TERRA).",
-          "url": "https://cepr.org/publications/dp21718",
-          "sourceId": "DP21718",
-          "programmeAreas": "Banking and Corporate Finance, Climate Change and the Environment"
-        },
-        {
-          "source": "CEPR",
-          "title": "Can there be Too Much Finance? A Complex Answer to a Simple Question",
-          "authors": [
-            "Thorsten Beck"
-          ],
-          "date": "2026-07-06",
-          "abstract": "This paper provides a critical review of the Too Much Finance literature, both in its academic contribution and as response to the earlier finance and growth literature. We describe the academic origins and development of the finance and growth literature and discuss pitfalls with the commonly used indicators of financial development. We explore how the finance and growth research findings can be translated into policy recommendations including with respect to the trade-off between growth and stability. Finally, we argue that the the question of ‘can there be too much finance’ contains actually three questions: can there be too much credit, can there be too large a financial sector, and can there be too much financial development.",
-          "url": "https://cepr.org/publications/dp21714",
-          "sourceId": "DP21714",
-          "programmeAreas": "Banking and Corporate Finance"
-        },
-        {
-          "source": "CEPR",
           "title": "Biased Promotions",
           "authors": [
             "Daniel Ferreira",
@@ -108620,6 +108675,32 @@
         },
         {
           "source": "CEPR",
+          "title": "ESG is Dead, They Say. Long Live TERRA",
+          "authors": [
+            "Patrick Bolton",
+            "Alison LaFrance",
+            "Beatrice Weder di Mauro"
+          ],
+          "date": "2026-07-06",
+          "abstract": "Environmental, Social, and Governance (ESG) investment has moved in less than a decade from dominant paradigm to contested terrain. This paper examines the rise and recent retreat of ESG in corporate governance and financial markets. We document a marked decline in ESG engagement across corporate commitments, investor coalitions, and corporate communications. While the backlash is most visible in the United States, similar patterns appear globally, indicating deeper structural weaknesses in the ESG model. ESG relied heavily on voluntary coordination and the promise that firms could “do well by doing good”—claims that proved fragile under political and market pressure. We argue that sustainability efforts should refocus on environmental risk through a narrower framework: Transition, Emissions, and Resource Risk Accountability (TERRA).",
+          "url": "https://cepr.org/publications/dp21718",
+          "sourceId": "DP21718",
+          "programmeAreas": "Banking and Corporate Finance, Climate Change and the Environment"
+        },
+        {
+          "source": "CEPR",
+          "title": "Can there be Too Much Finance? A Complex Answer to a Simple Question",
+          "authors": [
+            "Thorsten Beck"
+          ],
+          "date": "2026-07-06",
+          "abstract": "This paper provides a critical review of the Too Much Finance literature, both in its academic contribution and as response to the earlier finance and growth literature. We describe the academic origins and development of the finance and growth literature and discuss pitfalls with the commonly used indicators of financial development. We explore how the finance and growth research findings can be translated into policy recommendations including with respect to the trade-off between growth and stability. Finally, we argue that the the question of ‘can there be too much finance’ contains actually three questions: can there be too much credit, can there be too large a financial sector, and can there be too much financial development.",
+          "url": "https://cepr.org/publications/dp21714",
+          "sourceId": "DP21714",
+          "programmeAreas": "Banking and Corporate Finance"
+        },
+        {
+          "source": "CEPR",
           "title": "Uptown Worlds: Directional Bias and House Prices in U.S. Cities",
           "authors": [
             "Ferdinand Rauch",
@@ -108630,21 +108711,6 @@
           "url": "https://cepr.org/publications/dp21713",
           "sourceId": "DP21713",
           "programmeAreas": "International Trade and Regional Economics"
-        },
-        {
-          "source": "CEPR",
-          "title": "Macroprudential Policy and Innovation: Evidence from European Countries",
-          "authors": [
-            "Xuan Viet Ho",
-            "Brigitte Granville",
-            "Luu Duc Toan Huynh",
-            "Steven Ongena"
-          ],
-          "date": "2026-07-06",
-          "abstract": "We examine the effect of macroprudential policy on innovation across 21 European countries from 1990 to 2021. Using 401,755 patents linked to 2,844 firms, we find that macroprudential tightening reduces both the quantity and quality of innovation. One standard deviation increase in the overall macroprudential policy index is associated with approximately a 10.1 percent decline in patent count and an 8.4 percent decline in adjusted forward citations. The effect is persistent and robust across three identification strategies: a multi-way fixed effects specification, an instrumental variable approach, and a difference-in-differences design exploiting the implementation of the European Union’s macroprudential “single rulebook” (CRR/CRD IV). The effect operates through the credit channel, is amplified for financially constrained firms, and is driven by credit-oriented, borrower-targeted, and credit cycle-smoothing instruments. Financial resilience-building instruments deliver no short term cost and possibly generate positive innovation effects at long horizons. The findings suggest that the macroprudential toolkit carries differentiated economic costs across instrument categories.",
-          "url": "https://cepr.org/publications/dp21715",
-          "sourceId": "DP21715",
-          "programmeAreas": "Banking and Corporate Finance"
         },
         {
           "source": "CEPR",
@@ -108663,6 +108729,21 @@
         },
         {
           "source": "CEPR",
+          "title": "Macroprudential Policy and Innovation: Evidence from European Countries",
+          "authors": [
+            "Xuan Viet Ho",
+            "Brigitte Granville",
+            "Luu Duc Toan Huynh",
+            "Steven Ongena"
+          ],
+          "date": "2026-07-06",
+          "abstract": "We examine the effect of macroprudential policy on innovation across 21 European countries from 1990 to 2021. Using 401,755 patents linked to 2,844 firms, we find that macroprudential tightening reduces both the quantity and quality of innovation. One standard deviation increase in the overall macroprudential policy index is associated with approximately a 10.1 percent decline in patent count and an 8.4 percent decline in adjusted forward citations. The effect is persistent and robust across three identification strategies: a multi-way fixed effects specification, an instrumental variable approach, and a difference-in-differences design exploiting the implementation of the European Union’s macroprudential “single rulebook” (CRR/CRD IV). The effect operates through the credit channel, is amplified for financially constrained firms, and is driven by credit-oriented, borrower-targeted, and credit cycle-smoothing instruments. Financial resilience-building instruments deliver no short term cost and possibly generate positive innovation effects at long horizons. The findings suggest that the macroprudential toolkit carries differentiated economic costs across instrument categories.",
+          "url": "https://cepr.org/publications/dp21715",
+          "sourceId": "DP21715",
+          "programmeAreas": "Banking and Corporate Finance"
+        },
+        {
+          "source": "CEPR",
           "title": "Multi-Project Collaborations",
           "authors": [
             "Charles Angelucci",
@@ -108673,6 +108754,19 @@
           "url": "https://cepr.org/publications/dp21702",
           "sourceId": "DP21702",
           "programmeAreas": "Organizational Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Addressing the EU’s Fiscal Dilemma: From ex-post Transfers to ex-ante Resilience",
+          "authors": [
+            "Georg Kirchsteiger",
+            "Martin Larch"
+          ],
+          "date": "2026-07-05",
+          "abstract": "The EU’s fiscal governance framework was built to contribute to overall macroeconomic stability through compliance with fiscal rules and the commitment not to bail-out countries in trouble. Yet successive crises have revealed vulnerabilities under systemic stress: countries with a propensity to run deficits push frugal ones into ex-post bail-out arrangements to avert collapse, thus undermining the ex-ante credibility of the framework. The absence of a permanent, preventive instrument forces the Union to oscillate between leniency and emergency intervention. A permanent RRF-like mechanism - linking EU funds to reform and investment projects - offers an incentive compatible solution and a possible bridge to a larger EU budget.",
+          "url": "https://cepr.org/publications/dp21709",
+          "sourceId": "DP21709",
+          "programmeAreas": "Public Economics"
         },
         {
           "source": "CEPR",
@@ -108704,6 +108798,20 @@
         },
         {
           "source": "CEPR",
+          "title": "Making Teenagers Read Newspapers. A Nationwide Experiment in French High Schools",
+          "authors": [
+            "Simon Briole",
+            "Julia Cage",
+            "Andrea Prat"
+          ],
+          "date": "2026-07-05",
+          "abstract": "Despite unprecedented access to information in the digital age, young citizens face growing challenges related to news consumption and misinformation. This large-scale randomized controlled trial examines the impact of two complementary interventions designed to foster media literacy and the consumption of high-quality news among high-school students, implemented in France over the 2024-25 academic year. The study involves 243 high schools (for a total number of 9,628 students), randomly assigned to a control group or to receive one or both of the following interventions: (i) a one-year free digital subscription to the leading national newspaper, and (ii) media education modules implemented by teachers. Exploiting unique data on students' actual online news consumption, we document a very large uptake of the free subscription, which translates into persistent and large increases in news consumption (+0.49 to 0.60 sd) and demand for future news, including an 8pp increase in paid subscriptions nearly a year after the intervention. We also observe a 0.20 to 0.31 sd increase in news knowledge for students enrolled in deprived schools, reducing baseline information inequality by 45-70%. Finally, we show that both free news access and media education improve media literacy skills (+0.08 to 0.26 sd), with larger effects among students taught by teachers with prior experience in media education.",
+          "url": "https://cepr.org/publications/dp21706",
+          "sourceId": "DP21706",
+          "programmeAreas": "Political Economy, Public Economics"
+        },
+        {
+          "source": "CEPR",
           "title": "Enforcement Spillovers and the Efficiency Costs of Means-Tested Transfers: Evidence from Workplace Networks",
           "authors": [
             "Joan Vilá",
@@ -108732,34 +108840,6 @@
         },
         {
           "source": "CEPR",
-          "title": "Causal Inference for Social Network Formation",
-          "authors": [
-            "Maximilian Kasy",
-            "Elizabeth Linos",
-            "Sanaz Mobasseri"
-          ],
-          "date": "2026-07-05",
-          "abstract": "This paper develops a framework for identification, estimation, and inference on the causal mechanisms driving endogenous social network formation. Identification is challenging because of unobserved confounders and reverse causality; inference is complicated by questions of equilibrium and sampling. We leverage repeated observations of a network over time and random variation in initial ties to address challenges to causal identification. Our design-based approach sidesteps questions of sampling and asymptotics by treating both the set of nodes (individuals) and potential outcomes as non-random. We apply our approach to data from a large professional services firm, where new hires are randomly assigned to project teams within offices. We estimate the causal effect on tie formation of indirect ties, network degree, and local network density. Indirect ties have a strong and significant positive effect on tie formation, while the effects of degree and density are smaller and less robust.",
-          "url": "https://cepr.org/publications/dp21708",
-          "sourceId": "DP21708",
-          "programmeAreas": "Development Economics, Labour Economics, Organizational Economics, Public Economics"
-        },
-        {
-          "source": "CEPR",
-          "title": "Making Teenagers Read Newspapers. A Nationwide Experiment in French High Schools",
-          "authors": [
-            "Simon Briole",
-            "Julia Cage",
-            "Andrea Prat"
-          ],
-          "date": "2026-07-05",
-          "abstract": "Despite unprecedented access to information in the digital age, young citizens face growing challenges related to news consumption and misinformation. This large-scale randomized controlled trial examines the impact of two complementary interventions designed to foster media literacy and the consumption of high-quality news among high-school students, implemented in France over the 2024-25 academic year. The study involves 243 high schools (for a total number of 9,628 students), randomly assigned to a control group or to receive one or both of the following interventions: (i) a one-year free digital subscription to the leading national newspaper, and (ii) media education modules implemented by teachers. Exploiting unique data on students' actual online news consumption, we document a very large uptake of the free subscription, which translates into persistent and large increases in news consumption (+0.49 to 0.60 sd) and demand for future news, including an 8pp increase in paid subscriptions nearly a year after the intervention. We also observe a 0.20 to 0.31 sd increase in news knowledge for students enrolled in deprived schools, reducing baseline information inequality by 45-70%. Finally, we show that both free news access and media education improve media literacy skills (+0.08 to 0.26 sd), with larger effects among students taught by teachers with prior experience in media education.",
-          "url": "https://cepr.org/publications/dp21706",
-          "sourceId": "DP21706",
-          "programmeAreas": "Political Economy, Public Economics"
-        },
-        {
-          "source": "CEPR",
           "title": "Location Effects or Sorting? Evidence from Firm Relocation",
           "authors": [
             "Pauline Carry",
@@ -108774,30 +108854,44 @@
         },
         {
           "source": "CEPR",
-          "title": "Addressing the EU’s Fiscal Dilemma: From ex-post Transfers to ex-ante Resilience",
+          "title": "Causal Inference for Social Network Formation",
           "authors": [
-            "Georg Kirchsteiger",
-            "Martin Larch"
+            "Maximilian Kasy",
+            "Elizabeth Linos",
+            "Sanaz Mobasseri"
           ],
           "date": "2026-07-05",
-          "abstract": "The EU’s fiscal governance framework was built to contribute to overall macroeconomic stability through compliance with fiscal rules and the commitment not to bail-out countries in trouble. Yet successive crises have revealed vulnerabilities under systemic stress: countries with a propensity to run deficits push frugal ones into ex-post bail-out arrangements to avert collapse, thus undermining the ex-ante credibility of the framework. The absence of a permanent, preventive instrument forces the Union to oscillate between leniency and emergency intervention. A permanent RRF-like mechanism - linking EU funds to reform and investment projects - offers an incentive compatible solution and a possible bridge to a larger EU budget.",
-          "url": "https://cepr.org/publications/dp21709",
-          "sourceId": "DP21709",
-          "programmeAreas": "Public Economics"
+          "abstract": "This paper develops a framework for identification, estimation, and inference on the causal mechanisms driving endogenous social network formation. Identification is challenging because of unobserved confounders and reverse causality; inference is complicated by questions of equilibrium and sampling. We leverage repeated observations of a network over time and random variation in initial ties to address challenges to causal identification. Our design-based approach sidesteps questions of sampling and asymptotics by treating both the set of nodes (individuals) and potential outcomes as non-random. We apply our approach to data from a large professional services firm, where new hires are randomly assigned to project teams within offices. We estimate the causal effect on tie formation of indirect ties, network degree, and local network density. Indirect ties have a strong and significant positive effect on tie formation, while the effects of degree and density are smaller and less robust.",
+          "url": "https://cepr.org/publications/dp21708",
+          "sourceId": "DP21708",
+          "programmeAreas": "Development Economics, Labour Economics, Organizational Economics, Public Economics"
         },
         {
           "source": "CEPR",
-          "title": "Literature Review and Evidence Aggregation: A Toolkit for Applied Micro",
+          "title": "Expanding Opportunities: New Facts about the Placement of PhD Economists",
           "authors": [
-            "Peter Ganong",
-            "Avik Garg",
-            "Maximilian Kasy"
+            "Markus Eberhardt",
+            "Giovanni Facchini",
+            "Valeria Rueda"
           ],
           "date": "2026-07-05",
-          "abstract": "Consider an analyst interested in predicting the size of an effect. She has identified a set of prior published studies of similar effects. We provide a toolkit for (i) summarizing the prior literature, (ii) making predictions of effects in new contexts, and (iii) correcting for the bias from selectivity in the prior literature. We illustrate these methods with empirical examples from labor, public, behavioral, environmental, and development economics. Some of the tools are relevant even when only three prior studies are available. We show how it is possible to use covariates to transparently make predictions for a new context by reweighting prior estimates. The mean effect — after correcting for selectivity — is between 12% and 21% of the simple mean in our empirical examples. We conclude with a cookbook for practitioners producing meta-analyses.",
-          "url": "https://cepr.org/publications/dp21707",
-          "sourceId": "DP21707",
-          "programmeAreas": "Development Economics, Labour Economics, Public Economics"
+          "abstract": "Is the top of the economics profession becoming more insular? We study the placement of top PhD graduates over the past quarter-century, matching them to their advisors. Three trends point towards greater openness: graduates increasingly place outside academia, outside the US, and into a tech sector recruiting broadly across gender, ethnicity, and program prestige. The disaggregated picture is less reassuring: the Emerging South is largely sidelined in the global job market, East Asians face persistent gaps in top academic placement, and elite advisors continue to confer substantial advantages within academia. Tech placement, meanwhile, is dominated by a single employer.",
+          "url": "https://cepr.org/publications/dp21710",
+          "sourceId": "DP21710",
+          "programmeAreas": "Labour Economics, Public Economics"
+        },
+        {
+          "source": "CEPR",
+          "title": "Measuring the Value of Disability Insurance from Take-Up Decisions",
+          "authors": [
+            "Andreas Haller",
+            "Stefan Staubli"
+          ],
+          "date": "2026-07-05",
+          "abstract": "The central trade-off for designing Disability Insurance (DI) is between providing insurance to those in need while maintaining incentives to work. This paper develops a novel revealed-preference approach to identify the insurance value of DI benefits. We show that comparing the DI take-up response to a change in benefits versus a change in wages identifies the insurance value. Implementing our framework in Canada, we estimate that increasing DI benefits by $1 creates an additional disincentive cost of $0.60 but creates an insurance value of $2.20. Thus, our approach suggests that DI benefits are not overly generous in the Canadian context.",
+          "url": "https://cepr.org/publications/dp21704",
+          "sourceId": "DP21704",
+          "programmeAreas": "Public Economics"
         },
         {
           "source": "CEPR",
@@ -108817,30 +108911,17 @@
         },
         {
           "source": "CEPR",
-          "title": "Measuring the Value of Disability Insurance from Take-Up Decisions",
+          "title": "Literature Review and Evidence Aggregation: A Toolkit for Applied Micro",
           "authors": [
-            "Andreas Haller",
-            "Stefan Staubli"
+            "Peter Ganong",
+            "Avik Garg",
+            "Maximilian Kasy"
           ],
           "date": "2026-07-05",
-          "abstract": "The central trade-off for designing Disability Insurance (DI) is between providing insurance to those in need while maintaining incentives to work. This paper develops a novel revealed-preference approach to identify the insurance value of DI benefits. We show that comparing the DI take-up response to a change in benefits versus a change in wages identifies the insurance value. Implementing our framework in Canada, we estimate that increasing DI benefits by $1 creates an additional disincentive cost of $0.60 but creates an insurance value of $2.20. Thus, our approach suggests that DI benefits are not overly generous in the Canadian context.",
-          "url": "https://cepr.org/publications/dp21704",
-          "sourceId": "DP21704",
-          "programmeAreas": "Public Economics"
-        },
-        {
-          "source": "CEPR",
-          "title": "Expanding Opportunities: New Facts about the Placement of PhD Economists",
-          "authors": [
-            "Markus Eberhardt",
-            "Giovanni Facchini",
-            "Valeria Rueda"
-          ],
-          "date": "2026-07-05",
-          "abstract": "Is the top of the economics profession becoming more insular? We study the placement of top PhD graduates over the past quarter-century, matching them to their advisors. Three trends point towards greater openness: graduates increasingly place outside academia, outside the US, and into a tech sector recruiting broadly across gender, ethnicity, and program prestige. The disaggregated picture is less reassuring: the Emerging South is largely sidelined in the global job market, East Asians face persistent gaps in top academic placement, and elite advisors continue to confer substantial advantages within academia. Tech placement, meanwhile, is dominated by a single employer.",
-          "url": "https://cepr.org/publications/dp21710",
-          "sourceId": "DP21710",
-          "programmeAreas": "Labour Economics, Public Economics"
+          "abstract": "Consider an analyst interested in predicting the size of an effect. She has identified a set of prior published studies of similar effects. We provide a toolkit for (i) summarizing the prior literature, (ii) making predictions of effects in new contexts, and (iii) correcting for the bias from selectivity in the prior literature. We illustrate these methods with empirical examples from labor, public, behavioral, environmental, and development economics. Some of the tools are relevant even when only three prior studies are available. We show how it is possible to use covariates to transparently make predictions for a new context by reweighting prior estimates. The mean effect — after correcting for selectivity — is between 12% and 21% of the simple mean in our empirical examples. We conclude with a cookbook for practitioners producing meta-analyses.",
+          "url": "https://cepr.org/publications/dp21707",
+          "sourceId": "DP21707",
+          "programmeAreas": "Development Economics, Labour Economics, Public Economics"
         },
         {
           "source": "CEPR",
@@ -108918,6 +108999,21 @@
         },
         {
           "source": "CEPR",
+          "title": "Ports, Technology and Inter-City Trade: The Economics and Geopolitics of Evolving Maritime Transport Networks",
+          "authors": [
+            "Réka Juhász",
+            "Dávid Krisztián Nagy",
+            "Claudia Steinwender",
+            "Woan Foong Wong"
+          ],
+          "date": "2026-07-02",
+          "abstract": "Maritime transport remains the backbone of global trade, yet the port and shipping network that carries it has been transformed by containerization and related technological advances. Drawing on newly available granular data—digitized historical shipping records, georeferenced ship movements, and shipment-level routing information—we present five stylized facts on the structure and evolution of the maritime network. Global shipping activity is highly concentrated among a changing lineup of dominant top ports even as lower-ranked ports disperse, while state-owned Chinese port terminal operators increasingly account for these global volumes, boosting overall port operations while delivering efficiency gains mostly to Chinese vessels. We use these facts to organize a synthesis of a fast-growing literature: containerization reshaped which port cities could expand, reinforced hub-and-spoke concentration that yields large but localized welfare gains, embedded ports in multimodal networks that amplify the returns to infrastructure, and generated market power, congestion, and environmental costs. Together, this evidence shows how evolving maritime technologies simultaneously deepen global integration and heighten the economic and geopolitical importance of critical nodes in the transport network—and of who controls them.",
+          "url": "https://cepr.org/publications/dp21693",
+          "sourceId": "DP21693",
+          "programmeAreas": "International Trade and Regional Economics"
+        },
+        {
+          "source": "CEPR",
           "title": "The Power of Persistence: How Demand Shocks and Monetary Policy Shape Macroeconomic Outcomes",
           "authors": [
             "Fabrice Collard",
@@ -108932,18 +109028,15 @@
         },
         {
           "source": "CEPR",
-          "title": "Ports, Technology and Inter-City Trade: The Economics and Geopolitics of Evolving Maritime Transport Networks",
+          "title": "Prime vs. Subprime: Asymmetric Information and Equilibrium Securitization in a Business Cycle Model",
           "authors": [
-            "Réka Juhász",
-            "Dávid Krisztián Nagy",
-            "Claudia Steinwender",
-            "Woan Foong Wong"
+            "Federico Ravenna"
           ],
-          "date": "2026-07-02",
-          "abstract": "Maritime transport remains the backbone of global trade, yet the port and shipping network that carries it has been transformed by containerization and related technological advances. Drawing on newly available granular data—digitized historical shipping records, georeferenced ship movements, and shipment-level routing information—we present five stylized facts on the structure and evolution of the maritime network. Global shipping activity is highly concentrated among a changing lineup of dominant top ports even as lower-ranked ports disperse, while state-owned Chinese port terminal operators increasingly account for these global volumes, boosting overall port operations while delivering efficiency gains mostly to Chinese vessels. We use these facts to organize a synthesis of a fast-growing literature: containerization reshaped which port cities could expand, reinforced hub-and-spoke concentration that yields large but localized welfare gains, embedded ports in multimodal networks that amplify the returns to infrastructure, and generated market power, congestion, and environmental costs. Together, this evidence shows how evolving maritime technologies simultaneously deepen global integration and heighten the economic and geopolitical importance of critical nodes in the transport network—and of who controls them.",
-          "url": "https://cepr.org/publications/dp21693",
-          "sourceId": "DP21693",
-          "programmeAreas": "International Trade and Regional Economics"
+          "date": "2026-07-01",
+          "abstract": "We develop a general equilibrium model where loan securitization is an endogenous outcome in a credit market where information asymmetries lead to adverse selection across financial intermediaries. Securitization occurs when the resources saved by investors acquiring limited information about the risk-class of some borrowers outweigh the cost of being selected against by loan originators. This results in a time-varying market share of individually risk-priced loans held by banks, and of securitized loans held by the secondary market. We analyze the impact of conventional monetary policies and credit market policies in response to an increase in default risk, and discuss its welfare implications. Overall securitization allows more efficient funding of loans, at the expense of increased volatility in risky interest rates, consumption, and inflation over the business cycle.",
+          "url": "https://cepr.org/publications/dp21690",
+          "sourceId": "DP21690",
+          "programmeAreas": "Monetary Economics and Fluctuations"
         },
         {
           "source": "CEPR",
@@ -108971,48 +109064,6 @@
           "url": "https://cepr.org/publications/dp21692",
           "sourceId": "DP21692",
           "programmeAreas": "Monetary Economics and Fluctuations"
-        },
-        {
-          "source": "CEPR",
-          "title": "Louder than Rates: The Systematic Nature of Central Bank Communication",
-          "authors": [
-            "Tiziana Assenza",
-            "Fabrice Collard",
-            "Dogukan Guney",
-            "Philipp Wangner"
-          ],
-          "date": "2026-07-01",
-          "abstract": "Do central banks decide systematically how much to communicate when explaining their policy decisions? Using all U.S. Federal Open Market Committee policy statements since 1994, we measure communication effort through the change in Shannon entropy and estimate a forward-looking communication rule. We find that communication is systematic: the Federal Reserve communicates more when inflation is expected to exceed target and output is expected to fall below potential. This finding is robust across a variety of sensitivity exercises. We then develop a New Keynesian model with imperfect information showing that systematic communication acts as a second policy instrument, stabilizing expectations and complementing interest-rate policy, especially at the zero lower bound.",
-          "url": "https://cepr.org/publications/dp21691",
-          "sourceId": "DP21691",
-          "programmeAreas": "Monetary Economics and Fluctuations"
-        },
-        {
-          "source": "CEPR",
-          "title": "Tariff Confusion",
-          "authors": [
-            "Kalina Manova",
-            "Dennis Novy",
-            "Thomas Sampson",
-            "Aaron Tang"
-          ],
-          "date": "2026-07-01",
-          "abstract": "US trade policy in 2025 was unprecedented in the frequency, complexity and volatility of tariff announcements. This paper presents evidence that the resulting policy environment reduced trade flows because of confusion over current tariff levels. We build a new US Tariff Announcement Database for 2025 from US presidential executive orders and proclamations. For each origin country, product and month, we calculate US statutory tariffs and propose novel indicators of tariff confusion: the number of relevant announcements, the number of possible tariff calculations arising, and bounds on possible tariff miscalculation. We show that both tariff increases and tariff confusion reduced US imports during 2025, with confusion more than doubling the impact of tariffs. Moreover, tariff confusion was (i) persistent, and more damaging at higher tariff levels; (ii) mediated through lower import quantities, with little effect on import prices; and (iii) less detrimental for relationship-specific goods and origin countries with stronger trust in foreigners. Our results highlight previously unexplored consequences of the manner in which trade policy changes are implemented.",
-          "url": "https://cepr.org/publications/dp21688",
-          "sourceId": "DP21688",
-          "programmeAreas": "International Trade and Regional Economics"
-        },
-        {
-          "source": "CEPR",
-          "title": "Prime vs. Subprime: Asymmetric Information and Equilibrium Securitization in a Business Cycle Model",
-          "authors": [
-            "Federico Ravenna"
-          ],
-          "date": "2026-07-01",
-          "abstract": "We develop a general equilibrium model where loan securitization is an endogenous outcome in a credit market where information asymmetries lead to adverse selection across financial intermediaries. Securitization occurs when the resources saved by investors acquiring limited information about the risk-class of some borrowers outweigh the cost of being selected against by loan originators. This results in a time-varying market share of individually risk-priced loans held by banks, and of securitized loans held by the secondary market. We analyze the impact of conventional monetary policies and credit market policies in response to an increase in default risk, and discuss its welfare implications. Overall securitization allows more efficient funding of loans, at the expense of increased volatility in risky interest rates, consumption, and inflation over the business cycle.",
-          "url": "https://cepr.org/publications/dp21690",
-          "sourceId": "DP21690",
-          "programmeAreas": "Monetary Economics and Fluctuations"
         }
       ],
       "reason": "Using CEPR's official Discussion Papers RSS feed instead of direct HTML scraping.",
@@ -109021,8 +109072,8 @@
     }
   },
   "canonicalization": {
-    "sourceRecords": 1331,
-    "canonicalRecords": 1329,
+    "sourceRecords": 1332,
+    "canonicalRecords": 1330,
     "mergedRecords": 2,
     "mergedGroups": [
       {
