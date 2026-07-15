@@ -7,6 +7,7 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { sourceHealthFailures } from "./lib/catalog-validation.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const catalogPath = join(__dirname, "..", "src", "generated", "catalog.json");
@@ -137,6 +138,17 @@ if (process.argv.includes("--require-fresh")) {
     );
   }
   pass(`Check 7: generatedAt ${generatedDay} matches today (${todayUtc})`);
+
+  const healthFailures = sourceHealthFailures(catalog);
+  if (healthFailures.length > 0) {
+    for (const healthFailure of healthFailures.slice(0, 20)) {
+      console.error(`  FAIL    ${healthFailure}`);
+    }
+    fail(
+      `Check 8: ${healthFailures.length} required source-health condition(s) failed; fresh catalog cannot auto-merge`,
+    );
+  }
+  pass("Check 8: every required source met its fresh raw and visible record minimums");
 }
 
 // ---------------------------------------------------------------------------

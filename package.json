@@ -13,10 +13,13 @@
     "ingest:deep": "NBER_PER_PAGE=100 WPS_ROWS=40 TOP_JOURNAL_ROWS=150 TOP_JOURNAL_FROM_DATE=2024-01-01 node scripts/ingest-nber-cepr.mjs",
     "summary": "node scripts/catalog-summary.mjs",
     "refresh": "npm run ingest && npm run summary",
-    "test": "node --test 'scripts/test/*.test.mjs'",
+    "test": "npm run test:node && npm run test:ui",
+    "test:node": "node --test 'scripts/test/*.test.mjs'",
+    "test:ui": "vitest run",
     "typecheck": "tsc --noEmit",
     "validate:catalog": "node scripts/validate-catalog.mjs",
-    "validate": "npm run lint && npm run typecheck && npm test && npm run build && npm run validate:catalog"
+    "validate:bundle": "node scripts/validate-client-bundle.mjs",
+    "validate": "npm run lint && npm run typecheck && npm test && npm run build && npm run validate:bundle && npm run validate:catalog"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -27,12 +30,17 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^16.3.2",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.0.3",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
+    "jsdom": "^29.1.1",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.10"
   }
 }

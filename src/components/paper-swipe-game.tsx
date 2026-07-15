@@ -3,8 +3,14 @@
 import { ArrowUp, ArrowUpRight, Check, Download, RotateCcw, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import type { PaperGameItem as Paper, PaperField } from "@/lib/catalog";
-import { fields, paperAbstractDisplay } from "@/lib/catalog";
+import type { PaperGameItem as Paper, PaperField } from "@/lib/catalog-shared";
+import { fields, paperAbstractDisplay } from "@/lib/catalog-shared";
+import {
+  addSeenPaperId,
+  parseSeenPaperIds,
+  remainingPapers,
+  removeSeenPaperId,
+} from "@/lib/swipe-state";
 import { ReasonChip, SourceChip } from "./chips";
 import { removeSavedPaperId, savePaperId, useSavedPapers } from "./save-button";
 
@@ -25,7 +31,6 @@ const mobileEdgeGuard = 24;
 const exitDistance = 720;
 const exitDuration = 240;
 const seenStorageKey = "econ-papers-terminal:swipe-seen";
-const seenStorageLimit = 800;
 
 function shufflePapers(papers: Paper[]) {
   const shuffled = [...papers];
@@ -34,17 +39,6 @@ function shufflePapers(papers: Paper[]) {
     [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
   }
   return shuffled;
-}
-
-function parseSeen(value: string) {
-  try {
-    const parsed = JSON.parse(value);
-    return Array.isArray(parsed)
-      ? parsed.filter((entry): entry is string => typeof entry === "string")
-      : [];
-  } catch {
-    return [] as string[];
-  }
 }
 
 function readSeenSnapshot() {
@@ -69,16 +63,16 @@ function subscribeSeen(callback: () => void) {
 }
 
 function writeSeenIds(ids: string[]) {
-  window.localStorage.setItem(seenStorageKey, JSON.stringify(ids.slice(-seenStorageLimit)));
+  window.localStorage.setItem(seenStorageKey, JSON.stringify(ids));
   window.dispatchEvent(new Event("swipe-seen-change"));
 }
 
 function addSeenId(paperId: string) {
-  writeSeenIds([...parseSeen(readSeenSnapshot()), paperId]);
+  writeSeenIds(addSeenPaperId(parseSeenPaperIds(readSeenSnapshot()), paperId));
 }
 
 function removeSeenId(paperId: string) {
-  writeSeenIds(parseSeen(readSeenSnapshot()).filter((id) => id !== paperId));
+  writeSeenIds(removeSeenPaperId(parseSeenPaperIds(readSeenSnapshot()), paperId));
 }
 
 function clearSeenIds() {
@@ -182,7 +176,7 @@ function isInteractiveSwipeTarget(target: EventTarget | null) {
 export function PaperSwipeGame() {
   const savedIds = useSavedPapers();
   const seenSnapshot = useSyncExternalStore(subscribeSeen, readSeenSnapshot, () => "[]");
-  const reviewedIds = useMemo(() => parseSeen(seenSnapshot), [seenSnapshot]);
+  const reviewedIds = useMemo(() => parseSeenPaperIds(seenSnapshot), [seenSnapshot]);
   const [initialPapers, setInitialPapers] = useState<Paper[]>([]);
   const [loadingPapers, setLoadingPapers] = useState(true);
   const [paperOrder, setPaperOrder] = useState<Paper[]>([]);
@@ -233,12 +227,11 @@ export function PaperSwipeGame() {
   }, [field, paperOrder]);
 
   const reviewedSet = useMemo(() => new Set(reviewedIds), [reviewedIds]);
-  const savedSet = useMemo(() => new Set(savedIds), [savedIds]);
   const papersById = useMemo(
     () => new Map(initialPapers.map((paper) => [paper.id, paper])),
     [initialPapers],
   );
-  const queue = fieldPapers.filter((paper) => !reviewedSet.has(paper.id) && !savedSet.has(paper.id));
+  const queue = remainingPapers(fieldPapers, reviewedIds, savedIds);
   const currentPaper = queue[0] ?? null;
   const nextPaper = queue[1] ?? null;
   const thirdPaper = queue[2] ?? null;

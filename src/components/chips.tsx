@@ -1,4 +1,4 @@
-import type { PaperSource } from "@/lib/catalog";
+import type { PaperSource } from "@/lib/catalog-shared";
 
 const sourceClasses: Record<PaperSource, string> = {
   NBER: "bg-[color:var(--chip-green-bg)] text-[color:var(--chip-green-fg)]",
