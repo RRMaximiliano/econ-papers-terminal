@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { PaperListItem } from "@/lib/catalog";
+import type { PaperListItem } from "@/lib/catalog-shared";
 
 export function useListCatalog() {
   const [papers, setPapers] = useState<PaperListItem[]>([]);

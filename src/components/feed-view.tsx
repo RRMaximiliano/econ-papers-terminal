@@ -7,8 +7,8 @@ import type {
   PaperField,
   PaperMethod,
   PaperSource,
-} from "@/lib/catalog";
-import { fields, methods, sources } from "@/lib/catalog";
+} from "@/lib/catalog-shared";
+import { fields, methods, sources } from "@/lib/catalog-shared";
 import { PaperCard } from "./paper-card";
 import { useListCatalog } from "./use-list-catalog";
 

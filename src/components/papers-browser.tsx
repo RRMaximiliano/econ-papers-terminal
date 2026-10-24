@@ -9,22 +9,21 @@ import type {
   PaperListItem,
   PaperMethod,
   PaperSource,
-} from "@/lib/catalog";
-import { fields, methods, sources } from "@/lib/catalog";
+} from "@/lib/catalog-shared";
+import { fields, methods, sources } from "@/lib/catalog-shared";
+import {
+  catalogFiltersFromSearch,
+  catalogFiltersToSearch,
+  catalogSortOptions,
+  initialCatalogFilters,
+  type CatalogFilters,
+  type CatalogSortKey,
+} from "@/lib/catalog-filters";
 import { PaperCard } from "./paper-card";
 import { useSavedPapers } from "./save-button";
 import { useListCatalog } from "./use-list-catalog";
 
-type Filters = {
-  query: string;
-  source: PaperSource | "All";
-  field: PaperField | "All";
-  method: PaperMethod | "All";
-  dataset: string;
-  jel: string;
-  savedOnly: boolean;
-  sort: SortKey;
-};
+type Filters = CatalogFilters;
 
 type BrowserState = {
   filters: Filters;
@@ -32,21 +31,12 @@ type BrowserState = {
   visibleLimit: number;
 };
 
-type SortKey = "Latest" | "Title A-Z" | "Source" | "Year";
+type SortKey = CatalogSortKey;
 
-const initialFilters: Filters = {
-  query: "",
-  source: "All",
-  field: "All",
-  method: "All",
-  dataset: "All",
-  jel: "All",
-  savedOnly: false,
-  sort: "Latest",
-};
+const initialFilters = initialCatalogFilters;
 
 const CATALOG_PAGE_SIZE = 80;
-const sortOptions: SortKey[] = ["Latest", "Title A-Z", "Source", "Year"];
+const sortOptions = catalogSortOptions;
 
 export function PapersBrowser({
   summary,
@@ -61,18 +51,8 @@ export function PapersBrowser({
   const rawParams = useSearchParams();
   const savedIds = useSavedPapers();
   const { papers, loading: loadingPapers } = useListCatalog();
-  const incomingFilters: Filters = {
-    ...initialFilters,
-    source: valueIn(rawParams.get("source"), sources) ?? "All",
-    field: valueIn(rawParams.get("field"), fields) ?? "All",
-    method: valueIn(rawParams.get("method"), methods) ?? "All",
-    dataset: valueIn(rawParams.get("dataset"), datasets) ?? "All",
-    jel: valueIn(rawParams.get("jel"), jelCodes) ?? "All",
-    query: stringValue(rawParams.get("q")) ?? "",
-    savedOnly: rawParams.get("saved") === "1",
-    sort: valueIn(rawParams.get("sort"), sortOptions) ?? "Latest",
-  };
-  const incomingUrlKey = filtersToSearch(incomingFilters);
+  const incomingFilters = catalogFiltersFromSearch(rawParams, datasets, jelCodes);
+  const incomingUrlKey = catalogFiltersToSearch(incomingFilters);
   const [browserState, setBrowserState] = useState<BrowserState>({
     filters: incomingFilters,
     urlKey: incomingUrlKey,
@@ -171,7 +151,7 @@ export function PapersBrowser({
   function updateFilters(nextFilters: Partial<Filters>, options: { syncUrl?: boolean } = {}) {
     const syncUrl = options.syncUrl ?? true;
     const updatedFilters = { ...filters, ...nextFilters };
-    const updatedUrlKey = filtersToSearch(updatedFilters);
+    const updatedUrlKey = catalogFiltersToSearch(updatedFilters);
     setBrowserState({
       filters: updatedFilters,
       urlKey: updatedUrlKey,
@@ -378,38 +358,6 @@ function comparePapers(left: PaperListItem, right: PaperListItem, sort: SortKey)
   return right.date.localeCompare(left.date) || left.title.localeCompare(right.title);
 }
 
-function filtersToSearch(filters: Filters) {
-  const params = new URLSearchParams();
-
-  if (filters.query.trim()) {
-    params.set("q", filters.query.trim());
-  }
-  if (filters.source !== "All") {
-    params.set("source", filters.source);
-  }
-  if (filters.field !== "All") {
-    params.set("field", filters.field);
-  }
-  if (filters.method !== "All") {
-    params.set("method", filters.method);
-  }
-  if (filters.dataset !== "All") {
-    params.set("dataset", filters.dataset);
-  }
-  if (filters.jel !== "All") {
-    params.set("jel", filters.jel);
-  }
-  if (filters.savedOnly) {
-    params.set("saved", "1");
-  }
-  if (filters.sort !== "Latest") {
-    params.set("sort", filters.sort);
-  }
-
-  const queryString = params.toString();
-  return queryString ? `?${queryString}` : "";
-}
-
 function LoadingRows() {
   return (
     <div className="divide-y divide-[color:var(--divider)]">
@@ -485,15 +433,6 @@ function getCatalogView(filters: Filters) {
     description:
       "Search and filter canonical papers by source, field, method, dataset, year, and JEL-like tags. Saved papers are local to this browser.",
   };
-}
-
-function valueIn<T extends string>(value: string | null, allowed: readonly T[]): T | undefined {
-  const candidate = value ?? undefined;
-  return allowed.find((allowedValue) => allowedValue === candidate);
-}
-
-function stringValue(value: string | null): string | undefined {
-  return value ?? undefined;
 }
 
 function Select({

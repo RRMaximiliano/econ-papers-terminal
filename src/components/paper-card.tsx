@@ -1,6 +1,6 @@
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import Link from "next/link";
-import type { PaperListItem } from "@/lib/catalog";
+import type { PaperListItem } from "@/lib/catalog-shared";
 import { ReasonChip, SourceChip } from "./chips";
 import { SaveButton } from "./save-button";
 
