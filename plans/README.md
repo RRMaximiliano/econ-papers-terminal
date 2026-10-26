@@ -11,9 +11,9 @@ and the advisor reviewing each diff and integrating accepted work on
 
 | Plan | Title | Priority | Effort | Depends on | Status |
 |------|-------|----------|--------|------------|--------|
-| [011](011-next-upgrade-node-pin.md) | Next 16.4.3 (critical audit range incl. ISR cache poisoning); pin Node 24 | P1 | S | — | IN PROGRESS |
-| [012](012-ingest-testable.md) | Make the ingest importable; characterization tests for mappers | P1 | M | — | IN PROGRESS |
-| [013](013-frontend-robustness.md) | Load-error states, safe storage, seen cap, game shortcuts, theme flash, SSR nav, export fixes | P1 | M | — | IN PROGRESS |
+| [011](011-next-upgrade-node-pin.md) | Next 16.4.3 (critical audit range incl. ISR cache poisoning); pin Node 24 | P1 | S | — | DONE (`261cfde`, reviewed 2026-10-25; audit 0 vulns) |
+| [012](012-ingest-testable.md) | Make the ingest importable; characterization tests for mappers | P1 | M | — | DONE (`1848e13`, reviewed 2026-10-25; 22 new tests, live smoke ingest OK) |
+| [013](013-frontend-robustness.md) | Load-error states, safe storage, seen cap, game shortcuts, theme flash, SSR nav, export fixes | P1 | M | — | DONE (`3433eda`, reviewed 2026-10-25; dark-mode fallback duplicates variables — accepted) |
 | [014](014-paper-page-guard-metadata.md) | Proxy rejects unknown paper ids (no ISR 404 entries); per-paper metadata; sitemap/robots | P1 | S–M | 011, 012 | TODO |
 | [015](015-ingest-quality-fixes.md) | Masthead/title filter, explicit `parseDate`, `&lt;` decoding, tag after overrides | P1 | S–M | 012 | TODO |
 | [016](016-search-unification-bundle-guard.md) | One search module; shared `LoadingRows`; build-time client-bundle guard | P2 | S–M | 011, 013 | TODO |
