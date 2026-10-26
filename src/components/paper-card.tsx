@@ -12,16 +12,18 @@ export function paperSourceUrl(paper: PaperListItem) {
 export function PaperCard({
   paper,
   compact = false,
+  selected = false,
 }: {
   paper: PaperListItem;
   compact?: boolean;
+  selected?: boolean;
 }) {
   const primaryVersion = paper.versions[0];
   const sourceUrl = paperSourceUrl(paper);
   const paperHref = `/papers/${encodeURIComponent(paper.id)}`;
 
   return (
-    <article className="group border-b border-[color:var(--divider)] px-3 py-3 transition hover:bg-[color:var(--bg-hover)] sm:px-4">
+    <article data-paper-id={paper.id} aria-current={selected ? "true" : undefined} className={`group border-b border-[color:var(--divider)] px-3 py-3 transition hover:bg-[color:var(--bg-hover)] sm:px-4 ${selected ? "bg-[color:var(--bg-active)] shadow-[inset_3px_0_0_var(--focus-ring)]" : ""}`}>
       <div className="flex items-start gap-2.5">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
