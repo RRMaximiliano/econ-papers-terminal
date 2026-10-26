@@ -48,6 +48,9 @@ test('validator accepts a complete fixture and baseline', () => {
   assert.match(result.output, /Comparison.*total 1200 → 1200/);
 });
 for (const [name, mutate, check] of [
+  ['missing topics', (c) => { delete c.papers[0].topics; }, 25],
+  ['invalid JEL', (c) => { c.papers[0].jelCodes = ['Wages']; }, 26],
+  ['missing JEL source', (c) => { c.papers[0].jelCodes = ['J31']; delete c.papers[0].jelSource; }, 27],
   ['shrink', (c) => { c.papers = c.papers.slice(0, 1000); }, 11],
   ['source drop', (c) => { c.papers = c.papers.filter((p) => p.versions[0].source !== 'WPS'); }, 12],
   ['missing fields', (c) => { c.papers[0].fields = []; }, 8],

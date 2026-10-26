@@ -204,6 +204,18 @@ const oldDates = papers.filter((paper) => paper.date < '2000-01-01');
 if (oldDates.length) fail(`Check 10: ${oldDates.length} papers have dates before 2000-01-01`);
 pass('Check 10: all paper dates are >= 2000-01-01');
 
+for (const paper of papers) {
+  if (!Array.isArray(paper.topics)) fail(`Check 25: topics must be an array for ${paper.id}`);
+  if (!Array.isArray(paper.jelCodes) || paper.jelCodes.some(code => typeof code !== 'string' || !/^[A-Z]\d{0,2}$/.test(code))) {
+    fail(`Check 26: invalid JEL codes for ${paper.id}`);
+  }
+  if (paper.jelCodes.length && !paper.jelSource) fail(`Check 27: missing jelSource for ${paper.id}`);
+}
+pass('Check 25: all papers have topics arrays');
+pass('Check 26: all JEL codes match official code format');
+pass('Check 27: all papers with JEL codes have jelSource');
+
+
 if (comparison) {
   const { before, after, retained, sources } = comparison;
   if (after < before * MIN_TOTAL_RATIO) fail(`Check 11: total ${after}/${before} below ${MIN_TOTAL_RATIO * 100}%`);
