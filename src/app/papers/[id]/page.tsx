@@ -15,7 +15,7 @@ import { PaperCard } from "@/components/paper-card";
 import { ReasonChip, SourceChip } from "@/components/chips";
 import { SaveButton } from "@/components/save-button";
 import type { Paper } from "@/lib/catalog";
-import { resolvePaper, paperAbstractDisplay, papers } from "@/lib/catalog";
+import { getPaper, getRelatedIds, resolvePaper, paperAbstractDisplay, papers } from "@/lib/catalog";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -75,7 +75,10 @@ export default async function PaperPage({ params }: PageProps) {
   const paper = result.paper;
 
   const primaryVersion = paper.versions[0];
-  const relatedPapers = getRelatedPapers(paper);
+  const relatedIds = getRelatedIds(paper.id);
+  const relatedPapers = relatedIds.length
+    ? relatedIds.map(getPaper).filter((candidate): candidate is Paper => candidate !== undefined)
+    : getRelatedPapers(paper);
   const abstractDisplay = paperAbstractDisplay(paper);
 
   return (
