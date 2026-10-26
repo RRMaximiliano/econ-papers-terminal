@@ -82,6 +82,10 @@ export default async function PaperPage({ params }: PageProps) {
     ? relatedIds.map(getPaper).filter((candidate): candidate is Paper => candidate !== undefined)
     : getRelatedPapers(paper);
   const abstractDisplay = paperAbstractDisplay(paper);
+  const normalize = (value: string) => value.toLowerCase().replace(/\s+/g, " ").trim();
+  const tldrIsLead = normalize(paper.abstract ?? "").startsWith(
+    normalize(paper.tldr.replace(/(\.\.\.|…)$/, "")),
+  );
 
   return (
     <article>
@@ -135,9 +139,9 @@ export default async function PaperPage({ params }: PageProps) {
 
         <div className="grid gap-0 lg:grid-cols-[1fr_340px]">
           <main className="min-w-0 border-b border-[color:var(--border)] lg:border-b-0 lg:border-r lg:border-[color:var(--border)]">
-            {paper.tldr ? (
+            {paper.tldr && !tldrIsLead ? (
               <section className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
-                <SectionLabel>TL;DR</SectionLabel>
+                <SectionLabel>Summary</SectionLabel>
                 <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[color:var(--fg)]">
                   {paper.tldr}
                 </p>
