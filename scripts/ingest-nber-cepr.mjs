@@ -1,3 +1,6 @@
+import { carryForwardPapers, degradedSourceEntries } from "./lib/carry-forward.mjs";
+import { fetchedStatus, journalStatus } from "./lib/source-status.mjs";
+import { recountPublished } from "./lib/published-metrics.mjs";
 import { writePaperIds } from "./lib/paper-ids.mjs";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -943,7 +946,7 @@ export function crossrefLabel(item, journalTitle) {
 }
 
 export function isResearchArticleCandidate(title) {
-  return !/^(front matter|back matter|erratum|errata|correction|corrigendum|annual reports?|report of the|volume contents|index to volume|index|editorial board|recent referees|referees|introduction by the editor|editor's note|retraction)\b/i.test(title.trim());
+  return !/^(?:index|(?:recent )?referees)(?:\s+to\s+volume\s+\d+)?[\s.,:;!–—-]*$/i.test(title.trim()) && !/^(front matter|back matter|erratum|errata|correction|corrigendum|annual reports?|report of the|volume contents|editorial board|introduction by the editor|editor's note|retraction)\b/i.test(title.trim());
 }
 
 export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailError, rules }) {
@@ -1361,7 +1364,7 @@ async function ingestTopJournals() {
       records[journal.source] = result.rawRecords;
       journals[journal.source] = {
         endpoint: result.endpoint,
-        status: "ok",
+        status: fetchedStatus(result.rawRecords),
         group: journal.group,
         title: journal.title,
         totalResults: result.totalResults,
@@ -1543,7 +1546,7 @@ export async function main() {
     nberPapers = nber.papers;
     snapshot.sources.nber.records = nber.rawRecords;
     snapshot.sources.nber.totalResults = nber.totalResults;
-    snapshot.sources.nber.status = "ok";
+    snapshot.sources.nber.status = fetchedStatus(nber.rawRecords);
   } catch (error) {
     snapshot.sources.nber.status = "error";
     snapshot.sources.nber.error = error.message;
@@ -1554,7 +1557,7 @@ export async function main() {
     wpsPapers = wps.papers;
     snapshot.sources.wps.records = wps.rawRecords;
     snapshot.sources.wps.totalResults = wps.totalResults;
-    snapshot.sources.wps.status = "ok";
+    snapshot.sources.wps.status = fetchedStatus(wps.rawRecords);
   } catch (error) {
     snapshot.sources.wps.status = "error";
     snapshot.sources.wps.error = error.message;
@@ -1565,11 +1568,7 @@ export async function main() {
     topJournalPapers = topJournals.papers;
     snapshot.sources.topJournals.records = topJournals.records;
     snapshot.sources.topJournals.journals = topJournals.journals;
-    snapshot.sources.topJournals.status = Object.values(topJournals.journals).some(
-      (journal) => journal.status === "ok",
-    )
-      ? "ok"
-      : "error";
+    snapshot.sources.topJournals.status = journalStatus(topJournals.journals);
   } catch (error) {
     snapshot.sources.topJournals.status = "error";
     snapshot.sources.topJournals.error = error.message;
@@ -1580,35 +1579,39 @@ export async function main() {
     ceprPapers = cepr.papers;
     snapshot.sources.cepr.records = cepr.rawRecords;
     snapshot.sources.cepr.totalResults = cepr.totalResults;
-    snapshot.sources.cepr.status = "ok";
+    snapshot.sources.cepr.status = fetchedStatus(cepr.rawRecords);
     snapshot.sources.cepr.reason =
       "Using CEPR's official Discussion Papers RSS feed instead of direct HTML scraping.";
   } catch (error) {
-    ceprPapers = ceprFixtures;
-    snapshot.sources.cepr.status = "fallback";
-    snapshot.sources.cepr.fixtureRecords = ceprFixtures.length;
+    ceprPapers = previousCatalog ? [] : ceprFixtures;
+    snapshot.sources.cepr.status = previousCatalog ? "error" : "fallback";
+    snapshot.sources.cepr.fixtureRecords = ceprPapers.length;
     snapshot.sources.cepr.reason =
+      previousCatalog ? "CEPR RSS ingestion failed; carrying forward previous papers." :
       "CEPR RSS ingestion failed; using local CEPR fixtures for this generated snapshot.";
     snapshot.sources.cepr.error = error.message;
   }
 
   const sourcePapers = [...nberPapers, ...wpsPapers, ...topJournalPapers, ...ceprPapers];
+  const degraded = degradedSourceEntries(snapshot.sources, topJournalSources);
+  const carried = carryForwardPapers({ previousCatalog, degradedSources: degraded.map(([source]) => source), currentPapers: sourcePapers });
+  for (const [source, entry] of degraded) {
+    entry.carriedForward = carried.filter((paper) => paper.versions[0]?.source === source).length;
+  }
+  sourcePapers.push(...carried);
   const canonicalization = canonicalizePapers(sourcePapers);
   const overriddenPapers = applyAbstractOverrides(canonicalization.papers, abstractOverrides);
   const preservedPapers = preservePreviousAbstracts(overriddenPapers, previousCatalog);
 
   const retaggedPapers = retagPapers(preservedPapers, getRules());
 
+  const publishedMetrics = recountPublished(retaggedPapers, canonicalization, sourcePapers, snapshot.sources.topJournals.journals);
+
   const catalog = {
     generatedAt,
     papers: retaggedPapers,
     sourceStatus: snapshot.sources,
-    canonicalization: {
-      sourceRecords: canonicalization.sourceRecords,
-      canonicalRecords: canonicalization.canonicalRecords,
-      mergedRecords: canonicalization.mergedRecords,
-      mergedGroups: canonicalization.mergedGroups,
-    },
+    canonicalization: publishedMetrics,
   };
   const commandCatalog = retaggedPapers.map((paper) => ({
     id: paper.id,
@@ -1682,7 +1685,7 @@ export async function main() {
   );
 
   console.log(
-    `Wrote catalog: ${canonicalization.canonicalRecords} canonical papers from ${canonicalization.sourceRecords} source records (${canonicalization.mergedRecords} merged); CEPR ${snapshot.sources.cepr.status} (${ceprPapers.length} visible)`,
+    `Wrote catalog: ${publishedMetrics.canonicalRecords} canonical papers from ${publishedMetrics.sourceRecords} source records (${publishedMetrics.mergedRecords} merged); CEPR ${snapshot.sources.cepr.status} (${ceprPapers.length} visible)`,
   );
 }
 

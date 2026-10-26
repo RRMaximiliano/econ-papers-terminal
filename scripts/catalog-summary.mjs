@@ -1,3 +1,4 @@
+import { writeFile, appendFile } from "node:fs/promises";
 import catalog from "../src/generated/catalog.json" with { type: "json" };
 
 const sourceCounts = countBy(catalog.papers, (paper) => paper.versions[0]?.source ?? "Unknown");
@@ -8,6 +9,23 @@ const datasetCounts = countMany(catalog.papers, (paper) => paper.datasets);
 const topJournalStatus = catalog.sourceStatus.topJournals.journals;
 const sourceQualityRows = buildSourceQualityRows();
 const qualityWarnings = buildQualityWarnings(sourceQualityRows);
+
+const markdownIndex = process.argv.indexOf('--markdown');
+const markdownPath = markdownIndex === -1 ? null : process.argv[markdownIndex + 1];
+if (markdownIndex !== -1 && (!markdownPath || markdownPath.startsWith('--'))) {
+  throw new Error('--markdown requires a path');
+}
+const escapeCell = (value) => String(value ?? 'n/a').replaceAll('|', '\\|').replace(/\r?\n/g, ' ');
+const markdown = [
+  '## Catalog summary', '', `Generated: ${catalog.generatedAt}`, '',
+  '| Source | Status | Visible | Raw | Latest | Empty abstracts | DOI coverage | Failures |',
+  '| --- | --- | ---: | ---: | --- | ---: | --- | ---: |',
+  ...sourceQualityRows.map((row) => `| ${[row.source, row.status, row.visible, row.raw, row.latestDate, row.emptyAbstracts, row.doiCoverageLabel, row.failures].map(escapeCell).join(' | ')} |`),
+  '', '### Quality warnings', '',
+  ...(qualityWarnings.length ? qualityWarnings : ['None']).map((warning) => `- ${warning}`), '',
+].join('\n');
+if (markdownPath) await writeFile(markdownPath, markdown);
+if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, markdown);
 
 console.log(`Generated: ${catalog.generatedAt}`);
 console.log(
