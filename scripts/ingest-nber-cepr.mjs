@@ -1612,10 +1612,10 @@ export async function main() {
   const preservedPapers = preservePreviousAbstracts(overriddenPapers, previousCatalog);
 
   const stable = assignStableIds({ papers: preservedPapers, previous: { catalog: previousCatalog, archive: previousArchive, aliases: previousAliases } });
-  const archive = updateArchive({ previousArchive, previousCatalog, currentPapers: stable.papers, aliases: stable.aliases });
-  const aliases = Object.fromEntries(Object.entries(stable.aliases).filter(([, target]) =>
-    stable.papers.some(p => p.id === target) || archive.papers.some(p => p.id === target)));
   const retaggedPapers = retagPapers(stable.papers, getRules());
+  const archive = updateArchive({ previousArchive, previousCatalog, currentPapers: retaggedPapers, aliases: stable.aliases });
+  const aliases = Object.fromEntries(Object.entries(stable.aliases).filter(([, target]) =>
+    retaggedPapers.some(p => p.id === target) || archive.papers.some(p => p.id === target)));
 
   const publishedMetrics = recountPublished(retaggedPapers, canonicalization, sourcePapers, snapshot.sources.topJournals.journals);
 

@@ -50,9 +50,9 @@ try {
 const { papers, generatedAt } = catalog;
 
 let comparison;
+let baseline;
 const baselinePath = option('--baseline');
 if (baselinePath) {
-  let baseline;
   try {
     baseline = JSON.parse(await readFile(baselinePath, 'utf8'));
     if (!Array.isArray(baseline.papers)) throw new Error('papers is not an array');
@@ -248,4 +248,9 @@ if (JSON.stringify(paperIds) !== JSON.stringify(paperIdsFromCatalog(catalog, arc
   fail('Check 18: paper-ids does not equal current, alias, and archive union');
 }
 pass('Check 18: paper-ids equals current, alias, and archive union');
+if (baseline) {
+  const unresolved = baseline.papers.map(p => p.id).filter(id => !targets.has(id) && !Object.hasOwn(aliases, id));
+  if (unresolved.length) fail(`Check 19: unresolved baseline ids: ${unresolved.slice(0, 10).join(', ')}`);
+  pass('Check 19: every baseline id resolves');
+}
 console.log("\nAll catalog invariants passed.");

@@ -73,3 +73,14 @@ for (const [name, companions, check] of [
  assert.equal(result.status, 1, result.output);
  assert.match(result.output, new RegExp(`FAIL  Check ${check}:`));
 });
+
+test('baseline ids must remain resolvable, including through archive', () => {
+ const current = makeCatalog();
+ const baseline = structuredClone(current);
+ baseline.papers.push({ ...current.papers[0], id: 'archived' });
+ const missing = validate(current, baseline);
+ assert.equal(missing.status, 1, missing.output);
+ assert.match(missing.output, /Check 19: unresolved baseline ids: archived/);
+ const kept = validate(current, baseline, [], { archive: { papers: [archived] }, ids: [...current.papers.map(p => p.id), 'archived'].sort() });
+ assert.equal(kept.status, 0, kept.output);
+});
