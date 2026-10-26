@@ -1,28 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { PaperListItem } from "@/lib/catalog-meta";
 
 export function useListCatalog() {
   const [papers, setPapers] = useState<PaperListItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => { setStatus("loading"); setAttempt((value) => value + 1); }, []);
 
   useEffect(() => {
     let ignore = false;
 
     async function loadPapers() {
-      const response = await fetch("/generated/list-catalog.json");
-      if (!response.ok) {
+      try {
+        const response = await fetch("/generated/list-catalog.json");
+        if (!response.ok) throw new Error("Catalog request failed");
+        const nextPapers = (await response.json()) as PaperListItem[];
         if (!ignore) {
-          setLoading(false);
+          setPapers(nextPapers);
+          setStatus("ready");
         }
-        return;
-      }
-
-      const nextPapers = (await response.json()) as PaperListItem[];
-      if (!ignore) {
-        setPapers(nextPapers);
-        setLoading(false);
+      } catch {
+        if (!ignore) setStatus("error");
       }
     }
 
@@ -31,7 +31,7 @@ export function useListCatalog() {
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [attempt]);
 
-  return { papers, loading };
+  return { papers, status, retry };
 }

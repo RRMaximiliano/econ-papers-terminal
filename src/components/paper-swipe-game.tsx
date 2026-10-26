@@ -1,10 +1,13 @@
 "use client";
 
+import { safeGetItem, safeSetItem } from "@/lib/safe-storage";
+
 import { ArrowUp, ArrowUpRight, Check, Download, RotateCcw, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { PaperGameItem as Paper, PaperField } from "@/lib/catalog-meta";
 import { fields, paperAbstractDisplay } from "@/lib/catalog-meta";
+import { LoadError } from "./load-error";
 import { ReasonChip, SourceChip } from "./chips";
 import { removeSavedPaperId, savePaperId, useSavedPapers } from "./save-button";
 
@@ -25,7 +28,7 @@ const mobileEdgeGuard = 24;
 const exitDistance = 720;
 const exitDuration = 240;
 const seenStorageKey = "econ-papers-terminal:swipe-seen";
-const seenStorageLimit = 800;
+const seenStorageLimit = 5000;
 
 function shufflePapers(papers: Paper[]) {
   const shuffled = [...papers];
@@ -52,7 +55,7 @@ function readSeenSnapshot() {
     return "[]";
   }
 
-  return window.localStorage.getItem(seenStorageKey) ?? "[]";
+  return safeGetItem(seenStorageKey) ?? "[]";
 }
 
 function subscribeSeen(callback: () => void) {
@@ -69,7 +72,7 @@ function subscribeSeen(callback: () => void) {
 }
 
 function writeSeenIds(ids: string[]) {
-  window.localStorage.setItem(seenStorageKey, JSON.stringify(ids.slice(-seenStorageLimit)));
+  safeSetItem(seenStorageKey, JSON.stringify(ids.slice(-seenStorageLimit)));
   window.dispatchEvent(new Event("swipe-seen-change"));
 }
 
@@ -111,11 +114,11 @@ function readHistorySnapshot() {
     return "[]";
   }
 
-  return window.localStorage.getItem(historyStorageKey) ?? "[]";
+  return safeGetItem(historyStorageKey) ?? "[]";
 }
 
 function writeStoredHistory(entries: StoredReview[]) {
-  window.localStorage.setItem(
+  safeSetItem(
     historyStorageKey,
     JSON.stringify(entries.slice(-historyStorageLimit)),
   );
@@ -184,7 +187,8 @@ export function PaperSwipeGame() {
   const seenSnapshot = useSyncExternalStore(subscribeSeen, readSeenSnapshot, () => "[]");
   const reviewedIds = useMemo(() => parseSeen(seenSnapshot), [seenSnapshot]);
   const [initialPapers, setInitialPapers] = useState<Paper[]>([]);
-  const [loadingPapers, setLoadingPapers] = useState(true);
+  const [paperStatus, setPaperStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [paperOrder, setPaperOrder] = useState<Paper[]>([]);
   const [field, setField] = useState<SwipeField>("All");
   const [dragStart, setDragStart] = useState<DragStart | null>(null);
@@ -204,23 +208,24 @@ export function PaperSwipeGame() {
   useEffect(() => {
     let ignore = false;
     async function loadPapers() {
-      const response = await fetch("/generated/game-catalog.json");
-      if (!response.ok) {
-        if (!ignore) setLoadingPapers(false);
-        return;
-      }
-      const nextPapers = (await response.json()) as Paper[];
-      if (!ignore) {
-        setInitialPapers(nextPapers);
-        setPaperOrder(shufflePapers(nextPapers));
-        setLoadingPapers(false);
+      try {
+        const response = await fetch("/generated/game-catalog.json");
+        if (!response.ok) throw new Error("Catalog request failed");
+        const nextPapers = (await response.json()) as Paper[];
+        if (!ignore) {
+          setInitialPapers(nextPapers);
+          setPaperOrder(shufflePapers(nextPapers));
+          setPaperStatus("ready");
+        }
+      } catch {
+        if (!ignore) setPaperStatus("error");
       }
     }
     void loadPapers();
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [loadAttempt]);
 
   const velocitySamples = useRef<VelocitySample[]>([]);
   const feedRef = useRef<HTMLDivElement | null>(null);
@@ -506,6 +511,10 @@ export function PaperSwipeGame() {
         return;
       }
 
+      if (event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) {
+        return;
+      }
+
       if (event.key === "Escape" && detailsPaper) {
         event.preventDefault();
         setDetailsPaper(null);
@@ -571,7 +580,11 @@ export function PaperSwipeGame() {
         ? "swipe-restore-left"
         : "swipe-card-enter";
 
-  if (loadingPapers) {
+  if (paperStatus === "error") {
+    return <LoadError retry={() => { setPaperStatus("loading"); setLoadAttempt((value) => value + 1); }} />;
+  }
+
+  if (paperStatus === "loading") {
     return (
       <div className="px-4 py-6 sm:px-6 sm:py-8">
         <div className="mx-auto max-w-[540px] overflow-hidden rounded-[20px] border border-[color:var(--border)] bg-[color:var(--bg-elevated)] p-5 shadow-[var(--shadow-pop)] sm:rounded-lg">
@@ -1032,8 +1045,10 @@ function SessionPanel({
     const anchor = document.createElement("a");
     anchor.href = href;
     anchor.download = "swipe-history.json";
+    document.body.appendChild(anchor);
     anchor.click();
-    URL.revokeObjectURL(href);
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 0);
   }
 
   return (

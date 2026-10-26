@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { PapersBrowser } from "@/components/papers-browser";
+import { LoadingRows, PapersBrowser } from "@/components/papers-browser";
 import {
   allDatasets,
   allJelCodes,
@@ -8,7 +8,7 @@ import {
 
 export default function PapersPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<LoadingRows />}>
       <PapersBrowser
         summary={catalogSummary()}
         datasets={allDatasets()}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { PaperCard } from "./paper-card";
 import { importSavedPaperIds, useSavedPapers } from "./save-button";
+import { LoadError } from "./load-error";
 import { useListCatalog } from "./use-list-catalog";
 
 export function SavedView() {
@@ -12,7 +13,8 @@ export function SavedView() {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "blocked">("idle");
   const [importState, setImportState] = useState<"idle" | "imported" | "invalid">("idle");
   const importInputRef = useRef<HTMLInputElement>(null);
-  const { papers, loading: loadingPapers } = useListCatalog();
+  const { papers, status, retry } = useListCatalog();
+  const loadingPapers = status === "loading";
 
   const savedPapers = useMemo(
     () => papers.filter((paper) => savedIds.includes(paper.id)),
@@ -60,8 +62,10 @@ export function SavedView() {
     const anchor = document.createElement("a");
     anchor.href = href;
     anchor.download = "saved-papers.json";
+    document.body.appendChild(anchor);
     anchor.click();
-    URL.revokeObjectURL(href);
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 0);
   }
 
   async function onImportFile(event: React.ChangeEvent<HTMLInputElement>) {
@@ -135,7 +139,7 @@ export function SavedView() {
             <button
               type="button"
               onClick={exportSaved}
-              disabled={savedPapers.length === 0}
+              disabled={savedIds.length === 0}
               className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[color:var(--border)] px-2.5 text-[12px] text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Download className="h-3.5 w-3.5" />
@@ -172,6 +176,8 @@ export function SavedView() {
 
       {loadingPapers ? (
         <LoadingRows />
+      ) : status === "error" ? (
+        <LoadError retry={retry} />
       ) : savedPapers.length > 0 ? (
         <section>
           {savedPapers.map((paper) => (

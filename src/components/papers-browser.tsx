@@ -13,6 +13,7 @@ import type {
 import { fields, methods, sources } from "@/lib/catalog-meta";
 import { PaperCard } from "./paper-card";
 import { useSavedPapers } from "./save-button";
+import { LoadError } from "./load-error";
 import { useListCatalog } from "./use-list-catalog";
 
 type Filters = {
@@ -60,7 +61,8 @@ export function PapersBrowser({
   const pathname = usePathname();
   const rawParams = useSearchParams();
   const savedIds = useSavedPapers();
-  const { papers, loading: loadingPapers } = useListCatalog();
+  const { papers, status, retry } = useListCatalog();
+  const loadingPapers = status === "loading";
   const incomingFilters: Filters = {
     ...initialFilters,
     source: valueIn(rawParams.get("source"), sources) ?? "All",
@@ -321,6 +323,8 @@ export function PapersBrowser({
       <section>
         {loadingPapers ? (
           <LoadingRows />
+        ) : status === "error" ? (
+          <LoadError retry={retry} />
         ) : visiblePapers.length > 0 ? (
           <>
             {renderedPapers.map((paper) => (
@@ -410,7 +414,7 @@ function filtersToSearch(filters: Filters) {
   return queryString ? `?${queryString}` : "";
 }
 
-function LoadingRows() {
+export function LoadingRows() {
   return (
     <div className="divide-y divide-[color:var(--divider)]">
       {Array.from({ length: 8 }, (_, index) => (

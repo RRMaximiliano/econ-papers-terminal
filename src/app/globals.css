@@ -209,6 +209,53 @@ html[data-theme="dark"] {
   --accent-soft: #3291ff24;
 }
 
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #000000;
+    --bg-soft: #0a0a0a;
+    --bg-hover: #1f1f1f;
+    --bg-active: #2a2a2a;
+    --bg-elevated: #111111;
+    --bg-translucent: rgba(0, 0, 0, 0.86);
+    --fg: #ededed;
+    --fg-muted: #a1a1a1;
+    --fg-faint: #666666;
+    --fg-on-fill: #000000;
+    --border: #242424;
+    --border-strong: #333333;
+    --divider: #1f1f1f;
+    --selection: #3291ff33;
+    --focus-ring: #3291ff73;
+    --shadow-sm: 0 1px 2px #00000066;
+    --shadow-pop: 0 18px 46px #00000066, 0 2px 10px #0000004d;
+    --overlay: rgba(0, 0, 0, 0.62);
+    --chip-default-bg: #1f1f1f;
+    --chip-default-fg: #d4d4d4;
+    --chip-gray-bg: #262626;
+    --chip-gray-fg: #d4d4d4;
+    --chip-brown-bg: #3a2b21;
+    --chip-brown-fg: #d6b49a;
+    --chip-orange-bg: #3d2614;
+    --chip-orange-fg: #f0a15f;
+    --chip-yellow-bg: #332b12;
+    --chip-yellow-fg: #d8c36a;
+    --chip-green-bg: #16351f;
+    --chip-green-fg: #7ecb8f;
+    --chip-blue-bg: #102a43;
+    --chip-blue-fg: #79b8ff;
+    --chip-purple-bg: #2a2140;
+    --chip-purple-fg: #b59aff;
+    --chip-pink-bg: #3a1f2c;
+    --chip-pink-fg: #e49ab9;
+    --chip-red-bg: #3a1d1d;
+    --chip-red-fg: #f28b82;
+    --scrollbar-thumb: #ffffff29;
+    --accent: #3291ff;
+    --accent-soft: #3291ff24;
+  }
+}
+
 /* Route enter transition */
 @keyframes route-enter {
   from {

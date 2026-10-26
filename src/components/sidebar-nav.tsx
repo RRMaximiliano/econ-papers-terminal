@@ -52,8 +52,16 @@ const projectItems: NavItem[] = [
 ];
 
 export function SidebarNav({ counts }: { counts: SidebarCounts }) {
-  const pathname = usePathname();
   const searchParams = useSearchParams();
+  return <SidebarNavLinks counts={counts} searchParams={searchParams} />;
+}
+
+export function SidebarNavFallback({ counts }: { counts: SidebarCounts }) {
+  return <SidebarNavLinks counts={counts} searchParams={new URLSearchParams()} />;
+}
+
+function SidebarNavLinks({ counts, searchParams }: { counts: SidebarCounts; searchParams: Pick<URLSearchParams, "get" | "has"> }) {
+  const pathname = usePathname();
   const lensItems: NavItem[] = [
     {
       href: "/papers?field=Labor",
@@ -146,7 +154,7 @@ function NavGroup({
 }: {
   items: NavItem[];
   pathname: string;
-  searchParams: ReturnType<typeof useSearchParams>;
+  searchParams: Pick<URLSearchParams, "get" | "has">;
 }) {
   return (
     <div className="space-y-0.5">
@@ -207,7 +215,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 function isActive(
   href: string,
   pathname: string,
-  searchParams: ReturnType<typeof useSearchParams>,
+  searchParams: Pick<URLSearchParams, "get" | "has">,
 ) {
   const target = new URL(href, "http://econ-papers.local");
   const targetParams = Array.from(target.searchParams.entries());
@@ -227,7 +235,7 @@ function isActive(
   return targetParams.every(([key, value]) => searchParams.get(key) === value);
 }
 
-function hasCatalogLens(searchParams: ReturnType<typeof useSearchParams>) {
+function hasCatalogLens(searchParams: Pick<URLSearchParams, "get" | "has">) {
   return ["source", "field", "method", "dataset", "jel", "saved"].some((key) =>
     searchParams.has(key),
   );
