@@ -15,7 +15,7 @@ and the advisor reviewing each diff and integrating accepted work on
 | [012](012-ingest-testable.md) | Make the ingest importable; characterization tests for mappers | P1 | M | — | DONE (`1848e13`, reviewed 2026-10-25; 22 new tests, live smoke ingest OK) |
 | [013](013-frontend-robustness.md) | Load-error states, safe storage, seen cap, game shortcuts, theme flash, SSR nav, export fixes | P1 | M | — | DONE (`3433eda`, reviewed 2026-10-25; dark-mode fallback duplicates variables — accepted) |
 | [014](014-paper-page-guard-metadata.md) | Proxy rejects unknown paper ids (no ISR 404 entries); per-paper metadata; sitemap/robots | P1 | S–M | 011, 012 | DONE (`c0dd9b0`, reviewed 2026-10-25; unknown ids get a bare 404 — styled 404 attempt moved to 018 Step 5b) |
-| [015](015-ingest-quality-fixes.md) | Masthead/title filter, explicit `parseDate`, `&lt;` decoding, tag after overrides | P1 | S–M | 012 | TODO |
+| [015](015-ingest-quality-fixes.md) | Masthead/title filter, explicit `parseDate`, `&lt;` decoding, tag after overrides | P1 | S–M | 012 | DONE (`bb0fd01`, reviewed 2026-10-25; 2 follow-ups — post-filter metrics recount, narrower index/referees match — moved to 017 Step 0) |
 | [016](016-search-unification-bundle-guard.md) | One search module; shared `LoadingRows`; build-time client-bundle guard | P2 | S–M | 011, 013 | TODO |
 | [017](017-refresh-safety-gates.md) | Honest source status, carry-forward, baseline gates, `needs-review` PRs, age-based cadence | P1 | M | 011, 012, 014, 015 | TODO |
 | [018](018-durable-papers.md) | Stable ids + aliases + archive (with git-history backfill); saved view shows archived papers | P1 | L | 012–015, 017 | TODO |

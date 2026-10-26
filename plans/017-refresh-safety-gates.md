@@ -103,6 +103,15 @@ review — impossible, since gates run before the PR is created.
 
 ## Steps
 
+### Step 0: Follow-ups from the plan 015 review (do these first)
+
+Plan 015 moved the zero-field filter out of the per-source mappers into a final `retagPapers(...)` pass in `main()` (papers without any field are now dropped *after* canonicalization). Two side effects to fix:
+
+1. **Published metrics are now computed before the filter.** `catalog.canonicalization` (`sourceRecords`, `canonicalRecords`, `mergedRecords`, `mergedGroups`), each top journal's `visibleRecords` (set in `ingestTopJournals` from `result.papers.length`), and the final `console.log("Wrote catalog: …")` would all count papers that `retagPapers` later drops. `/sources` and `/project` display these numbers as "visible papers after the field filter" and "canonical papers". After `retagPapers`, recompute them from the published list: `canonicalRecords = papers.length`; `sourceRecords` = number of source versions across published papers (sum of `versions.length`); `mergedRecords = sourceRecords - canonicalRecords`; `mergedGroups` = only groups whose member ids ended up in a published paper (match via each published paper's `identifiers.sourceIds` / version `sourceId`s, or carry the canonical id through `canonicalizePapers` if simpler — do not change grouping); each journal's `visibleRecords` = count of published papers whose `versions` include that journal's source. Add a unit test for the recount helper.
+2. **Title filter is slightly too broad.** In `isResearchArticleCandidate`, `index` and `referees` currently match as title *prefixes* (`^(…|index|…|referees|…)\b`), so a research title like "Index Insurance and Drought Risk" or "Referees and Gender Gaps in Peer Review" is dropped. Make `index`, `referees`, `recent referees` match only the **entire** title (optionally followed by trailing punctuation / volume info such as "Index to Volume 134"), keep the other prefixes as they are. Add tests for both example titles (→ `true`) and for "Recent Referees" / "Index" (→ `false`).
+
+**Verify**: `npm test` passes; `node -e 'import("./scripts/ingest-nber-cepr.mjs").then(m=>console.log(m.isResearchArticleCandidate("Index Insurance and Drought Risk"), m.isResearchArticleCandidate("Recent Referees")))'` → `true false`.
+
 ### Step 1: Honest source statuses
 
 In `main()`:
