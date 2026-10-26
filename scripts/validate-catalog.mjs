@@ -9,7 +9,20 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const catalogPath = join(__dirname, "..", "src", "generated", "catalog.json");
+const MIN_TOTAL_RATIO = 0.85;
+const MIN_SOURCE_RATIO = 0.50;
+const MIN_ID_RETENTION = 0.70;
+const MIN_BASELINE_SOURCE_COUNT = 10;
+
+function option(name) {
+  const index = process.argv.indexOf(name);
+  if (index === -1) return undefined;
+  const value = process.argv[index + 1];
+  if (!value || value.startsWith('--')) fail(`Missing path for ${name}`);
+  return value;
+}
+
+const catalogPath = option('--catalog') ?? join(__dirname, "..", "src", "generated", "catalog.json");
 
 function pass(msg) {
   console.log(`  PASS  ${msg}`);
@@ -34,6 +47,36 @@ try {
 }
 
 const { papers, generatedAt } = catalog;
+
+let comparison;
+const baselinePath = option('--baseline');
+if (baselinePath) {
+  let baseline;
+  try {
+    baseline = JSON.parse(await readFile(baselinePath, 'utf8'));
+    if (!Array.isArray(baseline.papers)) throw new Error('papers is not an array');
+  } catch (error) {
+    fail(`Cannot read/parse baseline: ${error.message}`);
+  }
+  const countSources = (items) => {
+    const counts = new Map();
+    for (const paper of items) {
+      for (const source of new Set((paper.versions ?? []).map((version) => version.source))) {
+        counts.set(source, (counts.get(source) ?? 0) + 1);
+      }
+    }
+    return counts;
+  };
+  const current = Array.isArray(papers) ? papers : [];
+  const currentIds = new Set(current.map((paper) => paper.id));
+  const retained = baseline.papers.filter((paper) => currentIds.has(paper.id)).length;
+  const currentCounts = countSources(current);
+  const sources = [...countSources(baseline.papers)].filter(([, count]) => count >= MIN_BASELINE_SOURCE_COUNT)
+    .map(([source, before]) => ({ source, before, after: currentCounts.get(source) ?? 0 }));
+  comparison = { before: baseline.papers.length, after: current.length, retained, sources };
+  console.log(`Comparison (baseline → current): total ${comparison.before} → ${comparison.after} | retained IDs ${retained}/${comparison.before} | ${sources.map(({ source, before, after }) => `${source} ${before} → ${after}`).join(' | ')}`);
+}
+
 
 // ---------------------------------------------------------------------------
 // Check 1: papers is an array with length >= 1000
@@ -142,5 +185,40 @@ if (process.argv.includes("--require-fresh")) {
 // ---------------------------------------------------------------------------
 // Done
 // ---------------------------------------------------------------------------
+
+// Check 8: Published papers must have at least one field.
+const missingFields = papers.filter((paper) => !Array.isArray(paper.fields) || paper.fields.length === 0);
+if (missingFields.length) fail(`Check 8: ${missingFields.length} papers have no fields`);
+pass('Check 8: all papers have at least one field');
+
+// Check 9: Every primary version must link to its source.
+const missingUrls = papers.filter((paper) => !paper.versions[0].url?.trim());
+if (missingUrls.length) fail(`Check 9: ${missingUrls.length} papers have empty primary URLs`);
+pass('Check 9: all primary version URLs are non-empty');
+
+// Check 10: Reject implausibly old publication dates.
+const oldDates = papers.filter((paper) => paper.date < '2000-01-01');
+if (oldDates.length) fail(`Check 10: ${oldDates.length} papers have dates before 2000-01-01`);
+pass('Check 10: all paper dates are >= 2000-01-01');
+
+if (comparison) {
+  const { before, after, retained, sources } = comparison;
+  if (after < before * MIN_TOTAL_RATIO) fail(`Check 11: total ${after}/${before} below ${MIN_TOTAL_RATIO * 100}%`);
+  pass('Check 11: total paper retention passes');
+  const dropped = sources.filter(({ before, after }) => after < before * MIN_SOURCE_RATIO);
+  if (dropped.length) fail(`Check 12: source retention below ${MIN_SOURCE_RATIO * 100}%: ${dropped.map(({ source }) => source).join(', ')}`);
+  pass('Check 12: per-source retention passes');
+  if (retained < before * MIN_ID_RETENTION) fail(`Check 13: retained IDs ${retained}/${before} below ${MIN_ID_RETENTION * 100}%`);
+  pass('Check 13: ID retention passes');
+}
+
+if (process.argv.includes('--fail-on-degraded')) {
+  const entries = Object.entries(catalog.sourceStatus ?? {}).flatMap(([name, entry]) => [
+    [name, entry], ...Object.entries(entry.journals ?? {}).map(([journal, value]) => [`${name}.${journal}`, value]),
+  ]);
+  const degraded = entries.filter(([, entry]) => ['error', 'empty', 'partial', 'fallback'].includes(entry.status));
+  if (degraded.length) fail(`Check 14: degraded sources: ${degraded.map(([name, entry]) => `${name} (${entry.status})`).join(', ')}`);
+  pass('Check 14: no degraded sources');
+}
 
 console.log("\nAll catalog invariants passed.");
