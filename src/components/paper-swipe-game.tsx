@@ -511,6 +511,10 @@ export function PaperSwipeGame() {
         return;
       }
 
+      if (event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) {
+        return;
+      }
+
       if (event.key === "Escape" && detailsPaper) {
         event.preventDefault();
         setDetailsPaper(null);
