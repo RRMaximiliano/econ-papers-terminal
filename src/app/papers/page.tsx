@@ -5,7 +5,7 @@ import {
   allDatasets,
   allJelCodes,
   catalogSummary,
-} from "@/lib/catalog";
+} from "@/lib/catalog-stats";
 
 export default function PapersPage() {
   return (
