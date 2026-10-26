@@ -1,0 +1,73 @@
+{
+  "crossref": {
+    "item": {
+      "title": [
+        "Taxing Top Wealth: Migration Responses and Their Aggregate Economic Implications"
+      ],
+      "DOI": "10.1257/aer.20241596",
+      "author": [
+        {
+          "family": "Katrine Jakobsen"
+        },
+        {
+          "family": "Henrik Kleven"
+        },
+        {
+          "family": "Jonas Kolsrud"
+        },
+        {
+          "family": "Camille Landais"
+        },
+        {
+          "family": "Mathilde Munoz"
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            10,
+            1
+          ]
+        ]
+      },
+      "URL": "https://doi.org/10.1257/aer.20241596",
+      "volume": "116",
+      "issue": "10",
+      "page": "3674-3720"
+    },
+    "source": "AER",
+    "journalTitle": "American Economic Review",
+    "abstract": "Using administrative data from Scandinavian countries, we provide evidence on international migration responses to wealth taxes and evaluate their aggregate economic implications. We find significant migration responses among the wealthy: A 1 percentage point increase in the top wealth tax rate decreases the stock of wealthy taxpayers by about 2 percent. A large fraction of the wealthy are business owners, and their businesses are negatively affected by owner out-migration. The aggregate effects are nevertheless modest: The migration responses to a 1 percentage point increase in the top wealth tax rate reduce employment by 0.02 percent, investments by 0.07 percent, and value added by 0.10 percent. (JEL D31, E22, E24, F22, H24, L26, K34)"
+  },
+  "wps": {
+    "item": {
+      "id": "099656210212622853",
+      "display_title": "A Global Profile of Work and Poverty : Two Decades of Evidence",
+      "authors": {
+        "0": {
+          "author": "Bussolo, Maurizio"
+        },
+        "1": {
+          "author": "Lakner, Christoph"
+        },
+        "2": {
+          "author": "Nguyen, Minh Cong"
+        }
+      },
+      "abstracts": {
+        "cdata!": "This paper constructs a new global database that links harmonized labor-market information from household surveys to the welfare distributions underlying the global poverty estimates. Covering 150 economies and 96 percent of the world’s population between 2003 and 2024, the database places individuals in the global welfare distribution while recording their education, employment status, and sector of work. This linkage allows us to compare labor-market out-comes between poor and non-poor populations within and across countries over two decades. Decomposing growth in welfare per person between 2003 and 2024 into welfare per worker, the employment rate, and the working-age share shows that welfare per worker accounts for all of the welfare growth in the bottom three quintiles of the global distribution, where the contribution of employment is negative. Relative to the non-poor, poor workers are less educated, substantially more likely to be self-employed, and far more concentrated in agriculture, while employment rates are broadly similar and poor workers work somewhat fewer hours. At the$3.00 poverty line, 61 percent of poor workers have only primary education or less, 79 percent are self-employed, and 66 percent work in agriculture, compared with 25 percent, 35 percent, and 20 percent among the non-poor. Counterfactual simulations suggest that narrowing gaps in education, employment type, and sector would reduce poverty substantially, and at the$3.00 line by more than raising employment. At the higher $8.30 line raising employment matters as much, and nearly all of its effect comes from women’s employment."
+      },
+      "docdt": "2026-10-21",
+      "repnb": "WPS11488",
+      "url": "http://documents.worldbank.org/curated/en/099656210212622853",
+      "pdfurl": "https://documents.worldbank.org/curated/en/099656210212622853/pdf/IDU-3211c80c-0603-458e-8db7-f5d521542dad.pdf",
+      "dois": "10.1596/1813-9450-11488",
+      "topicv3_name": "Poverty,Labor Supply,Household Surveys",
+      "docty": "Policy Research Working Paper"
+    }
+  },
+  "cepr": {
+    "item": "<item><cepr:dp_number>DP22079</cepr:dp_number><title>DP22079 Learning from Stories, Statistics, and Narratives</title><description>This article reviews how different types of information shape belief formation. We organize the discussion around two distinctions: whether information supplies evidence or a framework for interpreting evidence, and whether it is qualitative or quantitative. Stories describe individual instances in qualitative terms, whereas statistics summarize many observations numerically. Narratives and quantitative models provide qualitative and quantitative frameworks, respectively, for interpreting evidence. We examine how learning from evidence and learning from models interact: models shape responses to existing and subsequent evidence, while evidence can prompt model revision. We argue that qualitative information engages associative cognitive processes, such as mental simulation and memory retrieval, which tend to give it a larger and more lasting influence on beliefs than quantitative information. We then discuss implications for strategic communication and the supply of information in media markets, and identify challenges and open questions for future research.</description><dc:creator>Christopher Roth, Thomas Graeber, Florian Zimmermann</dc:creator><pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate><link>https://cepr.org/publications/dp22079</link><cepr:programme_areas>Political Economy</cepr:programme_areas></item>"
+  }
+}
