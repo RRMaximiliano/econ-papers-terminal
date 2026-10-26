@@ -15,7 +15,7 @@
     "ingest:full": "NBER_PER_PAGE=40 WPS_ROWS=40 TOP_JOURNAL_ROWS=80 node scripts/ingest-nber-cepr.mjs",
     "ingest:deep": "NBER_PER_PAGE=100 WPS_ROWS=40 TOP_JOURNAL_ROWS=150 TOP_JOURNAL_FROM_DATE=2024-01-01 node scripts/ingest-nber-cepr.mjs",
     "summary": "node scripts/catalog-summary.mjs",
-    "refresh": "npm run ingest && npm run summary",
+    "refresh": "npm run ingest:deep && npm run summary",
     "test": "TZ=UTC node --test 'scripts/test/*.test.mjs'",
     "typecheck": "tsc --noEmit",
     "validate:catalog": "node scripts/validate-catalog.mjs",

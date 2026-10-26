@@ -10,6 +10,23 @@ type ChangelogEntry = {
 
 const entries: ChangelogEntry[] = [
   {
+    date: "October 25, 2026",
+    items: [
+      {
+        kind: "Improved",
+        text: "Smaller deployments render paper pages on first visit, while slim catalog data and shared loading make browsing faster.",
+      },
+      {
+        kind: "Added",
+        text: "Stable paper links preserve old IDs with permanent redirects, and archived papers remain available as stubs and in Saved.",
+      },
+      {
+        kind: "Improved",
+        text: "Safer refreshes retain prior papers for failed or empty sources and require review whenever app validation, catalog invariants, or source health checks fail.",
+      },
+    ],
+  },
+  {
     date: "June 11, 2026",
     items: [
       {
@@ -38,7 +55,7 @@ const entries: ChangelogEntry[] = [
       },
       {
         kind: "Added",
-        text: "The daily catalog refresh now auto-merges behind machine-checked invariant gates.",
+        text: "The catalog refresh is checked daily, runs when the catalog is over 60 hours old or on manual request, and auto-merges behind machine-checked invariant gates.",
       },
       {
         kind: "Fixed",

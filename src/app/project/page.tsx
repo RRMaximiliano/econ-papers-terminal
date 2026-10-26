@@ -52,8 +52,8 @@ export default function ProjectPage() {
           <ProjectSection eyebrow="Sources" title="Curated discovery set">
             <p>
               V1 uses NBER, CEPR, World Bank Policy Research Working Papers, the top-five economics
-              journals, AEA field journals, and selected field journals. OpenAlex is intentionally
-              left out as a discovery source until it is evaluated for enrichment or deduplication.
+              journals, AEA field journals, and selected field journals. OpenAlex is used only
+              to fill missing abstracts, not to discover papers.
             </p>
             <GroupedChips
               groups={[

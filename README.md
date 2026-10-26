@@ -31,25 +31,32 @@ Open [http://localhost:3000](http://localhost:3000).
 npm run refresh
 ```
 
-The ingestion script writes:
+`refresh` uses the deep profile (NBER 100, WPS 40, Crossref journals 150 rows from 2024-01-01) and prints a summary. Use Node 24 (`.nvmrc`); this app uses Next.js 16.4.3.
 
-- `src/generated/catalog.json`
-- `data/generated/source-snapshot.json`
+Generated files and their readers:
 
-Useful knobs:
+- `src/generated/catalog.json` — server paper resolution in `src/lib/catalog-meta.ts`; summary and validation scripts.
+- `src/generated/catalog-stats.json` — shell counts and `src/lib/catalog-stats.ts` for page metadata and filters.
+- `src/generated/paper-ids.json` — `src/proxy.ts` paper route allowlist.
+- `src/generated/archive.json` — archived paper resolution in `src/lib/catalog-meta.ts`.
+- `src/generated/aliases.json` — old-id resolution in `src/lib/catalog-meta.ts`.
+- `public/generated/list-catalog.json` — cached browser list loader in `src/lib/client-data.ts`.
+- `public/generated/abstracts.json` — cached browser abstract loader in `src/lib/client-data.ts`.
+- `public/generated/archive.json` — browser archive/alias loader used by Saved.
+- `data/generated/source-snapshot.json` — private raw quality records read by `scripts/catalog-summary.mjs` and validated by `scripts/validate-catalog.mjs`; not a public asset.
 
-```bash
-npm run ingest:quick
-npm run ingest:full
-npm run summary
-```
+All `npm run ingest*` commands rewrite committed files. `ingest:quick` and `ingest:full` are smaller samples that may fail catalog minimums. Run `npm run summary` to inspect counts. Rebuild derived artifacts without network ingestion with `node scripts/regenerate-artifacts.mjs`.
 
-See `.env.example` for the full list of environment variables and their defaults.
+See `.env.example` for environment variables. CEPR uses its official Discussion Papers RSS feed; local fixtures are an error fallback only when no previous catalog exists. OpenAlex fills missing abstracts through DOI/title lookup, not discovery. The refresh workflow passes neither enrichment variable; OpenAlex works without email and Elsevier requires its key.
 
-CEPR uses the official Discussion Papers RSS feed at `https://cepr.org/rss/discussion-paper`.
-The older local CEPR fixtures remain only as an error fallback if the RSS feed is unavailable during generation.
+V1 commits generated artifacts and renders paper pages on first visit. See [docs/ingestion-strategy.md](docs/ingestion-strategy.md) for refresh gates, aliases, archives, and deployment settings.
 
-V1 commits generated JSON artifacts and deploys statically. See [docs/ingestion-strategy.md](docs/ingestion-strategy.md).
+### Architecture rules
+
+- Client components import shared types and filter constants from `@/lib/catalog-meta`; keep runtime imports from `@/lib/catalog` on the server. Import tests and `npm run check:bundle` enforce the boundary.
+- Do not prebuild paper pages. The proxy rejects unknown IDs before ISR; valid routes render on first visit.
+- Change IDs only through `scripts/lib/stable-ids.mjs`; retain old links through aliases and archive entries.
+- `npm run validate` is the gate: lint, typecheck, tests, build, bundle check, and catalog invariants.
 
 ### Tagging rules
 
@@ -59,8 +66,8 @@ Relevance tags (fields, methods, datasets, outcomes, geography) are deterministi
 
 | Category | Type in TypeScript | Adding a new value requires |
 |----------|-------------------|-----------------------------|
-| `fields` | `PaperField` union (`src/lib/catalog.ts` line ~24) | Edit JSON **and** add to the `PaperField` union **and** the `fields` array in `src/lib/catalog.ts` (UI filter chips derive from it), then re-run ingest |
-| `methods` | `PaperMethod` union (`src/lib/catalog.ts` line ~26) | Edit JSON **and** add to the `PaperMethod` union and the `methods` array in `src/lib/catalog.ts`, then re-run ingest |
+| `fields` | `PaperField` union (`src/lib/catalog-meta.ts`) | Edit JSON **and** add to the `PaperField` union **and** the `fields` array in `src/lib/catalog-meta.ts` (UI filter chips derive from it), then re-run ingest |
+| `methods` | `PaperMethod` union (`src/lib/catalog-meta.ts`) | Edit JSON **and** add to the `PaperMethod` union and the `methods` array in `src/lib/catalog-meta.ts`, then re-run ingest |
 | `datasets` | `string[]` (open) | Edit JSON only, then re-run ingest |
 | `outcomes` | `string[]` (open) | Edit JSON only, then re-run ingest |
 | `geography` | `string[]` (open) | Edit JSON only, then re-run ingest |
