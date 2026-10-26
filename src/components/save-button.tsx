@@ -1,5 +1,7 @@
 "use client";
 
+import { safeGetItem, safeSetItem } from "@/lib/safe-storage";
+
 import { Star } from "lucide-react";
 import { useSyncExternalStore } from "react";
 
@@ -27,20 +29,20 @@ function readSaved() {
     return new Set<string>();
   }
 
-  return parseSaved(window.localStorage.getItem(savedPapersStorageKey));
+  return parseSaved(safeGetItem(savedPapersStorageKey));
 }
 
 export function savePaperId(paperId: string) {
   const next = readSaved();
   next.add(paperId);
-  window.localStorage.setItem(savedPapersStorageKey, JSON.stringify(Array.from(next)));
+  safeSetItem(savedPapersStorageKey, JSON.stringify(Array.from(next)));
   window.dispatchEvent(new Event("saved-papers-change"));
 }
 
 export function removeSavedPaperId(paperId: string) {
   const next = readSaved();
   next.delete(paperId);
-  window.localStorage.setItem(savedPapersStorageKey, JSON.stringify(Array.from(next)));
+  safeSetItem(savedPapersStorageKey, JSON.stringify(Array.from(next)));
   window.dispatchEvent(new Event("saved-papers-change"));
 }
 
@@ -55,7 +57,7 @@ export function importSavedPaperIds(ids: string[]) {
       next.add(id.trim());
     }
   }
-  window.localStorage.setItem(savedPapersStorageKey, JSON.stringify(Array.from(next)));
+  safeSetItem(savedPapersStorageKey, JSON.stringify(Array.from(next)));
   window.dispatchEvent(new Event("saved-papers-change"));
   return next.size;
 }
@@ -65,7 +67,7 @@ function getSavedSnapshot() {
     return "[]";
   }
 
-  return window.localStorage.getItem(savedPapersStorageKey) ?? "[]";
+  return safeGetItem(savedPapersStorageKey) ?? "[]";
 }
 
 function subscribeSaved(callback: () => void) {
@@ -93,7 +95,7 @@ export function SaveButton({ paperId }: { paperId: string }) {
       next.add(paperId);
     }
 
-    window.localStorage.setItem(savedPapersStorageKey, JSON.stringify(Array.from(next)));
+    safeSetItem(savedPapersStorageKey, JSON.stringify(Array.from(next)));
     window.dispatchEvent(new Event("saved-papers-change"));
   }
 

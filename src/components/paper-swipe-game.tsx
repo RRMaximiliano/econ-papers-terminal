@@ -1,5 +1,7 @@
 "use client";
 
+import { safeGetItem, safeSetItem } from "@/lib/safe-storage";
+
 import { ArrowUp, ArrowUpRight, Check, Download, RotateCcw, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -52,7 +54,7 @@ function readSeenSnapshot() {
     return "[]";
   }
 
-  return window.localStorage.getItem(seenStorageKey) ?? "[]";
+  return safeGetItem(seenStorageKey) ?? "[]";
 }
 
 function subscribeSeen(callback: () => void) {
@@ -69,7 +71,7 @@ function subscribeSeen(callback: () => void) {
 }
 
 function writeSeenIds(ids: string[]) {
-  window.localStorage.setItem(seenStorageKey, JSON.stringify(ids.slice(-seenStorageLimit)));
+  safeSetItem(seenStorageKey, JSON.stringify(ids.slice(-seenStorageLimit)));
   window.dispatchEvent(new Event("swipe-seen-change"));
 }
 
@@ -111,11 +113,11 @@ function readHistorySnapshot() {
     return "[]";
   }
 
-  return window.localStorage.getItem(historyStorageKey) ?? "[]";
+  return safeGetItem(historyStorageKey) ?? "[]";
 }
 
 function writeStoredHistory(entries: StoredReview[]) {
-  window.localStorage.setItem(
+  safeSetItem(
     historyStorageKey,
     JSON.stringify(entries.slice(-historyStorageLimit)),
   );
