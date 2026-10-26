@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import {
   canonicalizePapers,
@@ -46,20 +48,6 @@ const repecDoiSerialCodes = {
   JPE: "jpolec",
 };
 const elsevierSources = new Set(["JPubE", "EER", "JDE"]);
-let previousCatalog = null;
-let abstractOverrides = [];
-
-try {
-  previousCatalog = JSON.parse(await readFile(new URL("../src/generated/catalog.json", import.meta.url), "utf8"));
-} catch {
-  previousCatalog = null;
-}
-
-try {
-  abstractOverrides = JSON.parse(await readFile(new URL("../data/abstract-overrides.json", import.meta.url), "utf8"));
-} catch {
-  abstractOverrides = [];
-}
 const topJournalSources = [
   {
     source: "AER",
@@ -282,9 +270,14 @@ const ceprFixtures = [
   },
 ];
 
-const rules = compileTaggingRules(
-  JSON.parse(await readFile(new URL("../data/tagging-rules.json", import.meta.url), "utf8")),
-);
+let cachedRules;
+
+function getRules() {
+  cachedRules ??= compileTaggingRules(
+    JSON.parse(readFileSync(new URL("../data/tagging-rules.json", import.meta.url), "utf8")),
+  );
+  return cachedRules;
+}
 
 function cleanCrossrefAbstract(value = "") {
   return stripHtml(value).replace(/^Abstract\s+/i, "");
@@ -923,97 +916,6 @@ function isResearchArticleCandidate(title) {
   );
 }
 
-function previousCatalogLookup() {
-  const byId = new Map();
-  const byDoi = new Map();
-
-  for (const paper of previousCatalog?.papers ?? []) {
-    if (paper.id) {
-      byId.set(paper.id, paper);
-    }
-
-    const doi = normalizeDoi(paper.identifiers?.doi);
-
-    if (doi) {
-      byDoi.set(doi, paper);
-    }
-  }
-
-  return { byId, byDoi };
-}
-
-function preservePreviousAbstracts(papers) {
-  const { byId, byDoi } = previousCatalogLookup();
-
-  return papers.map((paper) => {
-    if (hasInformativeText(paper.abstract, paper.title)) {
-      return paper;
-    }
-
-    const previousPaper = byId.get(paper.id) ?? byDoi.get(normalizeDoi(paper.identifiers?.doi));
-
-    if (!previousPaper || !hasInformativeText(previousPaper.abstract, paper.title)) {
-      return paper;
-    }
-
-    return {
-      ...paper,
-      abstract: previousPaper.abstract,
-      tldr: hasInformativeText(previousPaper.tldr, paper.title)
-        ? previousPaper.tldr
-        : buildTldr(previousPaper.abstract, paper.title),
-      sourceNote: `${paper.sourceNote} Abstract preserved from a previous generated snapshot after the current refresh could not re-fetch an informative abstract.`,
-    };
-  });
-}
-
-function abstractOverrideLookup() {
-  const byId = new Map();
-  const byDoi = new Map();
-
-  for (const override of abstractOverrides) {
-    if (!hasInformativeText(override.abstract, override.title ?? "")) {
-      continue;
-    }
-
-    if (override.id) {
-      byId.set(override.id, override);
-    }
-
-    const doi = normalizeDoi(override.doi);
-
-    if (doi) {
-      byDoi.set(doi, override);
-    }
-  }
-
-  return { byId, byDoi };
-}
-
-function applyAbstractOverrides(papers) {
-  const { byId, byDoi } = abstractOverrideLookup();
-
-  return papers.map((paper) => {
-    const override = byId.get(paper.id) ?? byDoi.get(normalizeDoi(paper.identifiers?.doi));
-
-    if (!override || !hasInformativeText(override.abstract, paper.title)) {
-      return paper;
-    }
-
-    const sourceLabel = override.sourceName || "manual abstract override";
-    const sourceUrl = override.sourceUrl ? ` Source: ${override.sourceUrl}.` : "";
-
-    return {
-      ...paper,
-      abstract: override.abstract,
-      tldr: hasInformativeText(override.tldr, paper.title)
-        ? override.tldr
-        : buildTldr(override.abstract, paper.title),
-      sourceNote: `${paper.sourceNote} Abstract filled from ${sourceLabel}.${sourceUrl}`,
-    };
-  });
-}
-
 async function ingestNber() {
   const data = await fetchJson(NBER_URL);
   const papers = [];
@@ -1039,12 +941,12 @@ async function ingestNber() {
     const abstract = extractNberAbstract(detailHtml, item.abstract);
     const date = parseDate(publicationDate, item.displaydate);
     const text = `${title} ${abstract}`;
-    const fields = tagWithRules(text, rules.fields);
-    const methods = unique(tagWithRules(text, rules.methods));
+    const fields = tagWithRules(text, getRules().fields);
+    const methods = unique(tagWithRules(text, getRules().methods));
     const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
-    const datasets = unique(tagWithRules(text, rules.datasets));
-    const outcomes = unique(tagWithRules(text, rules.outcomes));
-    const geography = unique(tagWithRules(text, rules.geography));
+    const datasets = unique(tagWithRules(text, getRules().datasets));
+    const outcomes = unique(tagWithRules(text, getRules().outcomes));
+    const geography = unique(tagWithRules(text, getRules().geography));
     const jelCodes = unique(inferJelCodes(text));
 
     rawRecords.push({
@@ -1125,13 +1027,13 @@ async function ingestWps() {
     const date = parseWorldBankDate(item.docdt);
     const sourceId = item.repnb ?? `D${item.id}`;
     const text = `${title} ${abstract} ${item.topicv3_name ?? ""} ${item.topic ?? ""}`;
-    const fields = tagWithRules(text, rules.fields);
-    const methods = unique(tagWithRules(text, rules.methods));
+    const fields = tagWithRules(text, getRules().fields);
+    const methods = unique(tagWithRules(text, getRules().methods));
     const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
-    const datasets = unique(tagWithRules(text, rules.datasets));
-    const outcomes = unique(tagWithRules(text, rules.outcomes));
+    const datasets = unique(tagWithRules(text, getRules().datasets));
+    const outcomes = unique(tagWithRules(text, getRules().outcomes));
     const geography = unique([
-      ...tagWithRules(text, rules.geography),
+      ...tagWithRules(text, getRules().geography),
       ...(typeof item.count === "string" ? item.count.split(",").map(stripHtml) : []),
       ...(typeof item.admreg === "string" ? item.admreg.split(";").map(stripHtml) : []),
     ]).slice(0, 5);
@@ -1215,12 +1117,12 @@ async function ingestCepr() {
     const url = sanitizeExternalUrl(extractXml(item, "link"));
     const programmeAreas = extractXml(item, "cepr:programme_areas");
     const text = `${title} ${abstract} ${programmeAreas}`;
-    const fields = tagWithRules(text, rules.fields);
-    const methods = unique(tagWithRules(text, rules.methods));
+    const fields = tagWithRules(text, getRules().fields);
+    const methods = unique(tagWithRules(text, getRules().methods));
     const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
-    const datasets = unique(tagWithRules(text, rules.datasets));
-    const outcomes = unique(tagWithRules(text, rules.outcomes));
-    const geography = unique(tagWithRules(text, rules.geography));
+    const datasets = unique(tagWithRules(text, getRules().datasets));
+    const outcomes = unique(tagWithRules(text, getRules().outcomes));
+    const geography = unique(tagWithRules(text, getRules().geography));
     const jelCodes = unique(inferJelCodes(text));
 
     rawRecords.push({
@@ -1295,12 +1197,12 @@ async function ingestTopJournal({ source, title: journalTitle, issn }) {
     const doi = item.DOI;
     const abstract = await resolveJournalAbstract({ crossrefAbstract, doi, item, source, title, authors });
     const text = `${title} ${abstract} ${(item.subject ?? []).join(" ")}`;
-    const fields = tagWithRules(text, rules.fields);
-    const methods = unique(tagWithRules(text, rules.methods));
+    const fields = tagWithRules(text, getRules().fields);
+    const methods = unique(tagWithRules(text, getRules().methods));
     const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
-    const datasets = unique(tagWithRules(text, rules.datasets));
-    const outcomes = unique(tagWithRules(text, rules.outcomes));
-    const geography = unique(tagWithRules(text, rules.geography));
+    const datasets = unique(tagWithRules(text, getRules().datasets));
+    const outcomes = unique(tagWithRules(text, getRules().outcomes));
+    const geography = unique(tagWithRules(text, getRules().geography));
     const jelCodes = unique(inferJelCodes(text));
 
     rawRecords.push({
@@ -1412,191 +1314,302 @@ async function ingestTopJournals() {
   return { papers, records, journals };
 }
 
-const generatedAt = new Date().toISOString();
-const snapshot = {
-  generatedAt,
-  sources: {
-    nber: {
-      endpoint: NBER_URL,
-      status: "unknown",
-      totalResults: 0,
-      records: [],
-      error: null,
-    },
-    wps: {
-      endpoint: WPS_URL,
-      status: "unknown",
-      totalResults: 0,
-      records: [],
-      error: null,
-    },
-    topJournals: {
-      endpoint: "https://api.crossref.org/journals/{issn}/works",
-      status: "unknown",
-      fromDate: TOP_JOURNAL_FROM_DATE,
-      untilDate: TODAY,
-      journals: {},
-      records: {},
-      error: null,
-    },
-    cepr: {
-      endpoint: CEPR_RSS_URL,
-      listingEndpoint: CEPR_SEARCH_URL,
-      status: "unknown",
-      totalResults: 0,
-      records: [],
-      reason: null,
-      fixtureRecords: 0,
-      error: null,
-    },
-  },
-};
+export async function main() {
+  let previousCatalog = null;
+  let abstractOverrides = [];
 
-let nberPapers = [];
-let wpsPapers = [];
-let topJournalPapers = [];
-let ceprPapers = [];
+  try {
+    previousCatalog = JSON.parse(await readFile(new URL("../src/generated/catalog.json", import.meta.url), "utf8"));
+  } catch {
+    previousCatalog = null;
+  }
 
-try {
-  const nber = await ingestNber();
-  nberPapers = nber.papers;
-  snapshot.sources.nber.records = nber.rawRecords;
-  snapshot.sources.nber.totalResults = nber.totalResults;
-  snapshot.sources.nber.status = "ok";
-} catch (error) {
-  snapshot.sources.nber.status = "error";
-  snapshot.sources.nber.error = error.message;
+  try {
+    abstractOverrides = JSON.parse(await readFile(new URL("../data/abstract-overrides.json", import.meta.url), "utf8"));
+  } catch {
+    abstractOverrides = [];
+  }
+  function previousCatalogLookup() {
+    const byId = new Map();
+    const byDoi = new Map();
+
+    for (const paper of previousCatalog?.papers ?? []) {
+      if (paper.id) {
+        byId.set(paper.id, paper);
+      }
+
+      const doi = normalizeDoi(paper.identifiers?.doi);
+
+      if (doi) {
+        byDoi.set(doi, paper);
+      }
+    }
+
+    return { byId, byDoi };
+  }
+
+  function preservePreviousAbstracts(papers) {
+    const { byId, byDoi } = previousCatalogLookup();
+
+    return papers.map((paper) => {
+      if (hasInformativeText(paper.abstract, paper.title)) {
+        return paper;
+      }
+
+      const previousPaper = byId.get(paper.id) ?? byDoi.get(normalizeDoi(paper.identifiers?.doi));
+
+      if (!previousPaper || !hasInformativeText(previousPaper.abstract, paper.title)) {
+        return paper;
+      }
+
+      return {
+        ...paper,
+        abstract: previousPaper.abstract,
+        tldr: hasInformativeText(previousPaper.tldr, paper.title)
+          ? previousPaper.tldr
+          : buildTldr(previousPaper.abstract, paper.title),
+        sourceNote: `${paper.sourceNote} Abstract preserved from a previous generated snapshot after the current refresh could not re-fetch an informative abstract.`,
+      };
+    });
+  }
+
+  function abstractOverrideLookup() {
+    const byId = new Map();
+    const byDoi = new Map();
+
+    for (const override of abstractOverrides) {
+      if (!hasInformativeText(override.abstract, override.title ?? "")) {
+        continue;
+      }
+
+      if (override.id) {
+        byId.set(override.id, override);
+      }
+
+      const doi = normalizeDoi(override.doi);
+
+      if (doi) {
+        byDoi.set(doi, override);
+      }
+    }
+
+    return { byId, byDoi };
+  }
+
+  function applyAbstractOverrides(papers) {
+    const { byId, byDoi } = abstractOverrideLookup();
+
+    return papers.map((paper) => {
+      const override = byId.get(paper.id) ?? byDoi.get(normalizeDoi(paper.identifiers?.doi));
+
+      if (!override || !hasInformativeText(override.abstract, paper.title)) {
+        return paper;
+      }
+
+      const sourceLabel = override.sourceName || "manual abstract override";
+      const sourceUrl = override.sourceUrl ? ` Source: ${override.sourceUrl}.` : "";
+
+      return {
+        ...paper,
+        abstract: override.abstract,
+        tldr: hasInformativeText(override.tldr, paper.title)
+          ? override.tldr
+          : buildTldr(override.abstract, paper.title),
+        sourceNote: `${paper.sourceNote} Abstract filled from ${sourceLabel}.${sourceUrl}`,
+      };
+    });
+  }
+
+  const generatedAt = new Date().toISOString();
+  const snapshot = {
+    generatedAt,
+    sources: {
+      nber: {
+        endpoint: NBER_URL,
+        status: "unknown",
+        totalResults: 0,
+        records: [],
+        error: null,
+      },
+      wps: {
+        endpoint: WPS_URL,
+        status: "unknown",
+        totalResults: 0,
+        records: [],
+        error: null,
+      },
+      topJournals: {
+        endpoint: "https://api.crossref.org/journals/{issn}/works",
+        status: "unknown",
+        fromDate: TOP_JOURNAL_FROM_DATE,
+        untilDate: TODAY,
+        journals: {},
+        records: {},
+        error: null,
+      },
+      cepr: {
+        endpoint: CEPR_RSS_URL,
+        listingEndpoint: CEPR_SEARCH_URL,
+        status: "unknown",
+        totalResults: 0,
+        records: [],
+        reason: null,
+        fixtureRecords: 0,
+        error: null,
+      },
+    },
+  };
+
+  let nberPapers = [];
+  let wpsPapers = [];
+  let topJournalPapers = [];
+  let ceprPapers = [];
+
+  try {
+    const nber = await ingestNber();
+    nberPapers = nber.papers;
+    snapshot.sources.nber.records = nber.rawRecords;
+    snapshot.sources.nber.totalResults = nber.totalResults;
+    snapshot.sources.nber.status = "ok";
+  } catch (error) {
+    snapshot.sources.nber.status = "error";
+    snapshot.sources.nber.error = error.message;
+  }
+
+  try {
+    const wps = await ingestWps();
+    wpsPapers = wps.papers;
+    snapshot.sources.wps.records = wps.rawRecords;
+    snapshot.sources.wps.totalResults = wps.totalResults;
+    snapshot.sources.wps.status = "ok";
+  } catch (error) {
+    snapshot.sources.wps.status = "error";
+    snapshot.sources.wps.error = error.message;
+  }
+
+  try {
+    const topJournals = await ingestTopJournals();
+    topJournalPapers = topJournals.papers;
+    snapshot.sources.topJournals.records = topJournals.records;
+    snapshot.sources.topJournals.journals = topJournals.journals;
+    snapshot.sources.topJournals.status = Object.values(topJournals.journals).some(
+      (journal) => journal.status === "ok",
+    )
+      ? "ok"
+      : "error";
+  } catch (error) {
+    snapshot.sources.topJournals.status = "error";
+    snapshot.sources.topJournals.error = error.message;
+  }
+
+  try {
+    const cepr = await ingestCepr();
+    ceprPapers = cepr.papers;
+    snapshot.sources.cepr.records = cepr.rawRecords;
+    snapshot.sources.cepr.totalResults = cepr.totalResults;
+    snapshot.sources.cepr.status = "ok";
+    snapshot.sources.cepr.reason =
+      "Using CEPR's official Discussion Papers RSS feed instead of direct HTML scraping.";
+  } catch (error) {
+    ceprPapers = ceprFixtures;
+    snapshot.sources.cepr.status = "fallback";
+    snapshot.sources.cepr.fixtureRecords = ceprFixtures.length;
+    snapshot.sources.cepr.reason =
+      "CEPR RSS ingestion failed; using local CEPR fixtures for this generated snapshot.";
+    snapshot.sources.cepr.error = error.message;
+  }
+
+  const sourcePapers = [...nberPapers, ...wpsPapers, ...topJournalPapers, ...ceprPapers];
+  const canonicalization = canonicalizePapers(sourcePapers);
+  const overriddenPapers = applyAbstractOverrides(canonicalization.papers);
+  const preservedPapers = preservePreviousAbstracts(overriddenPapers);
+
+  const catalog = {
+    generatedAt,
+    papers: preservedPapers,
+    sourceStatus: snapshot.sources,
+    canonicalization: {
+      sourceRecords: canonicalization.sourceRecords,
+      canonicalRecords: canonicalization.canonicalRecords,
+      mergedRecords: canonicalization.mergedRecords,
+      mergedGroups: canonicalization.mergedGroups,
+    },
+  };
+  const commandCatalog = preservedPapers.map((paper) => ({
+    id: paper.id,
+    title: paper.title,
+    authors: paper.authors,
+    fields: paper.fields,
+    methods: paper.methods,
+    datasets: paper.datasets,
+    jelCodes: paper.jelCodes,
+    versions: paper.versions,
+  }));
+  const listCatalog = preservedPapers.map((paper) => ({
+    id: paper.id,
+    title: paper.title,
+    authors: paper.authors,
+    year: paper.year,
+    date: paper.date,
+    tldr: paper.tldr,
+    fields: paper.fields,
+    methods: paper.methods,
+    datasets: paper.datasets,
+    outcomes: paper.outcomes,
+    jelCodes: paper.jelCodes,
+    reasonChips: paper.reasonChips,
+    versions: paper.versions,
+  }));
+  const gameCatalog = preservedPapers.map((paper) => ({
+    id: paper.id,
+    title: paper.title,
+    authors: paper.authors,
+    year: paper.year,
+    date: paper.date,
+    abstract: paper.abstract,
+    tldr: paper.tldr,
+    fields: paper.fields,
+    methods: paper.methods,
+    datasets: paper.datasets,
+    outcomes: paper.outcomes,
+    jelCodes: paper.jelCodes,
+    reasonChips: paper.reasonChips,
+    versions: paper.versions,
+  }));
+
+  await mkdir(new URL("../src/generated", import.meta.url), { recursive: true });
+  await mkdir(new URL("../public/generated", import.meta.url), { recursive: true });
+
+  await writeFile(
+    new URL("../src/generated/catalog.json", import.meta.url),
+    `${JSON.stringify(catalog, null, 2)}\n`,
+  );
+
+  await writeFile(
+    new URL("../public/generated/source-snapshot.json", import.meta.url),
+    `${JSON.stringify(snapshot, null, 2)}\n`,
+  );
+
+  await writeFile(
+    new URL("../public/generated/command-catalog.json", import.meta.url),
+    `${JSON.stringify(commandCatalog)}\n`,
+  );
+
+  await writeFile(
+    new URL("../public/generated/list-catalog.json", import.meta.url),
+    `${JSON.stringify(listCatalog)}\n`,
+  );
+
+  await writeFile(
+    new URL("../public/generated/game-catalog.json", import.meta.url),
+    `${JSON.stringify(gameCatalog)}\n`,
+  );
+
+  console.log(
+    `Wrote catalog: ${canonicalization.canonicalRecords} canonical papers from ${canonicalization.sourceRecords} source records (${canonicalization.mergedRecords} merged); CEPR ${snapshot.sources.cepr.status} (${ceprPapers.length} visible)`,
+  );
 }
 
-try {
-  const wps = await ingestWps();
-  wpsPapers = wps.papers;
-  snapshot.sources.wps.records = wps.rawRecords;
-  snapshot.sources.wps.totalResults = wps.totalResults;
-  snapshot.sources.wps.status = "ok";
-} catch (error) {
-  snapshot.sources.wps.status = "error";
-  snapshot.sources.wps.error = error.message;
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  await main();
 }
-
-try {
-  const topJournals = await ingestTopJournals();
-  topJournalPapers = topJournals.papers;
-  snapshot.sources.topJournals.records = topJournals.records;
-  snapshot.sources.topJournals.journals = topJournals.journals;
-  snapshot.sources.topJournals.status = Object.values(topJournals.journals).some(
-    (journal) => journal.status === "ok",
-  )
-    ? "ok"
-    : "error";
-} catch (error) {
-  snapshot.sources.topJournals.status = "error";
-  snapshot.sources.topJournals.error = error.message;
-}
-
-try {
-  const cepr = await ingestCepr();
-  ceprPapers = cepr.papers;
-  snapshot.sources.cepr.records = cepr.rawRecords;
-  snapshot.sources.cepr.totalResults = cepr.totalResults;
-  snapshot.sources.cepr.status = "ok";
-  snapshot.sources.cepr.reason =
-    "Using CEPR's official Discussion Papers RSS feed instead of direct HTML scraping.";
-} catch (error) {
-  ceprPapers = ceprFixtures;
-  snapshot.sources.cepr.status = "fallback";
-  snapshot.sources.cepr.fixtureRecords = ceprFixtures.length;
-  snapshot.sources.cepr.reason =
-    "CEPR RSS ingestion failed; using local CEPR fixtures for this generated snapshot.";
-  snapshot.sources.cepr.error = error.message;
-}
-
-const sourcePapers = [...nberPapers, ...wpsPapers, ...topJournalPapers, ...ceprPapers];
-const canonicalization = canonicalizePapers(sourcePapers);
-const overriddenPapers = applyAbstractOverrides(canonicalization.papers);
-const preservedPapers = preservePreviousAbstracts(overriddenPapers);
-
-const catalog = {
-  generatedAt,
-  papers: preservedPapers,
-  sourceStatus: snapshot.sources,
-  canonicalization: {
-    sourceRecords: canonicalization.sourceRecords,
-    canonicalRecords: canonicalization.canonicalRecords,
-    mergedRecords: canonicalization.mergedRecords,
-    mergedGroups: canonicalization.mergedGroups,
-  },
-};
-const commandCatalog = preservedPapers.map((paper) => ({
-  id: paper.id,
-  title: paper.title,
-  authors: paper.authors,
-  fields: paper.fields,
-  methods: paper.methods,
-  datasets: paper.datasets,
-  jelCodes: paper.jelCodes,
-  versions: paper.versions,
-}));
-const listCatalog = preservedPapers.map((paper) => ({
-  id: paper.id,
-  title: paper.title,
-  authors: paper.authors,
-  year: paper.year,
-  date: paper.date,
-  tldr: paper.tldr,
-  fields: paper.fields,
-  methods: paper.methods,
-  datasets: paper.datasets,
-  outcomes: paper.outcomes,
-  jelCodes: paper.jelCodes,
-  reasonChips: paper.reasonChips,
-  versions: paper.versions,
-}));
-const gameCatalog = preservedPapers.map((paper) => ({
-  id: paper.id,
-  title: paper.title,
-  authors: paper.authors,
-  year: paper.year,
-  date: paper.date,
-  abstract: paper.abstract,
-  tldr: paper.tldr,
-  fields: paper.fields,
-  methods: paper.methods,
-  datasets: paper.datasets,
-  outcomes: paper.outcomes,
-  jelCodes: paper.jelCodes,
-  reasonChips: paper.reasonChips,
-  versions: paper.versions,
-}));
-
-await mkdir(new URL("../src/generated", import.meta.url), { recursive: true });
-await mkdir(new URL("../public/generated", import.meta.url), { recursive: true });
-
-await writeFile(
-  new URL("../src/generated/catalog.json", import.meta.url),
-  `${JSON.stringify(catalog, null, 2)}\n`,
-);
-
-await writeFile(
-  new URL("../public/generated/source-snapshot.json", import.meta.url),
-  `${JSON.stringify(snapshot, null, 2)}\n`,
-);
-
-await writeFile(
-  new URL("../public/generated/command-catalog.json", import.meta.url),
-  `${JSON.stringify(commandCatalog)}\n`,
-);
-
-await writeFile(
-  new URL("../public/generated/list-catalog.json", import.meta.url),
-  `${JSON.stringify(listCatalog)}\n`,
-);
-
-await writeFile(
-  new URL("../public/generated/game-catalog.json", import.meta.url),
-  `${JSON.stringify(gameCatalog)}\n`,
-);
-
-console.log(
-  `Wrote catalog: ${canonicalization.canonicalRecords} canonical papers from ${canonicalization.sourceRecords} source records (${canonicalization.mergedRecords} merged); CEPR ${snapshot.sources.cepr.status} (${ceprPapers.length} visible)`,
-);
