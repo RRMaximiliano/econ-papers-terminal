@@ -4,6 +4,7 @@
  * Exits 1 with a clear message on the first fatal violation.
  */
 
+import { paperIdsFromCatalog } from "./lib/paper-ids.mjs";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -221,4 +222,30 @@ if (process.argv.includes('--fail-on-degraded')) {
   pass('Check 14: no degraded sources');
 }
 
+const readCompanion = async (name) => {
+  const path = join(dirname(catalogPath), `${name}.json`);
+  try { return JSON.parse(await readFile(path, 'utf8')); }
+  catch (error) { fail(`Cannot read/parse ${name}.json: ${error.message}`); }
+};
+const archive = await readCompanion('archive');
+const aliases = await readCompanion('aliases');
+if (!Array.isArray(archive?.papers)) fail('Check 15: archive papers is not an array');
+for (const entry of archive.papers) {
+  if (typeof entry.id !== 'string' || !entry.id.trim() || typeof entry.title !== 'string' || !entry.title.trim() || typeof entry.url !== 'string' || !/^https?:\/\//i.test(entry.url)) {
+    fail('Check 15: archive entries require non-empty id, title, and http(s) URL');
+  }
+  if (idSet.has(entry.id)) fail(`Check 16: id appears in catalog and archive: ${entry.id}`);
+}
+pass('Check 15: archive entries have valid id, title, and URL');
+pass('Check 16: catalog and archive ids are disjoint');
+const targets = new Set([...idSet, ...archive.papers.map(entry => entry.id)]);
+for (const [id, target] of Object.entries(aliases)) {
+  if (!targets.has(target)) fail(`Check 17: alias ${id} has missing target ${target}`);
+}
+pass('Check 17: every alias target exists in catalog or archive');
+const paperIds = await readCompanion('paper-ids');
+if (JSON.stringify(paperIds) !== JSON.stringify(paperIdsFromCatalog(catalog, archive, aliases))) {
+  fail('Check 18: paper-ids does not equal current, alias, and archive union');
+}
+pass('Check 18: paper-ids equals current, alias, and archive union');
 console.log("\nAll catalog invariants passed.");

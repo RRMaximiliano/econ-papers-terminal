@@ -1,3 +1,6 @@
+import archive from "@/generated/archive.json";
+import aliases from "@/generated/aliases.json";
+import type { ArchiveEntry } from "./catalog-meta";
 import catalog from "@/generated/catalog.json";
 import type { CatalogSummary, Paper, PaperCommandItem, PaperListItem } from "./catalog-meta";
 import { sources } from "./catalog-meta";
@@ -75,4 +78,17 @@ function toPaperCommandItem(paper: Paper): PaperCommandItem {
     jelCodes: paper.jelCodes,
     versions: paper.versions,
   };
+}
+
+export function resolvePaper(id: string):
+  | { kind: "current"; paper: Paper }
+  | { kind: "alias"; targetId: string }
+  | { kind: "archived"; entry: ArchiveEntry }
+  | null {
+  const paper = getPaper(id);
+  if (paper) return { kind: "current", paper };
+  const targetId = (aliases as Record<string, string>)[id];
+  if (targetId) return { kind: "alias", targetId };
+  const entry = (archive.papers as ArchiveEntry[]).find(entry => entry.id === id);
+  return entry ? { kind: "archived", entry } : null;
 }

@@ -14,7 +14,7 @@ export function proxy(request: NextRequest) {
   }
 
   // Respond before rendering so unknown ids cannot create paper ISR entries.
-  return new NextResponse(null, { status: 404 });
+  return NextResponse.rewrite(new URL("/__unknown-paper", request.url));
 }
 
 export const config = {

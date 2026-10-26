@@ -1,3 +1,5 @@
+import { assignStableIds } from "./lib/stable-ids.mjs";
+import { updateArchive } from "./lib/archive.mjs";
 import { carryForwardPapers, degradedSourceEntries } from "./lib/carry-forward.mjs";
 import { fetchedStatus, journalStatus } from "./lib/source-status.mjs";
 import { recountPublished } from "./lib/published-metrics.mjs";
@@ -1496,6 +1498,12 @@ export async function main() {
   } catch {
     abstractOverrides = [];
   }
+  const readPrevious = async (name, fallback) => {
+    try { return JSON.parse(await readFile(new URL(`../src/generated/${name}.json`, import.meta.url), "utf8")); }
+    catch (error) { if (error.code === "ENOENT") return fallback; throw error; }
+  };
+  const previousArchive = await readPrevious("archive", { papers: [] });
+  const previousAliases = await readPrevious("aliases", {});
   const generatedAt = new Date().toISOString();
   const snapshot = {
     generatedAt,
@@ -1603,7 +1611,11 @@ export async function main() {
   const overriddenPapers = applyAbstractOverrides(canonicalization.papers, abstractOverrides);
   const preservedPapers = preservePreviousAbstracts(overriddenPapers, previousCatalog);
 
-  const retaggedPapers = retagPapers(preservedPapers, getRules());
+  const stable = assignStableIds({ papers: preservedPapers, previous: { catalog: previousCatalog, archive: previousArchive, aliases: previousAliases } });
+  const archive = updateArchive({ previousArchive, previousCatalog, currentPapers: stable.papers, aliases: stable.aliases });
+  const aliases = Object.fromEntries(Object.entries(stable.aliases).filter(([, target]) =>
+    stable.papers.some(p => p.id === target) || archive.papers.some(p => p.id === target)));
+  const retaggedPapers = retagPapers(stable.papers, getRules());
 
   const publishedMetrics = recountPublished(retaggedPapers, canonicalization, sourcePapers, snapshot.sources.topJournals.journals);
 
@@ -1662,7 +1674,10 @@ export async function main() {
     new URL("../src/generated/catalog.json", import.meta.url),
     `${JSON.stringify(catalog, null, 2)}\n`,
   );
-  await writePaperIds(catalog);
+  await writePaperIds(catalog, archive, aliases);
+  await writeFile(new URL("../src/generated/archive.json", import.meta.url), JSON.stringify(archive) + "\n");
+  await writeFile(new URL("../src/generated/aliases.json", import.meta.url), JSON.stringify(aliases) + "\n");
+  await writeFile(new URL("../public/generated/archive.json", import.meta.url), JSON.stringify({ aliases, papers: archive.papers }) + "\n");
 
   await writeFile(
     new URL("../public/generated/source-snapshot.json", import.meta.url),
