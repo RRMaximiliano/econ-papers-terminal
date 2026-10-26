@@ -113,7 +113,7 @@ Validator: `topics` present (array) on every paper; `jelCodes` entries match `^[
 ## STOP conditions
 
 - IDEAS blocks the backfill (repeated 403/429) — stop after committing Steps 1–2 and report coverage so far.
-- Real-JEL coverage after backfill is < 15% overall — report; the reviewer will decide whether to keep the JEL filter visible.
+- ~~Real-JEL coverage after backfill is < 15% overall~~ — **Reviewer decision (2026-10-25, coverage 7.9%: NBER 53/53, CEPR 11/15, JOLE 22/113, JPE 20/74, others 0):** keep the JEL filter, labelled with its coverage, e.g. `JEL (RePEc · 106 papers)` using the count of papers with real codes from stats; add a one-line hint under it: "Official JEL codes from RePEc; available mainly for NBER and CEPR papers." Paper pages show real codes when present and "Not available" otherwise. Do not hide the filter.
 - Any verification fails twice.
 
 ## Maintenance notes
