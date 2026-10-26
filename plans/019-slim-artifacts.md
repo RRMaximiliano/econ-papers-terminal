@@ -73,7 +73,7 @@ each shape, validated.
 
 ## Scope
 
-**In scope**: `scripts/lib/artifacts.mjs` (create), `scripts/regenerate-artifacts.mjs` (create), `scripts/ingest-nber-cepr.mjs` (writers only), `scripts/catalog-summary.mjs`, `scripts/validate-catalog.mjs`, `scripts/test/**`, `src/generated/*`, `public/generated/*`, `data/generated/*` (create), `src/lib/catalog.ts`, `src/lib/catalog-meta.ts`, `src/lib/catalog-stats.ts` (create, optional), `src/components/shell.tsx`, `use-list-catalog.ts`, `command-palette.tsx`, `paper-swipe-game.tsx`, `saved-view.tsx`, `src/app/page.tsx`, `src/app/papers/page.tsx`, `src/app/project/page.tsx`, `src/app/sources/page.tsx`, path mentions in `README.md` / `docs/ingestion-strategy.md`.
+**In scope**: `scripts/lib/archive.mjs`, `scripts/lib/stable-ids.mjs` (Step 0 only), `scripts/lib/artifacts.mjs` (create), `scripts/regenerate-artifacts.mjs` (create), `scripts/ingest-nber-cepr.mjs` (writers only), `scripts/catalog-summary.mjs`, `scripts/validate-catalog.mjs`, `scripts/test/**`, `src/generated/*`, `public/generated/*`, `data/generated/*` (create), `src/lib/catalog.ts`, `src/lib/catalog-meta.ts`, `src/lib/catalog-stats.ts` (create, optional), `src/components/shell.tsx`, `use-list-catalog.ts`, `command-palette.tsx`, `paper-swipe-game.tsx`, `saved-view.tsx`, `src/app/page.tsx`, `src/app/papers/page.tsx`, `src/app/project/page.tsx`, `src/app/sources/page.tsx`, path mentions in `README.md` / `docs/ingestion-strategy.md`.
 
 **Out of scope**: paper content, ids, tags, aliases/archive semantics; swipe-game behavior beyond its data loading (`paper-swipe-game.tsx` is 1,700 lines with no tests — touch only the fetch/merge code); visual design; the workflow file.
 
@@ -82,6 +82,23 @@ each shape, validated.
 - Fresh git worktree. `git switch -c advisor/019-slim-artifacts`. One commit per step. Do NOT push or open a PR.
 
 ## Steps
+
+### Step 0: Fix from the plan 018 review (do this first)
+
+In `scripts/ingest-nber-cepr.mjs` `main()`, plan 018 currently runs:
+```js
+const stable = assignStableIds({ papers: preservedPapers, previous: { ... } });
+const archive = updateArchive({ previousArchive, previousCatalog, currentPapers: stable.papers, aliases: stable.aliases });
+const aliases = Object.fromEntries(Object.entries(stable.aliases).filter(([, target]) =>
+  stable.papers.some(p => p.id === target) || archive.papers.some(p => p.id === target)));
+const retaggedPapers = retagPapers(stable.papers, getRules());
+```
+Bug: `retagPapers` drops papers with zero fields **after** the archive was computed from `stable.papers`. A previously published paper that is re-fetched but loses its field tags (e.g. enrichment returned a different abstract) is treated as "current", so it is neither archived nor published, and its URL and saved id stop resolving. Fix:
+1. Run `retagPapers` on `stable.papers` first; pass the **retagged** list as `currentPapers` to `updateArchive`, and filter aliases against the retagged list + archive.
+2. Add a validator check in `scripts/validate-catalog.mjs`, active with `--baseline <path>`: every paper id in the baseline catalog must resolve in the new output (present in `catalog.papers`, a key of `src/generated/aliases.json`, or an id in `src/generated/archive.json`). Fail listing up to 10 unresolved ids. Add a child-process test (pattern: `scripts/test/validate-catalog.test.mjs`) where a baseline id is missing from all three → fail, and where it's archived → pass.
+3. Add a unit test (or extend `scripts/test/archive.test.mjs`) demonstrating that a previous paper missing from the retagged list ends up in the archive.
+
+**Verify**: `npm test` passes; `node scripts/validate-catalog.mjs --baseline src/generated/catalog.json` passes.
 
 ### Step 1: One definition of every generated shape
 

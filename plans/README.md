@@ -18,8 +18,8 @@ and the advisor reviewing each diff and integrating accepted work on
 | [015](015-ingest-quality-fixes.md) | Masthead/title filter, explicit `parseDate`, `&lt;` decoding, tag after overrides | P1 | S–M | 012 | DONE (`bb0fd01`, reviewed 2026-10-25; 2 follow-ups — post-filter metrics recount, narrower index/referees match — moved to 017 Step 0) |
 | [016](016-search-unification-bundle-guard.md) | One search module; shared `LoadingRows`; build-time client-bundle guard | P2 | S–M | 011, 013 | DONE (`a7c9afb`, reviewed 2026-10-25; largest client chunk 229,820 B; negative check proven) |
 | [017](017-refresh-safety-gates.md) | Honest source status, carry-forward, baseline gates, `needs-review` PRs, age-based cadence | P1 | M | 011, 012, 014, 015 | DONE (`eb7caf0`, reviewed 2026-10-25; workflow verified statically — first scheduled run is the live check; any degraded source now routes to needs-review) |
-| [018](018-durable-papers.md) | Stable ids + aliases + archive (with git-history backfill); saved view shows archived papers | P1 | L | 012–015, 017 | IN PROGRESS |
-| [019](019-slim-artifacts.md) | Slim catalog, move snapshot out of `public/`, merge client JSON, stats file, shared loader, artifact validation | P2 | M | 012–018 | TODO |
+| [018](018-durable-papers.md) | Stable ids + aliases + archive (with git-history backfill); saved view shows archived papers | P1 | L | 012–015, 017 | DONE (`8a71941`, reviewed 2026-10-25; advisor re-verified 76 historical catalogs / 2,346 ids → 0 unresolved; 982 archived, 15 aliases; styled 404 kept; archive-before-retag bug → 019 Step 0) |
+| [019](019-slim-artifacts.md) | Slim catalog, move snapshot out of `public/`, merge client JSON, stats file, shared loader, artifact validation | P2 | M | 012–018 | IN PROGRESS |
 | [020](020-docs-refresh.md) | Docs/README/env/changelog match the new behavior; valid local refresh | P3 | S | 011–019 | TODO |
 
 Execution waves (parallel within a wave, disjoint files):
