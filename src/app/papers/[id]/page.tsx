@@ -6,7 +6,6 @@ import {
   Fingerprint,
   Info,
   Link as LinkIcon,
-  Tags,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -160,22 +159,6 @@ export default async function PaperPage({ params }: PageProps) {
                 </div>
               </section>
             )}
-
-            <section className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
-              <SectionLabel icon={Tags}>Metadata matches</SectionLabel>
-              <div className="mt-3 grid gap-px overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--border)] shadow-[var(--shadow-sm)] md:grid-cols-3">
-                <MetadataSummary
-                  label="Sources"
-                  values={paper.versions.map((version) => version.source)}
-                  source
-                />
-                <MetadataSummary label="Fields" values={paper.fields} />
-                <MetadataSummary
-                  label="Methods and data"
-                  values={[...paper.methods, ...paper.datasets]}
-                />
-              </div>
-            </section>
 
             <section className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
               <SectionLabel icon={FileText}>{abstractDisplay.label}</SectionLabel>
@@ -334,37 +317,6 @@ function ExternalAction({
       {label}
       <ExternalLink className="h-3 w-3 opacity-70" />
     </a>
-  );
-}
-
-function MetadataSummary({
-  label,
-  source = false,
-  values,
-}: {
-  label: string;
-  source?: boolean;
-  values: string[];
-}) {
-  return (
-    <div className="bg-[color:var(--bg)] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
-        {label}
-      </div>
-      <div className="mt-2 flex flex-wrap gap-1.5">
-        {values.length > 0 ? (
-          values.map((value) =>
-            source ? (
-              <SourceChip key={value} source={value as Paper["versions"][number]["source"]} />
-            ) : (
-              <ReasonChip key={value}>{value}</ReasonChip>
-            ),
-          )
-        ) : (
-          <span className="text-[12px] text-[color:var(--fg-faint)]">None tagged</span>
-        )}
-      </div>
-    </div>
   );
 }
 
