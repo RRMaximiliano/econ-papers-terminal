@@ -226,25 +226,25 @@ export function parseRssDate(pubDate, today = new Date().toISOString().slice(0, 
 // Tagging helpers
 // ---------------------------------------------------------------------------
 
-// Static JEL dictionary — Plan 007 will move this to a config file.
-export const jelRules = [
-  { code: "I21", pattern: /\b(school|schools|test scores?|students?)\b/i },
-  { code: "I22", pattern: /\b(college enrollment|enrollment|degree|degrees|attainment)\b/i },
-  { code: "I23", pattern: /\b(college|university|community college)\b/i },
-  { code: "I24", pattern: /\b(education inequality|school finance)\b/i },
-  { code: "J21", pattern: /\b(employment|labor market|workers?|jobs?)\b/i },
-  { code: "J22", pattern: /\b(hours|labor supply|work so much)\b/i },
-  { code: "J24", pattern: /\b(human capital|skills?|training|degrees?)\b/i },
-  { code: "J31", pattern: /\b(wage|wages|earnings|income)\b/i },
-  { code: "J64", pattern: /\b(unemployment|job search)\b/i },
-  { code: "J68", pattern: /\b(youth employment|training programme|training program|employment policy)\b/i },
-  { code: "H24", pattern: /\b(income tax|labor supply and tax|taxation|taxes)\b/i },
-  { code: "H52", pattern: /\b(government spending|public spending|education spending)\b/i },
-  { code: "H63", pattern: /\b(government debt|public debt|municipal bond|borrowing costs?)\b/i },
-  { code: "E31", pattern: /\b(inflation|cpi|price index)\b/i },
-  { code: "E62", pattern: /\b(fiscal policy|government debt)\b/i },
-  { code: "D72", pattern: /\b(election|elections|political economy)\b/i },
-  { code: "K40", pattern: /\b(judicial|law|regulation)\b/i },
+// Keyword-derived topics are separate from source-provided JEL classifications.
+export const topicRules = [
+  { label: "Schools", pattern: /\b(school|schools|test scores?|students?)\b/i },
+  { label: "Educational attainment", pattern: /\b(college enrollment|enrollment|degree|degrees|attainment)\b/i },
+  { label: "Higher education", pattern: /\b(college|university|community college)\b/i },
+  { label: "Education inequality", pattern: /\b(education inequality|school finance)\b/i },
+  { label: "Employment", pattern: /\b(employment|labor market|workers?|jobs?)\b/i },
+  { label: "Labor supply", pattern: /\b(hours|labor supply|work so much)\b/i },
+  { label: "Human capital", pattern: /\b(human capital|skills?|training|degrees?)\b/i },
+  { label: "Wages", pattern: /\b(wage|wages|earnings|income)\b/i },
+  { label: "Unemployment", pattern: /\b(unemployment|job search)\b/i },
+  { label: "Labor policy", pattern: /\b(youth employment|training programme|training program|employment policy)\b/i },
+  { label: "Income taxes", pattern: /\b(income tax|labor supply and tax|taxation|taxes)\b/i },
+  { label: "Education spending", pattern: /\b(government spending|public spending|education spending)\b/i },
+  { label: "Public debt", pattern: /\b(government debt|public debt|municipal bond|borrowing costs?)\b/i },
+  { label: "Inflation", pattern: /\b(inflation|cpi|price index)\b/i },
+  { label: "Fiscal policy", pattern: /\b(fiscal policy|government debt)\b/i },
+  { label: "Political economy", pattern: /\b(election|elections|political economy)\b/i },
+  { label: "Law and regulation", pattern: /\b(judicial|law|regulation)\b/i },
 ];
 
 export function compileTaggingRules(raw) {
@@ -271,8 +271,8 @@ export function tagWithRules(text, ruleSet) {
   return ruleSet.filter((rule) => rule.pattern.test(text)).map((rule) => rule.tag);
 }
 
-export function inferJelCodes(text) {
-  return jelRules.filter((rule) => rule.pattern.test(text)).map((rule) => rule.code);
+export function inferTopics(text) {
+  return topicRules.filter((rule) => rule.pattern.test(text)).map((rule) => rule.label);
 }
 
 // ---------------------------------------------------------------------------
@@ -351,6 +351,7 @@ export function mergePaperGroup(group) {
   const datasets = unique(group.flatMap((paper) => paper.datasets));
   const outcomes = unique(group.flatMap((paper) => paper.outcomes));
   const geography = unique(group.flatMap((paper) => paper.geography));
+  const topics = unique(group.flatMap((paper) => paper.topics ?? []));
   const jelCodes = unique(group.flatMap((paper) => paper.jelCodes));
   const reasonChips = unique([
     ...sourceChips,
@@ -372,6 +373,7 @@ export function mergePaperGroup(group) {
     datasets,
     outcomes,
     geography,
+    topics,
     jelCodes,
     reasonChips,
     versions,
@@ -379,7 +381,7 @@ export function mergePaperGroup(group) {
     sourceNote:
       group.length === 1
         ? primary.sourceNote
-        : `Canonical paper dossier merged from ${sourceChips.join(", ")} records using DOI/title-author matching. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.`,
+        : `Canonical paper dossier merged from ${sourceChips.join(", ")} records using DOI/title-author matching. Field, method, dataset, outcome, geography, and topic chips are deterministic dictionary tags, not source-provided classifications.`,
   };
 }
 

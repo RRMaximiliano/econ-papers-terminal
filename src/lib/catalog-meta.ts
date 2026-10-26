@@ -60,7 +60,9 @@ export type Paper = {
   datasets: string[];
   outcomes: string[];
   geography: string[];
+  topics: string[];
   jelCodes: string[];
+  jelSource?: "repec";
   reasonChips: string[];
   identifiers?: PaperIdentifiers;
   versions: PaperVersion[];
@@ -79,6 +81,7 @@ export type PaperListItem = Pick<
   | "methods"
   | "datasets"
   | "outcomes"
+  | "topics"
   | "jelCodes"
   | "reasonChips"
   | "versions"
