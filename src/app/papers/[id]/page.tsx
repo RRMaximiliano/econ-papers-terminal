@@ -8,6 +8,7 @@ import {
   Link as LinkIcon,
   Tags,
 } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PaperCard } from "@/components/paper-card";
@@ -24,6 +25,33 @@ type PageProps = {
 // Prebuilding ~1,350 pages stored ~300 MB per deployment and exhausted Vercel deployment storage.
 export function generateStaticParams() {
   return [];
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id } = await params;
+  const paper = getPaper(decodeURIComponent(id));
+
+  if (!paper) {
+    return {};
+  }
+
+  const abstract = paper.abstract?.trim();
+  const description = paper.tldr?.trim() || (abstract
+    ? abstract.slice(0, 200).trimEnd() + (abstract.length > 200 ? "…" : "")
+    : undefined);
+  const canonical = `/papers/${encodeURIComponent(paper.id)}`;
+
+  return {
+    title: paper.title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      title: paper.title,
+      description,
+      type: "article",
+      url: canonical,
+    },
+  };
 }
 
 export default async function PaperPage({ params }: PageProps) {

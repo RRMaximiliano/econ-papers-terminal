@@ -1,3 +1,4 @@
+import { writePaperIds } from "./lib/paper-ids.mjs";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -1627,6 +1628,7 @@ export async function main() {
     new URL("../src/generated/catalog.json", import.meta.url),
     `${JSON.stringify(catalog, null, 2)}\n`,
   );
+  await writePaperIds(catalog);
 
   await writeFile(
     new URL("../public/generated/source-snapshot.json", import.meta.url),
