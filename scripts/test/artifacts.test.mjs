@@ -11,7 +11,7 @@ test('slimming retains metadata and counts without mutating sources', () => {
 });
 test('stats match hand-computed fixture', () => {
  const canonicalization = { sourceRecords: 2, canonicalRecords: 1, mergedRecords: 1, mergedGroups: [] };
- assert.deepEqual(catalogStats([paper], canonicalization), { totalPapers: 1, latestDate: '2026-01-01', latestDateCount: 1, lensCounts: { labor: 1, publicFinance: 0, education: 1, did: 0, iv: 1, administrativeData: 1, nber: 1, cepr: 0, wps: 0 }, facetCounts: { fields: { Labor: 1, Education: 1 }, methods: { IV: 1 }, sources: { NBER: 1 } }, datasets: ['Administrative data', 'Z'], topics: ['Employment'], jelCodes: ['J2'], canonicalization: { sourceRecords: 2, canonicalRecords: 1, mergedRecords: 1 } });
+ assert.deepEqual(catalogStats([paper], canonicalization), { totalPapers: 1, latestDate: '2026-01-01', latestDateCount: 1, lensCounts: { labor: 1, publicFinance: 0, education: 1, did: 0, iv: 1, administrativeData: 1, nber: 1, cepr: 0, wps: 0 }, facetCounts: { fields: { Labor: 1, Education: 1 }, methods: { IV: 1 }, sources: { NBER: 1 } }, datasets: ['Administrative data', 'Z'], topics: ['Employment'], jelPaperCount: 1, jelCodes: ['J2'], canonicalization: { sourceRecords: 2, canonicalRecords: 1, mergedRecords: 1 } });
 });
 
 test('facet counts include secondary sources once per paper', () => {

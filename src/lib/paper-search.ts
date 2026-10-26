@@ -8,6 +8,7 @@ export type SearchablePaper = {
   fields: string[];
   methods: string[];
   datasets: string[];
+  topics: string[];
   jelCodes: string[];
   outcomes?: string[];
   versions: { source: string }[];
@@ -16,7 +17,7 @@ export type SearchablePaper = {
 export function paperSearchText(paper: SearchablePaper): string {
   return normalizeSearchText([
     paper.title, ...paper.authors, ...paper.fields, ...paper.methods,
-    ...(paper.outcomes ?? []), ...paper.datasets, ...paper.jelCodes,
+    ...(paper.outcomes ?? []), ...paper.datasets, ...paper.topics, ...paper.jelCodes,
     ...paper.versions.map((version) => version.source),
   ].join(" "));
 }

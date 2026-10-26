@@ -39,6 +39,7 @@ export function catalogStats(papers, canonicalization) {
     totalPapers: papers.length, latestDate, latestDateCount: papers.filter(p => p.date === latestDate).length, lensCounts, facetCounts,
     datasets: [...new Set(papers.flatMap(p => p.datasets))].sort(),
     topics: [...new Set(papers.flatMap(p => p.topics ?? []))].sort(),
+    jelPaperCount: papers.filter(p => p.jelCodes.length > 0).length,
     jelCodes: [...new Set(papers.flatMap(p => p.jelCodes))].sort(),
     canonicalization: Object.fromEntries(['sourceRecords', 'canonicalRecords', 'mergedRecords'].map(key => [key, canonicalization[key]])),
   };

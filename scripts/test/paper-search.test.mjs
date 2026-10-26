@@ -4,7 +4,7 @@ import { matchesQuery, normalizeSearchText, paperSearchText } from "../../src/li
 
 const paper = {
   title: "Labor markets", authors: ["Pérez"], fields: ["Labor"], methods: ["DiD"],
-  datasets: ["Census"], jelCodes: ["J21"], versions: [{ source: "NBER" }],
+  topics: ["Employment"], datasets: ["Census"], jelCodes: ["J21"], versions: [{ source: "NBER" }],
 };
 
 test("folds accents and normalizes whitespace", () => {
@@ -26,4 +26,8 @@ test("includes version sources", () => {
 test("empty queries match", () => {
   assert.ok(matchesQuery(paperSearchText(paper), ""));
   assert.ok(matchesQuery("", " \n "));
+});
+
+test("search includes topics and real JEL codes", () => {
+  assert.ok(matchesQuery(paperSearchText(paper), "employment J21"));
 });

@@ -124,7 +124,7 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
                 setQuery(event.target.value);
                 setVisibleLimit(FEED_PAGE_SIZE);
               }}
-              placeholder="Search title, author, JEL, method, dataset..."
+              placeholder="Search title, author, topic, JEL, method, dataset…"
               className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-[color:var(--fg-faint)]"
             />
             <kbd className="hidden h-[18px] items-center rounded-[5px] border border-[color:var(--border)] px-1.5 font-mono text-[10.5px] text-[color:var(--fg-faint)] sm:inline-flex">
