@@ -80,3 +80,5 @@ Client components use `@/lib/catalog-meta` for shared types and filter constants
 ## When To Revisit
 
 Reconsider this strategy if catalog diffs become too large, refreshes need to run several times per day, users need accounts or private server state, or durable source history and source-level retry orchestration become necessary. Move toward scheduled ingestion with stored snapshots, then a database-backed paper/version model as those requirements arise.
+
+JEL classifications are official codes retrieved from RePEc and retained with `jelSource: "repec"`; keyword matches are stored separately as plain-language `topics`. The JEL filter displays the number of papers with real codes because coverage is incomplete, mainly covering NBER and CEPR papers. Paper pages show “Not available” when codes are missing. `JEL_FETCH_LIMIT` (default 250) caps the number of papers without codes attempted per ingest; existing codes carry forward, and JEL fetching failures do not fail ingestion.

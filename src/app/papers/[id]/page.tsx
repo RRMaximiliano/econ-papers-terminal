@@ -239,7 +239,11 @@ export default async function PaperPage({ params }: PageProps) {
             <MetadataPanel title="Classification">
               <Property label="Outcomes" values={paper.outcomes} />
               <Property label="Geography" values={paper.geography} />
-              <Property label="JEL" values={paper.jelCodes} />
+              <Property label="Topics" values={paper.topics} />
+              <Property label="JEL" values={paper.jelCodes} emptyText="Not available" />
+              {paper.jelCodes.length > 0 ? (
+                <p className="text-[11px] text-[color:var(--fg-faint)]">via RePEc</p>
+              ) : null}
             </MetadataPanel>
 
             <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
@@ -368,7 +372,7 @@ function MetadataPanel({
   );
 }
 
-function Property({ label, values }: { label: string; values: string[] }) {
+function Property({ label, values, emptyText = "None tagged" }: { label: string; values: string[]; emptyText?: string }) {
   return (
     <div>
       <div className="text-[11px] font-medium text-[color:var(--fg-faint)]">
@@ -378,7 +382,7 @@ function Property({ label, values }: { label: string; values: string[] }) {
         {values.length > 0 ? (
           values.map((value) => <ReasonChip key={value}>{value}</ReasonChip>)
         ) : (
-          <span className="text-[12px] text-[color:var(--fg-faint)]">None tagged</span>
+          <span className="text-[12px] text-[color:var(--fg-faint)]">{emptyText}</span>
         )}
       </div>
     </div>
@@ -404,7 +408,7 @@ function getRelatedPapers(paper: Paper) {
       score:
         overlap(candidate.fields, paper.fields) * 6 +
         overlap(candidate.methods, paper.methods) * 4 +
-        overlap(candidate.jelCodes, paper.jelCodes) * 2 +
+        overlap(candidate.topics, paper.topics) * 2 +
         overlap(candidate.datasets, paper.datasets),
     }))
     .filter((candidate) => candidate.score > 0)

@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 
 const seed = {
  title: 'Fixture', authors: [], year: 2026, tldr: '', abstract: '',
- methods: [], datasets: [], outcomes: [], jelCodes: [], reasonChips: [],
+ methods: [], datasets: [], outcomes: [], topics: [], jelCodes: [], reasonChips: [],
  ...JSON.parse(readFileSync(new URL('./fixtures/validation-paper.json', import.meta.url))),
 };
 // Expand a minimal fixture to satisfy the existing 1,000-paper invariant.
@@ -48,6 +48,9 @@ test('validator accepts a complete fixture and baseline', () => {
   assert.match(result.output, /Comparison.*total 1200 → 1200/);
 });
 for (const [name, mutate, check] of [
+  ['missing topics', (c) => { delete c.papers[0].topics; }, 25],
+  ['invalid JEL', (c) => { c.papers[0].jelCodes = ['Wages']; }, 26],
+  ['missing JEL source', (c) => { c.papers[0].jelCodes = ['J31']; delete c.papers[0].jelSource; }, 27],
   ['shrink', (c) => { c.papers = c.papers.slice(0, 1000); }, 11],
   ['source drop', (c) => { c.papers = c.papers.filter((p) => p.versions[0].source !== 'WPS'); }, 12],
   ['missing fields', (c) => { c.papers[0].fields = []; }, 8],

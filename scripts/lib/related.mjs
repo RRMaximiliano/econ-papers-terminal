@@ -24,7 +24,7 @@ const cosine = (a, b) => {
   return score;
 };
 const overlap = (a = [], b = []) => a.filter(value => b.includes(value)).length;
-const tagScore = (a, b) => overlap(a.fields, b.fields) * 6 + overlap(a.methods, b.methods) * 4 + overlap(a.jelCodes, b.jelCodes) * 2 + overlap(a.datasets, b.datasets);
+const tagScore = (a, b) => overlap(a.fields, b.fields) * 6 + overlap(a.methods, b.methods) * 4 + overlap(a.topics, b.topics) * 2 + overlap(a.datasets, b.datasets);
 
 export function computeRelated(papers, { k = 4 } = {}) {
   const sorted = [...papers].sort((a, b) => a.id.localeCompare(b.id));
