@@ -28,7 +28,7 @@ const mobileEdgeGuard = 24;
 const exitDistance = 720;
 const exitDuration = 240;
 const seenStorageKey = "econ-papers-terminal:swipe-seen";
-const seenStorageLimit = 800;
+const seenStorageLimit = 5000;
 
 function shufflePapers(papers: Paper[]) {
   const shuffled = [...papers];
