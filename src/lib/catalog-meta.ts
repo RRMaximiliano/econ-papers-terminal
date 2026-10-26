@@ -53,6 +53,7 @@ export type Paper = {
   authors: string[];
   year: number;
   date: string;
+  firstSeen: string;
   abstract: string;
   tldr: string;
   fields: PaperField[];
@@ -76,6 +77,7 @@ export type PaperListItem = Pick<
   | "authors"
   | "year"
   | "date"
+  | "firstSeen"
   | "tldr"
   | "fields"
   | "methods"
