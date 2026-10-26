@@ -50,6 +50,12 @@ try {
 }
 
 const { papers, generatedAt } = catalog;
+for (const paper of papers ?? []) {
+  if (typeof paper.firstSeen !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(paper.firstSeen) || paper.firstSeen > generatedAt.slice(0, 10)) {
+    fail(`Invalid firstSeen for ${paper.id}`);
+  }
+}
+pass('Every paper has firstSeen in YYYY-MM-DD format at or before generatedAt');
 
 let comparison;
 let baseline;

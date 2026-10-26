@@ -1,3 +1,4 @@
+import { assignFirstSeen } from "./lib/first-seen.mjs";
 import { extractIdeasJel, ideasUrlsForPaper } from './lib/repec-jel.mjs';
 import { writeArtifacts } from "./lib/artifacts.mjs";
 import { assignStableIds } from "./lib/stable-ids.mjs";
@@ -1695,7 +1696,7 @@ export async function main() {
 
   const catalog = {
     generatedAt,
-    papers: linked.papers,
+    papers: assignFirstSeen(linked.papers, { ...previousCatalog, aliases: { ...previousAliases, ...aliases } }, generatedAt),
     sourceStatus: snapshot.sources,
     canonicalization: publishedMetrics,
   };
