@@ -1314,6 +1314,97 @@ async function ingestTopJournals() {
   return { papers, records, journals };
 }
 
+function previousCatalogLookup(previousCatalog) {
+  const byId = new Map();
+  const byDoi = new Map();
+
+  for (const paper of previousCatalog?.papers ?? []) {
+    if (paper.id) {
+      byId.set(paper.id, paper);
+    }
+
+    const doi = normalizeDoi(paper.identifiers?.doi);
+
+    if (doi) {
+      byDoi.set(doi, paper);
+    }
+  }
+
+  return { byId, byDoi };
+}
+
+function preservePreviousAbstracts(papers, previousCatalog) {
+  const { byId, byDoi } = previousCatalogLookup(previousCatalog);
+
+  return papers.map((paper) => {
+    if (hasInformativeText(paper.abstract, paper.title)) {
+      return paper;
+    }
+
+    const previousPaper = byId.get(paper.id) ?? byDoi.get(normalizeDoi(paper.identifiers?.doi));
+
+    if (!previousPaper || !hasInformativeText(previousPaper.abstract, paper.title)) {
+      return paper;
+    }
+
+    return {
+      ...paper,
+      abstract: previousPaper.abstract,
+      tldr: hasInformativeText(previousPaper.tldr, paper.title)
+        ? previousPaper.tldr
+        : buildTldr(previousPaper.abstract, paper.title),
+      sourceNote: `${paper.sourceNote} Abstract preserved from a previous generated snapshot after the current refresh could not re-fetch an informative abstract.`,
+    };
+  });
+}
+
+function abstractOverrideLookup(overrides) {
+  const byId = new Map();
+  const byDoi = new Map();
+
+  for (const override of overrides) {
+    if (!hasInformativeText(override.abstract, override.title ?? "")) {
+      continue;
+    }
+
+    if (override.id) {
+      byId.set(override.id, override);
+    }
+
+    const doi = normalizeDoi(override.doi);
+
+    if (doi) {
+      byDoi.set(doi, override);
+    }
+  }
+
+  return { byId, byDoi };
+}
+
+function applyAbstractOverrides(papers, overrides) {
+  const { byId, byDoi } = abstractOverrideLookup(overrides);
+
+  return papers.map((paper) => {
+    const override = byId.get(paper.id) ?? byDoi.get(normalizeDoi(paper.identifiers?.doi));
+
+    if (!override || !hasInformativeText(override.abstract, paper.title)) {
+      return paper;
+    }
+
+    const sourceLabel = override.sourceName || "manual abstract override";
+    const sourceUrl = override.sourceUrl ? ` Source: ${override.sourceUrl}.` : "";
+
+    return {
+      ...paper,
+      abstract: override.abstract,
+      tldr: hasInformativeText(override.tldr, paper.title)
+        ? override.tldr
+        : buildTldr(override.abstract, paper.title),
+      sourceNote: `${paper.sourceNote} Abstract filled from ${sourceLabel}.${sourceUrl}`,
+    };
+  });
+}
+
 export async function main() {
   let previousCatalog = null;
   let abstractOverrides = [];
@@ -1329,97 +1420,6 @@ export async function main() {
   } catch {
     abstractOverrides = [];
   }
-  function previousCatalogLookup() {
-    const byId = new Map();
-    const byDoi = new Map();
-
-    for (const paper of previousCatalog?.papers ?? []) {
-      if (paper.id) {
-        byId.set(paper.id, paper);
-      }
-
-      const doi = normalizeDoi(paper.identifiers?.doi);
-
-      if (doi) {
-        byDoi.set(doi, paper);
-      }
-    }
-
-    return { byId, byDoi };
-  }
-
-  function preservePreviousAbstracts(papers) {
-    const { byId, byDoi } = previousCatalogLookup();
-
-    return papers.map((paper) => {
-      if (hasInformativeText(paper.abstract, paper.title)) {
-        return paper;
-      }
-
-      const previousPaper = byId.get(paper.id) ?? byDoi.get(normalizeDoi(paper.identifiers?.doi));
-
-      if (!previousPaper || !hasInformativeText(previousPaper.abstract, paper.title)) {
-        return paper;
-      }
-
-      return {
-        ...paper,
-        abstract: previousPaper.abstract,
-        tldr: hasInformativeText(previousPaper.tldr, paper.title)
-          ? previousPaper.tldr
-          : buildTldr(previousPaper.abstract, paper.title),
-        sourceNote: `${paper.sourceNote} Abstract preserved from a previous generated snapshot after the current refresh could not re-fetch an informative abstract.`,
-      };
-    });
-  }
-
-  function abstractOverrideLookup() {
-    const byId = new Map();
-    const byDoi = new Map();
-
-    for (const override of abstractOverrides) {
-      if (!hasInformativeText(override.abstract, override.title ?? "")) {
-        continue;
-      }
-
-      if (override.id) {
-        byId.set(override.id, override);
-      }
-
-      const doi = normalizeDoi(override.doi);
-
-      if (doi) {
-        byDoi.set(doi, override);
-      }
-    }
-
-    return { byId, byDoi };
-  }
-
-  function applyAbstractOverrides(papers) {
-    const { byId, byDoi } = abstractOverrideLookup();
-
-    return papers.map((paper) => {
-      const override = byId.get(paper.id) ?? byDoi.get(normalizeDoi(paper.identifiers?.doi));
-
-      if (!override || !hasInformativeText(override.abstract, paper.title)) {
-        return paper;
-      }
-
-      const sourceLabel = override.sourceName || "manual abstract override";
-      const sourceUrl = override.sourceUrl ? ` Source: ${override.sourceUrl}.` : "";
-
-      return {
-        ...paper,
-        abstract: override.abstract,
-        tldr: hasInformativeText(override.tldr, paper.title)
-          ? override.tldr
-          : buildTldr(override.abstract, paper.title),
-        sourceNote: `${paper.sourceNote} Abstract filled from ${sourceLabel}.${sourceUrl}`,
-      };
-    });
-  }
-
   const generatedAt = new Date().toISOString();
   const snapshot = {
     generatedAt,
@@ -1521,8 +1521,8 @@ export async function main() {
 
   const sourcePapers = [...nberPapers, ...wpsPapers, ...topJournalPapers, ...ceprPapers];
   const canonicalization = canonicalizePapers(sourcePapers);
-  const overriddenPapers = applyAbstractOverrides(canonicalization.papers);
-  const preservedPapers = preservePreviousAbstracts(overriddenPapers);
+  const overriddenPapers = applyAbstractOverrides(canonicalization.papers, abstractOverrides);
+  const preservedPapers = preservePreviousAbstracts(overriddenPapers, previousCatalog);
 
   const catalog = {
     generatedAt,
