@@ -34,7 +34,9 @@ function parsePrefs(raw: string | null): FeedPrefs {
   const record = value as Record<string, unknown>;
   return { fields: known(record.fields, fields), methods: known(record.methods, methods), sources: known(record.sources, sources) };
 }
-const isoTimestamp = (value: unknown): value is string => typeof value === "string" && /^\d{4}-\d{2}-\d{2}T/.test(value) && Number.isFinite(Date.parse(value));
+const isoTimestamp = (value: unknown): value is string =>
+  typeof value === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(value) &&
+  Number.isFinite(Date.parse(value));
 function parseVisit(raw: string | null): FeedVisit | null {
   const value = parse(raw);
   if (!value || typeof value !== "object") return null;
@@ -44,6 +46,8 @@ function parseVisit(raw: string | null): FeedVisit | null {
 }
 const prefsSnapshot = () => safeGetItem(prefsKey);
 const visitSnapshot = () => safeGetItem(visitKey);
+// Stable raw snapshots avoid allocating objects during React snapshot reads.
+// Null decodes to empty preferences and no previous visit during SSR/hydration.
 const serverSnapshot = () => null;
 export function useFeedPrefs() {
   const raw = useSyncExternalStore(subscribe, prefsSnapshot, serverSnapshot);
