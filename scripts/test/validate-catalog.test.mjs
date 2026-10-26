@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const seed = {
+ firstSeen: '2026-01-01',
  title: 'Fixture', authors: [], year: 2026, tldr: '', abstract: '',
  methods: [], datasets: [], outcomes: [], topics: [], jelCodes: [], reasonChips: [],
  ...JSON.parse(readFileSync(new URL('./fixtures/validation-paper.json', import.meta.url))),
