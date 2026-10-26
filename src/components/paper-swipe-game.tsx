@@ -3,8 +3,8 @@
 import { ArrowUp, ArrowUpRight, Check, Download, RotateCcw, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import type { PaperGameItem as Paper, PaperField } from "@/lib/catalog";
-import { fields, paperAbstractDisplay } from "@/lib/catalog";
+import type { PaperGameItem as Paper, PaperField } from "@/lib/catalog-meta";
+import { fields, paperAbstractDisplay } from "@/lib/catalog-meta";
 import { ReasonChip, SourceChip } from "./chips";
 import { removeSavedPaperId, savePaperId, useSavedPapers } from "./save-button";
 

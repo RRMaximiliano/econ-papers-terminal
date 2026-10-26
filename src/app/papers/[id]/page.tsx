@@ -20,8 +20,10 @@ type PageProps = {
   params: Promise<{ id: string }>;
 };
 
+// Render paper pages on first visit and cache them, instead of prebuilding all of them.
+// Prebuilding ~1,350 pages stored ~300 MB per deployment and exhausted Vercel deployment storage.
 export function generateStaticParams() {
-  return papers.map((paper) => ({ id: paper.id }));
+  return [];
 }
 
 export default async function PaperPage({ params }: PageProps) {

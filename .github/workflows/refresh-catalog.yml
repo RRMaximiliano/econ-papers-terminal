@@ -3,7 +3,7 @@ name: Refresh catalog
 on:
   workflow_dispatch:
   schedule:
-    # Check daily; the cadence job permits the full refresh only every two days.
+    # Check daily; the cadence job permits the full refresh only every three days.
     - cron: "17 11 * * *"
 
 permissions:
@@ -21,17 +21,17 @@ jobs:
     outputs:
       should_refresh: ${{ steps.check.outputs.should_refresh }}
     steps:
-      - name: Check every-other-day refresh cadence
+      - name: Check three-day refresh cadence
         id: check
         run: |
           python3 - <<'PYTHON'
           from datetime import date, datetime, timezone
           import os
 
-          # Keep a two-day cadence across month/year boundaries; next date: 2026-08-30.
-          anchor = date(2026, 8, 28)
+          # Anchor to the last successful full refresh and preserve cadence across boundaries.
+          anchor = date(2026, 9, 1)
           today = datetime.now(timezone.utc).date()
-          due = (today - anchor).days % 2 == 0
+          due = (today - anchor).days % 3 == 0
           should_refresh = os.environ["GITHUB_EVENT_NAME"] != "schedule" or due
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               print(f"should_refresh={str(should_refresh).lower()}", file=output)
