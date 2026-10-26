@@ -23,7 +23,7 @@ and the advisor reviewing each diff and integrating accepted work on
 | [020](020-docs-refresh.md) | Docs/README/env/changelog match the new behavior; valid local refresh | P3 | S | 011–019 | DONE (`4ddff7d`, reviewed 2026-10-25; Vercel retention documented as external/unverifiable) |
 | [021](021-real-related-papers.md) | Related papers by TF-IDF content similarity, precomputed (`related.json`) | P1 | S | — | DONE (`58b3c7b`, reviewed 2026-10-25; related.json 206 KB, 2.3 s; picks on-topic in 5/5 spot checks; plan scope widened for validator fixtures) |
 | [022](022-real-jel-codes.md) | Real JEL from RePEc only; keyword guesses become "Topics" | P1 | M | after 021/024 | DONE (`7de43d1`, reviewed 2026-10-25; real JEL 106/1349 — NBER 53/53, CEPR 11/15 — filter kept with coverage label per reviewer decision; topics replace guessed codes) |
-| [023](023-link-archived-versions.md) | Link journal papers to archived working-paper versions | P1 | M | 018 (after 022) | IN PROGRESS |
+| [023](023-link-archived-versions.md) | Link journal papers to archived working-paper versions | P1 | M | 018 (after 022) | DONE (`8e6829c`, reviewed 2026-10-25; 15 links, all exact title-author and correct on inspection; multi-version papers 6 → 20) |
 | [024](024-feed-first-page-ssr.md) | Server-render the first 80 feed papers; lazy full-list load | P2 | M | — | DONE (`d44b551`, reviewed 2026-10-25; `/` 39 KB gzip incl. 80 papers vs 214 KB gzip list before; list fetched only on interaction; no hydration warnings; STOP budget corrected to gzip) |
 
 Cycle 3 (added 2026-10-25 on operator request, branch `advisor/cycle3`, base `f54c149`): waves **021 + 024** → **022** → **023**.
