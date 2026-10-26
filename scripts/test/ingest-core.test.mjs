@@ -122,9 +122,10 @@ test("decodeHtml: decodes &#8217; (right single quotation mark)", () => {
 });
 
 test("decodeHtml: decodes &lt; and &gt; via named entity variants", () => {
-  // &lt; and &gt; are NOT in our table — only the numeric forms are covered.
-  // Characterize actual behavior: they pass through unchanged.
-  assert.equal(decodeHtml("&lt;tag&gt;"), "&lt;tag&gt;");
+  assert.equal(decodeHtml("&lt;tag&gt;"), "<tag>");
+  assert.equal(stripHtml("R &lt; G"), "R < G");
+  assert.equal(stripHtml("R &amp;lt; G"), "R < G");
+  assert.equal(stripHtml("<p>a</p>"), "a");
 });
 
 // ---------------------------------------------------------------------------
