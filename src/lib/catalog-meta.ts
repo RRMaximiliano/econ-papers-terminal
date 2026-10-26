@@ -86,11 +86,6 @@ export type PaperListItem = Pick<
 
 export type PaperGameItem = PaperListItem & Pick<Paper, "abstract">;
 
-export type PaperCommandItem = Pick<
-  Paper,
-  "id" | "title" | "authors" | "fields" | "methods" | "datasets" | "jelCodes" | "versions"
->;
-
 export type CatalogSummary = {
   totalPapers: number;
   totalSources: number;

@@ -5,6 +5,7 @@ import { safeGetItem, safeSetItem } from "@/lib/safe-storage";
 import { ArrowUp, ArrowUpRight, Check, Download, RotateCcw, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { loadList, loadAbstracts } from "@/lib/client-data";
 import type { PaperGameItem as Paper, PaperField } from "@/lib/catalog-meta";
 import { fields, paperAbstractDisplay } from "@/lib/catalog-meta";
 import { LoadError } from "./load-error";
@@ -209,9 +210,8 @@ export function PaperSwipeGame() {
     let ignore = false;
     async function loadPapers() {
       try {
-        const response = await fetch("/generated/game-catalog.json");
-        if (!response.ok) throw new Error("Catalog request failed");
-        const nextPapers = (await response.json()) as Paper[];
+        const [list, abstracts] = await Promise.all([loadList(), loadAbstracts()]);
+        const nextPapers: Paper[] = list.map(paper => ({ ...paper, abstract: abstracts[paper.id] ?? "" }));
         if (!ignore) {
           setInitialPapers(nextPapers);
           setPaperOrder(shufflePapers(nextPapers));

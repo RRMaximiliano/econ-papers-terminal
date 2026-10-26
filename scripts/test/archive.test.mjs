@@ -21,3 +21,9 @@ test('cap drops oldest entries', () => {
  assert.equal(result.papers.length, 5000);
  assert.ok(!result.papers.some(p => p.id === 'id-0'));
 });
+
+test('previously published paper dropped by retagging is archived', () => {
+ const stablePapers = [{ ...paper, fields: [] }];
+ const retaggedPapers = stablePapers.filter(p => p.fields.length);
+ assert.equal(run({ currentPapers: retaggedPapers }).papers[0].id, paper.id);
+});

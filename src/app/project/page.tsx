@@ -1,5 +1,5 @@
-import catalog from "@/generated/catalog.json";
-import { fieldJournalSources, sources, topFiveSources } from "@/lib/catalog";
+import catalog from "@/generated/catalog-stats.json";
+import { fieldJournalSources, sources, topFiveSources } from "@/lib/catalog-meta";
 
 const workingPaperSources = ["NBER", "CEPR", "WPS"];
 const fieldScopes = ["Labor", "Public Finance", "Education"];

@@ -28,7 +28,7 @@ export default function SourcesPage() {
       totalResults?: number;
     }
   >;
-  const journalRecords = status.topJournals.records as Record<string, unknown[] | undefined>;
+  const journalCounts = status.topJournals.rawCounts as Record<string, number | undefined>;
   const rows: SourceRow[] = [
     {
       key: "nber",
@@ -36,7 +36,7 @@ export default function SourcesPage() {
       source: "NBER",
       status: status.nber.status,
       visible: visibleCount("NBER"),
-      raw: status.nber.records.length,
+      raw: status.nber.rawCount,
       total: status.nber.totalResults,
       endpoint: status.nber.endpoint,
     },
@@ -46,7 +46,7 @@ export default function SourcesPage() {
       source: "WPS",
       status: status.wps.status,
       visible: visibleCount("WPS"),
-      raw: status.wps.records.length,
+      raw: status.wps.rawCount,
       total: status.wps.totalResults,
       endpoint: status.wps.endpoint,
     },
@@ -56,7 +56,7 @@ export default function SourcesPage() {
       source: "CEPR",
       status: status.cepr.status,
       visible: visibleCount("CEPR"),
-      raw: status.cepr.records.length || status.cepr.fixtureRecords,
+      raw: status.cepr.rawCount || status.cepr.fixtureRecords,
       total: status.cepr.status === "fallback" ? "fixture" : status.cepr.totalResults,
       endpoint: status.cepr.endpoint,
       note: status.cepr.reason,
@@ -69,7 +69,7 @@ export default function SourcesPage() {
         source,
         status: journal?.status ?? "unknown",
         visible: visibleCount(source),
-        raw: journalRecords[source]?.length ?? 0,
+        raw: journalCounts[source] ?? 0,
         total: journal?.totalResults ?? 0,
         endpoint: journal?.endpoint,
         note: journal?.group,

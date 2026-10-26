@@ -1,3 +1,5 @@
+import { LIST_KEYS, catalogStats } from "./lib/artifacts.mjs";
+import { isDeepStrictEqual } from "node:util";
 /**
  * Catalog invariant checker.
  * Reads src/generated/catalog.json and asserts structural invariants.
@@ -50,9 +52,9 @@ try {
 const { papers, generatedAt } = catalog;
 
 let comparison;
+let baseline;
 const baselinePath = option('--baseline');
 if (baselinePath) {
-  let baseline;
   try {
     baseline = JSON.parse(await readFile(baselinePath, 'utf8'));
     if (!Array.isArray(baseline.papers)) throw new Error('papers is not an array');
@@ -248,4 +250,30 @@ if (JSON.stringify(paperIds) !== JSON.stringify(paperIdsFromCatalog(catalog, arc
   fail('Check 18: paper-ids does not equal current, alias, and archive union');
 }
 pass('Check 18: paper-ids equals current, alias, and archive union');
+if (baseline) {
+  const unresolved = baseline.papers.map(p => p.id).filter(id => !targets.has(id) && !Object.hasOwn(aliases, id));
+  if (unresolved.length) fail(`Check 19: unresolved baseline ids: ${unresolved.slice(0, 10).join(', ')}`);
+  pass('Check 19: every baseline id resolves');
+}
+
+// Custom fixture catalogs keep the same src/generated and public/generated layout.
+const root = join(dirname(catalogPath), '../..');
+const readArtifact = async path => {
+  try { return JSON.parse(await readFile(join(root, path), 'utf8')); }
+  catch (error) { fail(`Check 20: Cannot read/parse ${path}: ${error.message}`); }
+};
+const list = await readArtifact('public/generated/list-catalog.json');
+if (!Array.isArray(list) || !isDeepStrictEqual(list.map(p => p.id), ids) ||
+    list.some(p => !isDeepStrictEqual(Object.keys(p), LIST_KEYS))) {
+  fail('Check 20: list catalog ids/order or keys differ from catalog/LIST_KEYS');
+}
+pass('Check 20: list catalog ids, order, and keys match');
+const abstracts = await readArtifact('public/generated/abstracts.json');
+if (!isDeepStrictEqual(Object.keys(abstracts).sort(), [...ids].sort())) fail('Check 21: abstracts keys differ from catalog ids');
+pass('Check 21: abstracts keys match catalog ids');
+const stats = await readArtifact('src/generated/catalog-stats.json');
+if (!isDeepStrictEqual(stats, catalogStats(papers, catalog.canonicalization))) fail('Check 22: catalog stats differ from recomputed stats');
+pass('Check 22: catalog stats match');
+await readArtifact('data/generated/source-snapshot.json');
+pass('Check 23: private snapshot parses');
 console.log("\nAll catalog invariants passed.");
