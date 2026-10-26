@@ -1,3 +1,4 @@
+import { extractIdeasJel, ideasUrlsForPaper } from './lib/repec-jel.mjs';
 import { writeArtifacts } from "./lib/artifacts.mjs";
 import { assignStableIds } from "./lib/stable-ids.mjs";
 import { updateArchive } from "./lib/archive.mjs";
@@ -153,6 +154,7 @@ const topJournalSources = [
     group: "Field journal",
   },
 ];
+const crossrefJelUrls = new Map();
 const CEPR_RSS_URL = "https://cepr.org/rss/discussion-paper";
 const CEPR_SEARCH_URL =
   "https://cepr.org/publications/discussion-papers/search-discussion-papers?page=0";
@@ -663,7 +665,7 @@ export function extractEconPapersAbstract(html) {
   return stripHtml(firstMatch(html, /Abstract:\s*([\s\S]*?)(?:<p>|<br|<meta|<\/td>)/i));
 }
 
-async function fetchRepecPageAbstract(url, extractor) {
+export async function fetchRepecPageAbstract(url, extractor, onStatus = () => {}) {
   for (let attempt = 0; attempt < 3; attempt += 1) {
     try {
       const response = await fetchWithTimeout(url, {
@@ -673,6 +675,7 @@ async function fetchRepecPageAbstract(url, extractor) {
         },
       });
 
+      onStatus(response.status);
       if (response.status === 404) {
         return "";
       }
@@ -689,10 +692,11 @@ async function fetchRepecPageAbstract(url, extractor) {
       const html = await response.text();
       const abstract = extractor(html);
 
-      if (abstract) {
+      if (abstract && (!Array.isArray(abstract) || abstract.length)) {
         return abstract;
       }
-    } catch {
+    } catch (error) {
+      if (error.jelStop) throw error;
       // Retry transient source failures, then fall through to the next mirror.
     }
 
@@ -704,6 +708,7 @@ async function fetchRepecPageAbstract(url, extractor) {
 
 async function fetchRepecAbstract({ source, item, title }) {
   const url = repecUrlFromCrossrefItem(source, item);
+  if (url) crossrefJelUrls.set(normalizeDoi(item.DOI), url);
 
   if (!url) {
     return "";
@@ -1259,6 +1264,8 @@ async function ingestCepr() {
 }
 
 export function mapTopJournalItem({ item, source, journalTitle, abstract, rules, date = parseCrossrefDate(item) }) {
+  const jelUrl = repecUrlFromCrossrefItem(source, item);
+  if (jelUrl) crossrefJelUrls.set(normalizeDoi(item.DOI), jelUrl);
   const title = stripHtml(item.title?.[0] ?? "");
   const authors = crossrefAuthors(item.author);
   const doi = item.DOI;
@@ -1421,6 +1428,57 @@ function previousCatalogLookup(previousCatalog) {
   }
 
   return { byId, byDoi };
+}
+
+export function preservePreviousJel(papers, previousCatalog) {
+  const { byId, byDoi } = previousCatalogLookup(previousCatalog);
+  return papers.map(paper => {
+    const previous = byId.get(paper.id) ?? byDoi.get(normalizeDoi(paper.identifiers?.doi));
+    return previous?.jelSource === "repec" && previous.jelCodes?.length
+      ? { ...paper, jelCodes: previous.jelCodes, jelSource: "repec" } : paper;
+  });
+}
+
+export async function enrichJel(papers, { limit = Number(process.env.JEL_FETCH_LIMIT ?? 250), onProgress = () => {} } = {}) {
+  let requests = 0;
+  let failures = 0;
+  let stopped = "";
+  const status = code => {
+    failures = code === 403 || code === 429 || code >= 500 ? failures + 1 : 0;
+    if (failures >= 2) {
+      const error = new Error(`Repeated IDEAS HTTP ${code}; stopping JEL requests`);
+      error.jelStop = true;
+      throw error;
+    }
+  };
+  const fetchCodes = async url => {
+    if (requests >= limit) return [];
+    await sleep(350);
+    requests++;
+    const codes = await fetchRepecPageAbstract(url, extractIdeasJel, status);
+    return Array.isArray(codes) ? codes : [];
+  };
+  try {
+    for (const paper of [...papers].sort((a, b) => b.date.localeCompare(a.date))) {
+      if (paper.jelCodes.length) continue;
+      for (const url of [...new Set([...ideasUrlsForPaper(paper), crossrefJelUrls.get(normalizeDoi(paper.identifiers?.doi))].filter(Boolean))]) {
+        let codes = await fetchCodes(url);
+        const mirror = econPapersMirrorUrl(url);
+        if (!codes.length && mirror) codes = await fetchCodes(mirror);
+        if (codes.length) {
+          paper.jelCodes = codes;
+          paper.jelSource = "repec";
+          onProgress(paper, url);
+          break;
+        }
+      }
+      if (requests >= limit) break;
+    }
+  } catch (error) {
+    stopped = error.message;
+    console.warn(stopped);
+  }
+  return { requests, stopped };
 }
 
 export function preservePreviousAbstracts(papers, previousCatalog) {
@@ -1624,7 +1682,8 @@ export async function main() {
   const preservedPapers = preservePreviousAbstracts(overriddenPapers, previousCatalog);
 
   const stable = assignStableIds({ papers: preservedPapers, previous: { catalog: previousCatalog, archive: previousArchive, aliases: previousAliases } });
-  const retaggedPapers = retagPapers(stable.papers, getRules());
+  const retaggedPapers = preservePreviousJel(retagPapers(stable.papers, getRules()), previousCatalog);
+  await enrichJel(retaggedPapers);
   const archive = updateArchive({ previousArchive, previousCatalog, currentPapers: retaggedPapers, aliases: stable.aliases });
   const aliases = Object.fromEntries(Object.entries(stable.aliases).filter(([, target]) =>
     retaggedPapers.some(p => p.id === target) || archive.papers.some(p => p.id === target)));
