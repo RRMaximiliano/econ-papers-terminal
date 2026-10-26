@@ -862,6 +862,36 @@ export function buildReasonChips({ source, fields, methods, datasets, newThisWee
   ]);
 }
 
+// Source subjects are not retained on papers; preserve their mapper tags by union.
+export function retagPapers(papers, rules) {
+  return papers.map((paper) => {
+    const text = `${paper.title} ${paper.abstract}`;
+    const tags = {};
+    for (const key of ["fields", "methods", "datasets", "outcomes", "geography"]) {
+      tags[key] = unique([...paper[key], ...tagWithRules(text, rules[key])]);
+    }
+    if (tags.methods.length === 0) {
+      tags.methods = ["Descriptive"];
+    }
+    tags.jelCodes = unique([...paper.jelCodes, ...inferJelCodes(text)]);
+    // Canonical/fixture chips include information beyond buildReasonChips inputs.
+    // Keep them, including New/PDF flags, and add freshly derived tag chips.
+    return {
+      ...paper,
+      ...tags,
+      reasonChips: unique([
+        ...paper.reasonChips,
+        ...buildReasonChips({
+          source: paper.versions[0]?.source,
+          ...tags,
+          newThisWeek: paper.reasonChips.includes("New"),
+          hasPdf: paper.reasonChips.includes("PDF link"),
+        }),
+      ]),
+    };
+  }).filter((paper) => paper.fields.length > 0);
+}
+
 export function parseWorldBankAuthors(authors) {
   if (!authors || typeof authors !== "object") {
     return [];
@@ -948,7 +978,7 @@ export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailEr
     detailError,
   };
 
-  if (fields.length === 0) {
+  if (!title || !isResearchArticleCandidate(title)) {
     return { rawRecord, paper: null };
   }
 
@@ -1056,7 +1086,7 @@ export function mapWpsDocument({ item, rules }) {
     documentType: item.docty,
   };
 
-  if (fields.length === 0) {
+  if (!title || !isResearchArticleCandidate(title)) {
     return { rawRecord, paper: null };
   }
 
@@ -1149,7 +1179,7 @@ export function mapCeprItem({ item, rules }) {
     programmeAreas,
   };
 
-  if (!title || fields.length === 0) {
+  if (!title || !isResearchArticleCandidate(title)) {
     return { rawRecord, paper: null };
   }
 
@@ -1240,7 +1270,7 @@ export function mapTopJournalItem({ item, source, journalTitle, abstract, rules,
     subjects: item.subject,
   };
 
-  if (!title || fields.length === 0 || !isResearchArticleCandidate(title)) {
+  if (!title || !isResearchArticleCandidate(title)) {
     return { rawRecord, paper: null };
   }
 
@@ -1566,9 +1596,11 @@ export async function main() {
   const overriddenPapers = applyAbstractOverrides(canonicalization.papers, abstractOverrides);
   const preservedPapers = preservePreviousAbstracts(overriddenPapers, previousCatalog);
 
+  const retaggedPapers = retagPapers(preservedPapers, getRules());
+
   const catalog = {
     generatedAt,
-    papers: preservedPapers,
+    papers: retaggedPapers,
     sourceStatus: snapshot.sources,
     canonicalization: {
       sourceRecords: canonicalization.sourceRecords,
@@ -1577,7 +1609,7 @@ export async function main() {
       mergedGroups: canonicalization.mergedGroups,
     },
   };
-  const commandCatalog = preservedPapers.map((paper) => ({
+  const commandCatalog = retaggedPapers.map((paper) => ({
     id: paper.id,
     title: paper.title,
     authors: paper.authors,
@@ -1587,7 +1619,7 @@ export async function main() {
     jelCodes: paper.jelCodes,
     versions: paper.versions,
   }));
-  const listCatalog = preservedPapers.map((paper) => ({
+  const listCatalog = retaggedPapers.map((paper) => ({
     id: paper.id,
     title: paper.title,
     authors: paper.authors,
@@ -1602,7 +1634,7 @@ export async function main() {
     reasonChips: paper.reasonChips,
     versions: paper.versions,
   }));
-  const gameCatalog = preservedPapers.map((paper) => ({
+  const gameCatalog = retaggedPapers.map((paper) => ({
     id: paper.id,
     title: paper.title,
     authors: paper.authors,

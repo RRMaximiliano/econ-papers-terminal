@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { compileTaggingRules } from "../lib/ingest-core.mjs";
 import {
+  retagPapers,
   hasInformativeText,
   mapTopJournalItem,
   mapWpsDocument,
@@ -60,7 +61,7 @@ test("WPS fixture preserves source metadata and tags", () => {
 
 test("CEPR fixture retains raw record even when no field matches", () => {
   const result = mapCeprItem({ ...fixtures.cepr, rules });
-  assert.equal(result.paper, null);
+  assert.deepEqual(result.paper.fields, []);
   assert.equal(result.rawRecord.sourceId, "DP22079");
   assert.equal(result.rawRecord.title, "Learning from Stories, Statistics, and Narratives");
   assert.equal(result.rawRecord.date, "2026-10-23");
@@ -155,4 +156,33 @@ test("OpenAlex inverted index restores repeated words in order", () => {
 
 test("OpenAlex absent index returns empty", () => {
   assert.equal(abstractFromOpenAlexIndex(null), "");
+});
+
+
+test("retagPapers rescues override text, unions tags and chips, and preserves shape", () => {
+  const { paper: mapped } = mapCeprItem({ ...fixtures.cepr, rules });
+  const original = {
+    ...mapped,
+    fields: [],
+    methods: ["Custom method"],
+    datasets: ["Custom dataset"],
+    outcomes: ["Custom outcome"],
+    geography: ["Custom place"],
+    jelCodes: ["Z99"],
+    reasonChips: ["CEPR", "New", "PDF link", "Custom chip"],
+  };
+  const [overridden] = applyAbstractOverrides([original], [{ id: original.id, abstract: informative }]);
+  const [result] = retagPapers([overridden], rules);
+  assert.ok(result.fields.includes("Education"));
+  for (const key of ["methods", "datasets", "outcomes", "geography", "jelCodes", "reasonChips"]) {
+    for (const tag of original[key]) assert.ok(result[key].includes(tag), `${key}: ${tag}`);
+  }
+  assert.deepEqual(Object.keys(result).sort(), Object.keys(original).sort());
+  assert.deepEqual(original.fields, []);
+});
+
+test("retagPapers drops final text with no field but preserves existing fields", () => {
+  const { paper: mapped } = mapCeprItem({ ...fixtures.cepr, rules });
+  assert.deepEqual(retagPapers([mapped], rules), []);
+  assert.deepEqual(retagPapers([{ ...mapped, fields: ["Existing field"] }], rules)[0].fields, ["Existing field"]);
 });
