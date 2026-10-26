@@ -1,21 +1,34 @@
+import { toListItem, toAbstractsMap, catalogStats } from '../lib/artifacts.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-const seed = JSON.parse(readFileSync(new URL('./fixtures/validation-paper.json', import.meta.url)));
+const seed = {
+ title: 'Fixture', authors: [], year: 2026, tldr: '', abstract: '',
+ methods: [], datasets: [], outcomes: [], jelCodes: [], reasonChips: [],
+ ...JSON.parse(readFileSync(new URL('./fixtures/validation-paper.json', import.meta.url))),
+};
 // Expand a minimal fixture to satisfy the existing 1,000-paper invariant.
-const makeCatalog = (count = 1200) => ({ generatedAt: new Date().toISOString(), sourceStatus: { nber: { status: 'ok' } }, papers: Array.from({ length: count }, (_, i) => ({ ...structuredClone(seed), id: `p${i}`, versions: [{ ...seed.versions[0], source: i < 100 ? 'WPS' : 'NBER' }] })) });
+const makeCatalog = (count = 1200) => ({ generatedAt: new Date().toISOString(), canonicalization: { sourceRecords: count, canonicalRecords: count, mergedRecords: 0 }, sourceStatus: { nber: { status: 'ok' } }, papers: Array.from({ length: count }, (_, i) => ({ ...structuredClone(seed), id: `p${i}`, versions: [{ ...seed.versions[0], source: i < 100 ? 'WPS' : 'NBER' }] })) });
 function validate(current, baseline, flags = [], companions = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'catalog-test-'));
   try {
-    const path = join(dir, 'catalog.json');
+    const generated = join(dir, 'src/generated');
+    const publicDir = join(dir, 'public/generated');
+    const dataDir = join(dir, 'data/generated');
+    for (const folder of [generated, publicDir, dataDir]) mkdirSync(folder, { recursive: true });
+    const path = join(generated, 'catalog.json');
+    writeFileSync(join(publicDir, 'list-catalog.json'), JSON.stringify(current.papers.map(toListItem)));
+    writeFileSync(join(publicDir, 'abstracts.json'), JSON.stringify(toAbstractsMap(current.papers)));
+    writeFileSync(join(generated, 'catalog-stats.json'), JSON.stringify(catalogStats(current.papers, current.canonicalization)));
+    writeFileSync(join(dataDir, 'source-snapshot.json'), '{}');
     writeFileSync(path, JSON.stringify(current));
-    writeFileSync(join(dir, 'archive.json'), JSON.stringify(companions.archive ?? { papers: [] }));
-    writeFileSync(join(dir, 'aliases.json'), JSON.stringify(companions.aliases ?? {}));
-    writeFileSync(join(dir, 'paper-ids.json'), JSON.stringify(companions.ids ?? current.papers.map(p => p.id).sort()));
+    writeFileSync(join(generated, 'archive.json'), JSON.stringify(companions.archive ?? { papers: [] }));
+    writeFileSync(join(generated, 'aliases.json'), JSON.stringify(companions.aliases ?? {}));
+    writeFileSync(join(generated, 'paper-ids.json'), JSON.stringify(companions.ids ?? current.papers.map(p => p.id).sort()));
     const args = ['scripts/validate-catalog.mjs', '--catalog', path, ...flags];
     if (baseline) {
       const base = join(dir, 'baseline.json');
