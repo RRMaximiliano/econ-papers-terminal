@@ -17,8 +17,8 @@ import {
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
-import type { PaperCommandItem } from "@/lib/catalog";
-import { fields, methods, sources } from "@/lib/catalog";
+import type { PaperCommandItem } from "@/lib/catalog-meta";
+import { fields, methods, sources } from "@/lib/catalog-meta";
 
 type PaletteItem = {
   id: string;

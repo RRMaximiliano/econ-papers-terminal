@@ -9,8 +9,8 @@ import type {
   PaperListItem,
   PaperMethod,
   PaperSource,
-} from "@/lib/catalog";
-import { fields, methods, sources } from "@/lib/catalog";
+} from "@/lib/catalog-meta";
+import { fields, methods, sources } from "@/lib/catalog-meta";
 import { PaperCard } from "./paper-card";
 import { useSavedPapers } from "./save-button";
 import { useListCatalog } from "./use-list-catalog";
