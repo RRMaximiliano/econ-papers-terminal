@@ -1,7 +1,8 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import type {
   CatalogSummary,
   PaperListItem,
@@ -9,7 +10,9 @@ import type {
 import { fields, methods, sources } from "@/lib/catalog-meta";
 import { useFeedPrefs, useFeedVisit } from "@/lib/feed-prefs";
 import { matchesQuery, paperSearchText } from "@/lib/paper-search";
-import { PaperCard } from "./paper-card";
+import { FeedShortcutsHelp } from "./feed-shortcuts-help";
+import { getSavedPaperIds, savePaperId, removeSavedPaperId } from "./save-button";
+import { PaperCard, paperSourceUrl } from "./paper-card";
 import { LoadingRows } from "./loading-rows";
 import { LoadError } from "./load-error";
 import { useListCatalog } from "./use-list-catalog";
@@ -101,6 +104,21 @@ export function FeedView({ summary, initialPapers, facetCounts, firstSeenCounts 
   const totalVisible = status === "ready" || hasFilters ? visiblePapers.length : summary.totalPapers;
   const remainingPapers = totalVisible - renderedPapers.length;
 
+  const searchRef = useRef<HTMLInputElement>(null);
+  const feedRef = useRef<HTMLDivElement>(null);
+  const [helpOpen, setHelpOpen] = useState(false);
+
+  function showNext() {
+    setNeedsFullList(true);
+    setVisibleLimit((limit) => limit + FEED_PAGE_SIZE);
+  }
+
+  useFeedShortcuts({
+    papers: renderedPapers, selectedIndex, setSelectedIndex, searchRef, feedRef,
+    showNext, hasMore: remainingPapers > 0, setHelpOpen,
+    available: !loadingPapers && status !== "error",
+  });
+
   function clearWatchlistFilters() {
     setPrefs({ fields: [], methods: [], sources: [] });
     setNewOnly(false);
@@ -108,7 +126,7 @@ export function FeedView({ summary, initialPapers, facetCounts, firstSeenCounts 
   }
 
   return (
-    <div>
+    <div ref={feedRef}>
       <header className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
         <div className="grid gap-5">
           <div className="min-w-0">
@@ -132,6 +150,7 @@ export function FeedView({ summary, initialPapers, facetCounts, firstSeenCounts 
           <label className="flex h-9 items-center gap-2 rounded-md border border-[color:var(--border-strong)] bg-[color:var(--bg)] px-3 transition focus-within:border-[color:var(--focus-ring)] focus-within:shadow-[0_0_0_2px_#2383e22e]">
             <Search className="h-4 w-4 text-[color:var(--faint)]" />
             <input
+              ref={searchRef}
               value={query}
               onFocus={() => setNeedsFullList(true)}
               onChange={(event) => {
@@ -151,6 +170,12 @@ export function FeedView({ summary, initialPapers, facetCounts, firstSeenCounts 
             {loadingPapers
               ? "Loading papers"
               : `${totalVisible} of ${summary.totalPapers} visible`}
+            <div className="relative mt-1">
+              <button type="button" aria-expanded={helpOpen} aria-controls="feed-shortcuts-help" onClick={() => setHelpOpen((open) => !open)} className="cursor-pointer text-[11px] hover:text-[color:var(--fg)]">
+                Keyboard shortcuts (?)
+              </button>
+              {helpOpen && <FeedShortcutsHelp />}
+            </div>
           </div>
         </div>
 
@@ -263,10 +288,7 @@ export function FeedView({ summary, initialPapers, facetCounts, firstSeenCounts 
               <div className="px-4 py-5 text-center">
                 <button
                   type="button"
-                  onClick={() => {
-                    setNeedsFullList(true);
-                    setVisibleLimit((limit) => limit + FEED_PAGE_SIZE);
-                  }}
+                  onClick={showNext}
                   className="inline-flex h-8 items-center justify-center rounded-md border border-[color:var(--border)] bg-[color:var(--bg)] px-3 text-[12px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
                 >
                   Show next {Math.min(FEED_PAGE_SIZE, remainingPapers)} papers
@@ -341,4 +363,65 @@ function ToggleChip({
       )}
     </button>
   );
+}
+
+function useFeedShortcuts({ papers, selectedIndex, setSelectedIndex, searchRef, feedRef, showNext, hasMore, setHelpOpen, available }: {
+  papers: PaperListItem[];
+  selectedIndex: number | null;
+  setSelectedIndex: (index: number) => void;
+  searchRef: RefObject<HTMLInputElement | null>;
+  feedRef: RefObject<HTMLDivElement | null>;
+  showNext: () => void;
+  hasMore: boolean;
+  setHelpOpen: (update: (open: boolean) => boolean) => void;
+  available: boolean;
+}) {
+  const router = useRouter();
+  useEffect(() => {
+    if (selectedIndex !== null) {
+      feedRef.current?.querySelectorAll("article[data-paper-id]")[selectedIndex]?.scrollIntoView({ block: "nearest" });
+    }
+  }, [selectedIndex, feedRef]);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.target instanceof HTMLElement &&
+        (event.target.isContentEditable || event.target.closest("input,textarea,select,[contenteditable]:not([contenteditable='false'])"))) return;
+      if (event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
+      const key = event.key;
+      if (key === "/") {
+        event.preventDefault();
+        searchRef.current?.focus();
+      } else if (key === "?") {
+        event.preventDefault();
+        setHelpOpen((open) => !open);
+      } else if (key === "Escape") {
+        setHelpOpen(() => false);
+      } else if (available && (key === "j" || key === "k") && papers.length > 0) {
+        event.preventDefault();
+        if (selectedIndex === null) setSelectedIndex(0);
+        else if (key === "j" && selectedIndex === papers.length - 1) {
+          if (hasMore) showNext();
+        } else setSelectedIndex(Math.max(0, Math.min(papers.length - 1, selectedIndex + (key === "j" ? 1 : -1))));
+      } else if (available && selectedIndex !== null) {
+        const paper = papers[selectedIndex];
+        if (!paper) return;
+        if (key === "s") {
+          event.preventDefault();
+          if (getSavedPaperIds().includes(paper.id)) removeSavedPaperId(paper.id);
+          else savePaperId(paper.id);
+        } else if (key === "o") {
+          event.preventDefault();
+          window.open(paperSourceUrl(paper), "_blank", "noopener,noreferrer");
+        } else if (key === "Enter") {
+          // Let focused controls retain their native Enter action.
+          if (event.target instanceof Element && event.target.closest("button,a,summary")) return;
+          event.preventDefault();
+          router.push(`/papers/${encodeURIComponent(paper.id)}`);
+        }
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [papers, selectedIndex, setSelectedIndex, searchRef, showNext, hasMore, setHelpOpen, available, router]);
 }
