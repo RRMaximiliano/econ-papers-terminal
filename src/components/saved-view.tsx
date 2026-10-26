@@ -3,6 +3,7 @@
 import { BookMarked, Check, Clipboard, Download, FileText, Search, Upload } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { loadArchive } from "@/lib/client-data";
 import type { ArchiveEntry } from "@/lib/catalog-meta";
 import { PaperCard } from "./paper-card";
 import { importSavedPaperIds, migrateSavedPaperAliases, removeSavedPaperId, useSavedPapers } from "./save-button";
@@ -255,9 +256,7 @@ function useSavedArchive() {
     let ignore = false;
     async function load() {
       try {
-        const response = await fetch("/generated/archive.json");
-        if (!response.ok) throw new Error("Archive request failed");
-        const next = await response.json();
+        const next = await loadArchive();
         if (!ignore) { setArchive(next); setStatus("ready"); }
       } catch { if (!ignore) setStatus("error"); }
     }

@@ -18,7 +18,8 @@ import { normalizeSearchText, paperSearchText } from "@/lib/paper-search";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
-import type { PaperCommandItem } from "@/lib/catalog-meta";
+import { loadList } from "@/lib/client-data";
+import type { PaperListItem } from "@/lib/catalog-meta";
 import { fields, methods, sources } from "@/lib/catalog-meta";
 
 type PaletteItem = {
@@ -100,7 +101,7 @@ const navigationItems: PaletteItem[] = [
 export function CommandPalette() {
   const router = useRouter();
   const [paperStatus, setPaperStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
-  const [papers, setPapers] = useState<PaperCommandItem[]>([]);
+  const [papers, setPapers] = useState<PaperListItem[]>([]);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -175,9 +176,7 @@ export function CommandPalette() {
     if (paperStatus === "ready" || paperStatus === "loading") return;
     setPaperStatus("loading");
     try {
-      const response = await fetch("/generated/command-catalog.json");
-      if (!response.ok) throw new Error("Catalog request failed");
-      setPapers((await response.json()) as PaperCommandItem[]);
+      setPapers(await loadList());
       setPaperStatus("ready");
     } catch {
       setPaperStatus("error");
