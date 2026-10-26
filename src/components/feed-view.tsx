@@ -5,11 +5,9 @@ import { useDeferredValue, useMemo, useState } from "react";
 import type {
   CatalogSummary,
   PaperListItem,
-  PaperField,
-  PaperMethod,
-  PaperSource,
 } from "@/lib/catalog-meta";
 import { fields, methods, sources } from "@/lib/catalog-meta";
+import { useFeedPrefs, useFeedVisit } from "@/lib/feed-prefs";
 import { matchesQuery, paperSearchText } from "@/lib/paper-search";
 import { PaperCard } from "./paper-card";
 import { LoadingRows } from "./loading-rows";
@@ -18,25 +16,34 @@ import { useListCatalog } from "./use-list-catalog";
 
 const FEED_PAGE_SIZE = 80;
 
-export function FeedView({ summary, initialPapers, facetCounts }: {
+export function FeedView({ summary, initialPapers, facetCounts, firstSeenCounts }: {
+  firstSeenCounts: Record<string, number>;
   summary: CatalogSummary;
   initialPapers: PaperListItem[];
   facetCounts: { fields: Record<string, number>; methods: Record<string, number>; sources: Record<string, number> };
 }) {
   const [needsFullList, setNeedsFullList] = useState(false);
-  const { papers: fullPapers, status, retry } = useListCatalog({ enabled: needsFullList });
+  const { prefs, setPrefs } = useFeedPrefs();
+  const { visit, markAllSeen } = useFeedVisit();
+  const watchedFields = prefs.fields;
+  const watchedMethods = prefs.methods;
+  const watchedSources = prefs.sources;
+  const [newOnly, setNewOnly] = useState(false);
+  const previousDate = visit?.previous ? new Date(visit.previous).toISOString().slice(0, 10) : null;
+  const newCount = previousDate ? Object.entries(firstSeenCounts).reduce(
+    (count, [date, total]) => count + (date > previousDate ? total : 0), 0,
+  ) : 0;
+  const hasStoredLenses = watchedFields.length + watchedMethods.length + watchedSources.length > 0;
+  const { papers: fullPapers, status, retry } = useListCatalog({ enabled: needsFullList || hasStoredLenses || newOnly });
   const papers = status === "ready" ? fullPapers : initialPapers;
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
-  const [watchedFields, setWatchedFields] = useState<PaperField[]>([]);
-  const [watchedMethods, setWatchedMethods] = useState<PaperMethod[]>([]);
-  const [watchedSources, setWatchedSources] = useState<PaperSource[]>([]);
   const [visibleLimit, setVisibleLimit] = useState(FEED_PAGE_SIZE);
   const activeWatchlistCount =
     watchedFields.length + watchedMethods.length + watchedSources.length;
 
-  const hasFilters = activeWatchlistCount > 0 || query.trim().length > 0;
-  const loadingPapers = needsFullList && status !== "ready" && status !== "error" && hasFilters;
+  const hasFilters = activeWatchlistCount > 0 || query.trim().length > 0 || newOnly;
+  const loadingPapers = hasFilters && status !== "ready" && status !== "error";
   const lensCounts = {
     fieldCounts: facetCounts.fields,
     methodCounts: facetCounts.methods,
@@ -50,6 +57,7 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
 
   const visiblePapers = useMemo(() => {
     return papers.filter((paper) => {
+      if (newOnly && previousDate && paper.firstSeen <= previousDate) return false;
       if (
         watchedSources.length > 0 &&
         !paper.versions.some((version) => watchedSources.includes(version.source))
@@ -80,15 +88,16 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
     watchedFields,
     watchedMethods,
     watchedSources,
+    newOnly,
+    previousDate,
   ]);
   const renderedPapers = visiblePapers.slice(0, visibleLimit);
   const totalVisible = status === "ready" || hasFilters ? visiblePapers.length : summary.totalPapers;
   const remainingPapers = totalVisible - renderedPapers.length;
 
   function clearWatchlistFilters() {
-    setWatchedFields([]);
-    setWatchedMethods([]);
-    setWatchedSources([]);
+    setPrefs({ fields: [], methods: [], sources: [] });
+    setNewOnly(false);
     setVisibleLimit(FEED_PAGE_SIZE);
   }
 
@@ -169,7 +178,7 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
                   count={lensCounts.fieldCounts[field]}
                   onClick={() => {
                     setNeedsFullList(true);
-                    setWatchedFields(toggle(watchedFields, field));
+                    setPrefs({ ...prefs, fields: toggle(watchedFields, field) });
                     setVisibleLimit(FEED_PAGE_SIZE);
                   }}
                 >
@@ -185,7 +194,7 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
                   count={lensCounts.methodCounts[method]}
                   onClick={() => {
                     setNeedsFullList(true);
-                    setWatchedMethods(toggle(watchedMethods, method));
+                    setPrefs({ ...prefs, methods: toggle(watchedMethods, method) });
                     setVisibleLimit(FEED_PAGE_SIZE);
                   }}
                 >
@@ -201,7 +210,7 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
                   count={lensCounts.sourceCounts[source]}
                   onClick={() => {
                     setNeedsFullList(true);
-                    setWatchedSources(toggle(watchedSources, source));
+                    setPrefs({ ...prefs, sources: toggle(watchedSources, source) });
                     setVisibleLimit(FEED_PAGE_SIZE);
                   }}
                 >
@@ -213,6 +222,22 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
         </div>
       </header>
 
+      {previousDate && newCount > 0 && (
+        <div className="flex flex-wrap items-center gap-4 border-b border-[color:var(--border)] px-4 py-3 text-[12px] text-[color:var(--fg-muted)] sm:px-6">
+          <strong>{newCount} new since {new Date(`${previousDate}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}</strong>
+          <button type="button" aria-pressed={newOnly} className="cursor-pointer underline" onClick={() => {
+            setNewOnly(!newOnly);
+            setNeedsFullList(true);
+            setVisibleLimit(FEED_PAGE_SIZE);
+          }}>Show only new{newOnly ? " ✓" : ""}</button>
+          <button type="button" className="cursor-pointer underline" onClick={() => {
+            markAllSeen();
+            setNewOnly(false);
+            setVisibleLimit(FEED_PAGE_SIZE);
+          }}>Mark all seen</button>
+        </div>
+      )}
+
       <section className="divide-y divide-[color:var(--divider)]">
         {loadingPapers ? (
           <LoadingRows />
@@ -221,7 +246,12 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
         ) : visiblePapers.length > 0 ? (
           <>
             {renderedPapers.map((paper) => (
-              <PaperCard key={paper.id} paper={paper} />
+              <div key={paper.id}>
+                {previousDate && paper.firstSeen > previousDate && (
+                  <span className="ml-4 mt-2 inline-block rounded border border-[color:var(--border)] px-1.5 font-mono text-[10px] text-[color:var(--fg-muted)] sm:ml-6">New</span>
+                )}
+                <PaperCard paper={paper} />
+              </div>
             ))}
             {remainingPapers > 0 ? (
               <div className="px-4 py-5 text-center">

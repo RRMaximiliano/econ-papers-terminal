@@ -14,3 +14,5 @@ export const facetCounts = stats.facetCounts;
 
 export const allTopics = () => stats.topics;
 export const jelPaperCount = stats.jelPaperCount;
+
+export const firstSeenCounts = stats.firstSeenCounts;
