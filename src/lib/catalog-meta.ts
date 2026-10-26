@@ -209,3 +209,8 @@ export function paperAbstractDisplay(paper: Pick<Paper, "abstract" | "tldr" | "t
     hasAbstract: false,
   };
 }
+
+export type ArchiveEntry = {
+  id: string; title: string; authors: string[]; date: string;
+  source: PaperSource; url: string; doi?: string;
+};
