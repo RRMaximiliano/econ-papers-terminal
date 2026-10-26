@@ -63,7 +63,7 @@ Use Node 24 (`.nvmrc`); `npx -y -p node@24 -c '<cmd>'` works if the shell has an
 
 ## Scope
 
-**In scope**: `scripts/lib/related.mjs` (create), `scripts/lib/artifacts.mjs`, `scripts/validate-catalog.mjs`, `scripts/test/related.test.mjs` (create), `src/generated/related.json` (create via regenerate), `src/app/papers/[id]/page.tsx`, `src/lib/catalog.ts` (add a `getRelatedIds` accessor), `README.md`/`docs/ingestion-strategy.md` (one line each listing the new file).
+**In scope**: `scripts/lib/related.mjs` (create), `scripts/lib/artifacts.mjs`, `scripts/validate-catalog.mjs`, `scripts/test/related.test.mjs` (create), `scripts/test/validate-catalog.test.mjs` and any other existing validator test fixtures (only to add `related.json` to their fixture directories), `src/generated/related.json` (create via regenerate), `src/app/papers/[id]/page.tsx`, `src/lib/catalog.ts` (add a `getRelatedIds` accessor), `README.md`/`docs/ingestion-strategy.md` (one line each listing the new file).
 
 **Out of scope**: paper objects in `catalog.json` (must not change), tags, ids, client JSON files, any embedding model or external API, new npm dependencies.
 
