@@ -11,8 +11,10 @@ import type {
   PaperSource,
 } from "@/lib/catalog-meta";
 import { fields, methods, sources } from "@/lib/catalog-meta";
+import { matchesQuery, paperSearchText } from "@/lib/paper-search";
 import { PaperCard } from "./paper-card";
 import { useSavedPapers } from "./save-button";
+import { LoadingRows } from "./loading-rows";
 import { LoadError } from "./load-error";
 import { useListCatalog } from "./use-list-catalog";
 
@@ -92,6 +94,11 @@ export function PapersBrowser({
   const { filters, visibleLimit } = browserState;
   const deferredQuery = useDeferredValue(filters.query);
 
+  const searchIndex = useMemo(
+    () => new Map(papers.map((paper) => [paper.id, paperSearchText(paper)])),
+    [papers],
+  );
+
   const visiblePapers = useMemo(() => {
     const filteredPapers = papers.filter((paper) => {
       if (filters.savedOnly && !savedIds.includes(paper.id)) {
@@ -121,27 +128,11 @@ export function PapersBrowser({
         return false;
       }
 
-      const query = deferredQuery.trim().toLowerCase();
-      if (!query) {
-        return true;
-      }
-
-      const haystack = [
-        paper.title,
-        paper.authors.join(" "),
-        paper.fields.join(" "),
-        paper.methods.join(" "),
-        paper.datasets.join(" "),
-        paper.jelCodes.join(" "),
-      ]
-        .join(" ")
-        .toLowerCase();
-
-      return haystack.includes(query);
+      return matchesQuery(searchIndex.get(paper.id) ?? "", deferredQuery);
     });
 
     return [...filteredPapers].sort((left, right) => comparePapers(left, right, filters.sort));
-  }, [filters, deferredQuery, papers, savedIds]);
+  }, [filters, deferredQuery, papers, savedIds, searchIndex]);
   const view = getCatalogView(filters);
   const renderedPapers = visiblePapers.slice(0, visibleLimit);
   const remainingPapers = visiblePapers.length - renderedPapers.length;
@@ -414,19 +405,6 @@ function filtersToSearch(filters: Filters) {
   return queryString ? `?${queryString}` : "";
 }
 
-export function LoadingRows() {
-  return (
-    <div className="divide-y divide-[color:var(--divider)]">
-      {Array.from({ length: 8 }, (_, index) => (
-        <div key={index} className="px-4 py-4 sm:px-6">
-          <div className="h-3 w-16 rounded bg-[color:var(--chip-default-bg)]" />
-          <div className="mt-3 h-4 w-3/4 rounded bg-[color:var(--chip-default-bg)]" />
-          <div className="mt-2 h-3 w-1/2 rounded bg-[color:var(--chip-default-bg)]" />
-        </div>
-      ))}
-    </div>
-  );
-}
 
 function getCatalogView(filters: Filters) {
   if (filters.savedOnly) {

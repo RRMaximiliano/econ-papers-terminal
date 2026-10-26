@@ -9,7 +9,9 @@ import type {
   PaperSource,
 } from "@/lib/catalog-meta";
 import { fields, methods, sources } from "@/lib/catalog-meta";
+import { matchesQuery, paperSearchText } from "@/lib/paper-search";
 import { PaperCard } from "./paper-card";
+import { LoadingRows } from "./loading-rows";
 import { LoadError } from "./load-error";
 import { useListCatalog } from "./use-list-catalog";
 
@@ -49,8 +51,12 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
     return { fieldCounts, methodCounts, sourceCounts };
   }, [papers]);
 
+  const searchIndex = useMemo(
+    () => new Map(papers.map((paper) => [paper.id, paperSearchText(paper)])),
+    [papers],
+  );
+
   const visiblePapers = useMemo(() => {
-    const normalizedQuery = deferredQuery.trim().toLowerCase();
     return papers.filter((paper) => {
       if (
         watchedSources.length > 0 &&
@@ -73,26 +79,11 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
         return false;
       }
 
-      if (!normalizedQuery) {
-        return true;
-      }
-
-      const haystack = [
-        paper.title,
-        paper.authors.join(" "),
-        paper.fields.join(" "),
-        paper.methods.join(" "),
-        paper.outcomes.join(" "),
-        paper.datasets.join(" "),
-        paper.jelCodes.join(" "),
-      ]
-        .join(" ")
-        .toLowerCase();
-
-      return haystack.includes(normalizedQuery);
+      return matchesQuery(searchIndex.get(paper.id) ?? "", deferredQuery);
     });
   }, [
     papers,
+    searchIndex,
     deferredQuery,
     watchedFields,
     watchedMethods,
@@ -265,19 +256,6 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
   );
 }
 
-function LoadingRows() {
-  return (
-    <div className="divide-y divide-[color:var(--divider)]">
-      {Array.from({ length: 8 }, (_, index) => (
-        <div key={index} className="px-4 py-4 sm:px-6">
-          <div className="h-3 w-16 rounded bg-[color:var(--chip-default-bg)]" />
-          <div className="mt-3 h-4 w-3/4 rounded bg-[color:var(--chip-default-bg)]" />
-          <div className="mt-2 h-3 w-1/2 rounded bg-[color:var(--chip-default-bg)]" />
-        </div>
-      ))}
-    </div>
-  );
-}
 
 function WatchlistRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (

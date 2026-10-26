@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import { LoadingRows, PapersBrowser } from "@/components/papers-browser";
+import { LoadingRows } from "@/components/loading-rows";
+import { PapersBrowser } from "@/components/papers-browser";
 import {
   allDatasets,
   allJelCodes,

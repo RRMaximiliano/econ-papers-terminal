@@ -19,7 +19,8 @@
     "test": "TZ=UTC node --test 'scripts/test/*.test.mjs'",
     "typecheck": "tsc --noEmit",
     "validate:catalog": "node scripts/validate-catalog.mjs",
-    "validate": "npm run lint && npm run typecheck && npm test && npm run build && npm run validate:catalog"
+    "check:bundle": "node scripts/check-client-bundle.mjs",
+    "validate": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:bundle && npm run validate:catalog"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
