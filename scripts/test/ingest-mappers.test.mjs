@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { compileTaggingRules } from "../lib/ingest-core.mjs";
 import {
+  retagPapers,
+  hasInformativeText,
   mapTopJournalItem,
   mapWpsDocument,
   mapCeprItem,
@@ -59,7 +61,7 @@ test("WPS fixture preserves source metadata and tags", () => {
 
 test("CEPR fixture retains raw record even when no field matches", () => {
   const result = mapCeprItem({ ...fixtures.cepr, rules });
-  assert.equal(result.paper, null);
+  assert.deepEqual(result.paper.fields, []);
   assert.equal(result.rawRecord.sourceId, "DP22079");
   assert.equal(result.rawRecord.title, "Learning from Stories, Statistics, and Narratives");
   assert.equal(result.rawRecord.date, "2026-10-23");
@@ -70,14 +72,23 @@ test("Front Matter is not a research candidate", () => {
   assert.equal(isResearchArticleCandidate("Front Matter"), false);
 });
 
-test("Recent Referees is currently a research candidate", () => {
-  // current behavior; changed by plan 015
-  assert.equal(isResearchArticleCandidate("Recent Referees"), true);
+test("whole-title mastheads are filtered while research titles pass", () => {
+  for (const title of ["Recent Referees", "Introduction by the Editor", "Erratum: Education", "Index", "Index to Volume 10"]) {
+    assert.equal(isResearchArticleCandidate(title), false, title);
+  }
+  for (const title of [
+    "Insuring Peace: Index-Based Livestock Insurance, Droughts, and Conflict",
+    "The Surrogate Index: Combining Short-Term Proxies to Estimate Long-Term Treatment Effects",
+    "Disentangling Rent Index Differences",
+  ]) {
+    assert.equal(isResearchArticleCandidate(title), true, title);
+  }
 });
 
-test("Surrogate Index is currently filtered", () => {
-  // current behavior; changed by plan 015
-  assert.equal(isResearchArticleCandidate("The Surrogate Index: Combining Short-Term Proxies"), false);
+test("JPE scraped chrome is not informative abstract text", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../../src/generated/catalog.json", import.meta.url), "utf8"));
+  const chrome = catalog.papers.find(paper => paper.id === "jpe-10-1086-744595").abstract;
+  assert.equal(hasInformativeText(chrome, "Recent Referees"), false);
 });
 
 test("abstract override matches id", () => {
@@ -145,4 +156,33 @@ test("OpenAlex inverted index restores repeated words in order", () => {
 
 test("OpenAlex absent index returns empty", () => {
   assert.equal(abstractFromOpenAlexIndex(null), "");
+});
+
+
+test("retagPapers rescues override text, unions tags and chips, and preserves shape", () => {
+  const { paper: mapped } = mapCeprItem({ ...fixtures.cepr, rules });
+  const original = {
+    ...mapped,
+    fields: [],
+    methods: ["Custom method"],
+    datasets: ["Custom dataset"],
+    outcomes: ["Custom outcome"],
+    geography: ["Custom place"],
+    jelCodes: ["Z99"],
+    reasonChips: ["CEPR", "New", "PDF link", "Custom chip"],
+  };
+  const [overridden] = applyAbstractOverrides([original], [{ id: original.id, abstract: informative }]);
+  const [result] = retagPapers([overridden], rules);
+  assert.ok(result.fields.includes("Education"));
+  for (const key of ["methods", "datasets", "outcomes", "geography", "jelCodes", "reasonChips"]) {
+    for (const tag of original[key]) assert.ok(result[key].includes(tag), `${key}: ${tag}`);
+  }
+  assert.deepEqual(Object.keys(result).sort(), Object.keys(original).sort());
+  assert.deepEqual(original.fields, []);
+});
+
+test("retagPapers drops final text with no field but preserves existing fields", () => {
+  const { paper: mapped } = mapCeprItem({ ...fixtures.cepr, rules });
+  assert.deepEqual(retagPapers([mapped], rules), []);
+  assert.deepEqual(retagPapers([{ ...mapped, fields: ["Existing field"] }], rules)[0].fields, ["Existing field"]);
 });

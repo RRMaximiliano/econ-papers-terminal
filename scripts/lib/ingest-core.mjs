@@ -30,6 +30,8 @@ export function uniqueBy(values, keyFn) {
 export function decodeHtml(value = "") {
   return value
     .replaceAll("&amp;", "&")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
     .replaceAll("&quot;", "\"")
     .replaceAll("&#039;", "'")
     .replaceAll("&apos;", "'")
@@ -160,10 +162,10 @@ export function parseDate(publicationDate, displayDate, context = "") {
     return publicationDate.replaceAll("/", "-");
   }
 
-  const parsed = Date.parse(`${displayDate} 1`);
-  if (!Number.isNaN(parsed)) {
-    const date = new Date(parsed);
-    return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}-01`;
+  const match = /^(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{4})$/i.exec(String(displayDate ?? "").trim());
+  if (match) {
+    const months = { jan: "01", feb: "02", mar: "03", apr: "04", may: "05", jun: "06", jul: "07", aug: "08", sep: "09", oct: "10", nov: "11", dec: "12" };
+    return `${match[2]}-${months[match[1].slice(0, 3).toLowerCase()]}-01`;
   }
 
   const today = new Date().toISOString().slice(0, 10);
@@ -173,7 +175,7 @@ export function parseDate(publicationDate, displayDate, context = "") {
   return today;
 }
 
-export function parseCrossrefDate(item, today = new Date().toISOString().slice(0, 10)) {
+export function parseCrossrefDate(item, today = new Date().toISOString().slice(0, 10), context = "") {
   const parts =
     item.published?.["date-parts"]?.[0] ??
     item["published-online"]?.["date-parts"]?.[0] ??
@@ -183,6 +185,9 @@ export function parseCrossrefDate(item, today = new Date().toISOString().slice(0
   const [year, month = 1, day = 1] = parts;
 
   if (!year) {
+    console.warn(
+      `parseCrossrefDate: unparseable date — date-parts=${JSON.stringify(parts)}${context ? ` context=${context}` : ""}; falling back to today (${today})`,
+    );
     return today;
   }
 
