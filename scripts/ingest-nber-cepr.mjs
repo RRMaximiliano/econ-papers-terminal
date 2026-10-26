@@ -1,3 +1,4 @@
+import { carryForwardPapers, degradedSourceEntries } from "./lib/carry-forward.mjs";
 import { fetchedStatus, journalStatus } from "./lib/source-status.mjs";
 import { recountPublished } from "./lib/published-metrics.mjs";
 import { writePaperIds } from "./lib/paper-ids.mjs";
@@ -1582,15 +1583,22 @@ export async function main() {
     snapshot.sources.cepr.reason =
       "Using CEPR's official Discussion Papers RSS feed instead of direct HTML scraping.";
   } catch (error) {
-    ceprPapers = ceprFixtures;
-    snapshot.sources.cepr.status = "fallback";
-    snapshot.sources.cepr.fixtureRecords = ceprFixtures.length;
+    ceprPapers = previousCatalog ? [] : ceprFixtures;
+    snapshot.sources.cepr.status = previousCatalog ? "error" : "fallback";
+    snapshot.sources.cepr.fixtureRecords = ceprPapers.length;
     snapshot.sources.cepr.reason =
+      previousCatalog ? "CEPR RSS ingestion failed; carrying forward previous papers." :
       "CEPR RSS ingestion failed; using local CEPR fixtures for this generated snapshot.";
     snapshot.sources.cepr.error = error.message;
   }
 
   const sourcePapers = [...nberPapers, ...wpsPapers, ...topJournalPapers, ...ceprPapers];
+  const degraded = degradedSourceEntries(snapshot.sources, topJournalSources);
+  const carried = carryForwardPapers({ previousCatalog, degradedSources: degraded.map(([source]) => source), currentPapers: sourcePapers });
+  for (const [source, entry] of degraded) {
+    entry.carriedForward = carried.filter((paper) => paper.versions[0]?.source === source).length;
+  }
+  sourcePapers.push(...carried);
   const canonicalization = canonicalizePapers(sourcePapers);
   const overriddenPapers = applyAbstractOverrides(canonicalization.papers, abstractOverrides);
   const preservedPapers = preservePreviousAbstracts(overriddenPapers, previousCatalog);
