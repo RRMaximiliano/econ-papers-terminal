@@ -88,7 +88,7 @@ deployment-storage cap; per-deployment size matters).
 
 ## Scope
 
-**In scope**: `scripts/lib/stable-ids.mjs`, `scripts/lib/archive.mjs`, `scripts/lib/paper-ids.mjs`, `scripts/backfill-archive.mjs` (create), `scripts/ingest-nber-cepr.mjs` (wire-up only), `scripts/validate-catalog.mjs`, `scripts/test/**`, `src/generated/archive.json`, `src/generated/aliases.json`, `src/generated/paper-ids.json`, `public/generated/archive.json`, `src/lib/catalog.ts`, `src/lib/catalog-meta.ts`, `src/app/papers/[id]/page.tsx`, `src/components/saved-view.tsx`, `src/components/save-button.tsx` (only if a store helper for migration is needed).
+**In scope**: `src/proxy.ts` (Step 5b only), `scripts/lib/stable-ids.mjs`, `scripts/lib/archive.mjs`, `scripts/lib/paper-ids.mjs`, `scripts/backfill-archive.mjs` (create), `scripts/ingest-nber-cepr.mjs` (wire-up only), `scripts/validate-catalog.mjs`, `scripts/test/**`, `src/generated/archive.json`, `src/generated/aliases.json`, `src/generated/paper-ids.json`, `public/generated/archive.json`, `src/lib/catalog.ts`, `src/lib/catalog-meta.ts`, `src/app/papers/[id]/page.tsx`, `src/components/saved-view.tsx`, `src/components/save-button.tsx` (only if a store helper for migration is needed).
 
 **Out of scope**: changing any **existing** id in the committed catalog (existing ids must be preserved exactly); `canonicalizePapers` grouping logic; `public/generated/list-catalog.json` / `command-catalog.json` / `game-catalog.json` shapes; the swipe game; `.github/**`; the main catalog size (archived papers must NOT be added to `catalog.papers`).
 
@@ -137,6 +137,10 @@ curl -s -o /dev/null -w "%{http_code}\n" "http://localhost:3127/papers/definitel
 pkill -f "next start -p 3127"
 ```
 → archived: `200` and count ≥ 1; alias: `308` with a `/papers/<target>` redirect URL (or skip if no aliases exist and say so); fake: `404`.
+
+### Step 5b: Styled 404 for unknown ids (try once)
+
+Plan 014's `src/proxy.ts` answers unknown ids with `new NextResponse(null, { status: 404 })` — correct and cache-safe, but the user sees an empty page. Try replacing it with `NextResponse.rewrite(new URL("/__unknown-paper", request.url))` (a path that matches no route, so the app's static not-found page should render). Keep the rewrite ONLY if, after `npm run build && npx next start`, `curl -s -o /tmp/nf.html -w "%{http_code}" localhost:<port>/papers/fake-id-xyz` prints `404`, `/tmp/nf.html` contains the app's not-found markup, and `ls .next/server/app/papers/ | grep -c fake-id-xyz` prints `0`. Otherwise revert to the plain 404 and say so in your report.
 
 ### Step 6: Saved view
 
