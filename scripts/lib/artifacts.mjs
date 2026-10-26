@@ -24,7 +24,11 @@ export function slimSourceStatus(sources) {
 export function catalogStats(papers, canonicalization) {
   const latestDate = papers.map(p => p.date).sort((a, b) => b.localeCompare(a))[0] ?? '';
   const lensCounts = { labor: 0, publicFinance: 0, education: 0, did: 0, iv: 0, administrativeData: 0, nber: 0, cepr: 0, wps: 0 };
+  const facetCounts = { fields: {}, methods: {}, sources: {} };
   for (const p of papers) {
+    for (const [facet, values] of [['fields', p.fields], ['methods', p.methods], ['sources', new Set(p.versions.map(v => v.source))]]) {
+      for (const value of values) facetCounts[facet][value] = (facetCounts[facet][value] ?? 0) + 1;
+    }
     for (const [key, values, value] of [
       ['labor', p.fields, 'Labor'], ['publicFinance', p.fields, 'Public Finance'], ['education', p.fields, 'Education'],
       ['did', p.methods, 'DiD'], ['iv', p.methods, 'IV'], ['administrativeData', p.datasets, 'Administrative data'],
@@ -32,7 +36,7 @@ export function catalogStats(papers, canonicalization) {
     ]) if (values.includes(value)) lensCounts[key]++;
   }
   return {
-    totalPapers: papers.length, latestDate, latestDateCount: papers.filter(p => p.date === latestDate).length, lensCounts,
+    totalPapers: papers.length, latestDate, latestDateCount: papers.filter(p => p.date === latestDate).length, lensCounts, facetCounts,
     datasets: [...new Set(papers.flatMap(p => p.datasets))].sort(),
     jelCodes: [...new Set(papers.flatMap(p => p.jelCodes))].sort(),
     canonicalization: Object.fromEntries(['sourceRecords', 'canonicalRecords', 'mergedRecords'].map(key => [key, canonicalization[key]])),
@@ -45,6 +49,7 @@ export async function writeArtifacts({ catalog, snapshot, archive, aliases, root
   const files = {
     'src/generated/catalog.json': output,
     'src/generated/related.json': computeRelated(catalog.papers),
+    'src/generated/feed-initial.json': catalog.papers.slice(0, 80).map(toListItem),
     'src/generated/catalog-stats.json': catalogStats(catalog.papers, catalog.canonicalization),
     'data/generated/source-snapshot.json': snapshot,
     'public/generated/list-catalog.json': catalog.papers.map(toListItem),
