@@ -50,6 +50,14 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          id="theme-bootstrap"
+          dangerouslySetInnerHTML={{
+            __html: `try{var theme=localStorage.getItem("theme");if(theme!=="light"&&theme!=="dark"){theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=theme;if(localStorage.getItem("sidebar:collapsed")==="1"){document.documentElement.setAttribute("data-sidebar-collapsed","")}else{document.documentElement.removeAttribute("data-sidebar-collapsed")}}catch{}`,
+          }}
+        />
+      </head>
       <body className="h-full overflow-hidden bg-[color:var(--bg)] text-[color:var(--fg)]">
         <ThemeBootstrap />
         <AppShell>{children}</AppShell>
