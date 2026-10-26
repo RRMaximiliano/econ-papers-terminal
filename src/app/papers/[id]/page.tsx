@@ -3,8 +3,6 @@ import {
   CalendarDays,
   ExternalLink,
   FileText,
-  Fingerprint,
-  Info,
   Link as LinkIcon,
 } from "lucide-react";
 import type { Metadata } from "next";
@@ -125,6 +123,9 @@ export default async function PaperPage({ params }: PageProps) {
                 <ExternalAction href={primaryVersion.pdfUrl} label="PDF" icon={FileText} />
               ) : null}
               <ExternalAction href={primaryVersion.url} label="Source" icon={LinkIcon} />
+              {paper.identifiers?.doi ? (
+                <ExternalAction href={`https://doi.org/${paper.identifiers.doi}`} label="DOI" icon={LinkIcon} />
+              ) : null}
               <SaveButton paperId={paper.id} />
             </div>
           </div>
@@ -240,8 +241,8 @@ export default async function PaperPage({ params }: PageProps) {
               ) : null}
             </MetadataPanel>
 
-            <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
-              <SectionLabel icon={Fingerprint}>Canonical identifiers</SectionLabel>
+            <details className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
+              <summary className="cursor-pointer text-[11px] font-medium text-[color:var(--fg-faint)]">About this record</summary>
               <div className="mt-3 space-y-2">
                 <Identifier label="Dossier ID" value={paper.id} />
                 <Identifier label="DOI" value={paper.identifiers?.doi} />
@@ -251,14 +252,11 @@ export default async function PaperPage({ params }: PageProps) {
                   value={paper.identifiers?.sourceIds?.join(", ")}
                 />
               </div>
-            </div>
-
-            <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
-              <SectionLabel icon={Info}>Source note</SectionLabel>
+              <div className="mt-4"><SectionLabel>Source note</SectionLabel></div>
               <p className="mt-2 text-[12.5px] leading-5 text-[color:var(--fg-muted)]">
                 {paper.sourceNote}
               </p>
-            </div>
+            </details>
           </aside>
         </div>
       </article>
