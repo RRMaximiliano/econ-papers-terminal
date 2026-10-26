@@ -10,12 +10,14 @@ import type {
 } from "@/lib/catalog-meta";
 import { fields, methods, sources } from "@/lib/catalog-meta";
 import { PaperCard } from "./paper-card";
+import { LoadError } from "./load-error";
 import { useListCatalog } from "./use-list-catalog";
 
 const FEED_PAGE_SIZE = 80;
 
 export function FeedView({ summary }: { summary: CatalogSummary }) {
-  const { papers, loading: loadingPapers } = useListCatalog();
+  const { papers, status, retry } = useListCatalog();
+  const loadingPapers = status === "loading";
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
   const [watchedFields, setWatchedFields] = useState<PaperField[]>([]);
@@ -225,6 +227,8 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
       <section className="divide-y divide-[color:var(--divider)]">
         {loadingPapers ? (
           <LoadingRows />
+        ) : status === "error" ? (
+          <LoadError retry={retry} />
         ) : visiblePapers.length > 0 ? (
           <>
             {renderedPapers.map((paper) => (

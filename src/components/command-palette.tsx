@@ -98,6 +98,7 @@ const navigationItems: PaletteItem[] = [
 
 export function CommandPalette() {
   const router = useRouter();
+  const [paperStatus, setPaperStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [papers, setPapers] = useState<PaperCommandItem[]>([]);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -178,17 +179,17 @@ export function CommandPalette() {
   }, [filterItems, open, papers, query]);
 
   const loadPaperCommands = useCallback(async () => {
-    if (papers.length > 0) {
-      return;
+    if (paperStatus === "ready" || paperStatus === "loading") return;
+    setPaperStatus("loading");
+    try {
+      const response = await fetch("/generated/command-catalog.json");
+      if (!response.ok) throw new Error("Catalog request failed");
+      setPapers((await response.json()) as PaperCommandItem[]);
+      setPaperStatus("ready");
+    } catch {
+      setPaperStatus("error");
     }
-
-    const response = await fetch("/generated/command-catalog.json");
-    if (!response.ok) {
-      return;
-    }
-
-    setPapers((await response.json()) as PaperCommandItem[]);
-  }, [papers.length]);
+  }, [paperStatus]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -342,9 +343,14 @@ export function CommandPalette() {
                 </div>
               ) : (
                 <div className="px-4 py-12 text-center text-[13px] text-[color:var(--fg-muted)]">
-                  No matching command or paper.
+                  {paperStatus === "ready" ? "No matching command or paper." : null}
                 </div>
               )}
+              {paperStatus === "loading" || paperStatus === "error" ? (
+                <div role="status" className="px-4 py-3 text-[13px] text-[color:var(--fg-muted)]">
+                  {paperStatus === "loading" ? "Loading papers…" : "Couldn't load papers"}
+                </div>
+              ) : null}
             </div>
           </div>
         </div>

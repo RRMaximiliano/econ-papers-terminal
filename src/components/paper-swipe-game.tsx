@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { PaperGameItem as Paper, PaperField } from "@/lib/catalog-meta";
 import { fields, paperAbstractDisplay } from "@/lib/catalog-meta";
+import { LoadError } from "./load-error";
 import { ReasonChip, SourceChip } from "./chips";
 import { removeSavedPaperId, savePaperId, useSavedPapers } from "./save-button";
 
@@ -186,7 +187,8 @@ export function PaperSwipeGame() {
   const seenSnapshot = useSyncExternalStore(subscribeSeen, readSeenSnapshot, () => "[]");
   const reviewedIds = useMemo(() => parseSeen(seenSnapshot), [seenSnapshot]);
   const [initialPapers, setInitialPapers] = useState<Paper[]>([]);
-  const [loadingPapers, setLoadingPapers] = useState(true);
+  const [paperStatus, setPaperStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [paperOrder, setPaperOrder] = useState<Paper[]>([]);
   const [field, setField] = useState<SwipeField>("All");
   const [dragStart, setDragStart] = useState<DragStart | null>(null);
@@ -206,23 +208,24 @@ export function PaperSwipeGame() {
   useEffect(() => {
     let ignore = false;
     async function loadPapers() {
-      const response = await fetch("/generated/game-catalog.json");
-      if (!response.ok) {
-        if (!ignore) setLoadingPapers(false);
-        return;
-      }
-      const nextPapers = (await response.json()) as Paper[];
-      if (!ignore) {
-        setInitialPapers(nextPapers);
-        setPaperOrder(shufflePapers(nextPapers));
-        setLoadingPapers(false);
+      try {
+        const response = await fetch("/generated/game-catalog.json");
+        if (!response.ok) throw new Error("Catalog request failed");
+        const nextPapers = (await response.json()) as Paper[];
+        if (!ignore) {
+          setInitialPapers(nextPapers);
+          setPaperOrder(shufflePapers(nextPapers));
+          setPaperStatus("ready");
+        }
+      } catch {
+        if (!ignore) setPaperStatus("error");
       }
     }
     void loadPapers();
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [loadAttempt]);
 
   const velocitySamples = useRef<VelocitySample[]>([]);
   const feedRef = useRef<HTMLDivElement | null>(null);
@@ -573,7 +576,11 @@ export function PaperSwipeGame() {
         ? "swipe-restore-left"
         : "swipe-card-enter";
 
-  if (loadingPapers) {
+  if (paperStatus === "error") {
+    return <LoadError retry={() => { setPaperStatus("loading"); setLoadAttempt((value) => value + 1); }} />;
+  }
+
+  if (paperStatus === "loading") {
     return (
       <div className="px-4 py-6 sm:px-6 sm:py-8">
         <div className="mx-auto max-w-[540px] overflow-hidden rounded-[20px] border border-[color:var(--border)] bg-[color:var(--bg-elevated)] p-5 shadow-[var(--shadow-pop)] sm:rounded-lg">
