@@ -1045,8 +1045,10 @@ function SessionPanel({
     const anchor = document.createElement("a");
     anchor.href = href;
     anchor.download = "swipe-history.json";
+    document.body.appendChild(anchor);
     anchor.click();
-    URL.revokeObjectURL(href);
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 0);
   }
 
   return (
