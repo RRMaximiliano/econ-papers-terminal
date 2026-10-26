@@ -37,6 +37,7 @@ const FETCH_TIMEOUT_MS = Number(process.env.FETCH_TIMEOUT_MS ?? 20000);
 const missingAbstractPatterns = [
   /^Crossref metadata did not include an abstract/i,
   /^No abstract available/i,
+  /Previous article[\s\S]*Next article|^Free(?:Recent|Front)|^PDF|PDF\s*PDF PLUS/i,
 ];
 const repecSerialCodes = {
   JPubE: "pubeco",
@@ -911,9 +912,7 @@ export function crossrefLabel(item, journalTitle) {
 }
 
 export function isResearchArticleCandidate(title) {
-  return !/\b(front matter|back matter|erratum|correction|annual reports?|report of the|volume contents|index|editorial board)\b/i.test(
-    title,
-  );
+  return !/^(front matter|back matter|erratum|errata|correction|corrigendum|annual reports?|report of the|volume contents|index to volume|index|editorial board|recent referees|referees|introduction by the editor|editor's note|retraction)\b/i.test(title.trim());
 }
 
 export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailError, rules }) {

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { compileTaggingRules } from "../lib/ingest-core.mjs";
 import {
+  hasInformativeText,
   mapTopJournalItem,
   mapWpsDocument,
   mapCeprItem,
@@ -70,14 +71,23 @@ test("Front Matter is not a research candidate", () => {
   assert.equal(isResearchArticleCandidate("Front Matter"), false);
 });
 
-test("Recent Referees is currently a research candidate", () => {
-  // current behavior; changed by plan 015
-  assert.equal(isResearchArticleCandidate("Recent Referees"), true);
+test("whole-title mastheads are filtered while research titles pass", () => {
+  for (const title of ["Recent Referees", "Introduction by the Editor", "Erratum: Education", "Index", "Index to Volume 10"]) {
+    assert.equal(isResearchArticleCandidate(title), false, title);
+  }
+  for (const title of [
+    "Insuring Peace: Index-Based Livestock Insurance, Droughts, and Conflict",
+    "The Surrogate Index: Combining Short-Term Proxies to Estimate Long-Term Treatment Effects",
+    "Disentangling Rent Index Differences",
+  ]) {
+    assert.equal(isResearchArticleCandidate(title), true, title);
+  }
 });
 
-test("Surrogate Index is currently filtered", () => {
-  // current behavior; changed by plan 015
-  assert.equal(isResearchArticleCandidate("The Surrogate Index: Combining Short-Term Proxies"), false);
+test("JPE scraped chrome is not informative abstract text", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../../src/generated/catalog.json", import.meta.url), "utf8"));
+  const chrome = catalog.papers.find(paper => paper.id === "jpe-10-1086-744595").abstract;
+  assert.equal(hasInformativeText(chrome, "Recent Referees"), false);
 });
 
 test("abstract override matches id", () => {
