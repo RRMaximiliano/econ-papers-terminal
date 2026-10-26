@@ -414,7 +414,7 @@ function filtersToSearch(filters: Filters) {
   return queryString ? `?${queryString}` : "";
 }
 
-function LoadingRows() {
+export function LoadingRows() {
   return (
     <div className="divide-y divide-[color:var(--divider)]">
       {Array.from({ length: 8 }, (_, index) => (

@@ -2,24 +2,20 @@ import { Suspense } from "react";
 import { paperCommandItems, sources } from "@/lib/catalog";
 import { CollapsibleShell } from "./collapsible-shell";
 import { CommandPalette } from "./command-palette";
-import { SidebarNav } from "./sidebar-nav";
+import { SidebarNav, SidebarNavFallback } from "./sidebar-nav";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const papers = paperCommandItems();
   const lensCounts = getLensCounts(papers);
 
+  const counts = { papers: papers.length, sources: sources.length, ...lensCounts };
+
   return (
     <CollapsibleShell
       command={<CommandPalette />}
       nav={
-        <Suspense fallback={<div className="px-2 py-2" />}>
-          <SidebarNav
-            counts={{
-              papers: papers.length,
-              sources: sources.length,
-              ...lensCounts,
-            }}
-          />
+        <Suspense fallback={<SidebarNavFallback counts={counts} />}>
+          <SidebarNav counts={counts} />
         </Suspense>
       }
     >
