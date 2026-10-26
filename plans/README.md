@@ -28,7 +28,7 @@ and the advisor reviewing each diff and integrating accepted work on
 | [025](025-feed-memory-new-since.md) | Persist feed lenses; `firstSeen` + "N new since last visit" | P1 | M | — | DONE (`1334b48`, reviewed 2026-10-25; firstSeen backfilled from 80 catalogs; seeded visit → "117 new since Oct 1"; first visit still no list download; day-granularity limit noted) |
 | [026](026-paper-page-cleanup.md) | Paper page: no duplicate TL;DR, tags once, plumbing under "About this record", DOI link | P1 | S | — | DONE (`9eb3e3a`, reviewed 2026-10-25; no distinct tldr exists in data, so TL;DR block no longer renders; DOI action added) |
 | [027](027-card-source-link.md) | Card ↗ opens PDF/source in one click | P1 | S | — | DONE (`03d0492`, reviewed 2026-10-25; 80 external `Open at` links on `/`) |
-| [028](028-feed-keyboard.md) | Feed keyboard shortcuts (j/k/s/o/Enter//,?) | P2 | S–M | 025, 027 | IN PROGRESS |
+| [028](028-feed-keyboard.md) | Feed keyboard shortcuts (j/k/s/o/Enter//,?) | P2 | S–M | 025, 027 | DONE (`a65794a`, reviewed 2026-10-25; all keys verified in browser; hydration console capture failed — low risk, initial state is server-identical; leftover unused-var warning in scripts/backfill-first-seen.mjs) |
 
 Cycle 4 (UI/UX, branch `advisor/cycle4`, base `f420218`): **025 + 026 + 027** in parallel → **028**.
 
