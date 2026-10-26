@@ -11,6 +11,7 @@ import type {
   PaperSource,
 } from "@/lib/catalog-meta";
 import { fields, methods, sources } from "@/lib/catalog-meta";
+import { matchesQuery, paperSearchText } from "@/lib/paper-search";
 import { PaperCard } from "./paper-card";
 import { useSavedPapers } from "./save-button";
 import { LoadError } from "./load-error";
@@ -92,6 +93,11 @@ export function PapersBrowser({
   const { filters, visibleLimit } = browserState;
   const deferredQuery = useDeferredValue(filters.query);
 
+  const searchIndex = useMemo(
+    () => new Map(papers.map((paper) => [paper.id, paperSearchText(paper)])),
+    [papers],
+  );
+
   const visiblePapers = useMemo(() => {
     const filteredPapers = papers.filter((paper) => {
       if (filters.savedOnly && !savedIds.includes(paper.id)) {
@@ -121,27 +127,11 @@ export function PapersBrowser({
         return false;
       }
 
-      const query = deferredQuery.trim().toLowerCase();
-      if (!query) {
-        return true;
-      }
-
-      const haystack = [
-        paper.title,
-        paper.authors.join(" "),
-        paper.fields.join(" "),
-        paper.methods.join(" "),
-        paper.datasets.join(" "),
-        paper.jelCodes.join(" "),
-      ]
-        .join(" ")
-        .toLowerCase();
-
-      return haystack.includes(query);
+      return matchesQuery(searchIndex.get(paper.id) ?? "", deferredQuery);
     });
 
     return [...filteredPapers].sort((left, right) => comparePapers(left, right, filters.sort));
-  }, [filters, deferredQuery, papers, savedIds]);
+  }, [filters, deferredQuery, papers, savedIds, searchIndex]);
   const view = getCatalogView(filters);
   const renderedPapers = visiblePapers.slice(0, visibleLimit);
   const remainingPapers = visiblePapers.length - renderedPapers.length;

@@ -9,6 +9,7 @@ import type {
   PaperSource,
 } from "@/lib/catalog-meta";
 import { fields, methods, sources } from "@/lib/catalog-meta";
+import { matchesQuery, paperSearchText } from "@/lib/paper-search";
 import { PaperCard } from "./paper-card";
 import { LoadError } from "./load-error";
 import { useListCatalog } from "./use-list-catalog";
@@ -49,8 +50,12 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
     return { fieldCounts, methodCounts, sourceCounts };
   }, [papers]);
 
+  const searchIndex = useMemo(
+    () => new Map(papers.map((paper) => [paper.id, paperSearchText(paper)])),
+    [papers],
+  );
+
   const visiblePapers = useMemo(() => {
-    const normalizedQuery = deferredQuery.trim().toLowerCase();
     return papers.filter((paper) => {
       if (
         watchedSources.length > 0 &&
@@ -73,26 +78,11 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
         return false;
       }
 
-      if (!normalizedQuery) {
-        return true;
-      }
-
-      const haystack = [
-        paper.title,
-        paper.authors.join(" "),
-        paper.fields.join(" "),
-        paper.methods.join(" "),
-        paper.outcomes.join(" "),
-        paper.datasets.join(" "),
-        paper.jelCodes.join(" "),
-      ]
-        .join(" ")
-        .toLowerCase();
-
-      return haystack.includes(normalizedQuery);
+      return matchesQuery(searchIndex.get(paper.id) ?? "", deferredQuery);
     });
   }, [
     papers,
+    searchIndex,
     deferredQuery,
     watchedFields,
     watchedMethods,
