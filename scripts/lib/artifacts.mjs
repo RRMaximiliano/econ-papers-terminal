@@ -1,6 +1,7 @@
 import { mkdir, writeFile, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { computeRelated } from './related.mjs';
 import { paperIdsFromCatalog } from './paper-ids.mjs';
 
 export const LIST_KEYS = ['id', 'title', 'authors', 'year', 'date', 'tldr', 'fields', 'methods', 'datasets', 'outcomes', 'jelCodes', 'reasonChips', 'versions'];
@@ -43,6 +44,7 @@ export async function writeArtifacts({ catalog, snapshot, archive, aliases, root
   for (const dir of ['src/generated', 'public/generated', 'data/generated']) await mkdir(join(root, dir), { recursive: true });
   const files = {
     'src/generated/catalog.json': output,
+    'src/generated/related.json': computeRelated(catalog.papers),
     'src/generated/catalog-stats.json': catalogStats(catalog.papers, catalog.canonicalization),
     'data/generated/source-snapshot.json': snapshot,
     'public/generated/list-catalog.json': catalog.papers.map(toListItem),

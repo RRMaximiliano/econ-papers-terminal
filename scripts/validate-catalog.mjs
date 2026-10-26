@@ -276,4 +276,12 @@ if (!isDeepStrictEqual(stats, catalogStats(papers, catalog.canonicalization))) f
 pass('Check 22: catalog stats match');
 await readArtifact('data/generated/source-snapshot.json');
 pass('Check 23: private snapshot parses');
+const related = await readCompanion('related');
+if (!isDeepStrictEqual(Object.keys(related).sort(), [...ids].sort())) fail('Check 24: related keys differ from catalog ids');
+for (const [id, relatedIds] of Object.entries(related)) {
+  if (!Array.isArray(relatedIds) || relatedIds.some(target => !idSet.has(target) || target === id)) {
+    fail(`Check 24: invalid related ids for ${id}`);
+  }
+}
+pass('Check 24: related keys match catalog ids; targets exist and exclude self');
 console.log("\nAll catalog invariants passed.");
