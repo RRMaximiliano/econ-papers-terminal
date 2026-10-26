@@ -1,6 +1,7 @@
 import { extractIdeasJel, ideasUrlsForPaper } from './lib/repec-jel.mjs';
 import { writeArtifacts } from "./lib/artifacts.mjs";
 import { assignStableIds } from "./lib/stable-ids.mjs";
+import { linkArchivedVersions } from "./lib/link-versions.mjs";
 import { updateArchive } from "./lib/archive.mjs";
 import { carryForwardPapers, degradedSourceEntries } from "./lib/carry-forward.mjs";
 import { fetchedStatus, journalStatus } from "./lib/source-status.mjs";
@@ -1684,15 +1685,17 @@ export async function main() {
   const stable = assignStableIds({ papers: preservedPapers, previous: { catalog: previousCatalog, archive: previousArchive, aliases: previousAliases } });
   const retaggedPapers = preservePreviousJel(retagPapers(stable.papers, getRules()), previousCatalog);
   await enrichJel(retaggedPapers);
-  const archive = updateArchive({ previousArchive, previousCatalog, currentPapers: retaggedPapers, aliases: stable.aliases });
-  const aliases = Object.fromEntries(Object.entries(stable.aliases).filter(([, target]) =>
+  const updatedArchive = updateArchive({ previousArchive, previousCatalog, currentPapers: retaggedPapers, aliases: stable.aliases });
+  const linked = linkArchivedVersions({ papers: retaggedPapers, archive: updatedArchive, aliases: stable.aliases });
+  const { archive } = linked;
+  const aliases = Object.fromEntries(Object.entries(linked.aliases).filter(([, target]) =>
     retaggedPapers.some(p => p.id === target) || archive.papers.some(p => p.id === target)));
 
-  const publishedMetrics = recountPublished(retaggedPapers, canonicalization, sourcePapers, snapshot.sources.topJournals.journals);
+  const publishedMetrics = recountPublished(linked.papers, canonicalization, sourcePapers, snapshot.sources.topJournals.journals);
 
   const catalog = {
     generatedAt,
-    papers: retaggedPapers,
+    papers: linked.papers,
     sourceStatus: snapshot.sources,
     canonicalization: publishedMetrics,
   };

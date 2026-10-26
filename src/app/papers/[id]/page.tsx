@@ -75,6 +75,8 @@ export default async function PaperPage({ params }: PageProps) {
   const paper = result.paper;
 
   const primaryVersion = paper.versions[0];
+  const workingVersions = paper.versions.filter(version => isWorkingPaper(version.source));
+  const hasPublished = paper.versions.some(version => !isWorkingPaper(version.source));
   const relatedIds = getRelatedIds(paper.id);
   const relatedPapers = relatedIds.length
     ? relatedIds.map(getPaper).filter((candidate): candidate is Paper => candidate !== undefined)
@@ -105,6 +107,11 @@ export default async function PaperPage({ params }: PageProps) {
               <h1 className="mt-3 max-w-4xl text-[26px] font-semibold leading-tight tracking-tight sm:text-[32px]">
                 {paper.title}
               </h1>
+              {hasPublished && workingVersions.length > 0 ? (
+                <p className="mt-2 text-[13px] text-[color:var(--fg-muted)]">
+                  Also circulated as {workingVersions.map(version => `${version.source} ${(version.sourceId ?? version.label).replace(/^(?:nber-|cepr-|wps-)?(?:wps|dp|w)/i, "")} (${version.date.slice(0, 4)})`).join(", ")}
+                </p>
+              ) : null}
               <p className="mt-3 text-[13px] leading-relaxed text-[color:var(--fg-muted)]">
                 {paper.authors.join(", ")}
               </p>
@@ -195,7 +202,7 @@ export default async function PaperPage({ params }: PageProps) {
                     </div>
                     <div className="min-w-0">
                       <div className="font-medium leading-snug text-[color:var(--fg)]">
-                        {version.label}
+                        {isWorkingPaper(version.source) ? "Working paper" : "Published"} · {version.label}
                       </div>
                       {version.sourceId ? (
                         <div className="mt-0.5 truncate font-mono text-[10.5px] text-[color:var(--fg-faint)]">
@@ -419,4 +426,8 @@ function getRelatedPapers(paper: Paper) {
 
 function overlap(left: string[], right: string[]) {
   return left.filter((value) => right.includes(value)).length;
+}
+
+function isWorkingPaper(source: string) {
+  return ["NBER", "CEPR", "WPS"].includes(source);
 }
