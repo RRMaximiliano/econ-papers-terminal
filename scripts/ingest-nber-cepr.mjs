@@ -1213,9 +1213,8 @@ async function ingestCepr() {
   return { papers, rawRecords, totalResults: items.length };
 }
 
-export function mapTopJournalItem({ item, source, journalTitle, abstract, rules }) {
+export function mapTopJournalItem({ item, source, journalTitle, abstract, rules, date = parseCrossrefDate(item) }) {
   const title = stripHtml(item.title?.[0] ?? "");
-  const date = parseCrossrefDate(item);
   const authors = crossrefAuthors(item.author);
   const doi = item.DOI;
   const text = `${title} ${abstract} ${(item.subject ?? []).join(" ")}`;
@@ -1305,7 +1304,7 @@ async function ingestTopJournal({ source, title: journalTitle, issn }) {
     const authors = crossrefAuthors(item.author);
     const doi = item.DOI;
     const abstract = await resolveJournalAbstract({ crossrefAbstract, doi, item, source, title, authors });
-    const { rawRecord, paper } = mapTopJournalItem({ item, source, journalTitle, abstract, rules: getRules() });
+    const { rawRecord, paper } = mapTopJournalItem({ item, source, journalTitle, abstract, rules: getRules(), date });
     rawRecords.push(rawRecord);
     if (paper) {
       papers.push(paper);
