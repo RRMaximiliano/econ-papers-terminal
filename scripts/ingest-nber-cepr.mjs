@@ -291,7 +291,7 @@ function isTitleLikeText(value = "", title = "") {
   return Boolean(normalizedValue && normalizedTitle && normalizedValue === normalizedTitle);
 }
 
-function hasInformativeText(value = "", title = "") {
+export function hasInformativeText(value = "", title = "") {
   const text = stripHtml(value);
 
   if (text.length < 40 || isTitleLikeText(text, title)) {
@@ -312,7 +312,7 @@ function openAlexWorkUrl(doi) {
   return `https://api.openalex.org/works/doi:${encodeURIComponent(doi)}${params}`;
 }
 
-function abstractFromOpenAlexIndex(index) {
+export function abstractFromOpenAlexIndex(index) {
   if (!index || typeof index !== "object") {
     return "";
   }
@@ -360,7 +360,7 @@ function normalizedTitleWithAllowedPrefix(value = "") {
   );
 }
 
-function authorKey(value = "") {
+export function authorKey(value = "") {
   const [lastNameFirst] = value.split(",");
   const name = value.includes(",") ? lastNameFirst : value;
 
@@ -382,7 +382,7 @@ function crossrefAuthorNames(item) {
     .filter(Boolean);
 }
 
-function hasAuthorOverlap(localAuthors, candidateAuthors) {
+export function hasAuthorOverlap(localAuthors, candidateAuthors) {
   const localKeys = new Set(localAuthors.map(authorKey).filter(Boolean));
 
   if (localKeys.size === 0 || candidateAuthors.length === 0) {
@@ -392,7 +392,7 @@ function hasAuthorOverlap(localAuthors, candidateAuthors) {
   return candidateAuthors.some((author) => localKeys.has(authorKey(author)));
 }
 
-function isOpenAlexTitleMatch(work, title) {
+export function isOpenAlexTitleMatch(work, title) {
   const target = normalizeComparableText(title);
   const candidate = normalizeComparableText(work.title ?? "");
   const candidateWithoutPrefix = normalizedTitleWithAllowedPrefix(work.title ?? "");
@@ -531,7 +531,7 @@ function elsevierAbstractUrl(kind, doi) {
   return `https://api.elsevier.com/content/${kind}/doi/${encodedDoi}?httpAccept=text/xml&view=META_ABS`;
 }
 
-function extractElsevierAbstract(xml) {
+export function extractElsevierAbstract(xml) {
   const candidates = [
     firstMatch(xml, /<dc:description[^>]*>([\s\S]*?)<\/dc:description>/i),
     firstMatch(xml, /<description[^>]*>([\s\S]*?)<\/description>/i),
@@ -584,7 +584,7 @@ async function fetchElsevierAbstract({ doi, source, title }) {
   return "";
 }
 
-function repecUrlFromCrossrefItem(source, item) {
+export function repecUrlFromCrossrefItem(source, item) {
   const doi = normalizeDoi(item.DOI);
   const doiSerialCode = repecDoiSerialCodes[source];
 
@@ -608,7 +608,7 @@ function repecUrlFromCrossrefItem(source, item) {
   return `https://ideas.repec.org/a/eee/${serialCode}/v${volume}y${year}i${issue}s${pii}.html`;
 }
 
-function econPapersMirrorUrl(ideasUrl) {
+export function econPapersMirrorUrl(ideasUrl) {
   const elsevierMatch = ideasUrl.match(
     /^https:\/\/ideas\.repec\.org\/a\/([^/]+)\/([^/]+)\/v([^y]+)y([^i]+)i([^s]+)s([^.]+)\.html$/i,
   );
@@ -628,7 +628,7 @@ function econPapersMirrorUrl(ideasUrl) {
   return "";
 }
 
-function extractIdeasAbstract(html) {
+export function extractIdeasAbstract(html) {
   const abstractBody = firstMatch(html, /<div\s+id=["']abstract-body["']>\s*([\s\S]*?)\s*<\/div>/i);
 
   if (abstractBody) {
@@ -639,7 +639,7 @@ function extractIdeasAbstract(html) {
   return stripHtml(description);
 }
 
-function extractEconPapersAbstract(html) {
+export function extractEconPapersAbstract(html) {
   const citationAbstract = firstMatch(
     html,
     /<meta\s+name=["']citation_abstract["']\s+content=["']([^"']*)["']\s*\/?>/i,
@@ -808,7 +808,7 @@ async function fetchText(url) {
   return response.text();
 }
 
-function extractNberAbstract(html, fallback) {
+export function extractNberAbstract(html, fallback) {
   const intro = firstMatch(
     html,
     /<div class="page-header__intro-inner">\s*<p>\s*([\s\S]*?)\s*<\/p>/i,
@@ -816,7 +816,7 @@ function extractNberAbstract(html, fallback) {
   return stripHtml(intro || fallback);
 }
 
-function buildTldr(abstract, title = "") {
+export function buildTldr(abstract, title = "") {
   if (!hasInformativeText(abstract, title)) {
     return "";
   }
@@ -850,7 +850,7 @@ async function fetchWithTimeout(url, options = {}) {
   }
 }
 
-function buildReasonChips({ source, fields, methods, datasets, newThisWeek, hasPdf }) {
+export function buildReasonChips({ source, fields, methods, datasets, newThisWeek, hasPdf }) {
   return unique([
     source,
     ...fields.slice(0, 2),
@@ -861,7 +861,7 @@ function buildReasonChips({ source, fields, methods, datasets, newThisWeek, hasP
   ]);
 }
 
-function parseWorldBankAuthors(authors) {
+export function parseWorldBankAuthors(authors) {
   if (!authors || typeof authors !== "object") {
     return [];
   }
@@ -872,7 +872,7 @@ function parseWorldBankAuthors(authors) {
     .map(stripHtml);
 }
 
-function parseWorldBankAbstract(abstracts) {
+export function parseWorldBankAbstract(abstracts) {
   if (!abstracts || typeof abstracts !== "object") {
     return "";
   }
@@ -880,18 +880,18 @@ function parseWorldBankAbstract(abstracts) {
   return stripHtml(abstracts["cdata!"] ?? "");
 }
 
-function parseCeprAuthors(value) {
+export function parseCeprAuthors(value) {
   return value
     .split(/\s*,\s*/)
     .map(stripHtml)
     .filter(Boolean);
 }
 
-function parseCeprTitle(value, sourceId) {
+export function parseCeprTitle(value, sourceId) {
   return stripHtml(value).replace(new RegExp(`^${sourceId}\\s+`, "i"), "");
 }
 
-function crossrefAuthors(authors = []) {
+export function crossrefAuthors(authors = []) {
   return authors
     .map((author) => [author.given, author.family].filter(Boolean).join(" "))
     .map((name) =>
@@ -903,14 +903,14 @@ function crossrefAuthors(authors = []) {
     .filter(Boolean);
 }
 
-function crossrefLabel(item, journalTitle) {
+export function crossrefLabel(item, journalTitle) {
   const volume = item.volume ? ` ${item.volume}` : "";
   const issue = item.issue ? `(${item.issue})` : "";
   const pages = item.page ? `:${item.page}` : "";
   return `${journalTitle}${volume}${issue}${pages}`;
 }
 
-function isResearchArticleCandidate(title) {
+export function isResearchArticleCandidate(title) {
   return !/\b(front matter|back matter|erratum|correction|annual reports?|report of the|volume contents|index|editorial board)\b/i.test(
     title,
   );
@@ -1377,7 +1377,7 @@ function previousCatalogLookup(previousCatalog) {
   return { byId, byDoi };
 }
 
-function preservePreviousAbstracts(papers, previousCatalog) {
+export function preservePreviousAbstracts(papers, previousCatalog) {
   const { byId, byDoi } = previousCatalogLookup(previousCatalog);
 
   return papers.map((paper) => {
@@ -1425,7 +1425,7 @@ function abstractOverrideLookup(overrides) {
   return { byId, byDoi };
 }
 
-function applyAbstractOverrides(papers, overrides) {
+export function applyAbstractOverrides(papers, overrides) {
   const { byId, byDoi } = abstractOverrideLookup(overrides);
 
   return papers.map((paper) => {
