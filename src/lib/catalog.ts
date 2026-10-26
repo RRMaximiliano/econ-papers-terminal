@@ -1,3 +1,4 @@
+import related from "@/generated/related.json";
 import archive from "@/generated/archive.json";
 import aliases from "@/generated/aliases.json";
 import type { ArchiveEntry } from "./catalog-meta";
@@ -23,4 +24,8 @@ export function resolvePaper(id: string):
   if (targetId) return { kind: "alias", targetId };
   const entry = (archive.papers as ArchiveEntry[]).find(entry => entry.id === id);
   return entry ? { kind: "archived", entry } : null;
+}
+
+export function getRelatedIds(id: string): string[] {
+  return (related as Record<string, string[]>)[id] ?? [];
 }

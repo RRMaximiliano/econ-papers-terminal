@@ -29,6 +29,7 @@ npm run validate
 Generated files and readers:
 
 - `src/generated/catalog.json` — server paper resolution in `src/lib/catalog.ts`; summary and validation scripts.
+- `src/generated/related.json` — read by the paper page for Related papers.
 - `src/generated/catalog-stats.json` — shell counts and `src/lib/catalog-stats.ts` for page metadata and filters.
 - `src/generated/paper-ids.json` — `src/proxy.ts` paper route allowlist.
 - `src/generated/archive.json` — archived paper resolution in `src/lib/catalog.ts`.

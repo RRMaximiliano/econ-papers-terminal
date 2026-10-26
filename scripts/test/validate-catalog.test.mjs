@@ -26,6 +26,7 @@ function validate(current, baseline, flags = [], companions = {}) {
     writeFileSync(join(generated, 'catalog-stats.json'), JSON.stringify(catalogStats(current.papers, current.canonicalization)));
     writeFileSync(join(dataDir, 'source-snapshot.json'), '{}');
     writeFileSync(path, JSON.stringify(current));
+    writeFileSync(join(generated, 'related.json'), JSON.stringify(Object.fromEntries(current.papers.map(p => [p.id, []]))));
     writeFileSync(join(generated, 'archive.json'), JSON.stringify(companions.archive ?? { papers: [] }));
     writeFileSync(join(generated, 'aliases.json'), JSON.stringify(companions.aliases ?? {}));
     writeFileSync(join(generated, 'paper-ids.json'), JSON.stringify(companions.ids ?? current.papers.map(p => p.id).sort()));
