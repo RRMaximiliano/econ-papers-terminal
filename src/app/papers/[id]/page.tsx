@@ -3,10 +3,7 @@ import {
   CalendarDays,
   ExternalLink,
   FileText,
-  Fingerprint,
-  Info,
   Link as LinkIcon,
-  Tags,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -82,6 +79,10 @@ export default async function PaperPage({ params }: PageProps) {
     ? relatedIds.map(getPaper).filter((candidate): candidate is Paper => candidate !== undefined)
     : getRelatedPapers(paper);
   const abstractDisplay = paperAbstractDisplay(paper);
+  const normalize = (value: string) => value.toLowerCase().replace(/\s+/g, " ").trim();
+  const tldrIsLead = normalize(paper.abstract ?? "").startsWith(
+    normalize(paper.tldr.replace(/(\.\.\.|…)$/, "")),
+  );
 
   return (
     <article>
@@ -122,6 +123,9 @@ export default async function PaperPage({ params }: PageProps) {
                 <ExternalAction href={primaryVersion.pdfUrl} label="PDF" icon={FileText} />
               ) : null}
               <ExternalAction href={primaryVersion.url} label="Source" icon={LinkIcon} />
+              {paper.identifiers?.doi ? (
+                <ExternalAction href={`https://doi.org/${paper.identifiers.doi}`} label="DOI" icon={LinkIcon} />
+              ) : null}
               <SaveButton paperId={paper.id} />
             </div>
           </div>
@@ -135,9 +139,9 @@ export default async function PaperPage({ params }: PageProps) {
 
         <div className="grid gap-0 lg:grid-cols-[1fr_340px]">
           <main className="min-w-0 border-b border-[color:var(--border)] lg:border-b-0 lg:border-r lg:border-[color:var(--border)]">
-            {paper.tldr ? (
+            {paper.tldr && !tldrIsLead ? (
               <section className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
-                <SectionLabel>TL;DR</SectionLabel>
+                <SectionLabel>Summary</SectionLabel>
                 <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[color:var(--fg)]">
                   {paper.tldr}
                 </p>
@@ -156,22 +160,6 @@ export default async function PaperPage({ params }: PageProps) {
                 </div>
               </section>
             )}
-
-            <section className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
-              <SectionLabel icon={Tags}>Metadata matches</SectionLabel>
-              <div className="mt-3 grid gap-px overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--border)] shadow-[var(--shadow-sm)] md:grid-cols-3">
-                <MetadataSummary
-                  label="Sources"
-                  values={paper.versions.map((version) => version.source)}
-                  source
-                />
-                <MetadataSummary label="Fields" values={paper.fields} />
-                <MetadataSummary
-                  label="Methods and data"
-                  values={[...paper.methods, ...paper.datasets]}
-                />
-              </div>
-            </section>
 
             <section className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
               <SectionLabel icon={FileText}>{abstractDisplay.label}</SectionLabel>
@@ -253,8 +241,8 @@ export default async function PaperPage({ params }: PageProps) {
               ) : null}
             </MetadataPanel>
 
-            <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
-              <SectionLabel icon={Fingerprint}>Canonical identifiers</SectionLabel>
+            <details className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
+              <summary className="cursor-pointer text-[11px] font-medium text-[color:var(--fg-faint)]">About this record</summary>
               <div className="mt-3 space-y-2">
                 <Identifier label="Dossier ID" value={paper.id} />
                 <Identifier label="DOI" value={paper.identifiers?.doi} />
@@ -264,14 +252,11 @@ export default async function PaperPage({ params }: PageProps) {
                   value={paper.identifiers?.sourceIds?.join(", ")}
                 />
               </div>
-            </div>
-
-            <div className="rounded-lg border border-[color:var(--border)] bg-[color:var(--bg)] p-3 shadow-[var(--shadow-sm)]">
-              <SectionLabel icon={Info}>Source note</SectionLabel>
+              <div className="mt-4"><SectionLabel>Source note</SectionLabel></div>
               <p className="mt-2 text-[12.5px] leading-5 text-[color:var(--fg-muted)]">
                 {paper.sourceNote}
               </p>
-            </div>
+            </details>
           </aside>
         </div>
       </article>
@@ -330,37 +315,6 @@ function ExternalAction({
       {label}
       <ExternalLink className="h-3 w-3 opacity-70" />
     </a>
-  );
-}
-
-function MetadataSummary({
-  label,
-  source = false,
-  values,
-}: {
-  label: string;
-  source?: boolean;
-  values: string[];
-}) {
-  return (
-    <div className="bg-[color:var(--bg)] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[color:var(--fg-faint)]">
-        {label}
-      </div>
-      <div className="mt-2 flex flex-wrap gap-1.5">
-        {values.length > 0 ? (
-          values.map((value) =>
-            source ? (
-              <SourceChip key={value} source={value as Paper["versions"][number]["source"]} />
-            ) : (
-              <ReasonChip key={value}>{value}</ReasonChip>
-            ),
-          )
-        ) : (
-          <span className="text-[12px] text-[color:var(--fg-faint)]">None tagged</span>
-        )}
-      </div>
-    </div>
   );
 }
 

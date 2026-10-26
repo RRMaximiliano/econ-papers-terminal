@@ -1,42 +1,52 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import type {
   CatalogSummary,
   PaperListItem,
-  PaperField,
-  PaperMethod,
-  PaperSource,
 } from "@/lib/catalog-meta";
 import { fields, methods, sources } from "@/lib/catalog-meta";
+import { useFeedPrefs, useFeedVisit } from "@/lib/feed-prefs";
 import { matchesQuery, paperSearchText } from "@/lib/paper-search";
-import { PaperCard } from "./paper-card";
+import { FeedShortcutsHelp } from "./feed-shortcuts-help";
+import { getSavedPaperIds, savePaperId, removeSavedPaperId } from "./save-button";
+import { PaperCard, paperSourceUrl } from "./paper-card";
 import { LoadingRows } from "./loading-rows";
 import { LoadError } from "./load-error";
 import { useListCatalog } from "./use-list-catalog";
 
 const FEED_PAGE_SIZE = 80;
 
-export function FeedView({ summary, initialPapers, facetCounts }: {
+export function FeedView({ summary, initialPapers, facetCounts, firstSeenCounts }: {
+  firstSeenCounts: Record<string, number>;
   summary: CatalogSummary;
   initialPapers: PaperListItem[];
   facetCounts: { fields: Record<string, number>; methods: Record<string, number>; sources: Record<string, number> };
 }) {
   const [needsFullList, setNeedsFullList] = useState(false);
-  const { papers: fullPapers, status, retry } = useListCatalog({ enabled: needsFullList });
+  const { prefs, setPrefs } = useFeedPrefs();
+  const { visit, markAllSeen } = useFeedVisit();
+  const watchedFields = prefs.fields;
+  const watchedMethods = prefs.methods;
+  const watchedSources = prefs.sources;
+  const [newOnly, setNewOnly] = useState(false);
+  const previousDate = visit?.previous ? new Date(visit.previous).toISOString().slice(0, 10) : null;
+  const newCount = previousDate ? Object.entries(firstSeenCounts).reduce(
+    (count, [date, total]) => count + (date > previousDate ? total : 0), 0,
+  ) : 0;
+  const hasStoredLenses = watchedFields.length + watchedMethods.length + watchedSources.length > 0;
+  const { papers: fullPapers, status, retry } = useListCatalog({ enabled: needsFullList || hasStoredLenses || newOnly });
   const papers = status === "ready" ? fullPapers : initialPapers;
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
-  const [watchedFields, setWatchedFields] = useState<PaperField[]>([]);
-  const [watchedMethods, setWatchedMethods] = useState<PaperMethod[]>([]);
-  const [watchedSources, setWatchedSources] = useState<PaperSource[]>([]);
   const [visibleLimit, setVisibleLimit] = useState(FEED_PAGE_SIZE);
   const activeWatchlistCount =
     watchedFields.length + watchedMethods.length + watchedSources.length;
 
-  const hasFilters = activeWatchlistCount > 0 || query.trim().length > 0;
-  const loadingPapers = needsFullList && status !== "ready" && status !== "error" && hasFilters;
+  const hasFilters = activeWatchlistCount > 0 || query.trim().length > 0 || newOnly;
+  const loadingPapers = hasFilters && status !== "ready" && status !== "error";
   const lensCounts = {
     fieldCounts: facetCounts.fields,
     methodCounts: facetCounts.methods,
@@ -50,6 +60,7 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
 
   const visiblePapers = useMemo(() => {
     return papers.filter((paper) => {
+      if (newOnly && previousDate && paper.firstSeen <= previousDate) return false;
       if (
         watchedSources.length > 0 &&
         !paper.versions.some((version) => watchedSources.includes(version.source))
@@ -80,20 +91,42 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
     watchedFields,
     watchedMethods,
     watchedSources,
+    newOnly,
+    previousDate,
   ]);
+  const [selectionList, setSelectionList] = useState(visiblePapers);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  if (selectionList !== visiblePapers) {
+    setSelectionList(visiblePapers);
+    setSelectedIndex(null);
+  }
   const renderedPapers = visiblePapers.slice(0, visibleLimit);
   const totalVisible = status === "ready" || hasFilters ? visiblePapers.length : summary.totalPapers;
   const remainingPapers = totalVisible - renderedPapers.length;
 
+  const searchRef = useRef<HTMLInputElement>(null);
+  const feedRef = useRef<HTMLDivElement>(null);
+  const [helpOpen, setHelpOpen] = useState(false);
+
+  function showNext() {
+    setNeedsFullList(true);
+    setVisibleLimit((limit) => limit + FEED_PAGE_SIZE);
+  }
+
+  useFeedShortcuts({
+    papers: renderedPapers, selectedIndex, setSelectedIndex, searchRef, feedRef,
+    showNext, hasMore: remainingPapers > 0, setHelpOpen,
+    available: !loadingPapers && status !== "error",
+  });
+
   function clearWatchlistFilters() {
-    setWatchedFields([]);
-    setWatchedMethods([]);
-    setWatchedSources([]);
+    setPrefs({ fields: [], methods: [], sources: [] });
+    setNewOnly(false);
     setVisibleLimit(FEED_PAGE_SIZE);
   }
 
   return (
-    <div>
+    <div ref={feedRef}>
       <header className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
         <div className="grid gap-5">
           <div className="min-w-0">
@@ -117,6 +150,7 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
           <label className="flex h-9 items-center gap-2 rounded-md border border-[color:var(--border-strong)] bg-[color:var(--bg)] px-3 transition focus-within:border-[color:var(--focus-ring)] focus-within:shadow-[0_0_0_2px_#2383e22e]">
             <Search className="h-4 w-4 text-[color:var(--faint)]" />
             <input
+              ref={searchRef}
               value={query}
               onFocus={() => setNeedsFullList(true)}
               onChange={(event) => {
@@ -136,6 +170,12 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
             {loadingPapers
               ? "Loading papers"
               : `${totalVisible} of ${summary.totalPapers} visible`}
+            <div className="relative mt-1">
+              <button type="button" aria-expanded={helpOpen} aria-controls="feed-shortcuts-help" onClick={() => setHelpOpen((open) => !open)} className="cursor-pointer text-[11px] hover:text-[color:var(--fg)]">
+                Keyboard shortcuts (?)
+              </button>
+              {helpOpen && <FeedShortcutsHelp />}
+            </div>
           </div>
         </div>
 
@@ -169,7 +209,7 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
                   count={lensCounts.fieldCounts[field]}
                   onClick={() => {
                     setNeedsFullList(true);
-                    setWatchedFields(toggle(watchedFields, field));
+                    setPrefs({ ...prefs, fields: toggle(watchedFields, field) });
                     setVisibleLimit(FEED_PAGE_SIZE);
                   }}
                 >
@@ -185,7 +225,7 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
                   count={lensCounts.methodCounts[method]}
                   onClick={() => {
                     setNeedsFullList(true);
-                    setWatchedMethods(toggle(watchedMethods, method));
+                    setPrefs({ ...prefs, methods: toggle(watchedMethods, method) });
                     setVisibleLimit(FEED_PAGE_SIZE);
                   }}
                 >
@@ -201,7 +241,7 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
                   count={lensCounts.sourceCounts[source]}
                   onClick={() => {
                     setNeedsFullList(true);
-                    setWatchedSources(toggle(watchedSources, source));
+                    setPrefs({ ...prefs, sources: toggle(watchedSources, source) });
                     setVisibleLimit(FEED_PAGE_SIZE);
                   }}
                 >
@@ -213,6 +253,22 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
         </div>
       </header>
 
+      {previousDate && newCount > 0 && (
+        <div className="flex flex-wrap items-center gap-4 border-b border-[color:var(--border)] px-4 py-3 text-[12px] text-[color:var(--fg-muted)] sm:px-6">
+          <strong>{newCount} new since {new Date(`${previousDate}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}</strong>
+          <button type="button" aria-pressed={newOnly} className="cursor-pointer underline" onClick={() => {
+            setNewOnly(!newOnly);
+            setNeedsFullList(true);
+            setVisibleLimit(FEED_PAGE_SIZE);
+          }}>Show only new{newOnly ? " ✓" : ""}</button>
+          <button type="button" className="cursor-pointer underline" onClick={() => {
+            markAllSeen();
+            setNewOnly(false);
+            setVisibleLimit(FEED_PAGE_SIZE);
+          }}>Mark all seen</button>
+        </div>
+      )}
+
       <section className="divide-y divide-[color:var(--divider)]">
         {loadingPapers ? (
           <LoadingRows />
@@ -220,17 +276,19 @@ export function FeedView({ summary, initialPapers, facetCounts }: {
           <LoadError retry={retry} />
         ) : visiblePapers.length > 0 ? (
           <>
-            {renderedPapers.map((paper) => (
-              <PaperCard key={paper.id} paper={paper} />
+            {renderedPapers.map((paper, index) => (
+              <div key={paper.id}>
+                {previousDate && paper.firstSeen > previousDate && (
+                  <span className="ml-4 mt-2 inline-block rounded border border-[color:var(--border)] px-1.5 font-mono text-[10px] text-[color:var(--fg-muted)] sm:ml-6">New</span>
+                )}
+                <PaperCard paper={paper} selected={selectedIndex === index} />
+              </div>
             ))}
             {remainingPapers > 0 ? (
               <div className="px-4 py-5 text-center">
                 <button
                   type="button"
-                  onClick={() => {
-                    setNeedsFullList(true);
-                    setVisibleLimit((limit) => limit + FEED_PAGE_SIZE);
-                  }}
+                  onClick={showNext}
                   className="inline-flex h-8 items-center justify-center rounded-md border border-[color:var(--border)] bg-[color:var(--bg)] px-3 text-[12px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
                 >
                   Show next {Math.min(FEED_PAGE_SIZE, remainingPapers)} papers
@@ -305,4 +363,65 @@ function ToggleChip({
       )}
     </button>
   );
+}
+
+function useFeedShortcuts({ papers, selectedIndex, setSelectedIndex, searchRef, feedRef, showNext, hasMore, setHelpOpen, available }: {
+  papers: PaperListItem[];
+  selectedIndex: number | null;
+  setSelectedIndex: (index: number) => void;
+  searchRef: RefObject<HTMLInputElement | null>;
+  feedRef: RefObject<HTMLDivElement | null>;
+  showNext: () => void;
+  hasMore: boolean;
+  setHelpOpen: (update: (open: boolean) => boolean) => void;
+  available: boolean;
+}) {
+  const router = useRouter();
+  useEffect(() => {
+    if (selectedIndex !== null) {
+      feedRef.current?.querySelectorAll("article[data-paper-id]")[selectedIndex]?.scrollIntoView({ block: "nearest" });
+    }
+  }, [selectedIndex, feedRef]);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.target instanceof HTMLElement &&
+        (event.target.isContentEditable || event.target.closest("input,textarea,select,[contenteditable]:not([contenteditable='false'])"))) return;
+      if (event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
+      const key = event.key;
+      if (key === "/") {
+        event.preventDefault();
+        searchRef.current?.focus();
+      } else if (key === "?") {
+        event.preventDefault();
+        setHelpOpen((open) => !open);
+      } else if (key === "Escape") {
+        setHelpOpen(() => false);
+      } else if (available && (key === "j" || key === "k") && papers.length > 0) {
+        event.preventDefault();
+        if (selectedIndex === null) setSelectedIndex(0);
+        else if (key === "j" && selectedIndex === papers.length - 1) {
+          if (hasMore) showNext();
+        } else setSelectedIndex(Math.max(0, Math.min(papers.length - 1, selectedIndex + (key === "j" ? 1 : -1))));
+      } else if (available && selectedIndex !== null) {
+        const paper = papers[selectedIndex];
+        if (!paper) return;
+        if (key === "s") {
+          event.preventDefault();
+          if (getSavedPaperIds().includes(paper.id)) removeSavedPaperId(paper.id);
+          else savePaperId(paper.id);
+        } else if (key === "o") {
+          event.preventDefault();
+          window.open(paperSourceUrl(paper), "_blank", "noopener,noreferrer");
+        } else if (key === "Enter") {
+          // Let focused controls retain their native Enter action.
+          if (event.target instanceof Element && event.target.closest("button,a,summary")) return;
+          event.preventDefault();
+          router.push(`/papers/${encodeURIComponent(paper.id)}`);
+        }
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [papers, selectedIndex, setSelectedIndex, searchRef, showNext, hasMore, setHelpOpen, available, router]);
 }

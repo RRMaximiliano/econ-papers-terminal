@@ -1,21 +1,29 @@
-import { ArrowUpRight, CalendarDays } from "lucide-react";
+import { ArrowUpRight, CalendarDays, FileText } from "lucide-react";
 import Link from "next/link";
 import type { PaperListItem } from "@/lib/catalog";
 import { ReasonChip, SourceChip } from "./chips";
 import { SaveButton } from "./save-button";
 
+export function paperSourceUrl(paper: PaperListItem) {
+  const primaryVersion = paper.versions[0];
+  return primaryVersion.pdfUrl ?? primaryVersion.url;
+}
+
 export function PaperCard({
   paper,
   compact = false,
+  selected = false,
 }: {
   paper: PaperListItem;
   compact?: boolean;
+  selected?: boolean;
 }) {
   const primaryVersion = paper.versions[0];
+  const sourceUrl = paperSourceUrl(paper);
   const paperHref = `/papers/${encodeURIComponent(paper.id)}`;
 
   return (
-    <article className="group border-b border-[color:var(--divider)] px-3 py-3 transition hover:bg-[color:var(--bg-hover)] sm:px-4">
+    <article data-paper-id={paper.id} aria-current={selected ? "true" : undefined} className={`group border-b border-[color:var(--divider)] px-3 py-3 transition hover:bg-[color:var(--bg-hover)] sm:px-4 ${selected ? "bg-[color:var(--bg-active)] shadow-[inset_3px_0_0_var(--focus-ring)]" : ""}`}>
       <div className="flex items-start gap-2.5">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -54,15 +62,22 @@ export function PaperCard({
 
         <div className="flex shrink-0 items-center gap-1.5">
           <SaveButton paperId={paper.id} />
-          <Link
-            prefetch={false}
-            href={paperHref}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[color:var(--fg-faint)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
-            aria-label={`Open ${paper.title}`}
-            title="Open paper"
-          >
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+          {sourceUrl ? (
+            <a
+              href={sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[color:var(--fg-faint)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
+              aria-label={`Open at ${primaryVersion.source}: ${paper.title}`}
+              title={primaryVersion.pdfUrl ? "Open PDF" : `Open at ${primaryVersion.source}`}
+            >
+              {primaryVersion.pdfUrl ? (
+                <FileText className="h-3.5 w-3.5" />
+              ) : (
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              )}
+            </a>
+          ) : null}
         </div>
       </div>
     </article>

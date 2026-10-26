@@ -13,16 +13,56 @@ const entries: ChangelogEntry[] = [
     date: "October 25, 2026",
     items: [
       {
-        kind: "Improved",
-        text: "Smaller deployments render paper pages on first visit, while slim catalog data and shared loading make browsing faster.",
+        kind: "Added",
+        text: "The feed remembers your field, method, and source lenses, and shows how many papers are new since your last visit, with Show only new and Mark all seen.",
       },
       {
         kind: "Added",
-        text: "Stable paper links preserve old IDs with permanent redirects, and archived papers remain available as stubs and in Saved.",
+        text: "Keyboard shortcuts on the feed: j and k move, s saves, o opens the source, Enter opens the paper page, / searches, and ? lists the keys.",
+      },
+      {
+        kind: "Added",
+        text: "Paper links never break: old IDs redirect to the current paper, and papers that leave the feed stay available as archived pages and in Saved.",
+      },
+      {
+        kind: "Added",
+        text: "Journal articles now link to their earlier NBER, CEPR, or World Bank working-paper versions when the title and first author match.",
+      },
+      {
+        kind: "Added",
+        text: "Paper pages have their own titles and link previews, and the site publishes a sitemap.",
       },
       {
         kind: "Improved",
-        text: "Safer refreshes retain prior papers for failed or empty sources and require review whenever app validation, catalog invariants, or source health checks fail.",
+        text: "Related papers are chosen by similarity of title and abstract instead of shared tags.",
+      },
+      {
+        kind: "Improved",
+        text: "JEL codes now come only from RePEc, starting with NBER and CEPR papers; the former keyword-based codes are shown as plain-language topics with their own filter.",
+      },
+      {
+        kind: "Improved",
+        text: "The feed shows the newest papers immediately instead of waiting for the full catalog to download, and browser code is about 85% smaller.",
+      },
+      {
+        kind: "Improved",
+        text: "The arrow on each paper card opens the PDF or source directly, and paper pages lead with the paper, keeping record details under About this record.",
+      },
+      {
+        kind: "Improved",
+        text: "Search behaves the same on the feed, the catalog, and the command palette, ignores accents, and matches words in any order.",
+      },
+      {
+        kind: "Improved",
+        text: "Catalog refreshes run every three days, keep the previous papers for any source that fails, and wait for review instead of publishing a degraded catalog.",
+      },
+      {
+        kind: "Fixed",
+        text: "Masthead items such as Recent Referees and corrigenda no longer appear as papers, and real papers with Index in the title are no longer dropped.",
+      },
+      {
+        kind: "Fixed",
+        text: "Pages show a clear error with Retry when data fails to load, instead of an empty list, and no longer flash the light theme on load in dark mode.",
       },
     ],
   },
@@ -55,7 +95,7 @@ const entries: ChangelogEntry[] = [
       },
       {
         kind: "Added",
-        text: "The catalog refresh is checked daily, runs when the catalog is over 60 hours old or on manual request, and auto-merges behind machine-checked invariant gates.",
+        text: "The daily catalog refresh now auto-merges behind machine-checked invariant gates.",
       },
       {
         kind: "Fixed",
