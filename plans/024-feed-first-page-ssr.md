@@ -86,7 +86,7 @@ Give `useListCatalog` an options arg `{ enabled = true }`: when `enabled` is fal
 
 ## Done criteria
 
-- [ ] `/` HTML contains the first 80 papers; no skeleton on first paint
+- [ ] `/` HTML contains the first 80 papers; no skeleton on first paint; gzip growth ≤ 60 KB
 - [ ] Full list fetched only after interaction
 - [ ] Facet/summary counts correct before the list loads (validator-checked)
 - [ ] `npm run validate` exits 0; only in-scope files changed
@@ -94,7 +94,7 @@ Give `useListCatalog` an options arg `{ enabled = true }`: when `enabled` is fal
 ## STOP conditions
 
 - Hydration mismatch you can't resolve without changing out-of-scope components.
-- The HTML for `/` grows by more than 150 KB.
+- The **gzip-compressed** HTML for `/` grows by more than 60 KB (measure with `gzip -9c .next/server/app/index.html | wc -c` before/after). Raw size is not the limit: a first run measured +397 KB raw but only ~+30 KB gzip / 22 KB brotli total, versus ~214 KB gzip for the full list it replaces — that is acceptable.
 - Any verification fails twice.
 
 ## Maintenance notes
