@@ -9,6 +9,7 @@ export function updateArchive({ previousArchive, previousCatalog, currentPapers,
     entries.set(paper.id, {
       id: paper.id, title: paper.title, authors: paper.authors, date: paper.date,
       source: version?.source ?? paper.source, url: version?.url ?? paper.url,
+      label: version?.label ?? paper.label, sourceId: version?.sourceId ?? paper.sourceId,
       doi: paper.identifiers?.doi ?? paper.doi,
     });
   }

@@ -4,13 +4,14 @@ import { useCallback, useEffect, useState } from "react";
 import type { PaperListItem } from "@/lib/catalog-meta";
 import { loadList, loadAbstracts } from "@/lib/client-data";
 
-export function useListCatalog() {
+export function useListCatalog({ enabled = true }: { enabled?: boolean } = {}) {
   const [papers, setPapers] = useState<PaperListItem[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [attempt, setAttempt] = useState(0);
   const retry = useCallback(() => { setStatus("loading"); setAttempt((value) => value + 1); }, []);
 
   useEffect(() => {
+    if (!enabled) return;
     let ignore = false;
 
     async function loadPapers() {
@@ -30,9 +31,9 @@ export function useListCatalog() {
     return () => {
       ignore = true;
     };
-  }, [attempt]);
+  }, [attempt, enabled]);
 
-  return { papers, status, retry };
+  return enabled ? { papers, status, retry } : { papers: [], status: "idle" as const, retry };
 }
 
 export function useAbstracts() {

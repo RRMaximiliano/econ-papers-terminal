@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 
 const seed = {
  title: 'Fixture', authors: [], year: 2026, tldr: '', abstract: '',
- methods: [], datasets: [], outcomes: [], jelCodes: [], reasonChips: [],
+ methods: [], datasets: [], outcomes: [], topics: [], jelCodes: [], reasonChips: [],
  ...JSON.parse(readFileSync(new URL('./fixtures/validation-paper.json', import.meta.url))),
 };
 // Expand a minimal fixture to satisfy the existing 1,000-paper invariant.
@@ -22,10 +22,12 @@ function validate(current, baseline, flags = [], companions = {}) {
     for (const folder of [generated, publicDir, dataDir]) mkdirSync(folder, { recursive: true });
     const path = join(generated, 'catalog.json');
     writeFileSync(join(publicDir, 'list-catalog.json'), JSON.stringify(current.papers.map(toListItem)));
+    writeFileSync(join(generated, 'feed-initial.json'), JSON.stringify(companions.initial ?? current.papers.slice(0, 80).map(toListItem)));
     writeFileSync(join(publicDir, 'abstracts.json'), JSON.stringify(toAbstractsMap(current.papers)));
     writeFileSync(join(generated, 'catalog-stats.json'), JSON.stringify(catalogStats(current.papers, current.canonicalization)));
     writeFileSync(join(dataDir, 'source-snapshot.json'), '{}');
     writeFileSync(path, JSON.stringify(current));
+    writeFileSync(join(generated, 'related.json'), JSON.stringify(Object.fromEntries(current.papers.map(p => [p.id, []]))));
     writeFileSync(join(generated, 'archive.json'), JSON.stringify(companions.archive ?? { papers: [] }));
     writeFileSync(join(generated, 'aliases.json'), JSON.stringify(companions.aliases ?? {}));
     writeFileSync(join(generated, 'paper-ids.json'), JSON.stringify(companions.ids ?? current.papers.map(p => p.id).sort()));
@@ -46,6 +48,9 @@ test('validator accepts a complete fixture and baseline', () => {
   assert.match(result.output, /Comparison.*total 1200 → 1200/);
 });
 for (const [name, mutate, check] of [
+  ['missing topics', (c) => { delete c.papers[0].topics; }, 25],
+  ['invalid JEL', (c) => { c.papers[0].jelCodes = ['Wages']; }, 26],
+  ['missing JEL source', (c) => { c.papers[0].jelCodes = ['J31']; delete c.papers[0].jelSource; }, 27],
   ['shrink', (c) => { c.papers = c.papers.slice(0, 1000); }, 11],
   ['source drop', (c) => { c.papers = c.papers.filter((p) => p.versions[0].source !== 'WPS'); }, 12],
   ['missing fields', (c) => { c.papers[0].fields = []; }, 8],
@@ -96,4 +101,10 @@ test('baseline ids must remain resolvable, including through archive', () => {
  assert.match(missing.output, /Check 19: unresolved baseline ids: archived/);
  const kept = validate(current, baseline, [], { archive: { papers: [archived] }, ids: [...current.papers.map(p => p.id), 'archived'].sort() });
  assert.equal(kept.status, 0, kept.output);
+});
+
+test('validator rejects an incorrect initial feed', () => {
+ const result = validate(makeCatalog(), null, [], { initial: [] });
+ assert.equal(result.status, 1, result.output);
+ assert.match(result.output, /Check 24:/);
 });

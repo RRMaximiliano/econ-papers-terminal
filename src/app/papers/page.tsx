@@ -4,6 +4,8 @@ import { PapersBrowser } from "@/components/papers-browser";
 import {
   allDatasets,
   allJelCodes,
+  allTopics,
+  jelPaperCount,
   catalogSummary,
 } from "@/lib/catalog-stats";
 
@@ -14,6 +16,8 @@ export default function PapersPage() {
         summary={catalogSummary()}
         datasets={allDatasets()}
         jelCodes={allJelCodes()}
+        topics={allTopics()}
+        jelPaperCount={jelPaperCount}
       />
     </Suspense>
   );

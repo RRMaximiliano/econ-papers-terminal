@@ -24,6 +24,7 @@ type Filters = {
   field: PaperField | "All";
   method: PaperMethod | "All";
   dataset: string;
+  topic: string;
   jel: string;
   savedOnly: boolean;
   sort: SortKey;
@@ -43,6 +44,7 @@ const initialFilters: Filters = {
   field: "All",
   method: "All",
   dataset: "All",
+  topic: "All",
   jel: "All",
   savedOnly: false,
   sort: "Latest",
@@ -55,10 +57,14 @@ export function PapersBrowser({
   summary,
   datasets,
   jelCodes,
+  topics,
+  jelPaperCount,
 }: {
   summary: CatalogSummary;
   datasets: string[];
   jelCodes: string[];
+  topics: string[];
+  jelPaperCount: number;
 }) {
   const pathname = usePathname();
   const rawParams = useSearchParams();
@@ -71,6 +77,7 @@ export function PapersBrowser({
     field: valueIn(rawParams.get("field"), fields) ?? "All",
     method: valueIn(rawParams.get("method"), methods) ?? "All",
     dataset: valueIn(rawParams.get("dataset"), datasets) ?? "All",
+    topic: valueIn(rawParams.get("topic"), topics) ?? "All",
     jel: valueIn(rawParams.get("jel"), jelCodes) ?? "All",
     query: stringValue(rawParams.get("q")) ?? "",
     savedOnly: rawParams.get("saved") === "1",
@@ -124,6 +131,10 @@ export function PapersBrowser({
         return false;
       }
 
+      if (filters.topic !== "All" && !paper.topics.includes(filters.topic)) {
+        return false;
+      }
+
       if (filters.jel !== "All" && !paper.jelCodes.includes(filters.jel)) {
         return false;
       }
@@ -153,7 +164,8 @@ export function PapersBrowser({
     filters.dataset !== "All"
       ? { key: "dataset", label: `Dataset: ${filters.dataset}`, next: { dataset: "All" } }
       : null,
-    filters.jel !== "All" ? { key: "jel", label: `JEL: ${filters.jel}`, next: { jel: "All" } } : null,
+    filters.topic !== "All" ? { key: "topic", label: `Topic: ${filters.topic}`, next: { topic: "All" } } : null,
+    filters.jel !== "All" ? { key: "jel", label: `JEL (RePEc): ${filters.jel}`, next: { jel: "All" } } : null,
     filters.savedOnly ? { key: "saved", label: "Saved only", next: { savedOnly: false } } : null,
     filters.sort !== "Latest"
       ? { key: "sort", label: `Sort: ${filters.sort}`, next: { sort: "Latest" } }
@@ -231,7 +243,7 @@ export function PapersBrowser({
             <input
               value={filters.query}
               onChange={(event) => updateFilters({ query: event.target.value })}
-              placeholder="Search title, author, field, method, dataset, JEL..."
+              placeholder="Search title, author, topic, JEL, method, dataset…"
               className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-[color:var(--fg-faint)]"
             />
           </label>
@@ -241,7 +253,7 @@ export function PapersBrowser({
               <Filter className="h-3.5 w-3.5" />
               Filters
             </div>
-            <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-7">
+            <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-4">
               <Select
                 label="Sort"
                 value={filters.sort}
@@ -279,11 +291,22 @@ export function PapersBrowser({
                 options={["All", ...datasets]}
               />
               <Select
-                label="JEL"
+                label="Topic"
+                value={filters.topic}
+                onChange={(value) => updateFilters({ topic: value })}
+                options={["All", ...topics]}
+              />
+              <div>
+              <Select
+                label={`JEL (RePEc · ${jelPaperCount} papers)`}
                 value={filters.jel}
                 onChange={(value) => updateFilters({ jel: value })}
                 options={["All", ...jelCodes]}
               />
+              <p className="mt-1 text-[11px] leading-4 text-[color:var(--fg-faint)]">
+                Official JEL codes from RePEc; available mainly for NBER and CEPR papers.
+              </p>
+              </div>
               <button
                 type="button"
                 onClick={() => updateFilters({ savedOnly: !filters.savedOnly })}
@@ -391,6 +414,9 @@ function filtersToSearch(filters: Filters) {
   if (filters.dataset !== "All") {
     params.set("dataset", filters.dataset);
   }
+  if (filters.topic !== "All") {
+    params.set("topic", filters.topic);
+  }
   if (filters.jel !== "All") {
     params.set("jel", filters.jel);
   }
@@ -421,7 +447,7 @@ function getCatalogView(filters: Filters) {
       eyebrow: "Field lens",
       title: `${filters.field} papers`,
       description:
-        "A focused catalog view for this field, still searchable by source, method, dataset, and JEL-like tags.",
+        "A focused catalog view for this field, still searchable by source, method, dataset, and topics and real JEL codes.",
     };
   }
 
@@ -452,12 +478,20 @@ function getCatalogView(filters: Filters) {
     };
   }
 
+  if (filters.topic !== "All") {
+    return {
+      eyebrow: "Topic lens",
+      title: `${filters.topic} papers`,
+      description: "A focused catalog view for papers matched to this topic by keyword rules.",
+    };
+  }
+
   if (filters.jel !== "All") {
     return {
       eyebrow: "JEL lens",
       title: `${filters.jel} papers`,
       description:
-        "A focused catalog view for papers tagged with this JEL-like code from deterministic metadata rules.",
+        "A focused catalog view for papers tagged with this official JEL code from RePEc.",
     };
   }
 
@@ -465,7 +499,7 @@ function getCatalogView(filters: Filters) {
     eyebrow: "Catalog",
     title: "Papers",
     description:
-      "Search and filter canonical papers by source, field, method, dataset, year, and JEL-like tags. Saved papers are local to this browser.",
+      "Search and filter canonical papers by source, field, method, dataset, year, and topics and real JEL codes. Saved papers are local to this browser.",
   };
 }
 

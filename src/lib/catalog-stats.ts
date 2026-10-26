@@ -9,3 +9,8 @@ export const catalogSummary = () => ({
 });
 export const allDatasets = () => stats.datasets;
 export const allJelCodes = () => stats.jelCodes;
+
+export const facetCounts = stats.facetCounts;
+
+export const allTopics = () => stats.topics;
+export const jelPaperCount = stats.jelPaperCount;

@@ -4,6 +4,7 @@ import { Search } from "lucide-react";
 import { useDeferredValue, useMemo, useState } from "react";
 import type {
   CatalogSummary,
+  PaperListItem,
   PaperField,
   PaperMethod,
   PaperSource,
@@ -17,9 +18,14 @@ import { useListCatalog } from "./use-list-catalog";
 
 const FEED_PAGE_SIZE = 80;
 
-export function FeedView({ summary }: { summary: CatalogSummary }) {
-  const { papers, status, retry } = useListCatalog();
-  const loadingPapers = status === "loading";
+export function FeedView({ summary, initialPapers, facetCounts }: {
+  summary: CatalogSummary;
+  initialPapers: PaperListItem[];
+  facetCounts: { fields: Record<string, number>; methods: Record<string, number>; sources: Record<string, number> };
+}) {
+  const [needsFullList, setNeedsFullList] = useState(false);
+  const { papers: fullPapers, status, retry } = useListCatalog({ enabled: needsFullList });
+  const papers = status === "ready" ? fullPapers : initialPapers;
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
   const [watchedFields, setWatchedFields] = useState<PaperField[]>([]);
@@ -29,27 +35,13 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
   const activeWatchlistCount =
     watchedFields.length + watchedMethods.length + watchedSources.length;
 
-  const lensCounts = useMemo(() => {
-    const fieldCounts: Record<string, number> = {};
-    const methodCounts: Record<string, number> = {};
-    const sourceCounts: Record<string, number> = {};
-    for (const paper of papers) {
-      for (const f of paper.fields) {
-        fieldCounts[f] = (fieldCounts[f] ?? 0) + 1;
-      }
-      for (const m of paper.methods) {
-        methodCounts[m] = (methodCounts[m] ?? 0) + 1;
-      }
-      const seen = new Set<string>();
-      for (const v of paper.versions) {
-        if (!seen.has(v.source)) {
-          seen.add(v.source);
-          sourceCounts[v.source] = (sourceCounts[v.source] ?? 0) + 1;
-        }
-      }
-    }
-    return { fieldCounts, methodCounts, sourceCounts };
-  }, [papers]);
+  const hasFilters = activeWatchlistCount > 0 || query.trim().length > 0;
+  const loadingPapers = needsFullList && status !== "ready" && status !== "error" && hasFilters;
+  const lensCounts = {
+    fieldCounts: facetCounts.fields,
+    methodCounts: facetCounts.methods,
+    sourceCounts: facetCounts.sources,
+  };
 
   const searchIndex = useMemo(
     () => new Map(papers.map((paper) => [paper.id, paperSearchText(paper)])),
@@ -90,7 +82,8 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
     watchedSources,
   ]);
   const renderedPapers = visiblePapers.slice(0, visibleLimit);
-  const remainingPapers = visiblePapers.length - renderedPapers.length;
+  const totalVisible = status === "ready" || hasFilters ? visiblePapers.length : summary.totalPapers;
+  const remainingPapers = totalVisible - renderedPapers.length;
 
   function clearWatchlistFilters() {
     setWatchedFields([]);
@@ -125,11 +118,13 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
             <Search className="h-4 w-4 text-[color:var(--faint)]" />
             <input
               value={query}
+              onFocus={() => setNeedsFullList(true)}
               onChange={(event) => {
+                if (event.target.value.length > 0) setNeedsFullList(true);
                 setQuery(event.target.value);
                 setVisibleLimit(FEED_PAGE_SIZE);
               }}
-              placeholder="Search title, author, JEL, method, dataset..."
+              placeholder="Search title, author, topic, JEL, method, dataset…"
               className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-[color:var(--fg-faint)]"
             />
             <kbd className="hidden h-[18px] items-center rounded-[5px] border border-[color:var(--border)] px-1.5 font-mono text-[10.5px] text-[color:var(--fg-faint)] sm:inline-flex">
@@ -140,7 +135,7 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
           <div className="font-mono text-[12px] text-[color:var(--fg-faint)] lg:text-right">
             {loadingPapers
               ? "Loading papers"
-              : `${visiblePapers.length} of ${summary.totalPapers} visible`}
+              : `${totalVisible} of ${summary.totalPapers} visible`}
           </div>
         </div>
 
@@ -171,8 +166,9 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
                 <ToggleChip
                   key={field}
                   active={watchedFields.includes(field)}
-                  count={loadingPapers ? undefined : lensCounts.fieldCounts[field]}
+                  count={lensCounts.fieldCounts[field]}
                   onClick={() => {
+                    setNeedsFullList(true);
                     setWatchedFields(toggle(watchedFields, field));
                     setVisibleLimit(FEED_PAGE_SIZE);
                   }}
@@ -186,8 +182,9 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
                 <ToggleChip
                   key={method}
                   active={watchedMethods.includes(method)}
-                  count={loadingPapers ? undefined : lensCounts.methodCounts[method]}
+                  count={lensCounts.methodCounts[method]}
                   onClick={() => {
+                    setNeedsFullList(true);
                     setWatchedMethods(toggle(watchedMethods, method));
                     setVisibleLimit(FEED_PAGE_SIZE);
                   }}
@@ -201,8 +198,9 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
                 <ToggleChip
                   key={source}
                   active={watchedSources.includes(source)}
-                  count={loadingPapers ? undefined : lensCounts.sourceCounts[source]}
+                  count={lensCounts.sourceCounts[source]}
                   onClick={() => {
+                    setNeedsFullList(true);
                     setWatchedSources(toggle(watchedSources, source));
                     setVisibleLimit(FEED_PAGE_SIZE);
                   }}
@@ -229,7 +227,10 @@ export function FeedView({ summary }: { summary: CatalogSummary }) {
               <div className="px-4 py-5 text-center">
                 <button
                   type="button"
-                  onClick={() => setVisibleLimit((limit) => limit + FEED_PAGE_SIZE)}
+                  onClick={() => {
+                    setNeedsFullList(true);
+                    setVisibleLimit((limit) => limit + FEED_PAGE_SIZE);
+                  }}
                   className="inline-flex h-8 items-center justify-center rounded-md border border-[color:var(--border)] bg-[color:var(--bg)] px-3 text-[12px] font-medium text-[color:var(--fg-muted)] transition hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--fg)]"
                 >
                   Show next {Math.min(FEED_PAGE_SIZE, remainingPapers)} papers

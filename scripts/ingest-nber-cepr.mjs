@@ -1,5 +1,7 @@
+import { extractIdeasJel, ideasUrlsForPaper } from './lib/repec-jel.mjs';
 import { writeArtifacts } from "./lib/artifacts.mjs";
 import { assignStableIds } from "./lib/stable-ids.mjs";
+import { linkArchivedVersions } from "./lib/link-versions.mjs";
 import { updateArchive } from "./lib/archive.mjs";
 import { carryForwardPapers, degradedSourceEntries } from "./lib/carry-forward.mjs";
 import { fetchedStatus, journalStatus } from "./lib/source-status.mjs";
@@ -16,7 +18,7 @@ import {
   extractXml,
   firstAuthorKey,
   firstMatch,
-  inferJelCodes,
+  inferTopics,
   normalizeComparableText,
   normalizeDoi,
   parseDate,
@@ -153,6 +155,7 @@ const topJournalSources = [
     group: "Field journal",
   },
 ];
+const crossrefJelUrls = new Map();
 const CEPR_RSS_URL = "https://cepr.org/rss/discussion-paper";
 const CEPR_SEARCH_URL =
   "https://cepr.org/publications/discussion-papers/search-discussion-papers?page=0";
@@ -174,7 +177,8 @@ const ceprFixtures = [
     datasets: ["Administrative data"],
     outcomes: ["Employment", "Platform work", "Regulation"],
     geography: ["Chile"],
-    jelCodes: ["J21", "J60"],
+    topics: [],
+    jelCodes: [],
     reasonChips: ["CEPR", "Labor", "Regulation", "Chile"],
     versions: [
       {
@@ -203,7 +207,8 @@ const ceprFixtures = [
     datasets: ["Survey"],
     outcomes: ["Hours worked", "Labor supply", "Public spending"],
     geography: ["United States", "Cross-country"],
-    jelCodes: ["E24", "E60", "H53", "J22"],
+    topics: [],
+    jelCodes: [],
     reasonChips: ["CEPR", "Labor", "Public economics", "Cross-country"],
     versions: [
       {
@@ -232,7 +237,8 @@ const ceprFixtures = [
     datasets: ["Survey"],
     outcomes: ["Fertility", "Social norms", "Labor supply"],
     geography: ["Cross-country"],
-    jelCodes: ["D1", "D62", "I28", "J13", "N3"],
+    topics: [],
+    jelCodes: [],
     reasonChips: ["CEPR", "Labor", "Public economics", "Demography"],
     versions: [
       {
@@ -261,7 +267,8 @@ const ceprFixtures = [
     datasets: ["Administrative data"],
     outcomes: ["Elections", "Judicial behavior", "Accountability"],
     geography: ["United States"],
-    jelCodes: ["D72", "D73", "K40"],
+    topics: [],
+    jelCodes: [],
     reasonChips: ["CEPR", "Political economy", "Institutions"],
     versions: [
       {
@@ -659,7 +666,7 @@ export function extractEconPapersAbstract(html) {
   return stripHtml(firstMatch(html, /Abstract:\s*([\s\S]*?)(?:<p>|<br|<meta|<\/td>)/i));
 }
 
-async function fetchRepecPageAbstract(url, extractor) {
+export async function fetchRepecPageAbstract(url, extractor, onStatus = () => {}) {
   for (let attempt = 0; attempt < 3; attempt += 1) {
     try {
       const response = await fetchWithTimeout(url, {
@@ -669,6 +676,7 @@ async function fetchRepecPageAbstract(url, extractor) {
         },
       });
 
+      onStatus(response.status);
       if (response.status === 404) {
         return "";
       }
@@ -685,10 +693,11 @@ async function fetchRepecPageAbstract(url, extractor) {
       const html = await response.text();
       const abstract = extractor(html);
 
-      if (abstract) {
+      if (abstract && (!Array.isArray(abstract) || abstract.length)) {
         return abstract;
       }
-    } catch {
+    } catch (error) {
+      if (error.jelStop) throw error;
       // Retry transient source failures, then fall through to the next mirror.
     }
 
@@ -700,6 +709,7 @@ async function fetchRepecPageAbstract(url, extractor) {
 
 async function fetchRepecAbstract({ source, item, title }) {
   const url = repecUrlFromCrossrefItem(source, item);
+  if (url) crossrefJelUrls.set(normalizeDoi(item.DOI), url);
 
   if (!url) {
     return "";
@@ -879,7 +889,7 @@ export function retagPapers(papers, rules) {
     if (tags.methods.length === 0) {
       tags.methods = ["Descriptive"];
     }
-    tags.jelCodes = unique([...paper.jelCodes, ...inferJelCodes(text)]);
+    tags.topics = unique([...(paper.topics ?? []), ...inferTopics(text)]);
     // Canonical/fixture chips include information beyond buildReasonChips inputs.
     // Keep them, including New/PDF flags, and add freshly derived tag chips.
     return {
@@ -966,7 +976,7 @@ export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailEr
   const datasets = unique(tagWithRules(text, rules.datasets));
   const outcomes = unique(tagWithRules(text, rules.outcomes));
   const geography = unique(tagWithRules(text, rules.geography));
-  const jelCodes = unique(inferJelCodes(text));
+  const topics = unique(inferTopics(text));
 
   const rawRecord = {
     source: "NBER",
@@ -1001,7 +1011,9 @@ export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailEr
     datasets,
     outcomes,
     geography,
-    jelCodes,
+    topics,
+    topics: [],
+    jelCodes: [],
     reasonChips: buildReasonChips({
       source: "NBER",
       fields,
@@ -1026,7 +1038,7 @@ export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailEr
         sourceId,
       },
     ],
-    sourceNote: `Generated from NBER listing and detail-page metadata. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
+    sourceNote: `Generated from NBER listing and detail-page metadata. Field, method, dataset, outcome, geography, and topic chips are deterministic dictionary tags, not source-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
   };
 
   return { rawRecord, paper };
@@ -1076,7 +1088,7 @@ export function mapWpsDocument({ item, rules }) {
     ...(typeof item.count === "string" ? item.count.split(",").map(stripHtml) : []),
     ...(typeof item.admreg === "string" ? item.admreg.split(";").map(stripHtml) : []),
   ]).slice(0, 5);
-  const jelCodes = unique(inferJelCodes(text));
+  const topics = unique(inferTopics(text));
 
   const rawRecord = {
     source: "WPS",
@@ -1109,7 +1121,9 @@ export function mapWpsDocument({ item, rules }) {
     datasets,
     outcomes,
     geography,
-    jelCodes,
+    topics,
+    topics: [],
+    jelCodes: [],
     reasonChips: buildReasonChips({
       source: "WPS",
       fields,
@@ -1134,7 +1148,7 @@ export function mapWpsDocument({ item, rules }) {
         sourceId,
       },
     ],
-    sourceNote: `Generated from the World Bank Documents & Reports API. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.${item.dois ? ` DOI: ${item.dois}.` : ""}`,
+    sourceNote: `Generated from the World Bank Documents & Reports API. Field, method, dataset, outcome, geography, and topic chips are deterministic dictionary tags, not source-provided classifications.${item.dois ? ` DOI: ${item.dois}.` : ""}`,
   };
 
   return { rawRecord, paper };
@@ -1172,7 +1186,7 @@ export function mapCeprItem({ item, rules }) {
   const datasets = unique(tagWithRules(text, rules.datasets));
   const outcomes = unique(tagWithRules(text, rules.outcomes));
   const geography = unique(tagWithRules(text, rules.geography));
-  const jelCodes = unique(inferJelCodes(text));
+  const topics = unique(inferTopics(text));
 
   const rawRecord = {
     source: "CEPR",
@@ -1202,7 +1216,9 @@ export function mapCeprItem({ item, rules }) {
     datasets,
     outcomes,
     geography,
-    jelCodes,
+    topics,
+    topics: [],
+    jelCodes: [],
     reasonChips: buildReasonChips({
       source: "CEPR",
       fields,
@@ -1225,7 +1241,7 @@ export function mapCeprItem({ item, rules }) {
         sourceId,
       },
     ],
-    sourceNote: `Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.${programmeAreas ? ` CEPR programme areas: ${programmeAreas}.` : ""}`,
+    sourceNote: `Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and topic chips are deterministic dictionary tags, not source-provided classifications.${programmeAreas ? ` CEPR programme areas: ${programmeAreas}.` : ""}`,
   };
 
   return { rawRecord, paper };
@@ -1249,6 +1265,8 @@ async function ingestCepr() {
 }
 
 export function mapTopJournalItem({ item, source, journalTitle, abstract, rules, date = parseCrossrefDate(item) }) {
+  const jelUrl = repecUrlFromCrossrefItem(source, item);
+  if (jelUrl) crossrefJelUrls.set(normalizeDoi(item.DOI), jelUrl);
   const title = stripHtml(item.title?.[0] ?? "");
   const authors = crossrefAuthors(item.author);
   const doi = item.DOI;
@@ -1259,7 +1277,7 @@ export function mapTopJournalItem({ item, source, journalTitle, abstract, rules,
   const datasets = unique(tagWithRules(text, rules.datasets));
   const outcomes = unique(tagWithRules(text, rules.outcomes));
   const geography = unique(tagWithRules(text, rules.geography));
-  const jelCodes = unique(inferJelCodes(text));
+  const topics = unique(inferTopics(text));
 
   const rawRecord = {
     source,
@@ -1296,7 +1314,9 @@ export function mapTopJournalItem({ item, source, journalTitle, abstract, rules,
     datasets,
     outcomes,
     geography,
-    jelCodes,
+    topics,
+    topics: [],
+    jelCodes: [],
     reasonChips: buildReasonChips({
       source,
       fields,
@@ -1320,7 +1340,7 @@ export function mapTopJournalItem({ item, source, journalTitle, abstract, rules,
         sourceId: doi,
       },
     ],
-    sourceNote: `Generated from Crossref metadata for ${journalTitle}. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
+    sourceNote: `Generated from Crossref metadata for ${journalTitle}. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and topic chips are deterministic dictionary tags, not journal-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
   };
 
   return { rawRecord, paper };
@@ -1409,6 +1429,57 @@ function previousCatalogLookup(previousCatalog) {
   }
 
   return { byId, byDoi };
+}
+
+export function preservePreviousJel(papers, previousCatalog) {
+  const { byId, byDoi } = previousCatalogLookup(previousCatalog);
+  return papers.map(paper => {
+    const previous = byId.get(paper.id) ?? byDoi.get(normalizeDoi(paper.identifiers?.doi));
+    return previous?.jelSource === "repec" && previous.jelCodes?.length
+      ? { ...paper, jelCodes: previous.jelCodes, jelSource: "repec" } : paper;
+  });
+}
+
+export async function enrichJel(papers, { limit = Number(process.env.JEL_FETCH_LIMIT ?? 250), onProgress = () => {} } = {}) {
+  let requests = 0;
+  let failures = 0;
+  let stopped = "";
+  const status = code => {
+    failures = code === 403 || code === 429 || code >= 500 ? failures + 1 : 0;
+    if (failures >= 2) {
+      const error = new Error(`Repeated IDEAS HTTP ${code}; stopping JEL requests`);
+      error.jelStop = true;
+      throw error;
+    }
+  };
+  const fetchCodes = async url => {
+    if (requests >= limit) return [];
+    await sleep(350);
+    requests++;
+    const codes = await fetchRepecPageAbstract(url, extractIdeasJel, status);
+    return Array.isArray(codes) ? codes : [];
+  };
+  try {
+    for (const paper of [...papers].sort((a, b) => b.date.localeCompare(a.date))) {
+      if (paper.jelCodes.length) continue;
+      for (const url of [...new Set([...ideasUrlsForPaper(paper), crossrefJelUrls.get(normalizeDoi(paper.identifiers?.doi))].filter(Boolean))]) {
+        let codes = await fetchCodes(url);
+        const mirror = econPapersMirrorUrl(url);
+        if (!codes.length && mirror) codes = await fetchCodes(mirror);
+        if (codes.length) {
+          paper.jelCodes = codes;
+          paper.jelSource = "repec";
+          onProgress(paper, url);
+          break;
+        }
+      }
+      if (requests >= limit) break;
+    }
+  } catch (error) {
+    stopped = error.message;
+    console.warn(stopped);
+  }
+  return { requests, stopped };
 }
 
 export function preservePreviousAbstracts(papers, previousCatalog) {
@@ -1612,16 +1683,19 @@ export async function main() {
   const preservedPapers = preservePreviousAbstracts(overriddenPapers, previousCatalog);
 
   const stable = assignStableIds({ papers: preservedPapers, previous: { catalog: previousCatalog, archive: previousArchive, aliases: previousAliases } });
-  const retaggedPapers = retagPapers(stable.papers, getRules());
-  const archive = updateArchive({ previousArchive, previousCatalog, currentPapers: retaggedPapers, aliases: stable.aliases });
-  const aliases = Object.fromEntries(Object.entries(stable.aliases).filter(([, target]) =>
+  const retaggedPapers = preservePreviousJel(retagPapers(stable.papers, getRules()), previousCatalog);
+  await enrichJel(retaggedPapers);
+  const updatedArchive = updateArchive({ previousArchive, previousCatalog, currentPapers: retaggedPapers, aliases: stable.aliases });
+  const linked = linkArchivedVersions({ papers: retaggedPapers, archive: updatedArchive, aliases: stable.aliases });
+  const { archive } = linked;
+  const aliases = Object.fromEntries(Object.entries(linked.aliases).filter(([, target]) =>
     retaggedPapers.some(p => p.id === target) || archive.papers.some(p => p.id === target)));
 
-  const publishedMetrics = recountPublished(retaggedPapers, canonicalization, sourcePapers, snapshot.sources.topJournals.journals);
+  const publishedMetrics = recountPublished(linked.papers, canonicalization, sourcePapers, snapshot.sources.topJournals.journals);
 
   const catalog = {
     generatedAt,
-    papers: retaggedPapers,
+    papers: linked.papers,
     sourceStatus: snapshot.sources,
     canonicalization: publishedMetrics,
   };

@@ -204,6 +204,18 @@ const oldDates = papers.filter((paper) => paper.date < '2000-01-01');
 if (oldDates.length) fail(`Check 10: ${oldDates.length} papers have dates before 2000-01-01`);
 pass('Check 10: all paper dates are >= 2000-01-01');
 
+for (const paper of papers) {
+  if (!Array.isArray(paper.topics)) fail(`Check 25: topics must be an array for ${paper.id}`);
+  if (!Array.isArray(paper.jelCodes) || paper.jelCodes.some(code => typeof code !== 'string' || !/^[A-Z]\d{0,2}$/.test(code))) {
+    fail(`Check 26: invalid JEL codes for ${paper.id}`);
+  }
+  if (paper.jelCodes.length && !paper.jelSource) fail(`Check 27: missing jelSource for ${paper.id}`);
+}
+pass('Check 25: all papers have topics arrays');
+pass('Check 26: all JEL codes match official code format');
+pass('Check 27: all papers with JEL codes have jelSource');
+
+
 if (comparison) {
   const { before, after, retained, sources } = comparison;
   if (after < before * MIN_TOTAL_RATIO) fail(`Check 11: total ${after}/${before} below ${MIN_TOTAL_RATIO * 100}%`);
@@ -268,6 +280,9 @@ if (!Array.isArray(list) || !isDeepStrictEqual(list.map(p => p.id), ids) ||
   fail('Check 20: list catalog ids/order or keys differ from catalog/LIST_KEYS');
 }
 pass('Check 20: list catalog ids, order, and keys match');
+const initial = await readArtifact('src/generated/feed-initial.json');
+if (!isDeepStrictEqual(initial, list.slice(0, 80))) fail('Check 24: initial feed differs from first 80 list items');
+pass('Check 24: initial feed matches first 80 list items');
 const abstracts = await readArtifact('public/generated/abstracts.json');
 if (!isDeepStrictEqual(Object.keys(abstracts).sort(), [...ids].sort())) fail('Check 21: abstracts keys differ from catalog ids');
 pass('Check 21: abstracts keys match catalog ids');
@@ -276,4 +291,12 @@ if (!isDeepStrictEqual(stats, catalogStats(papers, catalog.canonicalization))) f
 pass('Check 22: catalog stats match');
 await readArtifact('data/generated/source-snapshot.json');
 pass('Check 23: private snapshot parses');
+const related = await readCompanion('related');
+if (!isDeepStrictEqual(Object.keys(related).sort(), [...ids].sort())) fail('Check 24: related keys differ from catalog ids');
+for (const [id, relatedIds] of Object.entries(related)) {
+  if (!Array.isArray(relatedIds) || relatedIds.some(target => !idSet.has(target) || target === id)) {
+    fail(`Check 24: invalid related ids for ${id}`);
+  }
+}
+pass('Check 24: related keys match catalog ids; targets exist and exclude self');
 console.log("\nAll catalog invariants passed.");
