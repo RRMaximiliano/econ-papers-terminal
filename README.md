@@ -34,7 +34,7 @@ npm run refresh
 The ingestion script writes:
 
 - `src/generated/catalog.json`
-- `public/generated/source-snapshot.json`
+- `data/generated/source-snapshot.json`
 
 Useful knobs:
 

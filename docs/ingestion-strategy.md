@@ -4,7 +4,7 @@
 
 V1 uses a static generated catalog committed to the repository.
 
-The ingestion script fetches source metadata, builds `src/generated/catalog.json` and `public/generated/source-snapshot.json`, and those generated artifacts are committed. The deployed app reads those JSON files at build time and does not run live ingestion in the browser or server runtime.
+The ingestion script fetches source metadata, builds `src/generated/catalog.json` and `data/generated/source-snapshot.json`, and those generated artifacts are committed. The deployed app reads those JSON files at build time and does not run live ingestion in the browser or server runtime.
 
 ## Why This Strategy
 
@@ -43,7 +43,7 @@ Before committing a refresh:
 ```bash
 npm run validate
 git diff --stat
-git diff src/generated/catalog.json public/generated/source-snapshot.json
+git diff src/generated/catalog.json data/generated/source-snapshot.json
 ```
 
 Commit generated artifacts only after checking the summary and source monitor counts.
@@ -82,7 +82,7 @@ OpenAlex is not a V1 discovery source. It may be evaluated later for metadata en
 Recommended V1 deployment:
 
 1. Refresh locally or in a controlled scheduled job.
-2. Commit `src/generated/catalog.json` and `public/generated/source-snapshot.json`.
+2. Commit `src/generated/catalog.json` and `data/generated/source-snapshot.json`.
 3. Deploy the static Next.js app from Git.
 
 Vercel can build the app without running ingestion because the generated catalog is already committed.

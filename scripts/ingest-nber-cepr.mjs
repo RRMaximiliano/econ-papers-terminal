@@ -1,12 +1,12 @@
+import { writeArtifacts } from "./lib/artifacts.mjs";
 import { assignStableIds } from "./lib/stable-ids.mjs";
 import { updateArchive } from "./lib/archive.mjs";
 import { carryForwardPapers, degradedSourceEntries } from "./lib/carry-forward.mjs";
 import { fetchedStatus, journalStatus } from "./lib/source-status.mjs";
 import { recountPublished } from "./lib/published-metrics.mjs";
-import { writePaperIds } from "./lib/paper-ids.mjs";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import {
   canonicalizePapers,
   compileTaggingRules,
@@ -1625,79 +1625,7 @@ export async function main() {
     sourceStatus: snapshot.sources,
     canonicalization: publishedMetrics,
   };
-  const commandCatalog = retaggedPapers.map((paper) => ({
-    id: paper.id,
-    title: paper.title,
-    authors: paper.authors,
-    fields: paper.fields,
-    methods: paper.methods,
-    datasets: paper.datasets,
-    jelCodes: paper.jelCodes,
-    versions: paper.versions,
-  }));
-  const listCatalog = retaggedPapers.map((paper) => ({
-    id: paper.id,
-    title: paper.title,
-    authors: paper.authors,
-    year: paper.year,
-    date: paper.date,
-    tldr: paper.tldr,
-    fields: paper.fields,
-    methods: paper.methods,
-    datasets: paper.datasets,
-    outcomes: paper.outcomes,
-    jelCodes: paper.jelCodes,
-    reasonChips: paper.reasonChips,
-    versions: paper.versions,
-  }));
-  const gameCatalog = retaggedPapers.map((paper) => ({
-    id: paper.id,
-    title: paper.title,
-    authors: paper.authors,
-    year: paper.year,
-    date: paper.date,
-    abstract: paper.abstract,
-    tldr: paper.tldr,
-    fields: paper.fields,
-    methods: paper.methods,
-    datasets: paper.datasets,
-    outcomes: paper.outcomes,
-    jelCodes: paper.jelCodes,
-    reasonChips: paper.reasonChips,
-    versions: paper.versions,
-  }));
-
-  await mkdir(new URL("../src/generated", import.meta.url), { recursive: true });
-  await mkdir(new URL("../public/generated", import.meta.url), { recursive: true });
-
-  await writeFile(
-    new URL("../src/generated/catalog.json", import.meta.url),
-    `${JSON.stringify(catalog, null, 2)}\n`,
-  );
-  await writePaperIds(catalog, archive, aliases);
-  await writeFile(new URL("../src/generated/archive.json", import.meta.url), JSON.stringify(archive) + "\n");
-  await writeFile(new URL("../src/generated/aliases.json", import.meta.url), JSON.stringify(aliases) + "\n");
-  await writeFile(new URL("../public/generated/archive.json", import.meta.url), JSON.stringify({ aliases, papers: archive.papers }) + "\n");
-
-  await writeFile(
-    new URL("../public/generated/source-snapshot.json", import.meta.url),
-    `${JSON.stringify(snapshot, null, 2)}\n`,
-  );
-
-  await writeFile(
-    new URL("../public/generated/command-catalog.json", import.meta.url),
-    `${JSON.stringify(commandCatalog)}\n`,
-  );
-
-  await writeFile(
-    new URL("../public/generated/list-catalog.json", import.meta.url),
-    `${JSON.stringify(listCatalog)}\n`,
-  );
-
-  await writeFile(
-    new URL("../public/generated/game-catalog.json", import.meta.url),
-    `${JSON.stringify(gameCatalog)}\n`,
-  );
+  await writeArtifacts({ catalog, snapshot, archive, aliases });
 
   console.log(
     `Wrote catalog: ${publishedMetrics.canonicalRecords} canonical papers from ${publishedMetrics.sourceRecords} source records (${publishedMetrics.mergedRecords} merged); CEPR ${snapshot.sources.cepr.status} (${ceprPapers.length} visible)`,
