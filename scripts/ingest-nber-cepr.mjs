@@ -1,3 +1,4 @@
+import { recountPublished } from "./lib/published-metrics.mjs";
 import { writePaperIds } from "./lib/paper-ids.mjs";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -943,7 +944,7 @@ export function crossrefLabel(item, journalTitle) {
 }
 
 export function isResearchArticleCandidate(title) {
-  return !/^(front matter|back matter|erratum|errata|correction|corrigendum|annual reports?|report of the|volume contents|index to volume|index|editorial board|recent referees|referees|introduction by the editor|editor's note|retraction)\b/i.test(title.trim());
+  return !/^(?:index|(?:recent )?referees)(?:\s+to\s+volume\s+\d+)?[\s.,:;!–—-]*$/i.test(title.trim()) && !/^(front matter|back matter|erratum|errata|correction|corrigendum|annual reports?|report of the|volume contents|editorial board|introduction by the editor|editor's note|retraction)\b/i.test(title.trim());
 }
 
 export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailError, rules }) {
@@ -1599,16 +1600,13 @@ export async function main() {
 
   const retaggedPapers = retagPapers(preservedPapers, getRules());
 
+  const publishedMetrics = recountPublished(retaggedPapers, canonicalization, sourcePapers, snapshot.sources.topJournals.journals);
+
   const catalog = {
     generatedAt,
     papers: retaggedPapers,
     sourceStatus: snapshot.sources,
-    canonicalization: {
-      sourceRecords: canonicalization.sourceRecords,
-      canonicalRecords: canonicalization.canonicalRecords,
-      mergedRecords: canonicalization.mergedRecords,
-      mergedGroups: canonicalization.mergedGroups,
-    },
+    canonicalization: publishedMetrics,
   };
   const commandCatalog = retaggedPapers.map((paper) => ({
     id: paper.id,
@@ -1682,7 +1680,7 @@ export async function main() {
   );
 
   console.log(
-    `Wrote catalog: ${canonicalization.canonicalRecords} canonical papers from ${canonicalization.sourceRecords} source records (${canonicalization.mergedRecords} merged); CEPR ${snapshot.sources.cepr.status} (${ceprPapers.length} visible)`,
+    `Wrote catalog: ${publishedMetrics.canonicalRecords} canonical papers from ${publishedMetrics.sourceRecords} source records (${publishedMetrics.mergedRecords} merged); CEPR ${snapshot.sources.cepr.status} (${ceprPapers.length} visible)`,
   );
 }
 
