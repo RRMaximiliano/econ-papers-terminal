@@ -14,6 +14,7 @@ import {
   Radio,
   Search,
 } from "lucide-react";
+import { normalizeSearchText, paperSearchText } from "@/lib/paper-search";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
@@ -143,22 +144,14 @@ export function CommandPalette() {
       return [];
     }
 
-    const normalizedQuery = normalize(query);
+    const normalizedQuery = normalizeSearchText(query);
     const paperItems = papers.map((paper) => ({
       id: `paper-${paper.id}`,
       title: paper.title,
       subtitle: `${paper.versions.map((version) => version.source).join(", ")} - ${paper.authors.slice(0, 3).join(", ")}`,
       href: `/papers/${encodeURIComponent(paper.id)}`,
       icon: ArrowUpRight,
-      keywords: [
-        paper.title,
-        paper.authors.join(" "),
-        paper.fields.join(" "),
-        paper.methods.join(" "),
-        paper.datasets.join(" "),
-        paper.jelCodes.join(" "),
-        paper.versions.map((version) => version.source).join(" "),
-      ].join(" "),
+      keywords: paperSearchText(paper),
       group: "Papers" as const,
     }));
     const allItems = [...navigationItems, ...filterItems, ...paperItems];
@@ -359,18 +352,10 @@ export function CommandPalette() {
   );
 }
 
-function normalize(value: string) {
-  return value
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
-}
-
 function scoreItem(item: PaletteItem, query: string) {
-  const title = normalize(item.title);
-  const keywords = normalize(item.keywords);
-  const subtitle = normalize(item.subtitle);
+  const title = normalizeSearchText(item.title);
+  const keywords = normalizeSearchText(item.keywords);
+  const subtitle = normalizeSearchText(item.subtitle);
   const haystack = `${title} ${keywords} ${subtitle}`;
   const tokens = query.split(/\s+/).filter(Boolean);
 
