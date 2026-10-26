@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { computeRelated } from './related.mjs';
 import { paperIdsFromCatalog } from './paper-ids.mjs';
 
-export const LIST_KEYS = ['id', 'title', 'authors', 'year', 'date', 'tldr', 'fields', 'methods', 'datasets', 'outcomes', 'jelCodes', 'reasonChips', 'versions'];
+export const LIST_KEYS = ['id', 'title', 'authors', 'year', 'date', 'tldr', 'fields', 'methods', 'datasets', 'outcomes', 'topics', 'jelCodes', 'reasonChips', 'versions'];
 export const toListItem = paper => Object.fromEntries(LIST_KEYS.map(key => [key, paper[key]]));
 export const toAbstractsMap = papers => Object.fromEntries(papers.map(paper => [paper.id, paper.abstract]));
 
@@ -38,6 +38,7 @@ export function catalogStats(papers, canonicalization) {
   return {
     totalPapers: papers.length, latestDate, latestDateCount: papers.filter(p => p.date === latestDate).length, lensCounts, facetCounts,
     datasets: [...new Set(papers.flatMap(p => p.datasets))].sort(),
+    topics: [...new Set(papers.flatMap(p => p.topics ?? []))].sort(),
     jelCodes: [...new Set(papers.flatMap(p => p.jelCodes))].sort(),
     canonicalization: Object.fromEntries(['sourceRecords', 'canonicalRecords', 'mergedRecords'].map(key => [key, canonicalization[key]])),
   };

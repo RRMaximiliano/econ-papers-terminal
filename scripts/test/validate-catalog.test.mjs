@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 
 const seed = {
  title: 'Fixture', authors: [], year: 2026, tldr: '', abstract: '',
- methods: [], datasets: [], outcomes: [], jelCodes: [], reasonChips: [],
+ methods: [], datasets: [], outcomes: [], topics: [], jelCodes: [], reasonChips: [],
  ...JSON.parse(readFileSync(new URL('./fixtures/validation-paper.json', import.meta.url))),
 };
 // Expand a minimal fixture to satisfy the existing 1,000-paper invariant.

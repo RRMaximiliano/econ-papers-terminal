@@ -16,7 +16,7 @@ import {
   extractXml,
   firstAuthorKey,
   firstMatch,
-  inferJelCodes,
+  inferTopics,
   normalizeComparableText,
   normalizeDoi,
   parseDate,
@@ -174,7 +174,8 @@ const ceprFixtures = [
     datasets: ["Administrative data"],
     outcomes: ["Employment", "Platform work", "Regulation"],
     geography: ["Chile"],
-    jelCodes: ["J21", "J60"],
+    topics: [],
+    jelCodes: [],
     reasonChips: ["CEPR", "Labor", "Regulation", "Chile"],
     versions: [
       {
@@ -203,7 +204,8 @@ const ceprFixtures = [
     datasets: ["Survey"],
     outcomes: ["Hours worked", "Labor supply", "Public spending"],
     geography: ["United States", "Cross-country"],
-    jelCodes: ["E24", "E60", "H53", "J22"],
+    topics: [],
+    jelCodes: [],
     reasonChips: ["CEPR", "Labor", "Public economics", "Cross-country"],
     versions: [
       {
@@ -232,7 +234,8 @@ const ceprFixtures = [
     datasets: ["Survey"],
     outcomes: ["Fertility", "Social norms", "Labor supply"],
     geography: ["Cross-country"],
-    jelCodes: ["D1", "D62", "I28", "J13", "N3"],
+    topics: [],
+    jelCodes: [],
     reasonChips: ["CEPR", "Labor", "Public economics", "Demography"],
     versions: [
       {
@@ -261,7 +264,8 @@ const ceprFixtures = [
     datasets: ["Administrative data"],
     outcomes: ["Elections", "Judicial behavior", "Accountability"],
     geography: ["United States"],
-    jelCodes: ["D72", "D73", "K40"],
+    topics: [],
+    jelCodes: [],
     reasonChips: ["CEPR", "Political economy", "Institutions"],
     versions: [
       {
@@ -879,7 +883,7 @@ export function retagPapers(papers, rules) {
     if (tags.methods.length === 0) {
       tags.methods = ["Descriptive"];
     }
-    tags.jelCodes = unique([...paper.jelCodes, ...inferJelCodes(text)]);
+    tags.topics = unique([...(paper.topics ?? []), ...inferTopics(text)]);
     // Canonical/fixture chips include information beyond buildReasonChips inputs.
     // Keep them, including New/PDF flags, and add freshly derived tag chips.
     return {
@@ -966,7 +970,7 @@ export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailEr
   const datasets = unique(tagWithRules(text, rules.datasets));
   const outcomes = unique(tagWithRules(text, rules.outcomes));
   const geography = unique(tagWithRules(text, rules.geography));
-  const jelCodes = unique(inferJelCodes(text));
+  const topics = unique(inferTopics(text));
 
   const rawRecord = {
     source: "NBER",
@@ -1001,7 +1005,9 @@ export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailEr
     datasets,
     outcomes,
     geography,
-    jelCodes,
+    topics,
+    topics: [],
+    jelCodes: [],
     reasonChips: buildReasonChips({
       source: "NBER",
       fields,
@@ -1026,7 +1032,7 @@ export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailEr
         sourceId,
       },
     ],
-    sourceNote: `Generated from NBER listing and detail-page metadata. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
+    sourceNote: `Generated from NBER listing and detail-page metadata. Field, method, dataset, outcome, geography, and topic chips are deterministic dictionary tags, not source-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
   };
 
   return { rawRecord, paper };
@@ -1076,7 +1082,7 @@ export function mapWpsDocument({ item, rules }) {
     ...(typeof item.count === "string" ? item.count.split(",").map(stripHtml) : []),
     ...(typeof item.admreg === "string" ? item.admreg.split(";").map(stripHtml) : []),
   ]).slice(0, 5);
-  const jelCodes = unique(inferJelCodes(text));
+  const topics = unique(inferTopics(text));
 
   const rawRecord = {
     source: "WPS",
@@ -1109,7 +1115,9 @@ export function mapWpsDocument({ item, rules }) {
     datasets,
     outcomes,
     geography,
-    jelCodes,
+    topics,
+    topics: [],
+    jelCodes: [],
     reasonChips: buildReasonChips({
       source: "WPS",
       fields,
@@ -1134,7 +1142,7 @@ export function mapWpsDocument({ item, rules }) {
         sourceId,
       },
     ],
-    sourceNote: `Generated from the World Bank Documents & Reports API. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.${item.dois ? ` DOI: ${item.dois}.` : ""}`,
+    sourceNote: `Generated from the World Bank Documents & Reports API. Field, method, dataset, outcome, geography, and topic chips are deterministic dictionary tags, not source-provided classifications.${item.dois ? ` DOI: ${item.dois}.` : ""}`,
   };
 
   return { rawRecord, paper };
@@ -1172,7 +1180,7 @@ export function mapCeprItem({ item, rules }) {
   const datasets = unique(tagWithRules(text, rules.datasets));
   const outcomes = unique(tagWithRules(text, rules.outcomes));
   const geography = unique(tagWithRules(text, rules.geography));
-  const jelCodes = unique(inferJelCodes(text));
+  const topics = unique(inferTopics(text));
 
   const rawRecord = {
     source: "CEPR",
@@ -1202,7 +1210,9 @@ export function mapCeprItem({ item, rules }) {
     datasets,
     outcomes,
     geography,
-    jelCodes,
+    topics,
+    topics: [],
+    jelCodes: [],
     reasonChips: buildReasonChips({
       source: "CEPR",
       fields,
@@ -1225,7 +1235,7 @@ export function mapCeprItem({ item, rules }) {
         sourceId,
       },
     ],
-    sourceNote: `Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.${programmeAreas ? ` CEPR programme areas: ${programmeAreas}.` : ""}`,
+    sourceNote: `Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and topic chips are deterministic dictionary tags, not source-provided classifications.${programmeAreas ? ` CEPR programme areas: ${programmeAreas}.` : ""}`,
   };
 
   return { rawRecord, paper };
@@ -1259,7 +1269,7 @@ export function mapTopJournalItem({ item, source, journalTitle, abstract, rules,
   const datasets = unique(tagWithRules(text, rules.datasets));
   const outcomes = unique(tagWithRules(text, rules.outcomes));
   const geography = unique(tagWithRules(text, rules.geography));
-  const jelCodes = unique(inferJelCodes(text));
+  const topics = unique(inferTopics(text));
 
   const rawRecord = {
     source,
@@ -1296,7 +1306,9 @@ export function mapTopJournalItem({ item, source, journalTitle, abstract, rules,
     datasets,
     outcomes,
     geography,
-    jelCodes,
+    topics,
+    topics: [],
+    jelCodes: [],
     reasonChips: buildReasonChips({
       source,
       fields,
@@ -1320,7 +1332,7 @@ export function mapTopJournalItem({ item, source, journalTitle, abstract, rules,
         sourceId: doi,
       },
     ],
-    sourceNote: `Generated from Crossref metadata for ${journalTitle}. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
+    sourceNote: `Generated from Crossref metadata for ${journalTitle}. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and topic chips are deterministic dictionary tags, not journal-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
   };
 
   return { rawRecord, paper };
