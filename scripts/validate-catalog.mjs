@@ -268,6 +268,9 @@ if (!Array.isArray(list) || !isDeepStrictEqual(list.map(p => p.id), ids) ||
   fail('Check 20: list catalog ids/order or keys differ from catalog/LIST_KEYS');
 }
 pass('Check 20: list catalog ids, order, and keys match');
+const initial = await readArtifact('src/generated/feed-initial.json');
+if (!isDeepStrictEqual(initial, list.slice(0, 80))) fail('Check 24: initial feed differs from first 80 list items');
+pass('Check 24: initial feed matches first 80 list items');
 const abstracts = await readArtifact('public/generated/abstracts.json');
 if (!isDeepStrictEqual(Object.keys(abstracts).sort(), [...ids].sort())) fail('Check 21: abstracts keys differ from catalog ids');
 pass('Check 21: abstracts keys match catalog ids');
