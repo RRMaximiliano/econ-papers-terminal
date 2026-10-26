@@ -8,6 +8,7 @@ import {
   extractXml,
   normalizeComparableText,
   parseDate,
+  parseCrossrefDate,
   sanitizeExternalUrl,
   stripHtml,
   tagWithRules,
@@ -57,12 +58,34 @@ test("parseDate: empty publicationDate with displayDate returns YYYY-MM-01", () 
   assert.equal(parseDate("", "March 2024"), "2024-03-01");
 });
 
-test("parseDate: garbage displayDate that parses as NaN falls back to today's date", () => {
-  // Most garbage strings (e.g. "garbage 1") parse as 2001-01-01 on V8/Node 25.
-  // A displayDate that truly yields NaN is needed to reach the today-fallback.
-  // "99999-Zz" appended with " 1" gives NaN on Node 25:
-  const today = new Date().toISOString().slice(0, 10);
-  assert.equal(parseDate("", "99999-Zz"), today);
+test("parseDate: explicit month names and abbreviations", () => {
+  assert.equal(parseDate("", "May 2026"), "2026-05-01");
+  assert.equal(parseDate("", " Sept. 2025 "), "2025-09-01");
+  assert.equal(parseDate("", "jAN 2024"), "2024-01-01");
+});
+
+test("parseDate: unsupported display dates warn and fall back to today", () => {
+  const warning = mock.method(console, "warn", () => {});
+  try {
+    for (const value of ["", "garbage", "TBD", "Forthcoming"]) {
+      assert.equal(parseDate("", value, "date-test"), new Date().toISOString().slice(0, 10));
+    }
+    assert.equal(warning.mock.callCount(), 4);
+    assert.ok(warning.mock.calls.every(call => call.arguments[0].includes("date-test")));
+  } finally {
+    warning.mock.restore();
+  }
+});
+
+test("parseCrossrefDate: missing year warns with context", () => {
+  const warning = mock.method(console, "warn", () => {});
+  try {
+    assert.equal(parseCrossrefDate({}, "2026-10-25", "crossref-test"), "2026-10-25");
+    assert.equal(warning.mock.callCount(), 1);
+    assert.match(warning.mock.calls[0].arguments[0], /crossref-test/);
+  } finally {
+    warning.mock.restore();
+  }
 });
 
 // ---------------------------------------------------------------------------
@@ -99,9 +122,10 @@ test("decodeHtml: decodes &#8217; (right single quotation mark)", () => {
 });
 
 test("decodeHtml: decodes &lt; and &gt; via named entity variants", () => {
-  // &lt; and &gt; are NOT in our table — only the numeric forms are covered.
-  // Characterize actual behavior: they pass through unchanged.
-  assert.equal(decodeHtml("&lt;tag&gt;"), "&lt;tag&gt;");
+  assert.equal(decodeHtml("&lt;tag&gt;"), "<tag>");
+  assert.equal(stripHtml("R &lt; G"), "R < G");
+  assert.equal(stripHtml("R &amp;lt; G"), "R < G");
+  assert.equal(stripHtml("<p>a</p>"), "a");
 });
 
 // ---------------------------------------------------------------------------
@@ -342,7 +366,7 @@ test("parseDate: garbage inputs return today's date AND emit a console.warn", ()
 
   try {
     const today = new Date().toISOString().slice(0, 10);
-    const result = parseDate("", "99999-Zz", "test-context");
+    const result = parseDate("", "garbage", "test-context");
     assert.equal(result, today);
     assert.ok(warnings.length >= 1, "Expected at least one console.warn call");
     assert.ok(

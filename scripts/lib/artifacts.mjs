@@ -1,0 +1,57 @@
+import { mkdir, writeFile, rm } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { paperIdsFromCatalog } from './paper-ids.mjs';
+
+export const LIST_KEYS = ['id', 'title', 'authors', 'year', 'date', 'tldr', 'fields', 'methods', 'datasets', 'outcomes', 'jelCodes', 'reasonChips', 'versions'];
+export const toListItem = paper => Object.fromEntries(LIST_KEYS.map(key => [key, paper[key]]));
+export const toAbstractsMap = papers => Object.fromEntries(papers.map(paper => [paper.id, paper.abstract]));
+
+export function slimSourceStatus(sources) {
+  return Object.fromEntries(Object.entries(sources).map(([key, value]) => {
+    if (Array.isArray(value)) return [key, value];
+    if (!value || typeof value !== 'object') return [key, value];
+    return [key, Object.fromEntries(Object.entries(value).map(([name, entry]) => {
+      if (name === 'records') return Array.isArray(entry)
+        ? ['rawCount', entry.length]
+        : ['rawCounts', Object.fromEntries(Object.entries(entry).map(([source, records]) => [source, records.length]))];
+      return [name, entry && typeof entry === 'object' && !Array.isArray(entry) ? slimSourceStatus({ entry }).entry : entry];
+    }))];
+  }));
+}
+
+export function catalogStats(papers, canonicalization) {
+  const latestDate = papers.map(p => p.date).sort((a, b) => b.localeCompare(a))[0] ?? '';
+  const lensCounts = { labor: 0, publicFinance: 0, education: 0, did: 0, iv: 0, administrativeData: 0, nber: 0, cepr: 0, wps: 0 };
+  for (const p of papers) {
+    for (const [key, values, value] of [
+      ['labor', p.fields, 'Labor'], ['publicFinance', p.fields, 'Public Finance'], ['education', p.fields, 'Education'],
+      ['did', p.methods, 'DiD'], ['iv', p.methods, 'IV'], ['administrativeData', p.datasets, 'Administrative data'],
+      ['nber', p.versions.map(v => v.source), 'NBER'], ['cepr', p.versions.map(v => v.source), 'CEPR'], ['wps', p.versions.map(v => v.source), 'WPS'],
+    ]) if (values.includes(value)) lensCounts[key]++;
+  }
+  return {
+    totalPapers: papers.length, latestDate, latestDateCount: papers.filter(p => p.date === latestDate).length, lensCounts,
+    datasets: [...new Set(papers.flatMap(p => p.datasets))].sort(),
+    jelCodes: [...new Set(papers.flatMap(p => p.jelCodes))].sort(),
+    canonicalization: Object.fromEntries(['sourceRecords', 'canonicalRecords', 'mergedRecords'].map(key => [key, canonicalization[key]])),
+  };
+}
+
+export async function writeArtifacts({ catalog, snapshot, archive, aliases, root = fileURLToPath(new URL('../../', import.meta.url)) }) {
+  const output = { ...catalog, sourceStatus: slimSourceStatus(catalog.sourceStatus) };
+  for (const dir of ['src/generated', 'public/generated', 'data/generated']) await mkdir(join(root, dir), { recursive: true });
+  const files = {
+    'src/generated/catalog.json': output,
+    'src/generated/catalog-stats.json': catalogStats(catalog.papers, catalog.canonicalization),
+    'data/generated/source-snapshot.json': snapshot,
+    'public/generated/list-catalog.json': catalog.papers.map(toListItem),
+    'public/generated/abstracts.json': toAbstractsMap(catalog.papers),
+    'src/generated/archive.json': archive,
+    'src/generated/aliases.json': aliases,
+    'src/generated/paper-ids.json': paperIdsFromCatalog(catalog, archive, aliases),
+    'public/generated/archive.json': { aliases, papers: archive.papers },
+  };
+  for (const [path, value] of Object.entries(files)) await writeFile(join(root, path), JSON.stringify(value) + (path === 'src/generated/catalog.json' || path === 'data/generated/source-snapshot.json' ? '' : '\n'));
+  for (const name of ['command-catalog.json', 'game-catalog.json', 'source-snapshot.json']) await rm(join(root, 'public/generated', name), { force: true });
+}

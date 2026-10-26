@@ -1,4 +1,6 @@
+import { writeFile, appendFile } from "node:fs/promises";
 import catalog from "../src/generated/catalog.json" with { type: "json" };
+import snapshot from "../data/generated/source-snapshot.json" with { type: "json" };
 
 const sourceCounts = countBy(catalog.papers, (paper) => paper.versions[0]?.source ?? "Unknown");
 const fieldCounts = countMany(catalog.papers, (paper) => paper.fields);
@@ -8,6 +10,23 @@ const datasetCounts = countMany(catalog.papers, (paper) => paper.datasets);
 const topJournalStatus = catalog.sourceStatus.topJournals.journals;
 const sourceQualityRows = buildSourceQualityRows();
 const qualityWarnings = buildQualityWarnings(sourceQualityRows);
+
+const markdownIndex = process.argv.indexOf('--markdown');
+const markdownPath = markdownIndex === -1 ? null : process.argv[markdownIndex + 1];
+if (markdownIndex !== -1 && (!markdownPath || markdownPath.startsWith('--'))) {
+  throw new Error('--markdown requires a path');
+}
+const escapeCell = (value) => String(value ?? 'n/a').replaceAll('|', '\\|').replace(/\r?\n/g, ' ');
+const markdown = [
+  '## Catalog summary', '', `Generated: ${catalog.generatedAt}`, '',
+  '| Source | Status | Visible | Raw | Latest | Empty abstracts | DOI coverage | Failures |',
+  '| --- | --- | ---: | ---: | --- | ---: | --- | ---: |',
+  ...sourceQualityRows.map((row) => `| ${[row.source, row.status, row.visible, row.raw, row.latestDate, row.emptyAbstracts, row.doiCoverageLabel, row.failures].map(escapeCell).join(' | ')} |`),
+  '', '### Quality warnings', '',
+  ...(qualityWarnings.length ? qualityWarnings : ['None']).map((warning) => `- ${warning}`), '',
+].join('\n');
+if (markdownPath) await writeFile(markdownPath, markdown);
+if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, markdown);
 
 console.log(`Generated: ${catalog.generatedAt}`);
 console.log(
@@ -20,13 +39,13 @@ printCounts("Methods", methodCounts);
 printCounts("Datasets", datasetCounts, 12);
 console.log("");
 console.log("Source status");
-console.log(`- NBER: ${catalog.sourceStatus.nber.status}, visible ${sourceCounts.NBER ?? 0}, raw ${catalog.sourceStatus.nber.records.length}`);
-console.log(`- WPS: ${catalog.sourceStatus.wps.status}, visible ${sourceCounts.WPS ?? 0}, raw ${catalog.sourceStatus.wps.records.length}`);
-console.log(`- CEPR: ${catalog.sourceStatus.cepr.status}, visible ${sourceCounts.CEPR ?? 0}, raw ${catalog.sourceStatus.cepr.records.length}`);
+console.log(`- NBER: ${catalog.sourceStatus.nber.status}, visible ${sourceCounts.NBER ?? 0}, raw ${snapshot.sources.nber.records.length}`);
+console.log(`- WPS: ${catalog.sourceStatus.wps.status}, visible ${sourceCounts.WPS ?? 0}, raw ${snapshot.sources.wps.records.length}`);
+console.log(`- CEPR: ${catalog.sourceStatus.cepr.status}, visible ${sourceCounts.CEPR ?? 0}, raw ${snapshot.sources.cepr.records.length}`);
 
 for (const [source, status] of Object.entries(topJournalStatus)) {
   console.log(
-    `- ${source}: ${status.status}, visible ${status.visibleRecords}, raw ${catalog.sourceStatus.topJournals.records[source]?.length ?? 0}, group ${status.group}`,
+    `- ${source}: ${status.status}, visible ${status.visibleRecords}, raw ${snapshot.sources.topJournals.records[source]?.length ?? 0}, group ${status.group}`,
   );
 }
 
@@ -88,21 +107,21 @@ function buildSourceQualityRows() {
     sourceQualityRow({
       source: "NBER",
       status: catalog.sourceStatus.nber.status,
-      records: catalog.sourceStatus.nber.records,
+      records: snapshot.sources.nber.records,
       visible: sourceCounts.NBER ?? 0,
       doiExpected: true,
     }),
     sourceQualityRow({
       source: "WPS",
       status: catalog.sourceStatus.wps.status,
-      records: catalog.sourceStatus.wps.records,
+      records: snapshot.sources.wps.records,
       visible: sourceCounts.WPS ?? 0,
       doiExpected: false,
     }),
     sourceQualityRow({
       source: "CEPR",
       status: catalog.sourceStatus.cepr.status,
-      records: catalog.sourceStatus.cepr.records,
+      records: snapshot.sources.cepr.records,
       visible: sourceCounts.CEPR ?? 0,
       doiExpected: false,
     }),
@@ -113,7 +132,7 @@ function buildSourceQualityRows() {
       sourceQualityRow({
         source,
         status: status.status,
-        records: catalog.sourceStatus.topJournals.records[source] ?? [],
+        records: snapshot.sources.topJournals.records[source] ?? [],
         visible: sourceCounts[source] ?? 0,
         doiExpected: true,
       }),

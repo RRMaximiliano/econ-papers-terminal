@@ -1,0 +1,188 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { compileTaggingRules } from "../lib/ingest-core.mjs";
+import {
+  retagPapers,
+  hasInformativeText,
+  mapTopJournalItem,
+  mapWpsDocument,
+  mapCeprItem,
+  isResearchArticleCandidate,
+  applyAbstractOverrides,
+  preservePreviousAbstracts,
+  buildTldr,
+  parseCeprTitle,
+  parseWorldBankAuthors,
+  abstractFromOpenAlexIndex,
+} from "../ingest-nber-cepr.mjs";
+
+const fixtures = JSON.parse(readFileSync(new URL("./fixtures/ingest-records.json", import.meta.url), "utf8"));
+const rules = compileTaggingRules(
+  JSON.parse(readFileSync(new URL("../../data/tagging-rules.json", import.meta.url), "utf8")),
+);
+const informative = "We study how household income affects educational attainment using detailed administrative records.";
+const paper = { id: "paper-1", title: "Education and income", abstract: "", sourceNote: "Metadata.", identifiers: { doi: "10.1234/example" } };
+
+test("Crossref fixture preserves identifiers, date, tags, and version", () => {
+  const { paper: mapped } = mapTopJournalItem({ ...fixtures.crossref, rules });
+  assert.equal(mapped.id, "aer-10-1257-aer-20241596");
+  assert.equal(mapped.date, "2026-10-01");
+  assert.deepEqual(mapped.fields, ["Labor", "Public Finance"]);
+  assert.deepEqual(mapped.methods, ["Descriptive"]);
+  assert.deepEqual(mapped.versions[0], {
+    source: "AER",
+    label: "American Economic Review 116(10):3674-3720",
+    date: "2026-10-01",
+    url: "https://doi.org/10.1257/aer.20241596",
+    sourceId: "10.1257/aer.20241596",
+  });
+});
+
+test("Crossref Front Matter retains raw metadata but filters paper", () => {
+  const result = mapTopJournalItem({
+    ...fixtures.crossref,
+    item: { ...fixtures.crossref.item, title: ["Front Matter"] },
+    rules,
+  });
+  assert.equal(result.paper, null);
+  assert.equal(result.rawRecord.title, "Front Matter");
+});
+
+test("WPS fixture preserves source metadata and tags", () => {
+  const result = mapWpsDocument({ ...fixtures.wps, rules });
+  assert.equal(result.paper.id, "wps-wps11488");
+  assert.equal(result.paper.date, "2026-10-21");
+  assert.deepEqual(result.paper.fields, ["Education", "Labor"]);
+  assert.deepEqual(result.paper.methods, ["Descriptive"]);
+  assert.equal(result.rawRecord.sourceId, "WPS11488");
+  assert.deepEqual(result.paper.authors, ["Bussolo, Maurizio", "Lakner, Christoph", "Nguyen, Minh Cong"]);
+});
+
+test("CEPR fixture retains raw record even when no field matches", () => {
+  const result = mapCeprItem({ ...fixtures.cepr, rules });
+  assert.deepEqual(result.paper.fields, []);
+  assert.equal(result.rawRecord.sourceId, "DP22079");
+  assert.equal(result.rawRecord.title, "Learning from Stories, Statistics, and Narratives");
+  assert.equal(result.rawRecord.date, "2026-10-23");
+  assert.deepEqual(result.rawRecord.authors, ["Christopher Roth", "Thomas Graeber", "Florian Zimmermann"]);
+});
+
+test("Front Matter is not a research candidate", () => {
+  assert.equal(isResearchArticleCandidate("Front Matter"), false);
+});
+
+test("whole-title mastheads are filtered while research titles pass", () => {
+  for (const title of ["Recent Referees", "Introduction by the Editor", "Erratum: Education", "Index", "Index to Volume 10"]) {
+    assert.equal(isResearchArticleCandidate(title), false, title);
+  }
+  for (const title of [
+    "Insuring Peace: Index-Based Livestock Insurance, Droughts, and Conflict",
+    "The Surrogate Index: Combining Short-Term Proxies to Estimate Long-Term Treatment Effects",
+    "Disentangling Rent Index Differences",
+  ]) {
+    assert.equal(isResearchArticleCandidate(title), true, title);
+  }
+});
+
+test("JPE scraped chrome is not informative abstract text", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../../src/generated/catalog.json", import.meta.url), "utf8"));
+  const chrome = catalog.papers.find(paper => paper.id === "jpe-10-1086-744595").abstract;
+  assert.equal(hasInformativeText(chrome, "Recent Referees"), false);
+});
+
+test("abstract override matches id", () => {
+  const [result] = applyAbstractOverrides([paper], [{ id: paper.id, abstract: informative }]);
+  assert.equal(result.abstract, informative);
+  assert.equal(result.sourceNote, "Metadata. Abstract filled from manual abstract override.");
+});
+
+test("abstract override matches normalized DOI", () => {
+  const [result] = applyAbstractOverrides([paper], [{ doi: "https://doi.org/10.1234/EXAMPLE", abstract: informative }]);
+  assert.equal(result.abstract, informative);
+});
+
+test("uninformative override is ignored", () => {
+  assert.equal(applyAbstractOverrides([paper], [{ id: paper.id, abstract: "Short" }])[0], paper);
+});
+
+test("previous informative abstract is preserved by id", () => {
+  const [result] = preservePreviousAbstracts([paper], { papers: [{ ...paper, abstract: informative }] });
+  assert.equal(result.abstract, informative);
+  assert.equal(result.tldr, informative);
+});
+
+test("previous abstract is preserved by DOI", () => {
+  const [result] = preservePreviousAbstracts([paper], { papers: [{ ...paper, id: "old-id", abstract: informative }] });
+  assert.equal(result.abstract, informative);
+});
+
+test("current informative abstract is retained", () => {
+  const current = { ...paper, abstract: informative };
+  assert.equal(preservePreviousAbstracts([current], { papers: [{ ...paper, abstract: informative + " Earlier." }] })[0], current);
+});
+
+test("uninformative previous abstract is ignored", () => {
+  assert.equal(preservePreviousAbstracts([paper], { papers: [{ ...paper, abstract: "Short" }] })[0], paper);
+});
+
+test("buildTldr selects first informative sentence", () => {
+  assert.equal(buildTldr(informative + " We report further results."), informative);
+});
+
+test("buildTldr returns empty for missing text", () => {
+  assert.equal(buildTldr(""), "");
+});
+
+test("parseCeprTitle strips discussion paper prefix and HTML", () => {
+  assert.equal(parseCeprTitle("<b>DP123 Education</b>", "DP123"), "Education");
+});
+
+test("parseCeprTitle preserves title without prefix", () => {
+  assert.equal(parseCeprTitle("Education", "DP123"), "Education");
+});
+
+test("parseWorldBankAuthors strips HTML and drops absent authors", () => {
+  assert.deepEqual(parseWorldBankAuthors({ 0: { author: "<b>Jane Doe</b>" }, 1: {} }), ["Jane Doe"]);
+});
+
+test("parseWorldBankAuthors handles missing authors", () => {
+  assert.deepEqual(parseWorldBankAuthors(undefined), []);
+});
+
+test("OpenAlex inverted index restores repeated words in order", () => {
+  assert.equal(abstractFromOpenAlexIndex({ evidence: [1], More: [0, 2] }), "More evidence More");
+});
+
+test("OpenAlex absent index returns empty", () => {
+  assert.equal(abstractFromOpenAlexIndex(null), "");
+});
+
+
+test("retagPapers rescues override text, unions tags and chips, and preserves shape", () => {
+  const { paper: mapped } = mapCeprItem({ ...fixtures.cepr, rules });
+  const original = {
+    ...mapped,
+    fields: [],
+    methods: ["Custom method"],
+    datasets: ["Custom dataset"],
+    outcomes: ["Custom outcome"],
+    geography: ["Custom place"],
+    jelCodes: ["Z99"],
+    reasonChips: ["CEPR", "New", "PDF link", "Custom chip"],
+  };
+  const [overridden] = applyAbstractOverrides([original], [{ id: original.id, abstract: informative }]);
+  const [result] = retagPapers([overridden], rules);
+  assert.ok(result.fields.includes("Education"));
+  for (const key of ["methods", "datasets", "outcomes", "geography", "jelCodes", "reasonChips"]) {
+    for (const tag of original[key]) assert.ok(result[key].includes(tag), `${key}: ${tag}`);
+  }
+  assert.deepEqual(Object.keys(result).sort(), Object.keys(original).sort());
+  assert.deepEqual(original.fields, []);
+});
+
+test("retagPapers drops final text with no field but preserves existing fields", () => {
+  const { paper: mapped } = mapCeprItem({ ...fixtures.cepr, rules });
+  assert.deepEqual(retagPapers([mapped], rules), []);
+  assert.deepEqual(retagPapers([{ ...mapped, fields: ["Existing field"] }], rules)[0].fields, ["Existing field"]);
+});

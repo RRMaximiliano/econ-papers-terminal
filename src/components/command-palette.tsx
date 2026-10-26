@@ -14,10 +14,12 @@ import {
   Radio,
   Search,
 } from "lucide-react";
+import { normalizeSearchText, paperSearchText } from "@/lib/paper-search";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
-import type { PaperCommandItem } from "@/lib/catalog-meta";
+import { loadList } from "@/lib/client-data";
+import type { PaperListItem } from "@/lib/catalog-meta";
 import { fields, methods, sources } from "@/lib/catalog-meta";
 
 type PaletteItem = {
@@ -98,7 +100,8 @@ const navigationItems: PaletteItem[] = [
 
 export function CommandPalette() {
   const router = useRouter();
-  const [papers, setPapers] = useState<PaperCommandItem[]>([]);
+  const [paperStatus, setPaperStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [papers, setPapers] = useState<PaperListItem[]>([]);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -142,22 +145,14 @@ export function CommandPalette() {
       return [];
     }
 
-    const normalizedQuery = normalize(query);
+    const normalizedQuery = normalizeSearchText(query);
     const paperItems = papers.map((paper) => ({
       id: `paper-${paper.id}`,
       title: paper.title,
       subtitle: `${paper.versions.map((version) => version.source).join(", ")} - ${paper.authors.slice(0, 3).join(", ")}`,
       href: `/papers/${encodeURIComponent(paper.id)}`,
       icon: ArrowUpRight,
-      keywords: [
-        paper.title,
-        paper.authors.join(" "),
-        paper.fields.join(" "),
-        paper.methods.join(" "),
-        paper.datasets.join(" "),
-        paper.jelCodes.join(" "),
-        paper.versions.map((version) => version.source).join(" "),
-      ].join(" "),
+      keywords: paperSearchText(paper),
       group: "Papers" as const,
     }));
     const allItems = [...navigationItems, ...filterItems, ...paperItems];
@@ -178,17 +173,15 @@ export function CommandPalette() {
   }, [filterItems, open, papers, query]);
 
   const loadPaperCommands = useCallback(async () => {
-    if (papers.length > 0) {
-      return;
+    if (paperStatus === "ready" || paperStatus === "loading") return;
+    setPaperStatus("loading");
+    try {
+      setPapers(await loadList());
+      setPaperStatus("ready");
+    } catch {
+      setPaperStatus("error");
     }
-
-    const response = await fetch("/generated/command-catalog.json");
-    if (!response.ok) {
-      return;
-    }
-
-    setPapers((await response.json()) as PaperCommandItem[]);
-  }, [papers.length]);
+  }, [paperStatus]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -342,9 +335,14 @@ export function CommandPalette() {
                 </div>
               ) : (
                 <div className="px-4 py-12 text-center text-[13px] text-[color:var(--fg-muted)]">
-                  No matching command or paper.
+                  {paperStatus === "ready" ? "No matching command or paper." : null}
                 </div>
               )}
+              {paperStatus === "loading" || paperStatus === "error" ? (
+                <div role="status" className="px-4 py-3 text-[13px] text-[color:var(--fg-muted)]">
+                  {paperStatus === "loading" ? "Loading papers…" : "Couldn't load papers"}
+                </div>
+              ) : null}
             </div>
           </div>
         </div>
@@ -353,18 +351,10 @@ export function CommandPalette() {
   );
 }
 
-function normalize(value: string) {
-  return value
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
-}
-
 function scoreItem(item: PaletteItem, query: string) {
-  const title = normalize(item.title);
-  const keywords = normalize(item.keywords);
-  const subtitle = normalize(item.subtitle);
+  const title = normalizeSearchText(item.title);
+  const keywords = normalizeSearchText(item.keywords);
+  const subtitle = normalizeSearchText(item.subtitle);
   const haystack = `${title} ${keywords} ${subtitle}`;
   const tokens = query.split(/\s+/).filter(Boolean);
 

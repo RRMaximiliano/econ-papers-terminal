@@ -8,13 +8,14 @@ import {
   Link as LinkIcon,
   Tags,
 } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { PaperCard } from "@/components/paper-card";
 import { ReasonChip, SourceChip } from "@/components/chips";
 import { SaveButton } from "@/components/save-button";
 import type { Paper } from "@/lib/catalog";
-import { getPaper, paperAbstractDisplay, papers } from "@/lib/catalog";
+import { resolvePaper, paperAbstractDisplay, papers } from "@/lib/catalog";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -26,14 +27,52 @@ export function generateStaticParams() {
   return [];
 }
 
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id } = await params;
+  const result = resolvePaper(decodeURIComponent(id));
+  if (!result) notFound();
+  if (result.kind === "alias") permanentRedirect(`/papers/${encodeURIComponent(result.targetId)}`);
+  if (result.kind === "archived") return { title: result.entry.title };
+  const paper = result.paper;
+
+  const abstract = paper.abstract?.trim();
+  const description = paper.tldr?.trim() || (abstract
+    ? abstract.slice(0, 200).trimEnd() + (abstract.length > 200 ? "…" : "")
+    : undefined);
+  const canonical = `/papers/${encodeURIComponent(paper.id)}`;
+
+  return {
+    title: paper.title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      title: paper.title,
+      description,
+      type: "article",
+      url: canonical,
+    },
+  };
+}
+
 export default async function PaperPage({ params }: PageProps) {
   const { id } = await params;
   const decodedId = decodeURIComponent(id);
-  const paper = getPaper(decodedId);
-
-  if (!paper) {
-    notFound();
+  const result = resolvePaper(decodedId);
+  if (!result) notFound();
+  if (result.kind === "alias") permanentRedirect(`/papers/${encodeURIComponent(result.targetId)}`);
+  if (result.kind === "archived") {
+    const entry = result.entry;
+    return <article><header className="border-b border-[color:var(--border)] px-4 py-5 sm:px-6">
+      <Link href="/papers" className="inline-flex items-center gap-1.5 text-[12px] text-[color:var(--fg-muted)]"><ArrowLeft className="h-3.5 w-3.5" />Papers</Link>
+      <div className="mt-4"><SourceChip source={entry.source} /></div>
+      <h1 className="mt-3 max-w-4xl text-[26px] font-semibold leading-tight tracking-tight sm:text-[32px]">{entry.title}</h1>
+      <p className="mt-3 text-[13px] text-[color:var(--fg-muted)]">{entry.authors.join(", ")}</p>
+      <p className="mt-3 text-[13px] text-[color:var(--fg-muted)]">{entry.date}</p>
+      <p className="my-5 text-[14px]">This paper is no longer in the current feed.</p>
+      <ExternalAction href={entry.url} label="Open at source" icon={LinkIcon} />
+    </header></article>;
   }
+  const paper = result.paper;
 
   const primaryVersion = paper.versions[0];
   const relatedPapers = getRelatedPapers(paper);

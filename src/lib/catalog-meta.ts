@@ -86,11 +86,6 @@ export type PaperListItem = Pick<
 
 export type PaperGameItem = PaperListItem & Pick<Paper, "abstract">;
 
-export type PaperCommandItem = Pick<
-  Paper,
-  "id" | "title" | "authors" | "fields" | "methods" | "datasets" | "jelCodes" | "versions"
->;
-
 export type CatalogSummary = {
   totalPapers: number;
   totalSources: number;
@@ -209,3 +204,8 @@ export function paperAbstractDisplay(paper: Pick<Paper, "abstract" | "tldr" | "t
     hasAbstract: false,
   };
 }
+
+export type ArchiveEntry = {
+  id: string; title: string; authors: string[]; date: string;
+  source: PaperSource; url: string; doi?: string;
+};

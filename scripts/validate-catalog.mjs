@@ -1,15 +1,31 @@
+import { LIST_KEYS, catalogStats } from "./lib/artifacts.mjs";
+import { isDeepStrictEqual } from "node:util";
 /**
  * Catalog invariant checker.
  * Reads src/generated/catalog.json and asserts structural invariants.
  * Exits 1 with a clear message on the first fatal violation.
  */
 
+import { paperIdsFromCatalog } from "./lib/paper-ids.mjs";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const catalogPath = join(__dirname, "..", "src", "generated", "catalog.json");
+const MIN_TOTAL_RATIO = 0.85;
+const MIN_SOURCE_RATIO = 0.50;
+const MIN_ID_RETENTION = 0.70;
+const MIN_BASELINE_SOURCE_COUNT = 10;
+
+function option(name) {
+  const index = process.argv.indexOf(name);
+  if (index === -1) return undefined;
+  const value = process.argv[index + 1];
+  if (!value || value.startsWith('--')) fail(`Missing path for ${name}`);
+  return value;
+}
+
+const catalogPath = option('--catalog') ?? join(__dirname, "..", "src", "generated", "catalog.json");
 
 function pass(msg) {
   console.log(`  PASS  ${msg}`);
@@ -34,6 +50,36 @@ try {
 }
 
 const { papers, generatedAt } = catalog;
+
+let comparison;
+let baseline;
+const baselinePath = option('--baseline');
+if (baselinePath) {
+  try {
+    baseline = JSON.parse(await readFile(baselinePath, 'utf8'));
+    if (!Array.isArray(baseline.papers)) throw new Error('papers is not an array');
+  } catch (error) {
+    fail(`Cannot read/parse baseline: ${error.message}`);
+  }
+  const countSources = (items) => {
+    const counts = new Map();
+    for (const paper of items) {
+      for (const source of new Set((paper.versions ?? []).map((version) => version.source))) {
+        counts.set(source, (counts.get(source) ?? 0) + 1);
+      }
+    }
+    return counts;
+  };
+  const current = Array.isArray(papers) ? papers : [];
+  const currentIds = new Set(current.map((paper) => paper.id));
+  const retained = baseline.papers.filter((paper) => currentIds.has(paper.id)).length;
+  const currentCounts = countSources(current);
+  const sources = [...countSources(baseline.papers)].filter(([, count]) => count >= MIN_BASELINE_SOURCE_COUNT)
+    .map(([source, before]) => ({ source, before, after: currentCounts.get(source) ?? 0 }));
+  comparison = { before: baseline.papers.length, after: current.length, retained, sources };
+  console.log(`Comparison (baseline → current): total ${comparison.before} → ${comparison.after} | retained IDs ${retained}/${comparison.before} | ${sources.map(({ source, before, after }) => `${source} ${before} → ${after}`).join(' | ')}`);
+}
+
 
 // ---------------------------------------------------------------------------
 // Check 1: papers is an array with length >= 1000
@@ -143,4 +189,91 @@ if (process.argv.includes("--require-fresh")) {
 // Done
 // ---------------------------------------------------------------------------
 
+// Check 8: Published papers must have at least one field.
+const missingFields = papers.filter((paper) => !Array.isArray(paper.fields) || paper.fields.length === 0);
+if (missingFields.length) fail(`Check 8: ${missingFields.length} papers have no fields`);
+pass('Check 8: all papers have at least one field');
+
+// Check 9: Every primary version must link to its source.
+const missingUrls = papers.filter((paper) => !paper.versions[0].url?.trim());
+if (missingUrls.length) fail(`Check 9: ${missingUrls.length} papers have empty primary URLs`);
+pass('Check 9: all primary version URLs are non-empty');
+
+// Check 10: Reject implausibly old publication dates.
+const oldDates = papers.filter((paper) => paper.date < '2000-01-01');
+if (oldDates.length) fail(`Check 10: ${oldDates.length} papers have dates before 2000-01-01`);
+pass('Check 10: all paper dates are >= 2000-01-01');
+
+if (comparison) {
+  const { before, after, retained, sources } = comparison;
+  if (after < before * MIN_TOTAL_RATIO) fail(`Check 11: total ${after}/${before} below ${MIN_TOTAL_RATIO * 100}%`);
+  pass('Check 11: total paper retention passes');
+  const dropped = sources.filter(({ before, after }) => after < before * MIN_SOURCE_RATIO);
+  if (dropped.length) fail(`Check 12: source retention below ${MIN_SOURCE_RATIO * 100}%: ${dropped.map(({ source }) => source).join(', ')}`);
+  pass('Check 12: per-source retention passes');
+  if (retained < before * MIN_ID_RETENTION) fail(`Check 13: retained IDs ${retained}/${before} below ${MIN_ID_RETENTION * 100}%`);
+  pass('Check 13: ID retention passes');
+}
+
+if (process.argv.includes('--fail-on-degraded')) {
+  const entries = Object.entries(catalog.sourceStatus ?? {}).flatMap(([name, entry]) => [
+    [name, entry], ...Object.entries(entry.journals ?? {}).map(([journal, value]) => [`${name}.${journal}`, value]),
+  ]);
+  const degraded = entries.filter(([, entry]) => ['error', 'empty', 'partial', 'fallback'].includes(entry.status));
+  if (degraded.length) fail(`Check 14: degraded sources: ${degraded.map(([name, entry]) => `${name} (${entry.status})`).join(', ')}`);
+  pass('Check 14: no degraded sources');
+}
+
+const readCompanion = async (name) => {
+  const path = join(dirname(catalogPath), `${name}.json`);
+  try { return JSON.parse(await readFile(path, 'utf8')); }
+  catch (error) { fail(`Cannot read/parse ${name}.json: ${error.message}`); }
+};
+const archive = await readCompanion('archive');
+const aliases = await readCompanion('aliases');
+if (!Array.isArray(archive?.papers)) fail('Check 15: archive papers is not an array');
+for (const entry of archive.papers) {
+  if (typeof entry.id !== 'string' || !entry.id.trim() || typeof entry.title !== 'string' || !entry.title.trim() || typeof entry.url !== 'string' || !/^https?:\/\//i.test(entry.url)) {
+    fail('Check 15: archive entries require non-empty id, title, and http(s) URL');
+  }
+  if (idSet.has(entry.id)) fail(`Check 16: id appears in catalog and archive: ${entry.id}`);
+}
+pass('Check 15: archive entries have valid id, title, and URL');
+pass('Check 16: catalog and archive ids are disjoint');
+const targets = new Set([...idSet, ...archive.papers.map(entry => entry.id)]);
+for (const [id, target] of Object.entries(aliases)) {
+  if (!targets.has(target)) fail(`Check 17: alias ${id} has missing target ${target}`);
+}
+pass('Check 17: every alias target exists in catalog or archive');
+const paperIds = await readCompanion('paper-ids');
+if (JSON.stringify(paperIds) !== JSON.stringify(paperIdsFromCatalog(catalog, archive, aliases))) {
+  fail('Check 18: paper-ids does not equal current, alias, and archive union');
+}
+pass('Check 18: paper-ids equals current, alias, and archive union');
+if (baseline) {
+  const unresolved = baseline.papers.map(p => p.id).filter(id => !targets.has(id) && !Object.hasOwn(aliases, id));
+  if (unresolved.length) fail(`Check 19: unresolved baseline ids: ${unresolved.slice(0, 10).join(', ')}`);
+  pass('Check 19: every baseline id resolves');
+}
+
+// Custom fixture catalogs keep the same src/generated and public/generated layout.
+const root = join(dirname(catalogPath), '../..');
+const readArtifact = async path => {
+  try { return JSON.parse(await readFile(join(root, path), 'utf8')); }
+  catch (error) { fail(`Check 20: Cannot read/parse ${path}: ${error.message}`); }
+};
+const list = await readArtifact('public/generated/list-catalog.json');
+if (!Array.isArray(list) || !isDeepStrictEqual(list.map(p => p.id), ids) ||
+    list.some(p => !isDeepStrictEqual(Object.keys(p), LIST_KEYS))) {
+  fail('Check 20: list catalog ids/order or keys differ from catalog/LIST_KEYS');
+}
+pass('Check 20: list catalog ids, order, and keys match');
+const abstracts = await readArtifact('public/generated/abstracts.json');
+if (!isDeepStrictEqual(Object.keys(abstracts).sort(), [...ids].sort())) fail('Check 21: abstracts keys differ from catalog ids');
+pass('Check 21: abstracts keys match catalog ids');
+const stats = await readArtifact('src/generated/catalog-stats.json');
+if (!isDeepStrictEqual(stats, catalogStats(papers, catalog.canonicalization))) fail('Check 22: catalog stats differ from recomputed stats');
+pass('Check 22: catalog stats match');
+await readArtifact('data/generated/source-snapshot.json');
+pass('Check 23: private snapshot parses');
 console.log("\nAll catalog invariants passed.");

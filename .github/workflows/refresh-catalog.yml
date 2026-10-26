@@ -3,7 +3,7 @@ name: Refresh catalog
 on:
   workflow_dispatch:
   schedule:
-    # Check daily; the cadence job permits the full refresh only every three days.
+    # Check daily; refresh once the committed catalog is older than 60 hours.
     - cron: "17 11 * * *"
 
 permissions:
@@ -17,22 +17,26 @@ concurrency:
 jobs:
   cadence:
     runs-on: ubuntu-latest
-    permissions: {}
+    permissions:
+      contents: read
     outputs:
       should_refresh: ${{ steps.check.outputs.should_refresh }}
     steps:
-      - name: Check three-day refresh cadence
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check catalog age
         id: check
         run: |
           python3 - <<'PYTHON'
-          from datetime import date, datetime, timezone
+          from datetime import datetime, timezone, timedelta
+          import json
           import os
 
-          # Anchor to the last successful full refresh and preserve cadence across boundaries.
-          anchor = date(2026, 9, 1)
-          today = datetime.now(timezone.utc).date()
-          due = (today - anchor).days % 3 == 0
-          should_refresh = os.environ["GITHUB_EVENT_NAME"] != "schedule" or due
+          with open("src/generated/catalog.json") as catalog_file:
+              generated_at = datetime.fromisoformat(json.load(catalog_file)["generatedAt"].replace("Z", "+00:00"))
+          due = datetime.now(timezone.utc) - generated_at > timedelta(hours=60)
+          should_refresh = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch" or due
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               print(f"should_refresh={str(should_refresh).lower()}", file=output)
           PYTHON
@@ -45,10 +49,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Preserve baseline catalog
+        run: cp src/generated/catalog.json "$RUNNER_TEMP/baseline-catalog.json"
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Install dependencies
@@ -58,13 +65,36 @@ jobs:
         run: npm run ingest:deep
 
       - name: Print catalog summary
-        run: npm run summary
+        run: node scripts/catalog-summary.mjs --markdown "$RUNNER_TEMP/summary.md"
 
       - name: Validate app
+        id: app-gate
+        continue-on-error: true
         run: npm run validate
 
       - name: Enforce catalog invariants
-        run: node scripts/validate-catalog.mjs --require-fresh
+        id: catalog-gate
+        continue-on-error: true
+        run: node scripts/validate-catalog.mjs --require-fresh --baseline "$RUNNER_TEMP/baseline-catalog.json" --fail-on-degraded
+
+      - name: Build refresh PR body
+        env:
+          APP_GATE: ${{ steps.app-gate.outcome }}
+          CATALOG_GATE: ${{ steps.catalog-gate.outcome }}
+        run: |
+          cp "$RUNNER_TEMP/summary.md" "$RUNNER_TEMP/pr-body.md"
+          {
+            printf '\n## Gates\n\n'
+            printf -- '- App validation: %s\n' "$APP_GATE"
+            printf -- '- Freshness, baseline, and source health: %s\n' "$CATALOG_GATE"
+            printf '\nPassing gates permit auto-merge. Failed gates leave this PR open with needs-review and mark the run as failed.\n'
+          } >> "$RUNNER_TEMP/pr-body.md"
+
+      - name: Ensure review label exists
+        if: steps.app-gate.outcome == 'failure' || steps.catalog-gate.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh label create needs-review --force --description "Catalog refresh requires human review" --color D93F0B
 
       - name: Open or update refresh PR
         id: refresh-pr
@@ -73,21 +103,19 @@ jobs:
           branch: automation/refresh-catalog
           title: "Refresh generated economics paper catalog"
           commit-message: "Refresh generated catalog"
-          body: |
-            Automated catalog refresh.
-
-            This workflow ran:
-            - `npm run ingest:deep`
-            - `npm run summary`
-            - `npm run validate`
-            - `node scripts/validate-catalog.mjs --require-fresh`
-
-            This PR auto-merges when all invariant gates pass. It is left open for human review when any gate fails.
+          body-path: ${{ runner.temp }}/pr-body.md
+          labels: ${{ (steps.app-gate.outcome == 'failure' || steps.catalog-gate.outcome == 'failure') && 'needs-review' || '' }}
 
       - name: Merge refresh PR
-        if: steps.refresh-pr.outputs.pull-request-operation == 'created' || steps.refresh-pr.outputs.pull-request-operation == 'updated'
+        if: steps.app-gate.outcome == 'success' && steps.catalog-gate.outcome == 'success' && (steps.refresh-pr.outputs.pull-request-operation == 'created' || steps.refresh-pr.outputs.pull-request-operation == 'updated')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh pr merge "${{ steps.refresh-pr.outputs.pull-request-number }}" \
             --squash --delete-branch
+
+      - name: Fail run when gates fail
+        if: always() && (steps.app-gate.outcome == 'failure' || steps.catalog-gate.outcome == 'failure')
+        run: |
+          echo "Catalog refresh gates failed; the refresh PR requires human review."
+          exit 1
