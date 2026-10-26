@@ -8,11 +8,14 @@ import { spawnSync } from 'node:child_process';
 const seed = JSON.parse(readFileSync(new URL('./fixtures/validation-paper.json', import.meta.url)));
 // Expand a minimal fixture to satisfy the existing 1,000-paper invariant.
 const makeCatalog = (count = 1200) => ({ generatedAt: new Date().toISOString(), sourceStatus: { nber: { status: 'ok' } }, papers: Array.from({ length: count }, (_, i) => ({ ...structuredClone(seed), id: `p${i}`, versions: [{ ...seed.versions[0], source: i < 100 ? 'WPS' : 'NBER' }] })) });
-function validate(current, baseline, flags = []) {
+function validate(current, baseline, flags = [], companions = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'catalog-test-'));
   try {
     const path = join(dir, 'catalog.json');
     writeFileSync(path, JSON.stringify(current));
+    writeFileSync(join(dir, 'archive.json'), JSON.stringify(companions.archive ?? { papers: [] }));
+    writeFileSync(join(dir, 'aliases.json'), JSON.stringify(companions.aliases ?? {}));
+    writeFileSync(join(dir, 'paper-ids.json'), JSON.stringify(companions.ids ?? current.papers.map(p => p.id).sort()));
     const args = ['scripts/validate-catalog.mjs', '--catalog', path, ...flags];
     if (baseline) {
       const base = join(dir, 'baseline.json');
@@ -50,4 +53,23 @@ for (const status of ['error', 'empty', 'partial', 'fallback']) test(`validator 
   const result = validate(current, null, ['--fail-on-degraded']);
   assert.equal(result.status, 1);
   assert.match(result.output, /Check 14: degraded sources: topJournals.AER/);
+});
+
+const archived = { id: 'archived', title: 'Old paper', url: 'https://example.com' };
+test('validator accepts aliases to current and archived papers', () => {
+ const current = makeCatalog();
+ const result = validate(current, null, [], { archive: { papers: [archived] }, aliases: { old: 'p0', older: 'archived' }, ids: [...current.papers.map(p => p.id), 'archived', 'old', 'older'].sort() });
+ assert.equal(result.status, 0, result.output);
+});
+for (const [name, companions, check] of [
+ ['missing alias target', { aliases: { old: 'missing' } }, 17],
+ ['overlapping archive id', { archive: { papers: [{ ...archived, id: 'p0' }] } }, 16],
+ ['empty archive id', { archive: { papers: [{ ...archived, id: '' }] } }, 15],
+ ['empty archive title', { archive: { papers: [{ ...archived, title: ' ' }] } }, 15],
+ ['unsafe archive URL', { archive: { papers: [{ ...archived, url: 'javascript:alert(1)' }] } }, 15],
+ ['incomplete allowlist', { ids: [] }, 18],
+]) test(`validator rejects ${name}`, () => {
+ const result = validate(makeCatalog(), null, [], companions);
+ assert.equal(result.status, 1, result.output);
+ assert.match(result.output, new RegExp(`FAIL  Check ${check}:`));
 });
