@@ -25,10 +25,10 @@ and the advisor reviewing each diff and integrating accepted work on
 | [022](022-real-jel-codes.md) | Real JEL from RePEc only; keyword guesses become "Topics" | P1 | M | after 021/024 | DONE (`7de43d1`, reviewed 2026-10-25; real JEL 106/1349 — NBER 53/53, CEPR 11/15 — filter kept with coverage label per reviewer decision; topics replace guessed codes) |
 | [023](023-link-archived-versions.md) | Link journal papers to archived working-paper versions | P1 | M | 018 (after 022) | DONE (`8e6829c`, reviewed 2026-10-25; 15 links, all exact title-author and correct on inspection; multi-version papers 6 → 20) |
 | [024](024-feed-first-page-ssr.md) | Server-render the first 80 feed papers; lazy full-list load | P2 | M | — | DONE (`d44b551`, reviewed 2026-10-25; `/` 39 KB gzip incl. 80 papers vs 214 KB gzip list before; list fetched only on interaction; no hydration warnings; STOP budget corrected to gzip) |
-| [025](025-feed-memory-new-since.md) | Persist feed lenses; `firstSeen` + "N new since last visit" | P1 | M | — | IN PROGRESS |
+| [025](025-feed-memory-new-since.md) | Persist feed lenses; `firstSeen` + "N new since last visit" | P1 | M | — | DONE (`1334b48`, reviewed 2026-10-25; firstSeen backfilled from 80 catalogs; seeded visit → "117 new since Oct 1"; first visit still no list download; day-granularity limit noted) |
 | [026](026-paper-page-cleanup.md) | Paper page: no duplicate TL;DR, tags once, plumbing under "About this record", DOI link | P1 | S | — | DONE (`9eb3e3a`, reviewed 2026-10-25; no distinct tldr exists in data, so TL;DR block no longer renders; DOI action added) |
 | [027](027-card-source-link.md) | Card ↗ opens PDF/source in one click | P1 | S | — | DONE (`03d0492`, reviewed 2026-10-25; 80 external `Open at` links on `/`) |
-| [028](028-feed-keyboard.md) | Feed keyboard shortcuts (j/k/s/o/Enter//,?) | P2 | S–M | 025, 027 | TODO |
+| [028](028-feed-keyboard.md) | Feed keyboard shortcuts (j/k/s/o/Enter//,?) | P2 | S–M | 025, 027 | IN PROGRESS |
 
 Cycle 4 (UI/UX, branch `advisor/cycle4`, base `f420218`): **025 + 026 + 027** in parallel → **028**.
 
