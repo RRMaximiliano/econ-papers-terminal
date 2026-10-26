@@ -86,8 +86,7 @@ test("whole-title mastheads are filtered while research titles pass", () => {
 });
 
 test("JPE scraped chrome is not informative abstract text", () => {
-  const catalog = JSON.parse(readFileSync(new URL("../../src/generated/catalog.json", import.meta.url), "utf8"));
-  const chrome = catalog.papers.find(paper => paper.id === "jpe-10-1086-744595").abstract;
+  const chrome = readFileSync(new URL("./fixtures/jpe-recent-referees-abstract.txt", import.meta.url), "utf8");
   assert.equal(hasInformativeText(chrome, "Recent Referees"), false);
 });
 
