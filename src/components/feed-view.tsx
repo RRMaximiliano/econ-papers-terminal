@@ -91,6 +91,12 @@ export function FeedView({ summary, initialPapers, facetCounts, firstSeenCounts 
     newOnly,
     previousDate,
   ]);
+  const [selectionList, setSelectionList] = useState(visiblePapers);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  if (selectionList !== visiblePapers) {
+    setSelectionList(visiblePapers);
+    setSelectedIndex(null);
+  }
   const renderedPapers = visiblePapers.slice(0, visibleLimit);
   const totalVisible = status === "ready" || hasFilters ? visiblePapers.length : summary.totalPapers;
   const remainingPapers = totalVisible - renderedPapers.length;
@@ -245,12 +251,12 @@ export function FeedView({ summary, initialPapers, facetCounts, firstSeenCounts 
           <LoadError retry={retry} />
         ) : visiblePapers.length > 0 ? (
           <>
-            {renderedPapers.map((paper) => (
+            {renderedPapers.map((paper, index) => (
               <div key={paper.id}>
                 {previousDate && paper.firstSeen > previousDate && (
                   <span className="ml-4 mt-2 inline-block rounded border border-[color:var(--border)] px-1.5 font-mono text-[10px] text-[color:var(--fg-muted)] sm:ml-6">New</span>
                 )}
-                <PaperCard paper={paper} />
+                <PaperCard paper={paper} selected={selectedIndex === index} />
               </div>
             ))}
             {remainingPapers > 0 ? (
