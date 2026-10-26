@@ -50,13 +50,13 @@ let previousCatalog = null;
 let abstractOverrides = [];
 
 try {
-  previousCatalog = JSON.parse(await readFile("src/generated/catalog.json", "utf8"));
+  previousCatalog = JSON.parse(await readFile(new URL("../src/generated/catalog.json", import.meta.url), "utf8"));
 } catch {
   previousCatalog = null;
 }
 
 try {
-  abstractOverrides = JSON.parse(await readFile("data/abstract-overrides.json", "utf8"));
+  abstractOverrides = JSON.parse(await readFile(new URL("../data/abstract-overrides.json", import.meta.url), "utf8"));
 } catch {
   abstractOverrides = [];
 }
@@ -283,7 +283,7 @@ const ceprFixtures = [
 ];
 
 const rules = compileTaggingRules(
-  JSON.parse(await readFile("data/tagging-rules.json", "utf8")),
+  JSON.parse(await readFile(new URL("../data/tagging-rules.json", import.meta.url), "utf8")),
 );
 
 function cleanCrossrefAbstract(value = "") {
