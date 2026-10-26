@@ -2,9 +2,10 @@
 
 import { BookMarked, Check, Clipboard, Download, FileText, Search, Upload } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ArchiveEntry } from "@/lib/catalog-meta";
 import { PaperCard } from "./paper-card";
-import { importSavedPaperIds, useSavedPapers } from "./save-button";
+import { importSavedPaperIds, migrateSavedPaperAliases, removeSavedPaperId, useSavedPapers } from "./save-button";
 import { LoadingRows } from "./loading-rows";
 import { LoadError } from "./load-error";
 import { useListCatalog } from "./use-list-catalog";
@@ -15,11 +16,20 @@ export function SavedView() {
   const [importState, setImportState] = useState<"idle" | "imported" | "invalid">("idle");
   const importInputRef = useRef<HTMLInputElement>(null);
   const { papers, status, retry } = useListCatalog();
-  const loadingPapers = status === "loading";
+  const { archive, status: archiveStatus, retry: retryArchive } = useSavedArchive();
+  const loadingPapers = status === "loading" || archiveStatus === "loading";
+  const ready = status === "ready" && archiveStatus === "ready";
+  const resolvedIds = useMemo(() => new Set(savedIds.map(id => archive.aliases[id] ?? id)), [savedIds, archive.aliases]);
+  useEffect(() => {
+    if (ready) migrateSavedPaperAliases(archive.aliases);
+  }, [ready, archive.aliases, savedIds]);
+  const archivedPapers = archive.papers.filter(entry => resolvedIds.has(entry.id));
+  const knownIds = new Set([...papers.map(paper => paper.id), ...archive.papers.map(entry => entry.id)]);
+  const missingIds = [...resolvedIds].filter(id => !knownIds.has(id));
 
   const savedPapers = useMemo(
-    () => papers.filter((paper) => savedIds.includes(paper.id)),
-    [papers, savedIds],
+    () => papers.filter((paper) => resolvedIds.has(paper.id)),
+    [papers, resolvedIds],
   );
   const sourceCount = new Set(savedPapers.flatMap((paper) => paper.versions.map((v) => v.source)))
     .size;
@@ -169,7 +179,7 @@ export function SavedView() {
         </div>
 
         <div className="mt-5 grid gap-2 sm:grid-cols-3 lg:max-w-2xl">
-          <Metric label="Saved" value={savedPapers.length.toString()} />
+          <Metric label="Saved" value={savedIds.length.toString()} />
           <Metric label="Sources" value={sourceCount.toString()} />
           <Metric label="PDF links" value={pdfLinkCount.toString()} />
         </div>
@@ -177,15 +187,15 @@ export function SavedView() {
 
       {loadingPapers ? (
         <LoadingRows />
-      ) : status === "error" ? (
-        <LoadError retry={retry} />
+      ) : status === "error" || archiveStatus === "error" ? (
+        <LoadError retry={() => { retry(); retryArchive(); }} />
       ) : savedPapers.length > 0 ? (
         <section>
           {savedPapers.map((paper) => (
             <PaperCard key={paper.id} paper={paper} />
           ))}
         </section>
-      ) : (
+      ) : savedIds.length === 0 ? (
         <section className="grid min-h-[420px] place-items-center px-6 py-16 text-center">
           <div className="max-w-sm">
             <div className="mx-auto grid h-10 w-10 place-items-center rounded-lg border border-[color:var(--border)] bg-[color:var(--bg-soft)]">
@@ -206,7 +216,20 @@ export function SavedView() {
             </Link>
           </div>
         </section>
-      )}
+      ) : null}
+      {ready && archivedPapers.length > 0 ? <section className="border-t border-[color:var(--border)] px-4 py-5 sm:px-6">
+        <h2 className="text-[15px] font-medium">No longer in the current feed ({archivedPapers.length})</h2>
+        {archivedPapers.map(entry => <div key={entry.id} className="flex items-start justify-between gap-4 border-b border-[color:var(--border)] py-4">
+          <div><a href={entry.url} target="_blank" rel="noreferrer" className="text-[14px] font-medium hover:underline">{entry.title}</a>
+            <p className="mt-1 text-[12px] text-[color:var(--fg-muted)]">{entry.authors.join(", ")}</p>
+            <p className="mt-1 text-[12px] text-[color:var(--fg-faint)]">{entry.date}</p></div>
+          <button type="button" className="text-[12px] text-[color:var(--fg-muted)] hover:underline" onClick={() => removeSavedPaperId(entry.id)}>Remove</button>
+        </div>)}
+      </section> : null}
+      {ready && missingIds.length > 0 ? <div className="border-t border-[color:var(--border)] px-4 py-5 text-[13px] sm:px-6">
+        {missingIds.length} saved {missingIds.length === 1 ? "id" : "ids"} could not be found{" "}
+        <button type="button" className="underline" onClick={() => missingIds.forEach(removeSavedPaperId)}>Remove</button>
+      </div> : null}
     </div>
   );
 }
@@ -221,4 +244,25 @@ function Metric({ label, value }: { label: string; value: string }) {
       </div>
     </div>
   );
+}
+
+function useSavedArchive() {
+  const [archive, setArchive] = useState<{ aliases: Record<string, string>; papers: ArchiveEntry[] }>({ aliases: {}, papers: [] });
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => { setStatus("loading"); setAttempt(value => value + 1); }, []);
+  useEffect(() => {
+    let ignore = false;
+    async function load() {
+      try {
+        const response = await fetch("/generated/archive.json");
+        if (!response.ok) throw new Error("Archive request failed");
+        const next = await response.json();
+        if (!ignore) { setArchive(next); setStatus("ready"); }
+      } catch { if (!ignore) setStatus("error"); }
+    }
+    void load();
+    return () => { ignore = true; };
+  }, [attempt]);
+  return { archive, status, retry };
 }

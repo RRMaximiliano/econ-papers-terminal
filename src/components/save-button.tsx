@@ -62,6 +62,14 @@ export function importSavedPaperIds(ids: string[]) {
   return next.size;
 }
 
+export function migrateSavedPaperAliases(aliases: Record<string, string>) {
+  const saved = Array.from(readSaved());
+  const next = Array.from(new Set(saved.map(id => aliases[id] ?? id)));
+  if (saved.length === next.length && saved.every((id, index) => id === next[index])) return;
+  safeSetItem(savedPapersStorageKey, JSON.stringify(next));
+  window.dispatchEvent(new Event("saved-papers-change"));
+}
+
 function getSavedSnapshot() {
   if (typeof window === "undefined") {
     return "[]";
