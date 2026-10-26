@@ -22,6 +22,7 @@ function validate(current, baseline, flags = [], companions = {}) {
     for (const folder of [generated, publicDir, dataDir]) mkdirSync(folder, { recursive: true });
     const path = join(generated, 'catalog.json');
     writeFileSync(join(publicDir, 'list-catalog.json'), JSON.stringify(current.papers.map(toListItem)));
+    writeFileSync(join(generated, 'feed-initial.json'), JSON.stringify(companions.initial ?? current.papers.slice(0, 80).map(toListItem)));
     writeFileSync(join(publicDir, 'abstracts.json'), JSON.stringify(toAbstractsMap(current.papers)));
     writeFileSync(join(generated, 'catalog-stats.json'), JSON.stringify(catalogStats(current.papers, current.canonicalization)));
     writeFileSync(join(dataDir, 'source-snapshot.json'), '{}');
@@ -96,4 +97,10 @@ test('baseline ids must remain resolvable, including through archive', () => {
  assert.match(missing.output, /Check 19: unresolved baseline ids: archived/);
  const kept = validate(current, baseline, [], { archive: { papers: [archived] }, ids: [...current.papers.map(p => p.id), 'archived'].sort() });
  assert.equal(kept.status, 0, kept.output);
+});
+
+test('validator rejects an incorrect initial feed', () => {
+ const result = validate(makeCatalog(), null, [], { initial: [] });
+ assert.equal(result.status, 1, result.output);
+ assert.match(result.output, /Check 24:/);
 });
