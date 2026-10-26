@@ -1,3 +1,4 @@
+import { fetchedStatus, journalStatus } from "./lib/source-status.mjs";
 import { recountPublished } from "./lib/published-metrics.mjs";
 import { writePaperIds } from "./lib/paper-ids.mjs";
 import { readFileSync } from "node:fs";
@@ -1362,7 +1363,7 @@ async function ingestTopJournals() {
       records[journal.source] = result.rawRecords;
       journals[journal.source] = {
         endpoint: result.endpoint,
-        status: "ok",
+        status: fetchedStatus(result.rawRecords),
         group: journal.group,
         title: journal.title,
         totalResults: result.totalResults,
@@ -1544,7 +1545,7 @@ export async function main() {
     nberPapers = nber.papers;
     snapshot.sources.nber.records = nber.rawRecords;
     snapshot.sources.nber.totalResults = nber.totalResults;
-    snapshot.sources.nber.status = "ok";
+    snapshot.sources.nber.status = fetchedStatus(nber.rawRecords);
   } catch (error) {
     snapshot.sources.nber.status = "error";
     snapshot.sources.nber.error = error.message;
@@ -1555,7 +1556,7 @@ export async function main() {
     wpsPapers = wps.papers;
     snapshot.sources.wps.records = wps.rawRecords;
     snapshot.sources.wps.totalResults = wps.totalResults;
-    snapshot.sources.wps.status = "ok";
+    snapshot.sources.wps.status = fetchedStatus(wps.rawRecords);
   } catch (error) {
     snapshot.sources.wps.status = "error";
     snapshot.sources.wps.error = error.message;
@@ -1566,11 +1567,7 @@ export async function main() {
     topJournalPapers = topJournals.papers;
     snapshot.sources.topJournals.records = topJournals.records;
     snapshot.sources.topJournals.journals = topJournals.journals;
-    snapshot.sources.topJournals.status = Object.values(topJournals.journals).some(
-      (journal) => journal.status === "ok",
-    )
-      ? "ok"
-      : "error";
+    snapshot.sources.topJournals.status = journalStatus(topJournals.journals);
   } catch (error) {
     snapshot.sources.topJournals.status = "error";
     snapshot.sources.topJournals.error = error.message;
@@ -1581,7 +1578,7 @@ export async function main() {
     ceprPapers = cepr.papers;
     snapshot.sources.cepr.records = cepr.rawRecords;
     snapshot.sources.cepr.totalResults = cepr.totalResults;
-    snapshot.sources.cepr.status = "ok";
+    snapshot.sources.cepr.status = fetchedStatus(cepr.rawRecords);
     snapshot.sources.cepr.reason =
       "Using CEPR's official Discussion Papers RSS feed instead of direct HTML scraping.";
   } catch (error) {
