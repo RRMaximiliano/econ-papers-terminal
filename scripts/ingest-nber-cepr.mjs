@@ -916,6 +916,87 @@ function isResearchArticleCandidate(title) {
   );
 }
 
+export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailError, rules }) {
+  const title = stripHtml(extractMeta(detailHtml, "citation_title") || item.title);
+  const authors = extractAllMeta(detailHtml, "citation_author");
+  const publicationDate = extractMeta(detailHtml, "citation_publication_date");
+  const doi = extractMeta(detailHtml, "citation_doi");
+  const pdfUrl = sanitizeExternalUrl(extractMeta(detailHtml, "citation_pdf_url"));
+  const abstract = extractNberAbstract(detailHtml, item.abstract);
+  const date = parseDate(publicationDate, item.displaydate);
+  const text = `${title} ${abstract}`;
+  const fields = tagWithRules(text, rules.fields);
+  const methods = unique(tagWithRules(text, rules.methods));
+  const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
+  const datasets = unique(tagWithRules(text, rules.datasets));
+  const outcomes = unique(tagWithRules(text, rules.outcomes));
+  const geography = unique(tagWithRules(text, rules.geography));
+  const jelCodes = unique(inferJelCodes(text));
+
+  const rawRecord = {
+    source: "NBER",
+    title,
+    authors: authors.length > 0 ? authors : item.authors.map(stripHtml),
+    date,
+    displayDate: item.displaydate,
+    abstract,
+    url: sanitizeExternalUrl(listingUrl),
+    sourceId,
+    doi,
+    pdfUrl,
+    newThisWeek: Boolean(item.newthisweek),
+    detailStatus: detailError ? "error" : "ok",
+    detailError,
+  };
+
+  if (fields.length === 0) {
+    return { rawRecord, paper: null };
+  }
+
+  const paper = {
+    id: `nber-${sourceId}`,
+    title,
+    authors: authors.length > 0 ? authors : item.authors.map(stripHtml),
+    year: Number(date.slice(0, 4)),
+    date,
+    abstract,
+    tldr: buildTldr(abstract),
+    fields,
+    methods: finalMethods,
+    datasets,
+    outcomes,
+    geography,
+    jelCodes,
+    reasonChips: buildReasonChips({
+      source: "NBER",
+      fields,
+      methods: finalMethods,
+      datasets,
+      newThisWeek: Boolean(item.newthisweek),
+      hasPdf: Boolean(pdfUrl),
+    }),
+    identifiers: {
+      doi: normalizeDoi(doi) || undefined,
+      titleKey: titleKey(title),
+      firstAuthorKey: firstAuthorKey(authors.length > 0 ? authors : item.authors.map(stripHtml)),
+      sourceIds: [sourceId],
+    },
+    versions: [
+      {
+        source: "NBER",
+        label: `Working Paper ${sourceId}`,
+        date,
+        url: sanitizeExternalUrl(listingUrl),
+        pdfUrl: pdfUrl || undefined,
+        sourceId,
+      },
+    ],
+    sourceNote: `Generated from NBER listing and detail-page metadata. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
+  };
+
+  return { rawRecord, paper };
+}
+
 async function ingestNber() {
   const data = await fetchJson(NBER_URL);
   const papers = [];
@@ -933,85 +1014,95 @@ async function ingestNber() {
       detailError = error.message;
     }
 
-    const title = stripHtml(extractMeta(detailHtml, "citation_title") || item.title);
-    const authors = extractAllMeta(detailHtml, "citation_author");
-    const publicationDate = extractMeta(detailHtml, "citation_publication_date");
-    const doi = extractMeta(detailHtml, "citation_doi");
-    const pdfUrl = sanitizeExternalUrl(extractMeta(detailHtml, "citation_pdf_url"));
-    const abstract = extractNberAbstract(detailHtml, item.abstract);
-    const date = parseDate(publicationDate, item.displaydate);
-    const text = `${title} ${abstract}`;
-    const fields = tagWithRules(text, getRules().fields);
-    const methods = unique(tagWithRules(text, getRules().methods));
-    const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
-    const datasets = unique(tagWithRules(text, getRules().datasets));
-    const outcomes = unique(tagWithRules(text, getRules().outcomes));
-    const geography = unique(tagWithRules(text, getRules().geography));
-    const jelCodes = unique(inferJelCodes(text));
-
-    rawRecords.push({
-      source: "NBER",
-      title,
-      authors: authors.length > 0 ? authors : item.authors.map(stripHtml),
-      date,
-      displayDate: item.displaydate,
-      abstract,
-      url: sanitizeExternalUrl(listingUrl),
-      sourceId,
-      doi,
-      pdfUrl,
-      newThisWeek: Boolean(item.newthisweek),
-      detailStatus: detailError ? "error" : "ok",
-      detailError,
-    });
-
-    if (fields.length === 0) {
-      continue;
+    const { rawRecord, paper } = mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailError, rules: getRules() });
+    rawRecords.push(rawRecord);
+    if (paper) {
+      papers.push(paper);
     }
-
-    papers.push({
-      id: `nber-${sourceId}`,
-      title,
-      authors: authors.length > 0 ? authors : item.authors.map(stripHtml),
-      year: Number(date.slice(0, 4)),
-      date,
-      abstract,
-      tldr: buildTldr(abstract),
-      fields,
-      methods: finalMethods,
-      datasets,
-      outcomes,
-      geography,
-      jelCodes,
-      reasonChips: buildReasonChips({
-        source: "NBER",
-        fields,
-        methods: finalMethods,
-        datasets,
-        newThisWeek: Boolean(item.newthisweek),
-        hasPdf: Boolean(pdfUrl),
-      }),
-      identifiers: {
-        doi: normalizeDoi(doi) || undefined,
-        titleKey: titleKey(title),
-        firstAuthorKey: firstAuthorKey(authors.length > 0 ? authors : item.authors.map(stripHtml)),
-        sourceIds: [sourceId],
-      },
-      versions: [
-        {
-          source: "NBER",
-          label: `Working Paper ${sourceId}`,
-          date,
-          url: sanitizeExternalUrl(listingUrl),
-          pdfUrl: pdfUrl || undefined,
-          sourceId,
-        },
-      ],
-      sourceNote: `Generated from NBER listing and detail-page metadata. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
-    });
   }
 
   return { papers, rawRecords, totalResults: data.totalResults };
+}
+
+export function mapWpsDocument({ item, rules }) {
+  const title = stripHtml(item.display_title ?? item.docna?.["0"]?.docna ?? "");
+  const authors = parseWorldBankAuthors(item.authors);
+  const abstract = parseWorldBankAbstract(item.abstracts);
+  const date = parseWorldBankDate(item.docdt);
+  const sourceId = item.repnb ?? `D${item.id}`;
+  const text = `${title} ${abstract} ${item.topicv3_name ?? ""} ${item.topic ?? ""}`;
+  const fields = tagWithRules(text, rules.fields);
+  const methods = unique(tagWithRules(text, rules.methods));
+  const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
+  const datasets = unique(tagWithRules(text, rules.datasets));
+  const outcomes = unique(tagWithRules(text, rules.outcomes));
+  const geography = unique([
+    ...tagWithRules(text, rules.geography),
+    ...(typeof item.count === "string" ? item.count.split(",").map(stripHtml) : []),
+    ...(typeof item.admreg === "string" ? item.admreg.split(";").map(stripHtml) : []),
+  ]).slice(0, 5);
+  const jelCodes = unique(inferJelCodes(text));
+
+  const rawRecord = {
+    source: "WPS",
+    title,
+    authors,
+    date,
+    abstract,
+    url: sanitizeExternalUrl(item.url),
+    pdfUrl: sanitizeExternalUrl(item.pdfurl),
+    sourceId,
+    doi: item.dois,
+    topics: item.topicv3_name,
+    documentType: item.docty,
+  };
+
+  if (fields.length === 0) {
+    return { rawRecord, paper: null };
+  }
+
+  const paper = {
+    id: `wps-${String(sourceId).toLowerCase()}`,
+    title,
+    authors,
+    year: Number(date.slice(0, 4)),
+    date,
+    abstract,
+    tldr: buildTldr(abstract),
+    fields,
+    methods: finalMethods,
+    datasets,
+    outcomes,
+    geography,
+    jelCodes,
+    reasonChips: buildReasonChips({
+      source: "WPS",
+      fields,
+      methods: finalMethods,
+      datasets,
+      newThisWeek: false,
+      hasPdf: Boolean(item.pdfurl),
+    }),
+    identifiers: {
+      doi: normalizeDoi(item.dois) || undefined,
+      titleKey: titleKey(title),
+      firstAuthorKey: firstAuthorKey(authors),
+      sourceIds: [sourceId],
+    },
+    versions: [
+      {
+        source: "WPS",
+        label: `Policy Research Working Paper ${sourceId}`,
+        date,
+        url: sanitizeExternalUrl(item.url),
+        pdfUrl: sanitizeExternalUrl(item.pdfurl) || undefined,
+        sourceId,
+      },
+    ],
+    sourceNote: `Generated from the World Bank Documents & Reports API. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.${item.dois ? ` DOI: ${item.dois}.` : ""}`,
+  };
+
+  return { rawRecord, paper };
 }
 
 async function ingestWps() {
@@ -1021,85 +1112,88 @@ async function ingestWps() {
   const rawRecords = [];
 
   for (const item of documents) {
-    const title = stripHtml(item.display_title ?? item.docna?.["0"]?.docna ?? "");
-    const authors = parseWorldBankAuthors(item.authors);
-    const abstract = parseWorldBankAbstract(item.abstracts);
-    const date = parseWorldBankDate(item.docdt);
-    const sourceId = item.repnb ?? `D${item.id}`;
-    const text = `${title} ${abstract} ${item.topicv3_name ?? ""} ${item.topic ?? ""}`;
-    const fields = tagWithRules(text, getRules().fields);
-    const methods = unique(tagWithRules(text, getRules().methods));
-    const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
-    const datasets = unique(tagWithRules(text, getRules().datasets));
-    const outcomes = unique(tagWithRules(text, getRules().outcomes));
-    const geography = unique([
-      ...tagWithRules(text, getRules().geography),
-      ...(typeof item.count === "string" ? item.count.split(",").map(stripHtml) : []),
-      ...(typeof item.admreg === "string" ? item.admreg.split(";").map(stripHtml) : []),
-    ]).slice(0, 5);
-    const jelCodes = unique(inferJelCodes(text));
-
-    rawRecords.push({
-      source: "WPS",
-      title,
-      authors,
-      date,
-      abstract,
-      url: sanitizeExternalUrl(item.url),
-      pdfUrl: sanitizeExternalUrl(item.pdfurl),
-      sourceId,
-      doi: item.dois,
-      topics: item.topicv3_name,
-      documentType: item.docty,
-    });
-
-    if (fields.length === 0) {
-      continue;
+    const { rawRecord, paper } = mapWpsDocument({ item, rules: getRules() });
+    rawRecords.push(rawRecord);
+    if (paper) {
+      papers.push(paper);
     }
-
-    papers.push({
-      id: `wps-${String(sourceId).toLowerCase()}`,
-      title,
-      authors,
-      year: Number(date.slice(0, 4)),
-      date,
-      abstract,
-      tldr: buildTldr(abstract),
-      fields,
-      methods: finalMethods,
-      datasets,
-      outcomes,
-      geography,
-      jelCodes,
-      reasonChips: buildReasonChips({
-        source: "WPS",
-        fields,
-        methods: finalMethods,
-        datasets,
-        newThisWeek: false,
-        hasPdf: Boolean(item.pdfurl),
-      }),
-      identifiers: {
-        doi: normalizeDoi(item.dois) || undefined,
-        titleKey: titleKey(title),
-        firstAuthorKey: firstAuthorKey(authors),
-        sourceIds: [sourceId],
-      },
-      versions: [
-        {
-          source: "WPS",
-          label: `Policy Research Working Paper ${sourceId}`,
-          date,
-          url: sanitizeExternalUrl(item.url),
-          pdfUrl: sanitizeExternalUrl(item.pdfurl) || undefined,
-          sourceId,
-        },
-      ],
-      sourceNote: `Generated from the World Bank Documents & Reports API. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.${item.dois ? ` DOI: ${item.dois}.` : ""}`,
-    });
   }
 
   return { papers, rawRecords, totalResults: data.total };
+}
+
+export function mapCeprItem({ item, rules }) {
+  const sourceId = extractXml(item, "cepr:dp_number");
+  const title = parseCeprTitle(extractXml(item, "title"), sourceId);
+  const abstract = extractXml(item, "description");
+  const authors = parseCeprAuthors(extractXml(item, "dc:creator"));
+  const date = parseRssDate(extractXml(item, "pubDate"));
+  const url = sanitizeExternalUrl(extractXml(item, "link"));
+  const programmeAreas = extractXml(item, "cepr:programme_areas");
+  const text = `${title} ${abstract} ${programmeAreas}`;
+  const fields = tagWithRules(text, rules.fields);
+  const methods = unique(tagWithRules(text, rules.methods));
+  const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
+  const datasets = unique(tagWithRules(text, rules.datasets));
+  const outcomes = unique(tagWithRules(text, rules.outcomes));
+  const geography = unique(tagWithRules(text, rules.geography));
+  const jelCodes = unique(inferJelCodes(text));
+
+  const rawRecord = {
+    source: "CEPR",
+    title,
+    authors,
+    date,
+    abstract,
+    url,
+    sourceId,
+    programmeAreas,
+  };
+
+  if (!title || fields.length === 0) {
+    return { rawRecord, paper: null };
+  }
+
+  const paper = {
+    id: `cepr-${String(sourceId).toLowerCase()}`,
+    title,
+    authors,
+    year: Number(date.slice(0, 4)),
+    date,
+    abstract,
+    tldr: buildTldr(abstract),
+    fields,
+    methods: finalMethods,
+    datasets,
+    outcomes,
+    geography,
+    jelCodes,
+    reasonChips: buildReasonChips({
+      source: "CEPR",
+      fields,
+      methods: finalMethods,
+      datasets,
+      newThisWeek: false,
+      hasPdf: false,
+    }),
+    identifiers: {
+      titleKey: titleKey(title),
+      firstAuthorKey: firstAuthorKey(authors),
+      sourceIds: [sourceId],
+    },
+    versions: [
+      {
+        source: "CEPR",
+        label: `Discussion Paper ${sourceId}`,
+        date,
+        url,
+        sourceId,
+      },
+    ],
+    sourceNote: `Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.${programmeAreas ? ` CEPR programme areas: ${programmeAreas}.` : ""}`,
+  };
+
+  return { rawRecord, paper };
 }
 
 async function ingestCepr() {
@@ -1109,78 +1203,93 @@ async function ingestCepr() {
   const rawRecords = [];
 
   for (const item of items) {
-    const sourceId = extractXml(item, "cepr:dp_number");
-    const title = parseCeprTitle(extractXml(item, "title"), sourceId);
-    const abstract = extractXml(item, "description");
-    const authors = parseCeprAuthors(extractXml(item, "dc:creator"));
-    const date = parseRssDate(extractXml(item, "pubDate"));
-    const url = sanitizeExternalUrl(extractXml(item, "link"));
-    const programmeAreas = extractXml(item, "cepr:programme_areas");
-    const text = `${title} ${abstract} ${programmeAreas}`;
-    const fields = tagWithRules(text, getRules().fields);
-    const methods = unique(tagWithRules(text, getRules().methods));
-    const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
-    const datasets = unique(tagWithRules(text, getRules().datasets));
-    const outcomes = unique(tagWithRules(text, getRules().outcomes));
-    const geography = unique(tagWithRules(text, getRules().geography));
-    const jelCodes = unique(inferJelCodes(text));
-
-    rawRecords.push({
-      source: "CEPR",
-      title,
-      authors,
-      date,
-      abstract,
-      url,
-      sourceId,
-      programmeAreas,
-    });
-
-    if (!title || fields.length === 0) {
-      continue;
+    const { rawRecord, paper } = mapCeprItem({ item, rules: getRules() });
+    rawRecords.push(rawRecord);
+    if (paper) {
+      papers.push(paper);
     }
-
-    papers.push({
-      id: `cepr-${String(sourceId).toLowerCase()}`,
-      title,
-      authors,
-      year: Number(date.slice(0, 4)),
-      date,
-      abstract,
-      tldr: buildTldr(abstract),
-      fields,
-      methods: finalMethods,
-      datasets,
-      outcomes,
-      geography,
-      jelCodes,
-      reasonChips: buildReasonChips({
-        source: "CEPR",
-        fields,
-        methods: finalMethods,
-        datasets,
-        newThisWeek: false,
-        hasPdf: false,
-      }),
-      identifiers: {
-        titleKey: titleKey(title),
-        firstAuthorKey: firstAuthorKey(authors),
-        sourceIds: [sourceId],
-      },
-      versions: [
-        {
-          source: "CEPR",
-          label: `Discussion Paper ${sourceId}`,
-          date,
-          url,
-          sourceId,
-        },
-      ],
-      sourceNote: `Generated from CEPR's official Discussion Papers RSS feed. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not source-provided classifications.${programmeAreas ? ` CEPR programme areas: ${programmeAreas}.` : ""}`,
-    });
   }
 
   return { papers, rawRecords, totalResults: items.length };
+}
+
+export function mapTopJournalItem({ item, source, journalTitle, abstract, rules }) {
+  const title = stripHtml(item.title?.[0] ?? "");
+  const date = parseCrossrefDate(item);
+  const authors = crossrefAuthors(item.author);
+  const doi = item.DOI;
+  const text = `${title} ${abstract} ${(item.subject ?? []).join(" ")}`;
+  const fields = tagWithRules(text, rules.fields);
+  const methods = unique(tagWithRules(text, rules.methods));
+  const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
+  const datasets = unique(tagWithRules(text, rules.datasets));
+  const outcomes = unique(tagWithRules(text, rules.outcomes));
+  const geography = unique(tagWithRules(text, rules.geography));
+  const jelCodes = unique(inferJelCodes(text));
+
+  const rawRecord = {
+    source,
+    title,
+    authors,
+    date,
+    abstract,
+    url: sanitizeExternalUrl(item.URL),
+    doi,
+    journalTitle,
+    volume: item.volume,
+    issue: item.issue,
+    page: item.page,
+    subjects: item.subject,
+  };
+
+  if (!title || fields.length === 0 || !isResearchArticleCandidate(title)) {
+    return { rawRecord, paper: null };
+  }
+
+  const paper = {
+    id: `${source.toLowerCase()}-${String(doi ?? title)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")}`,
+    title,
+    authors,
+    year: Number(date.slice(0, 4)),
+    date,
+    abstract,
+    tldr: buildTldr(abstract, title),
+    fields,
+    methods: finalMethods,
+    datasets,
+    outcomes,
+    geography,
+    jelCodes,
+    reasonChips: buildReasonChips({
+      source,
+      fields,
+      methods: finalMethods,
+      datasets,
+      newThisWeek: false,
+      hasPdf: false,
+    }),
+    identifiers: {
+      doi: normalizeDoi(doi) || undefined,
+      titleKey: titleKey(title),
+      firstAuthorKey: firstAuthorKey(authors),
+      sourceIds: [doi],
+    },
+    versions: [
+      {
+        source,
+        label: crossrefLabel(item, journalTitle),
+        date,
+        url: sanitizeExternalUrl(item.URL),
+        sourceId: doi,
+      },
+    ],
+    sourceNote: `Generated from Crossref metadata for ${journalTitle}. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
+  };
+
+  return { rawRecord, paper };
 }
 
 async function ingestTopJournal({ source, title: journalTitle, issn }) {
@@ -1196,76 +1305,11 @@ async function ingestTopJournal({ source, title: journalTitle, issn }) {
     const authors = crossrefAuthors(item.author);
     const doi = item.DOI;
     const abstract = await resolveJournalAbstract({ crossrefAbstract, doi, item, source, title, authors });
-    const text = `${title} ${abstract} ${(item.subject ?? []).join(" ")}`;
-    const fields = tagWithRules(text, getRules().fields);
-    const methods = unique(tagWithRules(text, getRules().methods));
-    const finalMethods = methods.length > 0 ? methods : ["Descriptive"];
-    const datasets = unique(tagWithRules(text, getRules().datasets));
-    const outcomes = unique(tagWithRules(text, getRules().outcomes));
-    const geography = unique(tagWithRules(text, getRules().geography));
-    const jelCodes = unique(inferJelCodes(text));
-
-    rawRecords.push({
-      source,
-      title,
-      authors,
-      date,
-      abstract,
-      url: sanitizeExternalUrl(item.URL),
-      doi,
-      journalTitle,
-      volume: item.volume,
-      issue: item.issue,
-      page: item.page,
-      subjects: item.subject,
-    });
-
-    if (!title || fields.length === 0 || !isResearchArticleCandidate(title)) {
-      continue;
+    const { rawRecord, paper } = mapTopJournalItem({ item, source, journalTitle, abstract, rules: getRules() });
+    rawRecords.push(rawRecord);
+    if (paper) {
+      papers.push(paper);
     }
-
-    papers.push({
-      id: `${source.toLowerCase()}-${String(doi ?? title)
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "")}`,
-      title,
-      authors,
-      year: Number(date.slice(0, 4)),
-      date,
-      abstract,
-      tldr: buildTldr(abstract, title),
-      fields,
-      methods: finalMethods,
-      datasets,
-      outcomes,
-      geography,
-      jelCodes,
-      reasonChips: buildReasonChips({
-        source,
-        fields,
-        methods: finalMethods,
-        datasets,
-        newThisWeek: false,
-        hasPdf: false,
-      }),
-      identifiers: {
-        doi: normalizeDoi(doi) || undefined,
-        titleKey: titleKey(title),
-        firstAuthorKey: firstAuthorKey(authors),
-        sourceIds: [doi],
-      },
-      versions: [
-        {
-          source,
-          label: crossrefLabel(item, journalTitle),
-          date,
-          url: sanitizeExternalUrl(item.URL),
-          sourceId: doi,
-        },
-      ],
-      sourceNote: `Generated from Crossref metadata for ${journalTitle}. Missing Crossref abstracts are enriched from the optional Elsevier API, OpenAlex DOI/title matches, RePEc/IDEAS, and exact-title NBER working-paper matches when available; otherwise the generated catalog leaves the abstract empty. Field, method, dataset, outcome, geography, and JEL chips are deterministic dictionary tags, not journal-provided classifications.${doi ? ` DOI: ${doi}.` : ""}`,
-    });
   }
 
   return {
