@@ -7,6 +7,7 @@ import {
   hasInformativeText,
   mapTopJournalItem,
   mapWpsDocument,
+  dedupeWpsDocuments,
   mapCeprItem,
   isResearchArticleCandidate,
   applyAbstractOverrides,
@@ -57,6 +58,17 @@ test("WPS fixture preserves source metadata and tags", () => {
   assert.deepEqual(result.paper.methods, ["Descriptive"]);
   assert.equal(result.rawRecord.sourceId, "WPS11488");
   assert.deepEqual(result.paper.authors, ["Bussolo, Maurizio", "Lakner, Christoph", "Nguyen, Minh Cong"]);
+});
+
+test("WPS translations sharing a report number collapse to the English record", () => {
+  const docs = [
+    { id: "1", repnb: "WPS11486", lang: "Portuguese", docdt: "2026-10-27T04:00:00Z" },
+    { id: "2", repnb: "WPS11486", lang: "Spanish", docdt: "2026-10-27T04:00:00Z" },
+    { id: "3", repnb: "WPS11487", lang: "English", docdt: "2026-10-20T04:00:00Z" },
+    { id: "4", repnb: "WPS11486", lang: "English", dois: "10.1596/1813-9450-11486", docdt: "2026-10-15T04:00:00Z" },
+    { id: "5", repnb: "WPS11486", lang: "French", docdt: "2026-10-27T04:00:00Z" },
+  ];
+  assert.deepEqual(dedupeWpsDocuments(docs).map((d) => d.id), ["3", "4"]);
 });
 
 test("CEPR fixture retains raw record even when no field matches", () => {

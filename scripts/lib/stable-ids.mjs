@@ -52,7 +52,12 @@ export function assignStableIds({ papers, previous }) {
     return { ...paper, id };
   });
   const current = new Set(assigned.map(p => p.id));
-  if (current.size !== assigned.length) throw new Error('Stable id collision between current papers');
+  if (current.size !== assigned.length) {
+    const seen = new Set();
+    const duplicates = [...new Set(assigned.map(p => p.id).filter(id => seen.has(id) || !seen.add(id)))];
+    const details = duplicates.map(id => `${id}: ${assigned.filter(p => p.id === id).map(p => JSON.stringify(p.title)).join(' | ')}`);
+    throw new Error(`Stable id collision between current papers:\n${details.join('\n')}`);
+  }
   const valid = new Set([...current, ...oldPapers.map(p => p.id)]);
   for (const id of Object.keys(aliases)) {
     const target = resolveAlias(id, aliases);
