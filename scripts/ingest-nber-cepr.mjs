@@ -1155,9 +1155,38 @@ export function mapWpsDocument({ item, rules }) {
   return { rawRecord, paper };
 }
 
+// The World Bank publishes translations of a working paper as separate documents
+// that share its report number (e.g. WPS11486 in English, Spanish, French and
+// Portuguese). They are the same paper, so keep one record per report number:
+// prefer English, then a record with a DOI, then the earliest document.
+export function dedupeWpsDocuments(documents) {
+  const rank = (item) => [
+    String(item.lang ?? "").toLowerCase() === "english" ? 0 : 1,
+    item.dois ? 0 : 1,
+    String(item.docdt ?? ""),
+    String(item.id ?? ""),
+  ];
+  const compare = (a, b) => {
+    const [ra, rb] = [rank(a), rank(b)];
+    for (let i = 0; i < ra.length; i++) {
+      if (ra[i] < rb[i]) return -1;
+      if (ra[i] > rb[i]) return 1;
+    }
+    return 0;
+  };
+  const byReport = new Map();
+  for (const item of documents) {
+    const key = String(item.repnb ?? `D${item.id}`).toUpperCase();
+    const current = byReport.get(key);
+    if (!current || compare(item, current) < 0) byReport.set(key, item);
+  }
+  const kept = new Set(byReport.values());
+  return documents.filter((item) => kept.has(item));
+}
+
 async function ingestWps() {
   const data = await fetchJson(WPS_URL);
-  const documents = Object.values(data.documents ?? {}).filter((document) => document.id);
+  const documents = dedupeWpsDocuments(Object.values(data.documents ?? {}).filter((document) => document.id));
   const papers = [];
   const rawRecords = [];
 
