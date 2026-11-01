@@ -3,7 +3,8 @@ name: Refresh catalog
 on:
   workflow_dispatch:
   schedule:
-    # Check daily; refresh once the committed catalog is older than 60 hours.
+    # Check daily; refresh once the committed catalog is older than 40 hours,
+    # which lands a refresh every second day (the daily check in between skips).
     - cron: "17 11 * * *"
 
 permissions:
@@ -35,7 +36,7 @@ jobs:
 
           with open("src/generated/catalog.json") as catalog_file:
               generated_at = datetime.fromisoformat(json.load(catalog_file)["generatedAt"].replace("Z", "+00:00"))
-          due = datetime.now(timezone.utc) - generated_at > timedelta(hours=60)
+          due = datetime.now(timezone.utc) - generated_at > timedelta(hours=40)
           should_refresh = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch" or due
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               print(f"should_refresh={str(should_refresh).lower()}", file=output)
