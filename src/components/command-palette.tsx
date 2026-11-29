@@ -13,11 +13,11 @@ import {
   Library,
   Radio,
   Search,
-} from "lucide-react";
+  type Icon as IconComponent,
+} from "@/components/icons";
 import { normalizeSearchText, paperSearchText } from "@/lib/paper-search";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { LucideIcon } from "lucide-react";
 import { loadList } from "@/lib/client-data";
 import type { PaperListItem } from "@/lib/catalog-meta";
 import { fields, methods, sources } from "@/lib/catalog-meta";
@@ -27,7 +27,7 @@ type PaletteItem = {
   title: string;
   subtitle: string;
   href: string;
-  icon: LucideIcon;
+  icon: IconComponent;
   keywords: string;
   group: "Navigation" | "Filters" | "Papers";
 };

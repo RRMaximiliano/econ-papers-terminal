@@ -1,4 +1,4 @@
-import { ArrowUpRight, CalendarDays, FileText } from "lucide-react";
+import { ArrowUpRight, CalendarDays, FileText } from "@/components/icons";
 import Link from "next/link";
 import type { PaperListItem } from "@/lib/catalog";
 import { ReasonChip, SourceChip } from "./chips";

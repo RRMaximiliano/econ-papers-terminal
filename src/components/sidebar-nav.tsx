@@ -11,8 +11,8 @@ import {
   Info,
   Library,
   Radio,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+  type Icon as IconComponent,
+} from "@/components/icons";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 
@@ -33,7 +33,7 @@ type SidebarCounts = {
 type NavItem = {
   href: string;
   label: string;
-  icon: LucideIcon;
+  icon: IconComponent;
   count?: string | number;
 };
 

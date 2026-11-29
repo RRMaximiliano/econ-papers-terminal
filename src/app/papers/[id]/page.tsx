@@ -3,8 +3,8 @@ import {
   CalendarDays,
   ExternalLink,
   FileText,
-  Link as LinkIcon,
-} from "lucide-react";
+  LinkIcon,
+} from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";

@@ -2,7 +2,7 @@
 
 import { safeGetItem, safeSetItem } from "@/lib/safe-storage";
 
-import { Star } from "lucide-react";
+import { Star } from "@/components/icons";
 import { useSyncExternalStore } from "react";
 
 export const savedPapersStorageKey = "econ-papers-terminal:saved";

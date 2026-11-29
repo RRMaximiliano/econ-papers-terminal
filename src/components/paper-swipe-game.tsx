@@ -2,7 +2,7 @@
 
 import { safeGetItem, safeSetItem } from "@/lib/safe-storage";
 
-import { ArrowUp, ArrowUpRight, Check, Download, RotateCcw, Undo2, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, Download, RotateCcw, Undo2, X } from "@/components/icons";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { loadList, loadAbstracts } from "@/lib/client-data";
