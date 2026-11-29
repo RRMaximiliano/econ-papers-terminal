@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon, Search, Sparkles, Sun, X } from "lucide-react";
+import { Moon, Search, Sparkles, Sun, X } from "@/components/icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";

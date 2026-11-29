@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
+import { Search } from "@/components/icons";
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import type {
   CatalogSummary,

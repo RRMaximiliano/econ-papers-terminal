@@ -1,6 +1,6 @@
 "use client";
 
-import { BookMarked, Check, Clipboard, Download, FileText, Search, Upload } from "lucide-react";
+import { BookMarked, Check, Clipboard, Download, FileText, Search, Upload } from "@/components/icons";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { loadArchive } from "@/lib/client-data";

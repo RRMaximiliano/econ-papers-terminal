@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink } from "@/components/icons";
 import catalog from "@/generated/catalog.json";
 import { SourceChip } from "@/components/chips";
 import type { PaperSource } from "@/lib/catalog";
