@@ -10,7 +10,7 @@ import { recountPublished } from "./lib/published-metrics.mjs";
 import { createIngestMetrics, reportIngestMetrics } from "./lib/ingest-metrics.mjs";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import {
   canonicalizePapers,
   compileTaggingRules,
@@ -43,6 +43,7 @@ const TOP_JOURNAL_FROM_DATE = process.env.TOP_JOURNAL_FROM_DATE ?? "2025-01-01";
 const OPENALEX_MAILTO = process.env.OPENALEX_MAILTO ?? "";
 const ELSEVIER_API_KEY = process.env.ELSEVIER_API_KEY ?? "";
 const TODAY = new Date().toISOString().slice(0, 10);
+const DAY_MS = 24 * 60 * 60 * 1000;
 const FETCH_TIMEOUT_MS = Number(process.env.FETCH_TIMEOUT_MS ?? 20000);
 const ingestMetrics = createIngestMetrics();
 const missingAbstractPatterns = [
@@ -1470,10 +1471,25 @@ export function preservePreviousJel(papers, previousCatalog) {
   });
 }
 
-export async function enrichJel(papers, { limit = Number(process.env.JEL_FETCH_LIMIT ?? 250), onProgress = () => {} } = {}) {
+export async function enrichJel(papers, {
+  limit = Number(process.env.JEL_FETCH_LIMIT ?? 250),
+  recheckDays = Number(process.env.JEL_RECHECK_DAYS ?? 14),
+  checks = {},
+  today = TODAY,
+  onProgress = () => {},
+} = {}) {
   let requests = 0;
   let failures = 0;
   let stopped = "";
+  const cutoff = Date.parse(today) - recheckDays * DAY_MS;
+  const needsJel = new Set(papers.filter(paper => !paper.jelCodes.length).map(paper => paper.id));
+  for (const id of Object.keys(checks)) {
+    if (!needsJel.has(id)) delete checks[id];
+  }
+  const candidates = papers.filter(paper => needsJel.has(paper.id) && !(Date.parse(checks[paper.id]) > cutoff));
+  candidates.sort((a, b) => (checks[a.id] ?? "").localeCompare(checks[b.id] ?? "") ||
+    b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+
   const status = code => {
     failures = code === 403 || code === 429 || code >= 500 ? failures + 1 : 0;
     if (failures >= 2) {
@@ -1484,24 +1500,33 @@ export async function enrichJel(papers, { limit = Number(process.env.JEL_FETCH_L
   };
   const fetchCodes = async url => {
     if (repecPageCache.has(url)) return repecPageCache.get(url).jelCodes;
-    if (requests >= limit) return [];
+    if (requests >= limit) return null;
     await sleep(350);
     requests++;
-    const page = await fetchRepecMetadata(url, status);
-    return page?.jelCodes ?? [];
+    let lastStatus;
+    const page = await fetchRepecMetadata(url, code => {
+      lastStatus = code;
+      status(code);
+    });
+    return page?.jelCodes ?? (lastStatus === 404 ? [] : null);
   };
   try {
-    for (const paper of [...papers].sort((a, b) => b.date.localeCompare(a.date))) {
-      if (paper.jelCodes.length) continue;
-      for (const url of [...new Set([...ideasUrlsForPaper(paper), crossrefJelUrls.get(normalizeDoi(paper.identifiers?.doi))].filter(Boolean))]) {
+    for (const paper of candidates) {
+      const journalUrl = crossrefJelUrls.get(normalizeDoi(paper.identifiers?.doi));
+      const urls = unique([...ideasUrlsForPaper(paper), journalUrl].filter(Boolean));
+      let checked = urls.length > 0;
+      for (const url of urls) {
         const codes = await fetchCodes(url);
-        if (codes.length) {
+        checked &&= codes !== null;
+        if (codes?.length) {
           paper.jelCodes = codes;
           paper.jelSource = "repec";
+          delete checks[paper.id];
           onProgress(paper, url);
           break;
         }
       }
+      if (checked && !paper.jelCodes.length) checks[paper.id] = today;
     }
   } catch (error) {
     stopped = error.message;
@@ -1605,6 +1630,11 @@ export async function main() {
   };
   const previousArchive = await readPrevious("archive", { papers: [] });
   const previousAliases = await readPrevious("aliases", {});
+  const jelChecksUrl = new URL("../data/generated/jel-checks.json", import.meta.url);
+  const jelChecks = await readFile(jelChecksUrl, "utf8").then(JSON.parse).catch(error => {
+    if (error.code === "ENOENT") return {};
+    throw error;
+  });
   const generatedAt = new Date().toISOString();
   const snapshot = {
     generatedAt,
@@ -1714,7 +1744,7 @@ export async function main() {
 
   const stable = assignStableIds({ papers: preservedPapers, previous: { catalog: previousCatalog, archive: previousArchive, aliases: previousAliases } });
   const retaggedPapers = preservePreviousJel(retagPapers(stable.papers, getRules()), previousCatalog);
-  const jelResult = await ingestMetrics.phase("JEL", () => enrichJel(retaggedPapers));
+  const jelResult = await ingestMetrics.phase("JEL", () => enrichJel(retaggedPapers, { checks: jelChecks }));
   const updatedArchive = updateArchive({ previousArchive, previousCatalog, currentPapers: retaggedPapers, aliases: stable.aliases });
   const linked = linkArchivedVersions({ papers: retaggedPapers, archive: updatedArchive, aliases: stable.aliases });
   const { archive } = linked;
@@ -1729,7 +1759,11 @@ export async function main() {
     sourceStatus: snapshot.sources,
     canonicalization: publishedMetrics,
   };
-  await ingestMetrics.phase("Artifact write", () => writeArtifacts({ catalog, snapshot, archive, aliases }));
+  await ingestMetrics.phase("Artifact write", async () => {
+    await writeArtifacts({ catalog, snapshot, archive, aliases });
+    const checksById = Object.fromEntries(Object.entries(jelChecks).sort(([a], [b]) => a.localeCompare(b)));
+    await writeFile(jelChecksUrl, `${JSON.stringify(checksById, null, 2)}\n`);
+  });
 
   console.log(
     `Wrote catalog: ${publishedMetrics.canonicalRecords} canonical papers from ${publishedMetrics.sourceRecords} source records (${publishedMetrics.mergedRecords} merged); CEPR ${snapshot.sources.cepr.status} (${ceprPapers.length} visible)`,

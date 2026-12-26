@@ -45,6 +45,7 @@ Generated files and their readers:
 - `public/generated/abstracts.json` — cached browser abstract loader in `src/lib/client-data.ts`.
 - `public/generated/archive.json` — browser archive/alias loader used by Saved.
 - `data/generated/source-snapshot.json` — private raw quality records read by `scripts/catalog-summary.mjs` and validated by `scripts/validate-catalog.mjs`; not a public asset.
+- `data/generated/jel-checks.json` — private per-paper dates used to rotate IDEAS checks for missing JEL codes.
 
 All `npm run ingest*` commands rewrite committed files. `ingest:quick` and `ingest:full` are smaller samples that may fail catalog minimums. Run `npm run summary` to inspect counts. Rebuild derived artifacts without network ingestion with `node scripts/regenerate-artifacts.mjs`.
 
