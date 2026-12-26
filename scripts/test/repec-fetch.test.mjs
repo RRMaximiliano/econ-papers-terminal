@@ -33,7 +33,7 @@ test("JEL enrichment reuses the IDEAS page already fetched for a journal abstrac
     const { hostname } = new URL(fetchUrl);
     requests.push(hostname);
     if (hostname === "api.crossref.org") return Response.json({ message: { items: [item] } });
-    if (hostname === "api.openalex.org") return new Response(null, { status: 404 });
+    if (hostname === "api.openalex.org") return Response.json({ results: [{ doi, abstract_inverted_index: null }] });
     return new Response(`<meta name="jel_code" content="I26"><div id="abstract-body">${abstract}</div>`);
   });
 

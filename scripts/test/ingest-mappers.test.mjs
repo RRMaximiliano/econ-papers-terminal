@@ -83,13 +83,16 @@ test("journal ingest uses a settled abstract by DOI, gives Crossref priority, an
   };
   const fetch = t.mock.method(globalThis, "fetch", async (url) => new URL(url).hostname === "api.crossref.org"
     ? Response.json({ message: { items: [first, second, third] } })
-    : Response.json({ abstract_inverted_index: Object.fromEntries(informative.split(" ").map((word, index) => [word, [index]])) }));
+    : Response.json({ results: [{
+      doi: `https://doi.org/${third.DOI.toUpperCase()}`,
+      abstract_inverted_index: Object.fromEntries(informative.split(" ").map((word, index) => [word, [index]])),
+    }] }));
 
   const result = await ingestTopJournal({ source: "AER", title: "American Economic Review", issn: "0002-8282" }, previous);
 
   assert.deepEqual(result.papers.map(p => p.abstract), [previousAbstract, informative, informative]);
   assert.equal(fetch.mock.callCount(), 2);
-  assert.match(fetch.mock.calls[1].arguments[0], /recent$/);
+  assert.equal(new URL(fetch.mock.calls[1].arguments[0]).searchParams.get("filter"), `doi:${third.DOI}`);
 });
 
 test("settled NBER papers reuse their raw detail fields and keep the listing fields current", async (t) => {

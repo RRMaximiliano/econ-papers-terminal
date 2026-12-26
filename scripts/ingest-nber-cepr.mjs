@@ -41,6 +41,7 @@ const WPS_URL = `https://search.worldbank.org/api/v3/wds?format=json&fl=*&rows=$
 const TOP_JOURNAL_ROWS = Number(process.env.TOP_JOURNAL_ROWS ?? 40);
 const TOP_JOURNAL_FROM_DATE = process.env.TOP_JOURNAL_FROM_DATE ?? "2025-01-01";
 const OPENALEX_MAILTO = process.env.OPENALEX_MAILTO ?? "";
+const OPENALEX_MAILTO_PARAM = OPENALEX_MAILTO ? `mailto=${encodeURIComponent(OPENALEX_MAILTO)}` : "";
 const ELSEVIER_API_KEY = process.env.ELSEVIER_API_KEY ?? "";
 const TODAY = new Date().toISOString().slice(0, 10);
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -331,7 +332,7 @@ const repecPageCache = new Map();
 const elsevierAbstractCache = new Map();
 
 function openAlexWorkUrl(doi) {
-  const params = OPENALEX_MAILTO ? `?mailto=${encodeURIComponent(OPENALEX_MAILTO)}` : "";
+  const params = OPENALEX_MAILTO_PARAM ? `?${OPENALEX_MAILTO_PARAM}` : "";
   return `https://api.openalex.org/works/doi:${encodeURIComponent(doi)}${params}`;
 }
 
@@ -456,6 +457,34 @@ async function fetchOpenAlexAbstract(doi) {
   } catch {
     openAlexAbstractCache.set(normalizedDoi, "");
     return "";
+  }
+}
+
+async function prefetchOpenAlexAbstracts(dois) {
+  // DOIs containing OpenAlex filter syntax use the existing single-work lookup.
+  const pending = unique(dois.map(normalizeDoi)).filter(doi =>
+    /^10\.\d+\/[a-z0-9./_()-]+$/.test(doi) && !openAlexAbstractCache.has(doi));
+
+  for (let start = 0; start < pending.length; start += 50) {
+    const batch = new Set(pending.slice(start, start + 50));
+    const params = new URLSearchParams({
+      filter: `doi:${[...batch].join("|")}`,
+      select: "doi,abstract_inverted_index",
+      "per-page": "50",
+    });
+    const mailto = OPENALEX_MAILTO_PARAM ? `&${OPENALEX_MAILTO_PARAM}` : "";
+
+    try {
+      const { results } = await fetchJson(`https://api.openalex.org/works?${params}${mailto}`);
+      for (const work of results) {
+        const doi = normalizeDoi(work.doi);
+        if (batch.has(doi) && !openAlexAbstractCache.has(doi)) {
+          openAlexAbstractCache.set(doi, abstractFromOpenAlexIndex(work.abstract_inverted_index));
+        }
+      }
+    } catch {
+      // Leave uncached DOIs for the usual per-work lookup.
+    }
   }
 }
 
@@ -741,11 +770,7 @@ async function fetchRepecAbstract({ source, item, title }) {
   return hasInformativeText(mirror?.abstract, title) ? mirror.abstract : "";
 }
 
-async function resolveJournalAbstract({ crossrefAbstract, doi, item, source, title, authors }) {
-  if (hasInformativeText(crossrefAbstract, title)) {
-    return crossrefAbstract;
-  }
-
+async function resolveJournalAbstract({ doi, item, source, title, authors }) {
   const elsevierAbstract = await fetchElsevierAbstract({ doi, source, title });
 
   if (hasInformativeText(elsevierAbstract, title)) {
@@ -1420,18 +1445,25 @@ export async function ingestTopJournal({ source, title: journalTitle, issn }, pr
   const papers = [];
   const rawRecords = [];
 
-  for (const item of data.message.items ?? []) {
+  const entries = (data.message.items ?? []).map(item => {
     const title = stripHtml(item.title?.[0] ?? "");
+    const candidate = Boolean(title && isResearchArticleCandidate(title));
+    if (!candidate) return { item, title, candidate, availableAbstract: "" };
+
     const crossrefAbstract = cleanCrossrefAbstract(item.abstract ?? "");
-    const date = parseCrossrefDate(item);
-    const authors = crossrefAuthors(item.author);
     const doi = item.DOI;
     const old = previous.byId.get(journalPaperId(source, doi, title)) ?? previous.byDoi.get(normalizeDoi(doi));
     const previousAbstract = isSettled(old) && hasInformativeText(old.abstract, title) ? old.abstract : "";
     const availableAbstract = hasInformativeText(crossrefAbstract, title) ? crossrefAbstract : previousAbstract;
-    const abstract = title && isResearchArticleCandidate(title)
-      ? availableAbstract || await resolveJournalAbstract({ crossrefAbstract, doi, item, source, title, authors })
-      : "";
+    return { item, title, candidate, availableAbstract };
+  });
+  await prefetchOpenAlexAbstracts(entries.filter(entry => entry.candidate && !entry.availableAbstract).map(entry => entry.item.DOI));
+
+  for (const { item, title, candidate, availableAbstract } of entries) {
+    const date = parseCrossrefDate(item);
+    const abstract = candidate && !availableAbstract
+      ? await resolveJournalAbstract({ doi: item.DOI, item, source, title, authors: crossrefAuthors(item.author) })
+      : availableAbstract;
     const { rawRecord, paper } = mapTopJournalItem({ item, source, journalTitle, abstract, rules: getRules(), date });
     rawRecords.push(rawRecord);
     if (paper) {
