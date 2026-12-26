@@ -2,7 +2,7 @@
 
 import { BookMarked, Check, Clipboard, Download, FileText, Search, Upload } from "@/components/icons";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { loadArchive } from "@/lib/client-data";
 import type { ArchiveEntry } from "@/lib/catalog-meta";
 import { PaperCard } from "./paper-card";
@@ -11,14 +11,18 @@ import { LoadingRows } from "./loading-rows";
 import { LoadError } from "./load-error";
 import { useListCatalog } from "./use-list-catalog";
 
+const subscribeHydration = () => () => undefined;
+
 export function SavedView() {
   const savedIds = useSavedPapers();
+  const hydrated = useSyncExternalStore(subscribeHydration, () => true, () => false);
+  const enabled = hydrated && savedIds.length > 0;
   const [copyState, setCopyState] = useState<"idle" | "copied" | "blocked">("idle");
   const [importState, setImportState] = useState<"idle" | "imported" | "invalid">("idle");
   const importInputRef = useRef<HTMLInputElement>(null);
-  const { papers, status, retry } = useListCatalog();
-  const { archive, status: archiveStatus, retry: retryArchive } = useSavedArchive();
-  const loadingPapers = status === "loading" || archiveStatus === "loading";
+  const { papers, status, retry } = useListCatalog({ enabled });
+  const { archive, status: archiveStatus, retry: retryArchive } = useSavedArchive({ enabled });
+  const loadingPapers = !hydrated || status === "loading" || archiveStatus === "loading";
   const ready = status === "ready" && archiveStatus === "ready";
   const resolvedIds = useMemo(() => new Set(savedIds.map(id => archive.aliases[id] ?? id)), [savedIds, archive.aliases]);
   useEffect(() => {
@@ -247,12 +251,13 @@ function Metric({ label, value }: { label: string; value: string }) {
   );
 }
 
-function useSavedArchive() {
+function useSavedArchive({ enabled = true }: { enabled?: boolean } = {}) {
   const [archive, setArchive] = useState<{ aliases: Record<string, string>; papers: ArchiveEntry[] }>({ aliases: {}, papers: [] });
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [attempt, setAttempt] = useState(0);
   const retry = useCallback(() => { setStatus("loading"); setAttempt(value => value + 1); }, []);
   useEffect(() => {
+    if (!enabled) return;
     let ignore = false;
     async function load() {
       try {
@@ -262,6 +267,6 @@ function useSavedArchive() {
     }
     void load();
     return () => { ignore = true; };
-  }, [attempt]);
-  return { archive, status, retry };
+  }, [attempt, enabled]);
+  return { archive, status: enabled ? status : "idle", retry };
 }
