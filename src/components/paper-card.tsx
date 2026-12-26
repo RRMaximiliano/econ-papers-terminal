@@ -1,4 +1,4 @@
-import { ArrowUpRight, CalendarDays, FileText } from "@/components/icons";
+import { PaperRowIcon } from "@/components/icons";
 import Link from "next/link";
 import type { PaperListItem } from "@/lib/catalog";
 import { ReasonChip, SourceChip } from "./chips";
@@ -29,7 +29,7 @@ export function PaperCard({
           <div className="flex flex-wrap items-center gap-1.5">
             <SourceChip source={primaryVersion.source} />
             <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[color:var(--faint)]">
-              <CalendarDays className="h-3 w-3 opacity-70" />
+              <PaperRowIcon name="calendar" className="h-3 w-3 opacity-70" />
               {paper.date}
             </span>
             <span className="font-mono text-[11px] text-[color:var(--faint)]">
@@ -61,7 +61,7 @@ export function PaperCard({
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
-          <SaveButton paperId={paper.id} />
+          <SaveButton paperId={paper.id} paperRow />
           {sourceUrl ? (
             <a
               href={sourceUrl}
@@ -71,11 +71,10 @@ export function PaperCard({
               aria-label={`Open at ${primaryVersion.source}: ${paper.title}`}
               title={primaryVersion.pdfUrl ? "Open PDF" : `Open at ${primaryVersion.source}`}
             >
-              {primaryVersion.pdfUrl ? (
-                <FileText className="h-3.5 w-3.5" />
-              ) : (
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              )}
+              <PaperRowIcon
+                name={primaryVersion.pdfUrl ? "file" : "arrow-up-right"}
+                className="h-3.5 w-3.5"
+              />
             </a>
           ) : null}
         </div>
