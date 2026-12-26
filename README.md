@@ -1,8 +1,30 @@
 # Econ Papers Terminal
 
-Prototype research terminal for academic economics papers, built for daily discovery by economics researchers.
+Research terminal for daily discovery of recent academic economics papers from NBER, World Bank Policy Research Working Papers, CEPR, top-five economics journals, AEA field journals, and selected field journals — live at [econ-papers-terminal.app](https://econ-papers-terminal.app). It stores source links and metadata only; it does not download or store PDFs. See [CONTRIBUTING.md](CONTRIBUTING.md) for contributor guidelines and [docs/ingestion-strategy.md](docs/ingestion-strategy.md) for catalog refresh and deployment details.
 
-The app shows recent papers from NBER, World Bank Policy Research Working Papers, CEPR, top-five economics journals, AEA field journals, and selected field journals. It stores source links and metadata only; it does not download or store PDFs.
+## Quick start
+
+Requires Node 24 ([`.nvmrc`](.nvmrc)).
+
+```bash
+nvm use
+npm ci
+npm run doctor
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Common tasks
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local Next.js dev server at `http://localhost:3000` |
+| `npm run doctor` | Check Node version, installed dependencies, generated files, catalog age, and port 3000 |
+| `npm test` | Run unit and invariant tests (`scripts/test/*.test.mjs`) |
+| `npm run validate` | Run the full CI gate (lint, typecheck, tests, build, bundle check, catalog invariants) |
+| `node scripts/regenerate-artifacts.mjs` | Rebuild derived artifacts offline from committed files without network calls |
+| `npm run refresh` | Run `ingest:deep` and print a summary; hits public APIs and rewrites committed files |
 
 ## Current Scope
 
@@ -15,15 +37,6 @@ The app shows recent papers from NBER, World Bank Policy Research Working Papers
 - Browser-local saved papers
 - Canonical paper dossiers with multiple versions when DOI/title-author matches are detected
 - Source monitor at `/sources`
-
-## Development
-
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
 
 ## Ingestion
 
