@@ -5,6 +5,7 @@ import { compileTaggingRules } from "../lib/ingest-core.mjs";
 import {
   retagPapers,
   hasInformativeText,
+  ingestNber,
   ingestTopJournal,
   mapTopJournalItem,
   mapWpsDocument,
@@ -25,6 +26,7 @@ const rules = compileTaggingRules(
 );
 const informative = "We study how household income affects educational attainment using detailed administrative records.";
 const paper = { id: "paper-1", title: "Education and income", abstract: "", sourceNote: "Metadata.", identifiers: { doi: "10.1234/example" } };
+const daysAgo = (days) => new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
 
 test("Crossref fixture preserves identifiers, date, tags, and version", () => {
   const { paper: mapped } = mapTopJournalItem({ ...fixtures.crossref, rules });
@@ -65,6 +67,59 @@ test("journal ingest keeps article mappings and skips abstract lookup for front 
   assert.deepEqual(result.papers, [mapTopJournalItem({ item: article, source, journalTitle, abstract: informative, rules }).paper]);
   assert.equal(result.rawRecords[1].title, "Front Matter");
   assert.equal(result.rawRecords[1].abstract, "");
+});
+
+test("journal ingest uses a settled abstract by DOI, gives Crossref priority, and refetches at 30 days", async (t) => {
+  const [first, second, third] = ["settled", "crossref", "recent"].map((name) => ({
+    ...fixtures.crossref.item, DOI: `10.1257/${name}`, abstract: name === "crossref" ? informative : undefined,
+  }));
+  const previousAbstract = "This earlier study measures the educational outcomes of students with access to a new tutoring program.";
+  const previous = {
+    byId: new Map([["aer-10-1257-crossref", { firstSeen: daysAgo(31), abstract: previousAbstract }]]),
+    byDoi: new Map([
+      [first.DOI, { firstSeen: daysAgo(31), abstract: previousAbstract }],
+      [third.DOI, { firstSeen: daysAgo(30), abstract: previousAbstract }],
+    ]),
+  };
+  const fetch = t.mock.method(globalThis, "fetch", async (url) => new URL(url).hostname === "api.crossref.org"
+    ? Response.json({ message: { items: [first, second, third] } })
+    : Response.json({ abstract_inverted_index: Object.fromEntries(informative.split(" ").map((word, index) => [word, [index]])) }));
+
+  const result = await ingestTopJournal({ source: "AER", title: "American Economic Review", issn: "0002-8282" }, previous);
+
+  assert.deepEqual(result.papers.map(p => p.abstract), [previousAbstract, informative, informative]);
+  assert.equal(fetch.mock.callCount(), 2);
+  assert.match(fetch.mock.calls[1].arguments[0], /recent$/);
+});
+
+test("settled NBER papers reuse their raw detail fields and keep the listing fields current", async (t) => {
+  const oldDetails = {
+    sourceId: "w20", title: "Detail-page title", authors: ["Detail author"], date: "2026-01-23",
+    doi: "10.3386/w20", pdfUrl: "https://www.nber.org/papers/w20.pdf", abstract: informative, detailStatus: "ok",
+  };
+  const items = ["w20", "w21"].map(sourceId => ({
+    url: `/papers/${sourceId}`, title: "Current listing title", authors: ["Current listing author"],
+    displaydate: "February 2026", newthisweek: true, abstract: "Current listing abstract",
+  }));
+  const previous = { papers: [
+    { firstSeen: daysAgo(31), versions: [{ source: "NBER", sourceId: "w20" }, { source: "AER" }] },
+    { firstSeen: daysAgo(30), versions: [{ source: "NBER", sourceId: "w21" }] },
+  ] };
+  const fetch = t.mock.method(globalThis, "fetch", async url => url.includes("/api/")
+    ? Response.json({ results: items, totalResults: 2 })
+    : new Response('<meta name="citation_title" content="Fresh detail-page title">'));
+
+  const { papers, rawRecords } = await ingestNber(previous, [oldDetails, { ...oldDetails, sourceId: "w21" }]);
+
+  assert.equal(fetch.mock.callCount(), 2);
+  assert.match(fetch.mock.calls[1].arguments[0], /w21$/);
+  assert.deepEqual(rawRecords[0], {
+    ...oldDetails, source: "NBER", detailError: null,
+    displayDate: "February 2026", url: "https://www.nber.org/papers/w20", newThisWeek: true,
+  });
+  assert.ok(papers[0].reasonChips.includes("New"));
+  assert.ok(papers[0].reasonChips.includes("PDF link"));
+  assert.equal(papers[1].title, "Fresh detail-page title");
 });
 
 test("WPS fixture preserves source metadata and tags", () => {
