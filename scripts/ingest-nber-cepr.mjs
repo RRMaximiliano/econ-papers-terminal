@@ -321,7 +321,7 @@ export function hasInformativeText(value = "", title = "") {
 const openAlexAbstractCache = new Map();
 const openAlexTitleAbstractCache = new Map();
 const nberTitleAbstractCache = new Map();
-const repecAbstractCache = new Map();
+const repecPageCache = new Map();
 const elsevierAbstractCache = new Map();
 
 function openAlexWorkUrl(doi) {
@@ -707,33 +707,32 @@ export async function fetchRepecPageAbstract(url, extractor, onStatus = () => {}
   return "";
 }
 
+async function fetchRepecMetadata(url, onStatus) {
+  if (repecPageCache.has(url)) return repecPageCache.get(url);
+
+  const extractAbstract = new URL(url).hostname === "econpapers.repec.org"
+    ? extractEconPapersAbstract : extractIdeasAbstract;
+  const page = await fetchRepecPageAbstract(url, (html) => ({
+    abstract: extractAbstract(html),
+    jelCodes: extractIdeasJel(html),
+  }), onStatus);
+  if (page) repecPageCache.set(url, page);
+  return page;
+}
+
 async function fetchRepecAbstract({ source, item, title }) {
   const url = repecUrlFromCrossrefItem(source, item);
-  if (url) crossrefJelUrls.set(normalizeDoi(item.DOI), url);
 
   if (!url) {
     return "";
   }
 
-  if (repecAbstractCache.has(url)) {
-    return repecAbstractCache.get(url);
-  }
+  const page = await fetchRepecMetadata(url);
+  if (hasInformativeText(page?.abstract, title)) return page.abstract;
 
-  try {
-    let abstract = await fetchRepecPageAbstract(url, extractIdeasAbstract);
-
-    if (!hasInformativeText(abstract, title)) {
-      const mirrorUrl = econPapersMirrorUrl(url);
-      abstract = mirrorUrl ? await fetchRepecPageAbstract(mirrorUrl, extractEconPapersAbstract) : "";
-    }
-
-    const informativeAbstract = hasInformativeText(abstract, title) ? abstract : "";
-    repecAbstractCache.set(url, informativeAbstract);
-    return informativeAbstract;
-  } catch {
-    repecAbstractCache.set(url, "");
-    return "";
-  }
+  const mirrorUrl = econPapersMirrorUrl(url);
+  const mirror = mirrorUrl ? await fetchRepecMetadata(mirrorUrl) : "";
+  return hasInformativeText(mirror?.abstract, title) ? mirror.abstract : "";
 }
 
 async function resolveJournalAbstract({ crossrefAbstract, doi, item, source, title, authors }) {
@@ -1484,19 +1483,18 @@ export async function enrichJel(papers, { limit = Number(process.env.JEL_FETCH_L
     }
   };
   const fetchCodes = async url => {
+    if (repecPageCache.has(url)) return repecPageCache.get(url).jelCodes;
     if (requests >= limit) return [];
     await sleep(350);
     requests++;
-    const codes = await fetchRepecPageAbstract(url, extractIdeasJel, status);
-    return Array.isArray(codes) ? codes : [];
+    const page = await fetchRepecMetadata(url, status);
+    return page?.jelCodes ?? [];
   };
   try {
     for (const paper of [...papers].sort((a, b) => b.date.localeCompare(a.date))) {
       if (paper.jelCodes.length) continue;
       for (const url of [...new Set([...ideasUrlsForPaper(paper), crossrefJelUrls.get(normalizeDoi(paper.identifiers?.doi))].filter(Boolean))]) {
-        let codes = await fetchCodes(url);
-        const mirror = econPapersMirrorUrl(url);
-        if (!codes.length && mirror) codes = await fetchCodes(mirror);
+        const codes = await fetchCodes(url);
         if (codes.length) {
           paper.jelCodes = codes;
           paper.jelSource = "repec";
@@ -1504,7 +1502,6 @@ export async function enrichJel(papers, { limit = Number(process.env.JEL_FETCH_L
           break;
         }
       }
-      if (requests >= limit) break;
     }
   } catch (error) {
     stopped = error.message;
@@ -1587,6 +1584,7 @@ export function applyAbstractOverrides(papers, overrides) {
 
 export async function main() {
   ingestMetrics.reset();
+  repecPageCache.clear();
   let previousCatalog = null;
   let abstractOverrides = [];
 
