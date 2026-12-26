@@ -1100,13 +1100,25 @@ function settledNberDetails(previousCatalog, previousRecords) {
   return detailsBySourceId;
 }
 
+async function mapWithConcurrency(items, concurrency, map) {
+  const results = new Array(items.length);
+  let nextIndex = 0;
+
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+    while (nextIndex < items.length) {
+      const index = nextIndex++;
+      results[index] = await map(items[index]);
+    }
+  }));
+
+  return results;
+}
+
 export async function ingestNber(previousCatalog, previousRecords = []) {
   const data = await fetchJson(NBER_URL);
-  const papers = [];
-  const rawRecords = [];
   const settled = settledNberDetails(previousCatalog, previousRecords);
 
-  for (const item of data.results) {
+  const records = await mapWithConcurrency(data.results, 4, async (item) => {
     const listingUrl = new URL(item.url, "https://www.nber.org").toString();
     const sourceId = item.url.split("/").pop();
     const previousDetails = settled.get(sourceId);
@@ -1121,14 +1133,14 @@ export async function ingestNber(previousCatalog, previousRecords = []) {
       }
     }
 
-    const { rawRecord, paper } = mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailError, previousDetails, rules: getRules() });
-    rawRecords.push(rawRecord);
-    if (paper) {
-      papers.push(paper);
-    }
-  }
+    return mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailError, previousDetails, rules: getRules() });
+  });
 
-  return { papers, rawRecords, totalResults: data.totalResults };
+  return {
+    papers: records.map(({ paper }) => paper).filter(Boolean),
+    rawRecords: records.map(({ rawRecord }) => rawRecord),
+    totalResults: data.totalResults,
+  };
 }
 
 export function mapWpsDocument({ item, rules }) {

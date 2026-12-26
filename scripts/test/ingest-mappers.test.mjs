@@ -7,6 +7,7 @@ import {
   hasInformativeText,
   ingestNber,
   ingestTopJournal,
+  mapNberRecord,
   mapTopJournalItem,
   mapWpsDocument,
   dedupeWpsDocuments,
@@ -123,6 +124,48 @@ test("settled NBER papers reuse their raw detail fields and keep the listing fie
   assert.ok(papers[0].reasonChips.includes("New"));
   assert.ok(papers[0].reasonChips.includes("PDF link"));
   assert.equal(papers[1].title, "Fresh detail-page title");
+});
+
+test("NBER fetches at most four details concurrently and returns sequential mapper output", async (t) => {
+  const items = Array.from({ length: 5 }, (_, index) => ({
+    url: `/papers/w${index}`, title: `Listing ${index}`, authors: ["Listing author"],
+    displaydate: "February 2026", abstract: informative,
+  }));
+  const detailHtml = items.map((_, index) => `<meta name="citation_title" content="Detail ${index}">`);
+  const startedFour = Promise.withResolvers();
+  const startedFifth = Promise.withResolvers();
+  const releases = items.map(() => Promise.withResolvers());
+  const started = [];
+  let inFlight = 0;
+  let maxInFlight = 0;
+  t.mock.method(globalThis, "fetch", async url => {
+    if (url.includes("/api/")) return Response.json({ results: items, totalResults: items.length });
+    const index = Number(url.split("w").at(-1));
+    started.push(index);
+    inFlight++;
+    maxInFlight = Math.max(maxInFlight, inFlight);
+    if (started.length === 4) startedFour.resolve();
+    if (started.length === 5) startedFifth.resolve();
+    await releases[index].promise;
+    inFlight--;
+    return index === 2 ? new Response(null, { status: 503 }) : new Response(detailHtml[index]);
+  });
+
+  const ingest = ingestNber();
+  await startedFour.promise;
+  assert.deepEqual(started, [0, 1, 2, 3]);
+  releases[3].resolve();
+  await startedFifth.promise;
+  for (const release of releases.toReversed()) release.resolve();
+  const { papers, rawRecords } = await ingest;
+
+  const sequential = items.map((item, index) => mapNberRecord({
+    item, listingUrl: `https://www.nber.org${item.url}`, sourceId: `w${index}`, rules,
+    detailHtml: index === 2 ? "" : detailHtml[index], detailError: index === 2 ? "503 " : null,
+  }));
+  assert.equal(maxInFlight, 4);
+  assert.deepEqual(papers, sequential.map(({ paper }) => paper));
+  assert.deepEqual(rawRecords, sequential.map(({ rawRecord }) => rawRecord));
 });
 
 test("WPS fixture preserves source metadata and tags", () => {
