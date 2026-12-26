@@ -1,4 +1,5 @@
 import { HugeiconsIcon, type HugeiconsIconProps, type IconSvgElement } from "@hugeicons/react";
+import { createElement } from "react";
 import {
   Activity01Icon,
   ArrowDown01Icon,
@@ -39,6 +40,51 @@ function icon(svg: IconSvgElement, name: string): Icon {
   const Component: Icon = (props) => <HugeiconsIcon icon={svg} aria-hidden="true" {...props} />;
   Component.displayName = name;
   return Component;
+}
+
+const paperRowIcons = {
+  calendar: Calendar03Icon,
+  star: StarIcon,
+  file: File02Icon,
+  "arrow-up-right": ArrowUpRight01Icon,
+};
+
+export function PaperRowIconSprite() {
+  return (
+    <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+      {Object.entries(paperRowIcons).map(([name, paths]) => (
+        <symbol key={name} id={`icon-${name}`} viewBox="0 0 24 24">
+          {paths.map(([tag, attrs]) => createElement(tag, { ...attrs, strokeWidth: undefined }))}
+        </symbol>
+      ))}
+    </svg>
+  );
+}
+
+type PaperRowIconProps = Pick<IconProps, "className" | "fill" | "size" | "strokeWidth"> & {
+  name: keyof typeof paperRowIcons;
+};
+
+export function PaperRowIcon({
+  name,
+  className,
+  fill = "none",
+  size = 24,
+  strokeWidth = 1.5,
+}: PaperRowIconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill={fill}
+      strokeWidth={strokeWidth}
+    >
+      <use href={`#icon-${name}`} />
+    </svg>
+  );
 }
 
 export const Activity = icon(Activity01Icon, "Activity");

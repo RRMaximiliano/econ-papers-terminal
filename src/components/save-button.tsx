@@ -2,7 +2,7 @@
 
 import { safeGetItem, safeSetItem } from "@/lib/safe-storage";
 
-import { Star } from "@/components/icons";
+import { PaperRowIcon, Star } from "@/components/icons";
 import { useSyncExternalStore } from "react";
 
 export const savedPapersStorageKey = "econ-papers-terminal:saved";
@@ -91,9 +91,14 @@ function subscribeSaved(callback: () => void) {
   };
 }
 
-export function SaveButton({ paperId }: { paperId: string }) {
+export function SaveButton({ paperId, paperRow = false }: { paperId: string; paperRow?: boolean }) {
   const snapshot = useSyncExternalStore(subscribeSaved, getSavedSnapshot, () => "[]");
   const saved = parseSaved(snapshot).has(paperId);
+  const starProps = {
+    className: "h-3.5 w-3.5",
+    fill: saved ? "currentColor" : "none",
+    strokeWidth: 1.8,
+  };
 
   function toggleSaved() {
     const next = readSaved();
@@ -115,11 +120,7 @@ export function SaveButton({ paperId }: { paperId: string }) {
       aria-label={saved ? "Remove saved paper" : "Save paper"}
       title={saved ? "Remove saved paper" : "Save paper"}
     >
-      <Star
-        className="h-3.5 w-3.5"
-        fill={saved ? "currentColor" : "none"}
-        strokeWidth={1.8}
-      />
+      {paperRow ? <PaperRowIcon name="star" {...starProps} /> : <Star {...starProps} />}
     </button>
   );
 }

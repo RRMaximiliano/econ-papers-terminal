@@ -54,6 +54,7 @@ Generated files and their readers:
 - `src/generated/paper-ids.json` — `src/proxy.ts` paper route allowlist.
 - `src/generated/archive.json` — archived paper resolution in `src/lib/catalog-meta.ts`.
 - `src/generated/aliases.json` — old-id resolution in `src/lib/catalog-meta.ts`.
+- `src/generated/asset-versions.json` — content hashes used to version browser JSON requests.
 - `public/generated/list-catalog.json` — cached browser list loader in `src/lib/client-data.ts`.
 - `public/generated/abstracts.json` — cached browser abstract loader in `src/lib/client-data.ts`.
 - `public/generated/archive.json` — browser archive/alias loader used by Saved.

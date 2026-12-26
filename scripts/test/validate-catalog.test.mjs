@@ -1,6 +1,7 @@
 import { toListItem, toAbstractsMap, catalogStats } from '../lib/artifacts.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, mkdtempSync, writeFileSync, rmSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -22,9 +23,19 @@ function validate(current, baseline, flags = [], companions = {}) {
     const dataDir = join(dir, 'data/generated');
     for (const folder of [generated, publicDir, dataDir]) mkdirSync(folder, { recursive: true });
     const path = join(generated, 'catalog.json');
-    writeFileSync(join(publicDir, 'list-catalog.json'), JSON.stringify(current.papers.map(toListItem)));
+    const publicFiles = {
+      'list-catalog': current.papers.map(toListItem),
+      abstracts: toAbstractsMap(current.papers),
+      archive: { aliases: companions.aliases ?? {}, papers: companions.archive?.papers ?? [] },
+    };
+    const assetVersions = {};
+    for (const [name, value] of Object.entries(publicFiles)) {
+      const bytes = JSON.stringify(value);
+      writeFileSync(join(publicDir, `${name}.json`), bytes);
+      assetVersions[name] = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+    }
+    writeFileSync(join(generated, 'asset-versions.json'), JSON.stringify({ ...assetVersions, ...companions.assetVersions }));
     writeFileSync(join(generated, 'feed-initial.json'), JSON.stringify(companions.initial ?? current.papers.slice(0, 80).map(toListItem)));
-    writeFileSync(join(publicDir, 'abstracts.json'), JSON.stringify(toAbstractsMap(current.papers)));
     writeFileSync(join(generated, 'catalog-stats.json'), JSON.stringify(catalogStats(current.papers, current.canonicalization)));
     writeFileSync(join(dataDir, 'source-snapshot.json'), '{}');
     writeFileSync(path, JSON.stringify(current));
@@ -108,4 +119,10 @@ test('validator rejects an incorrect initial feed', () => {
  const result = validate(makeCatalog(), null, [], { initial: [] });
  assert.equal(result.status, 1, result.output);
  assert.match(result.output, /Check 24:/);
+});
+
+test('validator rejects a stale public asset version', () => {
+ const result = validate(makeCatalog(), null, [], { assetVersions: { archive: '000000000000' } });
+ assert.equal(result.status, 1, result.output);
+ assert.match(result.output, /Check 28: asset version for public\/generated\/archive\.json differs/);
 });
