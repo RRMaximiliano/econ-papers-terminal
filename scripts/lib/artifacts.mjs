@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { mkdir, writeFile, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -56,13 +57,22 @@ export async function writeArtifacts({ catalog, snapshot, archive, aliases, root
     'src/generated/feed-initial.json': catalog.papers.slice(0, 80).map(toListItem),
     'src/generated/catalog-stats.json': catalogStats(catalog.papers, catalog.canonicalization),
     'data/generated/source-snapshot.json': snapshot,
-    'public/generated/list-catalog.json': catalog.papers.map(toListItem),
-    'public/generated/abstracts.json': toAbstractsMap(catalog.papers),
     'src/generated/archive.json': archive,
     'src/generated/aliases.json': aliases,
     'src/generated/paper-ids.json': paperIdsFromCatalog(catalog, archive, aliases),
-    'public/generated/archive.json': { aliases, papers: archive.papers },
   };
   for (const [path, value] of Object.entries(files)) await writeFile(join(root, path), JSON.stringify(value) + (path === 'src/generated/catalog.json' || path === 'data/generated/source-snapshot.json' ? '' : '\n'));
+  const publicFiles = {
+    'list-catalog': catalog.papers.map(toListItem),
+    abstracts: toAbstractsMap(catalog.papers),
+    archive: { aliases, papers: archive.papers },
+  };
+  const assetVersions = {};
+  for (const [name, value] of Object.entries(publicFiles)) {
+    const bytes = Buffer.from(JSON.stringify(value) + '\n');
+    await writeFile(join(root, 'public/generated', `${name}.json`), bytes);
+    assetVersions[name] = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+  }
+  await writeFile(join(root, 'src/generated/asset-versions.json'), JSON.stringify(assetVersions) + '\n');
   for (const name of ['command-catalog.json', 'game-catalog.json', 'source-snapshot.json']) await rm(join(root, 'public/generated', name), { force: true });
 }

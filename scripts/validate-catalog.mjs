@@ -7,6 +7,7 @@ import { isDeepStrictEqual } from "node:util";
  */
 
 import { paperIdsFromCatalog } from "./lib/paper-ids.mjs";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -305,4 +306,17 @@ for (const [id, relatedIds] of Object.entries(related)) {
   }
 }
 pass('Check 24: related keys match catalog ids; targets exist and exclude self');
+
+const assetVersions = await readArtifact('src/generated/asset-versions.json');
+const versionedAssets = ['list-catalog', 'abstracts', 'archive'];
+if (!isDeepStrictEqual(Object.keys(assetVersions ?? {}).sort(), [...versionedAssets].sort())) {
+  fail('Check 28: asset versions must cover exactly the public list, abstracts, and archive');
+}
+for (const name of versionedAssets) {
+  const path = `public/generated/${name}.json`;
+  const bytes = await readFile(join(root, path)).catch(error => fail(`Check 28: Cannot read ${path}: ${error.message}`));
+  const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+  if (assetVersions[name] !== hash) fail(`Check 28: asset version for ${path} differs from its content hash`);
+}
+pass('Check 28: asset versions match the public JSON bytes');
 console.log("\nAll catalog invariants passed.");
