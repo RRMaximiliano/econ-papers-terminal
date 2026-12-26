@@ -7,6 +7,7 @@ import { updateArchive } from "./lib/archive.mjs";
 import { carryForwardPapers, degradedSourceEntries } from "./lib/carry-forward.mjs";
 import { fetchedStatus, journalStatus } from "./lib/source-status.mjs";
 import { recountPublished } from "./lib/published-metrics.mjs";
+import { createIngestMetrics, reportIngestMetrics } from "./lib/ingest-metrics.mjs";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { readFile } from "node:fs/promises";
@@ -43,6 +44,7 @@ const OPENALEX_MAILTO = process.env.OPENALEX_MAILTO ?? "";
 const ELSEVIER_API_KEY = process.env.ELSEVIER_API_KEY ?? "";
 const TODAY = new Date().toISOString().slice(0, 10);
 const FETCH_TIMEOUT_MS = Number(process.env.FETCH_TIMEOUT_MS ?? 20000);
+const ingestMetrics = createIngestMetrics();
 const missingAbstractPatterns = [
   /^Crossref metadata did not include an abstract/i,
   /^No abstract available/i,
@@ -675,7 +677,7 @@ export async function fetchRepecPageAbstract(url, extractor, onStatus = () => {}
           accept: "text/html,*/*;q=0.5",
           "user-agent": "Mozilla/5.0 econ-papers-terminal/0.1 (+local prototype)",
         },
-      });
+      }, attempt > 0);
 
       onStatus(response.status);
       if (response.status === 404) {
@@ -779,7 +781,7 @@ async function fetchJson(url) {
           accept: "application/json,text/html;q=0.8,*/*;q=0.5",
           "user-agent": "econ-papers-terminal/0.1 (+local prototype)",
         },
-      });
+      }, attempt > 0);
     } catch (error) {
       if (attempt < 4) {
         await sleep(1200 * (attempt + 1));
@@ -848,14 +850,14 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function fetchWithTimeout(url, options = {}) {
+async function fetchWithTimeout(url, options = {}, retry = false) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
 
   try {
-    return await fetch(url, {
-      ...options,
-      signal: controller.signal,
+    return await ingestMetrics.request(url, {
+      retry,
+      fetchResponse: () => fetch(url, { ...options, signal: controller.signal }),
     });
   } catch (error) {
     if (error?.name === "AbortError") {
@@ -1585,6 +1587,7 @@ export function applyAbstractOverrides(papers, overrides) {
 }
 
 export async function main() {
+  ingestMetrics.reset();
   let previousCatalog = null;
   let abstractOverrides = [];
 
@@ -1651,7 +1654,7 @@ export async function main() {
   let ceprPapers = [];
 
   try {
-    const nber = await ingestNber();
+    const nber = await ingestMetrics.phase("NBER", ingestNber);
     nberPapers = nber.papers;
     snapshot.sources.nber.records = nber.rawRecords;
     snapshot.sources.nber.totalResults = nber.totalResults;
@@ -1662,7 +1665,7 @@ export async function main() {
   }
 
   try {
-    const wps = await ingestWps();
+    const wps = await ingestMetrics.phase("WPS", ingestWps);
     wpsPapers = wps.papers;
     snapshot.sources.wps.records = wps.rawRecords;
     snapshot.sources.wps.totalResults = wps.totalResults;
@@ -1673,7 +1676,7 @@ export async function main() {
   }
 
   try {
-    const topJournals = await ingestTopJournals();
+    const topJournals = await ingestMetrics.phase("Top journals", ingestTopJournals);
     topJournalPapers = topJournals.papers;
     snapshot.sources.topJournals.records = topJournals.records;
     snapshot.sources.topJournals.journals = topJournals.journals;
@@ -1684,7 +1687,7 @@ export async function main() {
   }
 
   try {
-    const cepr = await ingestCepr();
+    const cepr = await ingestMetrics.phase("CEPR", ingestCepr);
     ceprPapers = cepr.papers;
     snapshot.sources.cepr.records = cepr.rawRecords;
     snapshot.sources.cepr.totalResults = cepr.totalResults;
@@ -1714,7 +1717,7 @@ export async function main() {
 
   const stable = assignStableIds({ papers: preservedPapers, previous: { catalog: previousCatalog, archive: previousArchive, aliases: previousAliases } });
   const retaggedPapers = preservePreviousJel(retagPapers(stable.papers, getRules()), previousCatalog);
-  await enrichJel(retaggedPapers);
+  const jelResult = await ingestMetrics.phase("JEL", () => enrichJel(retaggedPapers));
   const updatedArchive = updateArchive({ previousArchive, previousCatalog, currentPapers: retaggedPapers, aliases: stable.aliases });
   const linked = linkArchivedVersions({ papers: retaggedPapers, archive: updatedArchive, aliases: stable.aliases });
   const { archive } = linked;
@@ -1729,11 +1732,12 @@ export async function main() {
     sourceStatus: snapshot.sources,
     canonicalization: publishedMetrics,
   };
-  await writeArtifacts({ catalog, snapshot, archive, aliases });
+  await ingestMetrics.phase("Artifact write", () => writeArtifacts({ catalog, snapshot, archive, aliases }));
 
   console.log(
     `Wrote catalog: ${publishedMetrics.canonicalRecords} canonical papers from ${publishedMetrics.sourceRecords} source records (${publishedMetrics.mergedRecords} merged); CEPR ${snapshot.sources.cepr.status} (${ceprPapers.length} visible)`,
   );
+  await reportIngestMetrics(ingestMetrics, jelResult);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
