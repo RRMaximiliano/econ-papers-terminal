@@ -68,7 +68,7 @@ Discovery sources are curated:
 
 OpenAlex enriches missing abstracts through DOI and title lookup; it does not discover papers. Optional Elsevier enrichment requires `ELSEVIER_API_KEY`. CEPR's local fixtures are a fallback when no previous catalog is available after an RSS error; otherwise prior CEPR papers are carried forward.
 
-The refresh workflow currently passes neither `OPENALEX_MAILTO` nor `ELSEVIER_API_KEY` to ingestion. OpenAlex lookup still runs without an email; Elsevier enrichment does not run without its key. Adding `OPENALEX_MAILTO` as a repository secret or variable and explicitly passing it to the ingest step is optional. Wiring either setting is a maintainer decision; simply defining a repository secret does not expose it to the script.
+The refresh workflow passes the optional `OPENALEX_MAILTO` and `ELSEVIER_API_KEY` repository secrets to ingestion. Empty values are treated as unset. OpenAlex lookups work without an email address, and supplying an Elsevier key enables Elsevier enrichment.
 
 ## Production Deployment
 

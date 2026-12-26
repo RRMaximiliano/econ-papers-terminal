@@ -49,7 +49,7 @@ Generated files and their readers:
 
 All `npm run ingest*` commands rewrite committed files. `ingest:quick` and `ingest:full` are smaller samples that may fail catalog minimums. Run `npm run summary` to inspect counts. Rebuild derived artifacts without network ingestion with `node scripts/regenerate-artifacts.mjs`.
 
-See `.env.example` for environment variables. CEPR uses its official Discussion Papers RSS feed; local fixtures are an error fallback only when no previous catalog exists. OpenAlex fills missing abstracts through DOI/title lookup, not discovery. The refresh workflow passes neither enrichment variable; OpenAlex works without email and Elsevier requires its key.
+See `.env.example` for environment variables. CEPR uses its official Discussion Papers RSS feed; local fixtures are an error fallback only when no previous catalog exists. OpenAlex fills missing abstracts through DOI/title lookup, not discovery. The refresh workflow reads the optional `OPENALEX_MAILTO` and `ELSEVIER_API_KEY` repository secrets. OpenAlex works without email, and Elsevier requires its key.
 
 V1 commits generated artifacts and renders paper pages on first visit. See [docs/ingestion-strategy.md](docs/ingestion-strategy.md) for refresh gates, aliases, archives, and deployment settings.
 
