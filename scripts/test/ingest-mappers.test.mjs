@@ -5,6 +5,7 @@ import { compileTaggingRules } from "../lib/ingest-core.mjs";
 import {
   retagPapers,
   hasInformativeText,
+  ingestTopJournal,
   mapTopJournalItem,
   mapWpsDocument,
   dedupeWpsDocuments,
@@ -48,6 +49,22 @@ test("Crossref Front Matter retains raw metadata but filters paper", () => {
   });
   assert.equal(result.paper, null);
   assert.equal(result.rawRecord.title, "Front Matter");
+});
+
+test("journal ingest keeps article mappings and skips abstract lookup for front matter", async (t) => {
+  const { item, source, journalTitle } = fixtures.crossref;
+  const article = { ...item, abstract: informative };
+  const frontMatter = { ...item, title: ["Front Matter"], abstract: undefined };
+  const fetch = t.mock.method(globalThis, "fetch", async () => Response.json({
+    message: { items: [article, frontMatter], "total-results": 2 },
+  }));
+
+  const result = await ingestTopJournal({ source, title: journalTitle, issn: "0002-8282" });
+
+  assert.equal(fetch.mock.callCount(), 1);
+  assert.deepEqual(result.papers, [mapTopJournalItem({ item: article, source, journalTitle, abstract: informative, rules }).paper]);
+  assert.equal(result.rawRecords[1].title, "Front Matter");
+  assert.equal(result.rawRecords[1].abstract, "");
 });
 
 test("WPS fixture preserves source metadata and tags", () => {

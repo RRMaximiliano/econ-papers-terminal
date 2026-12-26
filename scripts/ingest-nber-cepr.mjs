@@ -1375,7 +1375,7 @@ export function mapTopJournalItem({ item, source, journalTitle, abstract, rules,
   return { rawRecord, paper };
 }
 
-async function ingestTopJournal({ source, title: journalTitle, issn }) {
+export async function ingestTopJournal({ source, title: journalTitle, issn }) {
   const endpoint = `https://api.crossref.org/journals/${issn}/works?filter=type:journal-article,from-pub-date:${TOP_JOURNAL_FROM_DATE},until-pub-date:${TODAY}&sort=published&order=desc&rows=${TOP_JOURNAL_ROWS}`;
   const data = await fetchJson(endpoint);
   const papers = [];
@@ -1387,7 +1387,9 @@ async function ingestTopJournal({ source, title: journalTitle, issn }) {
     const date = parseCrossrefDate(item);
     const authors = crossrefAuthors(item.author);
     const doi = item.DOI;
-    const abstract = await resolveJournalAbstract({ crossrefAbstract, doi, item, source, title, authors });
+    const abstract = title && isResearchArticleCandidate(title)
+      ? await resolveJournalAbstract({ crossrefAbstract, doi, item, source, title, authors })
+      : "";
     const { rawRecord, paper } = mapTopJournalItem({ item, source, journalTitle, abstract, rules: getRules(), date });
     rawRecords.push(rawRecord);
     if (paper) {
