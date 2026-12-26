@@ -694,11 +694,8 @@ export async function fetchRepecPageAbstract(url, extractor, onStatus = () => {}
       }
 
       const html = await response.text();
-      const abstract = extractor(html);
-
-      if (abstract && (!Array.isArray(abstract) || abstract.length)) {
-        return abstract;
-      }
+      const value = extractor(html);
+      return value && (!Array.isArray(value) || value.length) ? value : "";
     } catch (error) {
       if (error.jelStop) throw error;
       // Retry transient source failures, then fall through to the next mirror.
