@@ -7,9 +7,10 @@ import { updateArchive } from "./lib/archive.mjs";
 import { carryForwardPapers, degradedSourceEntries } from "./lib/carry-forward.mjs";
 import { fetchedStatus, journalStatus } from "./lib/source-status.mjs";
 import { recountPublished } from "./lib/published-metrics.mjs";
+import { createIngestMetrics, reportIngestMetrics } from "./lib/ingest-metrics.mjs";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import {
   canonicalizePapers,
   compileTaggingRules,
@@ -40,9 +41,13 @@ const WPS_URL = `https://search.worldbank.org/api/v3/wds?format=json&fl=*&rows=$
 const TOP_JOURNAL_ROWS = Number(process.env.TOP_JOURNAL_ROWS ?? 40);
 const TOP_JOURNAL_FROM_DATE = process.env.TOP_JOURNAL_FROM_DATE ?? "2025-01-01";
 const OPENALEX_MAILTO = process.env.OPENALEX_MAILTO ?? "";
+const OPENALEX_MAILTO_PARAM = OPENALEX_MAILTO ? `mailto=${encodeURIComponent(OPENALEX_MAILTO)}` : "";
 const ELSEVIER_API_KEY = process.env.ELSEVIER_API_KEY ?? "";
 const TODAY = new Date().toISOString().slice(0, 10);
+const DAY_MS = 24 * 60 * 60 * 1000;
+const SETTLED_CUTOFF = Date.parse(TODAY) - Number(process.env.SETTLED_DAYS ?? 30) * DAY_MS;
 const FETCH_TIMEOUT_MS = Number(process.env.FETCH_TIMEOUT_MS ?? 20000);
+const ingestMetrics = createIngestMetrics();
 const missingAbstractPatterns = [
   /^Crossref metadata did not include an abstract/i,
   /^No abstract available/i,
@@ -316,14 +321,18 @@ export function hasInformativeText(value = "", title = "") {
   return !missingAbstractPatterns.some((pattern) => pattern.test(text));
 }
 
+function isSettled(paper) {
+  return Date.parse(paper?.firstSeen) < SETTLED_CUTOFF;
+}
+
 const openAlexAbstractCache = new Map();
 const openAlexTitleAbstractCache = new Map();
 const nberTitleAbstractCache = new Map();
-const repecAbstractCache = new Map();
+const repecPageCache = new Map();
 const elsevierAbstractCache = new Map();
 
 function openAlexWorkUrl(doi) {
-  const params = OPENALEX_MAILTO ? `?mailto=${encodeURIComponent(OPENALEX_MAILTO)}` : "";
+  const params = OPENALEX_MAILTO_PARAM ? `?${OPENALEX_MAILTO_PARAM}` : "";
   return `https://api.openalex.org/works/doi:${encodeURIComponent(doi)}${params}`;
 }
 
@@ -448,6 +457,34 @@ async function fetchOpenAlexAbstract(doi) {
   } catch {
     openAlexAbstractCache.set(normalizedDoi, "");
     return "";
+  }
+}
+
+async function prefetchOpenAlexAbstracts(dois) {
+  // DOIs containing OpenAlex filter syntax use the existing single-work lookup.
+  const pending = unique(dois.map(normalizeDoi)).filter(doi =>
+    /^10\.\d+\/[a-z0-9./_()-]+$/.test(doi) && !openAlexAbstractCache.has(doi));
+
+  for (let start = 0; start < pending.length; start += 50) {
+    const batch = new Set(pending.slice(start, start + 50));
+    const params = new URLSearchParams({
+      filter: `doi:${[...batch].join("|")}`,
+      select: "doi,abstract_inverted_index",
+      "per-page": "50",
+    });
+    const mailto = OPENALEX_MAILTO_PARAM ? `&${OPENALEX_MAILTO_PARAM}` : "";
+
+    try {
+      const { results } = await fetchJson(`https://api.openalex.org/works?${params}${mailto}`);
+      for (const work of results) {
+        const doi = normalizeDoi(work.doi);
+        if (batch.has(doi) && !openAlexAbstractCache.has(doi)) {
+          openAlexAbstractCache.set(doi, abstractFromOpenAlexIndex(work.abstract_inverted_index));
+        }
+      }
+    } catch {
+      // Leave uncached DOIs for the usual per-work lookup.
+    }
   }
 }
 
@@ -675,7 +712,7 @@ export async function fetchRepecPageAbstract(url, extractor, onStatus = () => {}
           accept: "text/html,*/*;q=0.5",
           "user-agent": "Mozilla/5.0 econ-papers-terminal/0.1 (+local prototype)",
         },
-      });
+      }, attempt > 0);
 
       onStatus(response.status);
       if (response.status === 404) {
@@ -692,11 +729,8 @@ export async function fetchRepecPageAbstract(url, extractor, onStatus = () => {}
       }
 
       const html = await response.text();
-      const abstract = extractor(html);
-
-      if (abstract && (!Array.isArray(abstract) || abstract.length)) {
-        return abstract;
-      }
+      const value = extractor(html);
+      return value && (!Array.isArray(value) || value.length) ? value : "";
     } catch (error) {
       if (error.jelStop) throw error;
       // Retry transient source failures, then fall through to the next mirror.
@@ -708,40 +742,35 @@ export async function fetchRepecPageAbstract(url, extractor, onStatus = () => {}
   return "";
 }
 
+async function fetchRepecMetadata(url, onStatus) {
+  if (repecPageCache.has(url)) return repecPageCache.get(url);
+
+  const extractAbstract = new URL(url).hostname === "econpapers.repec.org"
+    ? extractEconPapersAbstract : extractIdeasAbstract;
+  const page = await fetchRepecPageAbstract(url, (html) => ({
+    abstract: extractAbstract(html),
+    jelCodes: extractIdeasJel(html),
+  }), onStatus);
+  if (page) repecPageCache.set(url, page);
+  return page;
+}
+
 async function fetchRepecAbstract({ source, item, title }) {
   const url = repecUrlFromCrossrefItem(source, item);
-  if (url) crossrefJelUrls.set(normalizeDoi(item.DOI), url);
 
   if (!url) {
     return "";
   }
 
-  if (repecAbstractCache.has(url)) {
-    return repecAbstractCache.get(url);
-  }
+  const page = await fetchRepecMetadata(url);
+  if (hasInformativeText(page?.abstract, title)) return page.abstract;
 
-  try {
-    let abstract = await fetchRepecPageAbstract(url, extractIdeasAbstract);
-
-    if (!hasInformativeText(abstract, title)) {
-      const mirrorUrl = econPapersMirrorUrl(url);
-      abstract = mirrorUrl ? await fetchRepecPageAbstract(mirrorUrl, extractEconPapersAbstract) : "";
-    }
-
-    const informativeAbstract = hasInformativeText(abstract, title) ? abstract : "";
-    repecAbstractCache.set(url, informativeAbstract);
-    return informativeAbstract;
-  } catch {
-    repecAbstractCache.set(url, "");
-    return "";
-  }
+  const mirrorUrl = econPapersMirrorUrl(url);
+  const mirror = mirrorUrl ? await fetchRepecMetadata(mirrorUrl) : "";
+  return hasInformativeText(mirror?.abstract, title) ? mirror.abstract : "";
 }
 
-async function resolveJournalAbstract({ crossrefAbstract, doi, item, source, title, authors }) {
-  if (hasInformativeText(crossrefAbstract, title)) {
-    return crossrefAbstract;
-  }
-
+async function resolveJournalAbstract({ doi, item, source, title, authors }) {
   const elsevierAbstract = await fetchElsevierAbstract({ doi, source, title });
 
   if (hasInformativeText(elsevierAbstract, title)) {
@@ -779,7 +808,7 @@ async function fetchJson(url) {
           accept: "application/json,text/html;q=0.8,*/*;q=0.5",
           "user-agent": "econ-papers-terminal/0.1 (+local prototype)",
         },
-      });
+      }, attempt > 0);
     } catch (error) {
       if (attempt < 4) {
         await sleep(1200 * (attempt + 1));
@@ -848,14 +877,14 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function fetchWithTimeout(url, options = {}) {
+async function fetchWithTimeout(url, options = {}, retry = false) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
 
   try {
-    return await fetch(url, {
-      ...options,
-      signal: controller.signal,
+    return await ingestMetrics.request(url, {
+      retry,
+      fetchResponse: () => fetch(url, { ...options, signal: controller.signal }),
     });
   } catch (error) {
     if (error?.name === "AbortError") {
@@ -962,14 +991,14 @@ export function isResearchArticleCandidate(title) {
   return !/^(?:index|(?:recent )?referees)(?:\s+to\s+volume\s+\d+)?[\s.,:;!–—-]*$/i.test(title.trim()) && !/^(front matter|back matter|erratum|errata|correction|corrigendum|annual reports?|report of the|volume contents|editorial board|introduction by the editor|editor's note|retraction)\b/i.test(title.trim());
 }
 
-export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailError, rules }) {
-  const title = stripHtml(extractMeta(detailHtml, "citation_title") || item.title);
-  const authors = extractAllMeta(detailHtml, "citation_author");
-  const publicationDate = extractMeta(detailHtml, "citation_publication_date");
-  const doi = extractMeta(detailHtml, "citation_doi");
-  const pdfUrl = sanitizeExternalUrl(extractMeta(detailHtml, "citation_pdf_url"));
-  const abstract = extractNberAbstract(detailHtml, item.abstract);
-  const date = parseDate(publicationDate, item.displaydate);
+export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailError, previousDetails, rules }) {
+  const title = previousDetails?.title ?? stripHtml(extractMeta(detailHtml, "citation_title") || item.title);
+  const detailAuthors = previousDetails?.authors ?? extractAllMeta(detailHtml, "citation_author");
+  const authors = detailAuthors.length ? detailAuthors : item.authors.map(stripHtml);
+  const date = previousDetails?.date ?? parseDate(extractMeta(detailHtml, "citation_publication_date"), item.displaydate);
+  const doi = previousDetails?.doi ?? extractMeta(detailHtml, "citation_doi");
+  const pdfUrl = previousDetails?.pdfUrl ?? sanitizeExternalUrl(extractMeta(detailHtml, "citation_pdf_url"));
+  const abstract = previousDetails?.abstract ?? extractNberAbstract(detailHtml, item.abstract);
   const text = `${title} ${abstract}`;
   const fields = tagWithRules(text, rules.fields);
   const methods = unique(tagWithRules(text, rules.methods));
@@ -982,7 +1011,7 @@ export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailEr
   const rawRecord = {
     source: "NBER",
     title,
-    authors: authors.length > 0 ? authors : item.authors.map(stripHtml),
+    authors,
     date,
     displayDate: item.displaydate,
     abstract,
@@ -1002,7 +1031,7 @@ export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailEr
   const paper = {
     id: `nber-${sourceId}`,
     title,
-    authors: authors.length > 0 ? authors : item.authors.map(stripHtml),
+    authors,
     year: Number(date.slice(0, 4)),
     date,
     abstract,
@@ -1026,7 +1055,7 @@ export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailEr
     identifiers: {
       doi: normalizeDoi(doi) || undefined,
       titleKey: titleKey(title),
-      firstAuthorKey: firstAuthorKey(authors.length > 0 ? authors : item.authors.map(stripHtml)),
+      firstAuthorKey: firstAuthorKey(authors),
       sourceIds: [sourceId],
     },
     versions: [
@@ -1045,31 +1074,73 @@ export function mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailEr
   return { rawRecord, paper };
 }
 
-async function ingestNber() {
-  const data = await fetchJson(NBER_URL);
-  const papers = [];
-  const rawRecords = [];
+function settledNberDetails(previousCatalog, previousRecords) {
+  const rawBySourceId = new Map(previousRecords.map(record => [record.sourceId, record]));
+  const detailsBySourceId = new Map();
 
-  for (const item of data.results) {
-    const listingUrl = new URL(item.url, "https://www.nber.org").toString();
-    const sourceId = item.url.split("/").pop();
-    let detailHtml = "";
-    let detailError = null;
-
-    try {
-      detailHtml = await fetchText(listingUrl);
-    } catch (error) {
-      detailError = error.message;
-    }
-
-    const { rawRecord, paper } = mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailError, rules: getRules() });
-    rawRecords.push(rawRecord);
-    if (paper) {
-      papers.push(paper);
+  for (const paper of previousCatalog?.papers ?? []) {
+    if (!isSettled(paper)) continue;
+    for (const version of paper.versions.filter(version => version.source === "NBER")) {
+      const raw = rawBySourceId.get(version.sourceId);
+      if (raw?.detailStatus === "ok" && hasInformativeText(raw.abstract, raw.title)) {
+        detailsBySourceId.set(version.sourceId, raw);
+      } else if (paper.versions.length === 1 && hasInformativeText(paper.abstract, paper.title)) {
+        detailsBySourceId.set(version.sourceId, {
+          title: paper.title,
+          authors: paper.authors,
+          date: version.date,
+          doi: paper.identifiers?.doi ?? "",
+          pdfUrl: version.pdfUrl ?? "",
+          abstract: paper.abstract,
+        });
+      }
     }
   }
 
-  return { papers, rawRecords, totalResults: data.totalResults };
+  return detailsBySourceId;
+}
+
+async function mapWithConcurrency(items, concurrency, map) {
+  const results = new Array(items.length);
+  let nextIndex = 0;
+
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+    while (nextIndex < items.length) {
+      const index = nextIndex++;
+      results[index] = await map(items[index]);
+    }
+  }));
+
+  return results;
+}
+
+export async function ingestNber(previousCatalog, previousRecords = []) {
+  const data = await fetchJson(NBER_URL);
+  const settled = settledNberDetails(previousCatalog, previousRecords);
+
+  const records = await mapWithConcurrency(data.results, 4, async (item) => {
+    const listingUrl = new URL(item.url, "https://www.nber.org").toString();
+    const sourceId = item.url.split("/").pop();
+    const previousDetails = settled.get(sourceId);
+    let detailHtml = "";
+    let detailError = null;
+
+    if (!previousDetails) {
+      try {
+        detailHtml = await fetchText(listingUrl);
+      } catch (error) {
+        detailError = error.message;
+      }
+    }
+
+    return mapNberRecord({ item, listingUrl, sourceId, detailHtml, detailError, previousDetails, rules: getRules() });
+  });
+
+  return {
+    papers: records.map(({ paper }) => paper).filter(Boolean),
+    rawRecords: records.map(({ rawRecord }) => rawRecord),
+    totalResults: data.totalResults,
+  };
 }
 
 export function mapWpsDocument({ item, rules }) {
@@ -1294,6 +1365,13 @@ async function ingestCepr() {
   return { papers, rawRecords, totalResults: items.length };
 }
 
+function journalPaperId(source, doi, title) {
+  return `${source.toLowerCase()}-${String(doi ?? title)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")}`;
+}
+
 export function mapTopJournalItem({ item, source, journalTitle, abstract, rules, date = parseCrossrefDate(item) }) {
   const jelUrl = repecUrlFromCrossrefItem(source, item);
   if (jelUrl) crossrefJelUrls.set(normalizeDoi(item.DOI), jelUrl);
@@ -1329,10 +1407,7 @@ export function mapTopJournalItem({ item, source, journalTitle, abstract, rules,
   }
 
   const paper = {
-    id: `${source.toLowerCase()}-${String(doi ?? title)
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "")}`,
+    id: journalPaperId(source, doi, title),
     title,
     authors,
     year: Number(date.slice(0, 4)),
@@ -1376,19 +1451,31 @@ export function mapTopJournalItem({ item, source, journalTitle, abstract, rules,
   return { rawRecord, paper };
 }
 
-async function ingestTopJournal({ source, title: journalTitle, issn }) {
+export async function ingestTopJournal({ source, title: journalTitle, issn }, previous = previousCatalogLookup()) {
   const endpoint = `https://api.crossref.org/journals/${issn}/works?filter=type:journal-article,from-pub-date:${TOP_JOURNAL_FROM_DATE},until-pub-date:${TODAY}&sort=published&order=desc&rows=${TOP_JOURNAL_ROWS}`;
   const data = await fetchJson(endpoint);
   const papers = [];
   const rawRecords = [];
 
-  for (const item of data.message.items ?? []) {
+  const entries = (data.message.items ?? []).map(item => {
     const title = stripHtml(item.title?.[0] ?? "");
+    const candidate = Boolean(title && isResearchArticleCandidate(title));
+    if (!candidate) return { item, title, candidate, availableAbstract: "" };
+
     const crossrefAbstract = cleanCrossrefAbstract(item.abstract ?? "");
-    const date = parseCrossrefDate(item);
-    const authors = crossrefAuthors(item.author);
     const doi = item.DOI;
-    const abstract = await resolveJournalAbstract({ crossrefAbstract, doi, item, source, title, authors });
+    const old = previous.byId.get(journalPaperId(source, doi, title)) ?? previous.byDoi.get(normalizeDoi(doi));
+    const previousAbstract = isSettled(old) && hasInformativeText(old.abstract, title) ? old.abstract : "";
+    const availableAbstract = hasInformativeText(crossrefAbstract, title) ? crossrefAbstract : previousAbstract;
+    return { item, title, candidate, availableAbstract };
+  });
+  await prefetchOpenAlexAbstracts(entries.filter(entry => entry.candidate && !entry.availableAbstract).map(entry => entry.item.DOI));
+
+  for (const { item, title, candidate, availableAbstract } of entries) {
+    const date = parseCrossrefDate(item);
+    const abstract = candidate && !availableAbstract
+      ? await resolveJournalAbstract({ doi: item.DOI, item, source, title, authors: crossrefAuthors(item.author) })
+      : availableAbstract;
     const { rawRecord, paper } = mapTopJournalItem({ item, source, journalTitle, abstract, rules: getRules(), date });
     rawRecords.push(rawRecord);
     if (paper) {
@@ -1404,14 +1491,15 @@ async function ingestTopJournal({ source, title: journalTitle, issn }) {
   };
 }
 
-async function ingestTopJournals() {
+async function ingestTopJournals(previousCatalog) {
   const papers = [];
   const records = {};
   const journals = {};
+  const previous = previousCatalogLookup(previousCatalog);
 
   for (const journal of topJournalSources) {
     try {
-      const result = await ingestTopJournal(journal);
+      const result = await ingestTopJournal(journal, previous);
       papers.push(...result.papers);
       records[journal.source] = result.rawRecords;
       journals[journal.source] = {
@@ -1470,10 +1558,25 @@ export function preservePreviousJel(papers, previousCatalog) {
   });
 }
 
-export async function enrichJel(papers, { limit = Number(process.env.JEL_FETCH_LIMIT ?? 250), onProgress = () => {} } = {}) {
+export async function enrichJel(papers, {
+  limit = Number(process.env.JEL_FETCH_LIMIT ?? 250),
+  recheckDays = Number(process.env.JEL_RECHECK_DAYS ?? 14),
+  checks = {},
+  today = TODAY,
+  onProgress = () => {},
+} = {}) {
   let requests = 0;
   let failures = 0;
   let stopped = "";
+  const cutoff = Date.parse(today) - recheckDays * DAY_MS;
+  const needsJel = new Set(papers.filter(paper => !paper.jelCodes.length).map(paper => paper.id));
+  for (const id of Object.keys(checks)) {
+    if (!needsJel.has(id)) delete checks[id];
+  }
+  const candidates = papers.filter(paper => needsJel.has(paper.id) && !(Date.parse(checks[paper.id]) > cutoff));
+  candidates.sort((a, b) => (checks[a.id] ?? "").localeCompare(checks[b.id] ?? "") ||
+    b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+
   const status = code => {
     failures = code === 403 || code === 429 || code >= 500 ? failures + 1 : 0;
     if (failures >= 2) {
@@ -1483,27 +1586,34 @@ export async function enrichJel(papers, { limit = Number(process.env.JEL_FETCH_L
     }
   };
   const fetchCodes = async url => {
-    if (requests >= limit) return [];
+    if (repecPageCache.has(url)) return repecPageCache.get(url).jelCodes;
+    if (requests >= limit) return null;
     await sleep(350);
     requests++;
-    const codes = await fetchRepecPageAbstract(url, extractIdeasJel, status);
-    return Array.isArray(codes) ? codes : [];
+    let lastStatus;
+    const page = await fetchRepecMetadata(url, code => {
+      lastStatus = code;
+      status(code);
+    });
+    return page?.jelCodes ?? (lastStatus === 404 ? [] : null);
   };
   try {
-    for (const paper of [...papers].sort((a, b) => b.date.localeCompare(a.date))) {
-      if (paper.jelCodes.length) continue;
-      for (const url of [...new Set([...ideasUrlsForPaper(paper), crossrefJelUrls.get(normalizeDoi(paper.identifiers?.doi))].filter(Boolean))]) {
-        let codes = await fetchCodes(url);
-        const mirror = econPapersMirrorUrl(url);
-        if (!codes.length && mirror) codes = await fetchCodes(mirror);
-        if (codes.length) {
+    for (const paper of candidates) {
+      const journalUrl = crossrefJelUrls.get(normalizeDoi(paper.identifiers?.doi));
+      const urls = unique([...ideasUrlsForPaper(paper), journalUrl].filter(Boolean));
+      let checked = urls.length > 0;
+      for (const url of urls) {
+        const codes = await fetchCodes(url);
+        checked &&= codes !== null;
+        if (codes?.length) {
           paper.jelCodes = codes;
           paper.jelSource = "repec";
+          delete checks[paper.id];
           onProgress(paper, url);
           break;
         }
       }
-      if (requests >= limit) break;
+      if (checked && !paper.jelCodes.length) checks[paper.id] = today;
     }
   } catch (error) {
     stopped = error.message;
@@ -1585,6 +1695,8 @@ export function applyAbstractOverrides(papers, overrides) {
 }
 
 export async function main() {
+  ingestMetrics.reset();
+  repecPageCache.clear();
   let previousCatalog = null;
   let abstractOverrides = [];
 
@@ -1599,12 +1711,15 @@ export async function main() {
   } catch {
     abstractOverrides = [];
   }
-  const readPrevious = async (name, fallback) => {
-    try { return JSON.parse(await readFile(new URL(`../src/generated/${name}.json`, import.meta.url), "utf8")); }
+  const readPrevious = async (path, fallback) => {
+    try { return JSON.parse(await readFile(new URL(path, import.meta.url), "utf8")); }
     catch (error) { if (error.code === "ENOENT") return fallback; throw error; }
   };
-  const previousArchive = await readPrevious("archive", { papers: [] });
-  const previousAliases = await readPrevious("aliases", {});
+  const previousArchive = await readPrevious("../src/generated/archive.json", { papers: [] });
+  const previousAliases = await readPrevious("../src/generated/aliases.json", {});
+  const previousSnapshot = await readPrevious("../data/generated/source-snapshot.json", null);
+  const jelChecksPath = "../data/generated/jel-checks.json";
+  const jelChecks = await readPrevious(jelChecksPath, {});
   const generatedAt = new Date().toISOString();
   const snapshot = {
     generatedAt,
@@ -1651,7 +1766,7 @@ export async function main() {
   let ceprPapers = [];
 
   try {
-    const nber = await ingestNber();
+    const nber = await ingestMetrics.phase("NBER", () => ingestNber(previousCatalog, previousSnapshot?.sources?.nber?.records));
     nberPapers = nber.papers;
     snapshot.sources.nber.records = nber.rawRecords;
     snapshot.sources.nber.totalResults = nber.totalResults;
@@ -1662,7 +1777,7 @@ export async function main() {
   }
 
   try {
-    const wps = await ingestWps();
+    const wps = await ingestMetrics.phase("WPS", ingestWps);
     wpsPapers = wps.papers;
     snapshot.sources.wps.records = wps.rawRecords;
     snapshot.sources.wps.totalResults = wps.totalResults;
@@ -1673,7 +1788,7 @@ export async function main() {
   }
 
   try {
-    const topJournals = await ingestTopJournals();
+    const topJournals = await ingestMetrics.phase("Top journals", () => ingestTopJournals(previousCatalog));
     topJournalPapers = topJournals.papers;
     snapshot.sources.topJournals.records = topJournals.records;
     snapshot.sources.topJournals.journals = topJournals.journals;
@@ -1684,7 +1799,7 @@ export async function main() {
   }
 
   try {
-    const cepr = await ingestCepr();
+    const cepr = await ingestMetrics.phase("CEPR", ingestCepr);
     ceprPapers = cepr.papers;
     snapshot.sources.cepr.records = cepr.rawRecords;
     snapshot.sources.cepr.totalResults = cepr.totalResults;
@@ -1714,7 +1829,7 @@ export async function main() {
 
   const stable = assignStableIds({ papers: preservedPapers, previous: { catalog: previousCatalog, archive: previousArchive, aliases: previousAliases } });
   const retaggedPapers = preservePreviousJel(retagPapers(stable.papers, getRules()), previousCatalog);
-  await enrichJel(retaggedPapers);
+  const jelResult = await ingestMetrics.phase("JEL", () => enrichJel(retaggedPapers, { checks: jelChecks }));
   const updatedArchive = updateArchive({ previousArchive, previousCatalog, currentPapers: retaggedPapers, aliases: stable.aliases });
   const linked = linkArchivedVersions({ papers: retaggedPapers, archive: updatedArchive, aliases: stable.aliases });
   const { archive } = linked;
@@ -1729,11 +1844,16 @@ export async function main() {
     sourceStatus: snapshot.sources,
     canonicalization: publishedMetrics,
   };
-  await writeArtifacts({ catalog, snapshot, archive, aliases });
+  await ingestMetrics.phase("Artifact write", async () => {
+    await writeArtifacts({ catalog, snapshot, archive, aliases });
+    const checksById = Object.fromEntries(Object.entries(jelChecks).sort(([a], [b]) => a.localeCompare(b)));
+    await writeFile(new URL(jelChecksPath, import.meta.url), `${JSON.stringify(checksById, null, 2)}\n`);
+  });
 
   console.log(
     `Wrote catalog: ${publishedMetrics.canonicalRecords} canonical papers from ${publishedMetrics.sourceRecords} source records (${publishedMetrics.mergedRecords} merged); CEPR ${snapshot.sources.cepr.status} (${ceprPapers.length} visible)`,
   );
+  await reportIngestMetrics(ingestMetrics, jelResult);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

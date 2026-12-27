@@ -63,6 +63,9 @@ jobs:
         run: npm ci
 
       - name: Refresh generated catalog
+        env:
+          OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
+          ELSEVIER_API_KEY: ${{ secrets.ELSEVIER_API_KEY }}
         run: npm run ingest:deep
 
       - name: Print catalog summary

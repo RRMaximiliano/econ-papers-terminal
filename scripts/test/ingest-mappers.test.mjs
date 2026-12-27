@@ -5,6 +5,9 @@ import { compileTaggingRules } from "../lib/ingest-core.mjs";
 import {
   retagPapers,
   hasInformativeText,
+  ingestNber,
+  ingestTopJournal,
+  mapNberRecord,
   mapTopJournalItem,
   mapWpsDocument,
   dedupeWpsDocuments,
@@ -24,6 +27,7 @@ const rules = compileTaggingRules(
 );
 const informative = "We study how household income affects educational attainment using detailed administrative records.";
 const paper = { id: "paper-1", title: "Education and income", abstract: "", sourceNote: "Metadata.", identifiers: { doi: "10.1234/example" } };
+const daysAgo = (days) => new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
 
 test("Crossref fixture preserves identifiers, date, tags, and version", () => {
   const { paper: mapped } = mapTopJournalItem({ ...fixtures.crossref, rules });
@@ -48,6 +52,120 @@ test("Crossref Front Matter retains raw metadata but filters paper", () => {
   });
   assert.equal(result.paper, null);
   assert.equal(result.rawRecord.title, "Front Matter");
+});
+
+test("journal ingest keeps article mappings and skips abstract lookup for front matter", async (t) => {
+  const { item, source, journalTitle } = fixtures.crossref;
+  const article = { ...item, abstract: informative };
+  const frontMatter = { ...item, title: ["Front Matter"], abstract: undefined };
+  const fetch = t.mock.method(globalThis, "fetch", async () => Response.json({
+    message: { items: [article, frontMatter], "total-results": 2 },
+  }));
+
+  const result = await ingestTopJournal({ source, title: journalTitle, issn: "0002-8282" });
+
+  assert.equal(fetch.mock.callCount(), 1);
+  assert.deepEqual(result.papers, [mapTopJournalItem({ item: article, source, journalTitle, abstract: informative, rules }).paper]);
+  assert.equal(result.rawRecords[1].title, "Front Matter");
+  assert.equal(result.rawRecords[1].abstract, "");
+});
+
+test("journal ingest uses a settled abstract by DOI, gives Crossref priority, and refetches at 30 days", async (t) => {
+  const [first, second, third] = ["settled", "crossref", "recent"].map((name) => ({
+    ...fixtures.crossref.item, DOI: `10.1257/${name}`, abstract: name === "crossref" ? informative : undefined,
+  }));
+  const previousAbstract = "This earlier study measures the educational outcomes of students with access to a new tutoring program.";
+  const previous = {
+    byId: new Map([["aer-10-1257-crossref", { firstSeen: daysAgo(31), abstract: previousAbstract }]]),
+    byDoi: new Map([
+      [first.DOI, { firstSeen: daysAgo(31), abstract: previousAbstract }],
+      [third.DOI, { firstSeen: daysAgo(30), abstract: previousAbstract }],
+    ]),
+  };
+  const fetch = t.mock.method(globalThis, "fetch", async (url) => new URL(url).hostname === "api.crossref.org"
+    ? Response.json({ message: { items: [first, second, third] } })
+    : Response.json({ results: [{
+      doi: `https://doi.org/${third.DOI.toUpperCase()}`,
+      abstract_inverted_index: Object.fromEntries(informative.split(" ").map((word, index) => [word, [index]])),
+    }] }));
+
+  const result = await ingestTopJournal({ source: "AER", title: "American Economic Review", issn: "0002-8282" }, previous);
+
+  assert.deepEqual(result.papers.map(p => p.abstract), [previousAbstract, informative, informative]);
+  assert.equal(fetch.mock.callCount(), 2);
+  assert.equal(new URL(fetch.mock.calls[1].arguments[0]).searchParams.get("filter"), `doi:${third.DOI}`);
+});
+
+test("settled NBER papers reuse their raw detail fields and keep the listing fields current", async (t) => {
+  const oldDetails = {
+    sourceId: "w20", title: "Detail-page title", authors: ["Detail author"], date: "2026-01-23",
+    doi: "10.3386/w20", pdfUrl: "https://www.nber.org/papers/w20.pdf", abstract: informative, detailStatus: "ok",
+  };
+  const items = ["w20", "w21"].map(sourceId => ({
+    url: `/papers/${sourceId}`, title: "Current listing title", authors: ["Current listing author"],
+    displaydate: "February 2026", newthisweek: true, abstract: "Current listing abstract",
+  }));
+  const previous = { papers: [
+    { firstSeen: daysAgo(31), versions: [{ source: "NBER", sourceId: "w20" }, { source: "AER" }] },
+    { firstSeen: daysAgo(30), versions: [{ source: "NBER", sourceId: "w21" }] },
+  ] };
+  const fetch = t.mock.method(globalThis, "fetch", async url => url.includes("/api/")
+    ? Response.json({ results: items, totalResults: 2 })
+    : new Response('<meta name="citation_title" content="Fresh detail-page title">'));
+
+  const { papers, rawRecords } = await ingestNber(previous, [oldDetails, { ...oldDetails, sourceId: "w21" }]);
+
+  assert.equal(fetch.mock.callCount(), 2);
+  assert.match(fetch.mock.calls[1].arguments[0], /w21$/);
+  assert.deepEqual(rawRecords[0], {
+    ...oldDetails, source: "NBER", detailError: null,
+    displayDate: "February 2026", url: "https://www.nber.org/papers/w20", newThisWeek: true,
+  });
+  assert.ok(papers[0].reasonChips.includes("New"));
+  assert.ok(papers[0].reasonChips.includes("PDF link"));
+  assert.equal(papers[1].title, "Fresh detail-page title");
+});
+
+test("NBER fetches at most four details concurrently and returns sequential mapper output", async (t) => {
+  const items = Array.from({ length: 5 }, (_, index) => ({
+    url: `/papers/w${index}`, title: `Listing ${index}`, authors: ["Listing author"],
+    displaydate: "February 2026", abstract: informative,
+  }));
+  const detailHtml = items.map((_, index) => `<meta name="citation_title" content="Detail ${index}">`);
+  const startedFour = Promise.withResolvers();
+  const startedFifth = Promise.withResolvers();
+  const releases = items.map(() => Promise.withResolvers());
+  const started = [];
+  let inFlight = 0;
+  let maxInFlight = 0;
+  t.mock.method(globalThis, "fetch", async url => {
+    if (url.includes("/api/")) return Response.json({ results: items, totalResults: items.length });
+    const index = Number(url.split("w").at(-1));
+    started.push(index);
+    inFlight++;
+    maxInFlight = Math.max(maxInFlight, inFlight);
+    if (started.length === 4) startedFour.resolve();
+    if (started.length === 5) startedFifth.resolve();
+    await releases[index].promise;
+    inFlight--;
+    return index === 2 ? new Response(null, { status: 503 }) : new Response(detailHtml[index]);
+  });
+
+  const ingest = ingestNber();
+  await startedFour.promise;
+  assert.deepEqual(started, [0, 1, 2, 3]);
+  releases[3].resolve();
+  await startedFifth.promise;
+  for (const release of releases.toReversed()) release.resolve();
+  const { papers, rawRecords } = await ingest;
+
+  const sequential = items.map((item, index) => mapNberRecord({
+    item, listingUrl: `https://www.nber.org${item.url}`, sourceId: `w${index}`, rules,
+    detailHtml: index === 2 ? "" : detailHtml[index], detailError: index === 2 ? "503 " : null,
+  }));
+  assert.equal(maxInFlight, 4);
+  assert.deepEqual(papers, sequential.map(({ paper }) => paper));
+  assert.deepEqual(rawRecords, sequential.map(({ rawRecord }) => rawRecord));
 });
 
 test("WPS fixture preserves source metadata and tags", () => {

@@ -38,6 +38,7 @@ Generated files and readers:
 - `public/generated/abstracts.json` — cached browser abstract loader in `src/lib/client-data.ts`.
 - `public/generated/archive.json` — browser archive/alias loader used by Saved.
 - `data/generated/source-snapshot.json` — private raw quality records read by `scripts/catalog-summary.mjs` and validated by `scripts/validate-catalog.mjs`; not a public asset.
+- `data/generated/jel-checks.json` — private per-paper dates used to rotate IDEAS checks for missing JEL codes. The refresh PR commits this file with the catalog.
 
 IDs are assigned through `scripts/lib/stable-ids.mjs` using prior matches and source identifiers. Old IDs redirect permanently (308) through aliases. Departed papers remain as slim archive stubs, including in Saved; archive retention is capped at 5,000 entries. The baseline gate rejects any prior paper ID that no longer resolves through the current catalog, aliases, or archive.
 
@@ -67,7 +68,7 @@ Discovery sources are curated:
 
 OpenAlex enriches missing abstracts through DOI and title lookup; it does not discover papers. Optional Elsevier enrichment requires `ELSEVIER_API_KEY`. CEPR's local fixtures are a fallback when no previous catalog is available after an RSS error; otherwise prior CEPR papers are carried forward.
 
-The refresh workflow currently passes neither `OPENALEX_MAILTO` nor `ELSEVIER_API_KEY` to ingestion. OpenAlex lookup still runs without an email; Elsevier enrichment does not run without its key. Adding `OPENALEX_MAILTO` as a repository secret or variable and explicitly passing it to the ingest step is optional. Wiring either setting is a maintainer decision; simply defining a repository secret does not expose it to the script.
+The refresh workflow passes the optional `OPENALEX_MAILTO` and `ELSEVIER_API_KEY` repository secrets to ingestion. Empty values are treated as unset. OpenAlex lookups work without an email address, and supplying an Elsevier key enables Elsevier enrichment.
 
 ## Production Deployment
 
@@ -81,4 +82,4 @@ Client components use `@/lib/catalog-meta` for shared types and filter constants
 
 Reconsider this strategy if catalog diffs become too large, refreshes need to run several times per day, users need accounts or private server state, or durable source history and source-level retry orchestration become necessary. Move toward scheduled ingestion with stored snapshots, then a database-backed paper/version model as those requirements arise.
 
-JEL classifications are official codes retrieved from RePEc and retained with `jelSource: "repec"`; keyword matches are stored separately as plain-language `topics`. The JEL filter displays the number of papers with real codes because coverage is incomplete, mainly covering NBER and CEPR papers. Paper pages show “Not available” when codes are missing. `JEL_FETCH_LIMIT` (default 250) caps the number of papers without codes attempted per ingest; existing codes carry forward, and JEL fetching failures do not fail ingestion.
+JEL classifications are official codes retrieved from RePEc and retained with `jelSource: "repec"`; keyword matches are stored separately as plain-language `topics`. The JEL filter displays the number of papers with real codes because coverage is incomplete, mainly covering NBER and CEPR papers. Paper pages show “Not available” when codes are missing. `JEL_FETCH_LIMIT` (default 250) caps the number of new IDEAS lookups per ingest. The ingest records the UTC date when all known IDEAS pages for a paper return no JEL codes or a 404. It checks never-checked papers first, then papers with the oldest check date, skipping checks less than `JEL_RECHECK_DAYS` (default 14) old. Within each group, newer papers go first. Transient and access failures leave the prior check date intact. Existing codes carry forward, and entries are removed when a paper gains codes or leaves the catalog.
